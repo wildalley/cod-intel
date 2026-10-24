@@ -23,7 +23,10 @@
 .map-results button { display: flex; width: 100%; align-items: baseline; justify-content: space-between; gap: 8px; padding: 7px 8px; border: 0; border-radius: 2px; background: none; text-align: left; cursor: pointer; }
 .map-results button:hover { background: var(--panel-3); }
 .map-results small { color: var(--muted); font: 500 11px var(--mono); }
-.map-layers h2 { margin-bottom: 6px; color: var(--muted); font: 600 12px var(--font); letter-spacing: 0.06em; }
+.map-layers h2 { display: flex; align-items: baseline; justify-content: space-between; margin-bottom: 6px; color: var(--muted); font: 600 12px var(--font); letter-spacing: 0.06em; }
+.map-group-toggle { padding: 0; border: 0; background: none; color: var(--text-2); font: 500 11.5px var(--font); letter-spacing: 0; cursor: pointer; }
+.map-group-toggle:hover { color: var(--accent); }
+.map-layer-bulk { display: flex; flex-wrap: wrap; gap: 6px; margin: 12px 0 4px; }
 .map-layer { display: grid; grid-template-columns: 16px 22px minmax(0, 1fr) auto; align-items: center; gap: 8px; padding: 5px 4px; border-radius: 2px; font-size: 13px; cursor: pointer; }
 .map-layer:hover { background: var(--panel-2); }
 .map-layer input { width: 15px; height: 15px; margin: 0; accent-color: var(--accent); }

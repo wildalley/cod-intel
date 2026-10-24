@@ -304,6 +304,9 @@ export default function MapPage() {
   useEffect(() => { const t = window.setTimeout(() => mapRef.current?.invalidateSize(), 220); return () => window.clearTimeout(t); }, [panelOpen]);
 
   const toggle = (id: string) => set(prev => ({ ...prev, layers: { ...prev.layers, [id]: !({ ...DEFAULT_ON, ...prev.layers }[id] ?? true) } }));
+  const setLayers = (ids: string[], on: boolean) => set(prev => ({ ...prev, layers: { ...prev.layers, ...Object.fromEntries(ids.map(id => [id, on])) } }));
+  // Every pin layer; grid lines stay as they are when clearing icons.
+  const iconLayers = [...Object.keys(CATEGORIES), ...(Object.keys(OVERLAYS) as OverlayId[]).filter(id => id !== 'grid')];
   const fly = (x: number, y: number, zoom = 3.5) => mapRef.current?.flyTo(toLatLng(x, y), zoom, { duration: 0.5 });
 
   const results = useMemo(() => {
@@ -344,9 +347,17 @@ export default function MapPage() {
           </ul>
         )}
 
+        <div className="map-layer-bulk" role="group" aria-label="批量显示">
+          <button className="btn small" type="button" onClick={() => setLayers(iconLayers, false)}>全部隐藏</button>
+          <button className="btn small" type="button" onClick={() => setLayers(iconLayers, true)}>全部显示</button>
+          <button className="btn small ghost" type="button" onClick={() => set(prev => ({ ...prev, layers: {} }))}>恢复默认</button>
+        </div>
         {groupsByLayer.map(({ group, items }) => (
           <section key={group} className="map-layers">
-            <h2>{GROUP_LABELS[group]}</h2>
+            <h2>
+              {GROUP_LABELS[group]}
+              {groupToggle(items.map(i => i.id))}
+            </h2>
             {items.map(({ id, meta, count }) => (
               <label key={id} className="map-layer">
                 <input type="checkbox" checked={layers[id] !== false} onChange={() => toggle(id)} />
@@ -358,7 +369,7 @@ export default function MapPage() {
           </section>
         ))}
         <section className="map-layers">
-          <h2>本站图层</h2>
+          <h2>本站图层{groupToggle(iconLayers.filter(id => id in OVERLAYS))}</h2>
           {(Object.keys(OVERLAYS) as OverlayId[]).map(id => (
             <label key={id} className="map-layer">
               <input type="checkbox" checked={layers[id] !== false} onChange={() => toggle(id)} />
@@ -404,6 +415,12 @@ export default function MapPage() {
       </div>
     </div>
   );
+
+  // Small "all / none" switch for one layer group (plain render helper).
+  function groupToggle(ids: string[]) {
+    const allOn = ids.every(id => layers[id] !== false);
+    return <button type="button" className="map-group-toggle" onClick={() => setLayers(ids, !allOn)}>{allOn ? '全不选' : '全选'}</button>;
+  }
 
   function exportFixes() {
     const text = JSON.stringify({ site: location.host, exported: new Date().toISOString(), fixes: dmz.fixes }, null, 1);
