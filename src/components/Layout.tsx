@@ -62,6 +62,8 @@ export function Layout() {
   // Close the mobile menu and reset scroll on navigation (hash links keep their target).
   useEffect(() => {
     setMenuOpen(false);
+    // A clicked menu link keeps focus; drop it so its dropdown closes.
+    if (document.activeElement instanceof HTMLElement && document.activeElement.closest('.nav')) document.activeElement.blur();
     if (!location.hash) window.scrollTo(0, 0);
   }, [location.pathname, location.hash]);
 
