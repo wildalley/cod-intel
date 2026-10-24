@@ -5,6 +5,7 @@ import './styles/global.css';
 import { Layout } from './components/Layout';
 import { Home } from './pages/Home';
 import { NotFound } from './pages/NotFound';
+import { RouteError, reloadForNewBuild } from './components/RouteError';
 
 // Heavy pages load on demand so the dashboard stays light.
 const DmzOverview = lazy(() => import('./pages/dmz/Overview'));
@@ -30,29 +31,37 @@ const page = (node: React.ReactNode) => <Suspense fallback={<div className="empt
 const router = createBrowserRouter([
   {
     element: <Layout />,
-    children: [
-      { path: '/', element: <Home /> },
-      { path: '/dmz', element: page(<DmzOverview />) },
-      { path: '/dmz/map', element: page(<MapPage />) },
-      { path: '/dmz/missions', element: page(<Missions />) },
-      { path: '/dmz/keys', element: page(<Keys />) },
-      { path: '/dmz/bosses', element: page(<Bosses />) },
-      { path: '/dmz/locations', element: page(<Locations />) },
-      { path: '/dmz/progression', element: page(<Progression />) },
-      { path: '/dmz/crafting', element: page(<Crafting />) },
-      { path: '/dmz/traits', element: page(<Traits />) },
-      { path: '/dmz/world', element: page(<World />) },
-      { path: '/mp/camo', element: page(<CamoTracker />) },
-      { path: '/mp/weapons', element: page(<Weapons />) },
-      { path: '/mp/loadouts', element: page(<Loadouts />) },
-      { path: '/zombies', element: page(<ZombiesHub />) },
-      { path: '/zombies/:slug', element: page(<Guide />) },
-      { path: '/puzzles/:slug', element: page(<Puzzle />) },
-      { path: '/sources', element: page(<Sources />) },
-      { path: '*', element: <NotFound /> },
-    ],
+    errorElement: <RouteError />,
+    children: [{
+      // Pathless wrapper so a failing page renders its error inside the layout.
+      errorElement: <RouteError />,
+      children: [
+        { path: '/', element: <Home /> },
+        { path: '/dmz', element: page(<DmzOverview />) },
+        { path: '/dmz/map', element: page(<MapPage />) },
+        { path: '/dmz/missions', element: page(<Missions />) },
+        { path: '/dmz/keys', element: page(<Keys />) },
+        { path: '/dmz/bosses', element: page(<Bosses />) },
+        { path: '/dmz/locations', element: page(<Locations />) },
+        { path: '/dmz/progression', element: page(<Progression />) },
+        { path: '/dmz/crafting', element: page(<Crafting />) },
+        { path: '/dmz/traits', element: page(<Traits />) },
+        { path: '/dmz/world', element: page(<World />) },
+        { path: '/mp/camo', element: page(<CamoTracker />) },
+        { path: '/mp/weapons', element: page(<Weapons />) },
+        { path: '/mp/loadouts', element: page(<Loadouts />) },
+        { path: '/zombies', element: page(<ZombiesHub />) },
+        { path: '/zombies/:slug', element: page(<Guide />) },
+        { path: '/puzzles/:slug', element: page(<Puzzle />) },
+        { path: '/sources', element: page(<Sources />) },
+        { path: '*', element: <NotFound /> },
+      ],
+    }],
   },
 ]);
+
+// Vite reports failed chunk preloads here (e.g. CSS of a page from an old build).
+window.addEventListener('vite:preloadError', event => { if (reloadForNewBuild()) event.preventDefault(); });
 
 createRoot(document.getElementById('root')!).render(
   <StrictMode>
