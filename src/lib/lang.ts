@@ -1,9 +1,11 @@
 import { useCallback, useSyncExternalStore } from 'react';
 import { STORAGE_PREFIX } from './storage';
 import { term, type Lang } from '../data/dmz/terms';
+import { startHant, stopHant } from './hant';
 
-// Display language for official game names (places, threat levels, vehicles…).
-// A tiny external store so any component can read it without a provider.
+// Display language: official game names come from TERMS / the official
+// trilingual data, interface text from lib/i18n (English) or the page-wide
+// OpenCC pass (Traditional). A tiny external store, no provider needed.
 const KEY = `${STORAGE_PREFIX}lang`;
 const listeners = new Set<() => void>();
 
@@ -20,16 +22,22 @@ let current: Lang = read();
 export function setLang(next: Lang) {
   current = next;
   try { localStorage.setItem(KEY, next); } catch { /* keep in memory only */ }
-  document.documentElement.lang = next === 'hans' ? 'zh-CN' : next === 'hant' ? 'zh-TW' : 'en';
+  applyDocument(next);
   listeners.forEach(listener => listener());
 }
+
+function applyDocument(lang: Lang) {
+  document.documentElement.lang = lang === 'hans' ? 'zh-CN' : lang === 'hant' ? 'zh-TW' : 'en';
+  if (lang === 'hant') void startHant(); else stopHant();
+}
+if (typeof document !== 'undefined') applyDocument(current);
 
 const subscribe = (listener: () => void) => {
   listeners.add(listener);
   return () => listeners.delete(listener);
 };
 
-/** Current language plus `t(englishName)` for official names. */
+/** Current language plus `t(englishName)` for official names (see lib/i18n for interface text). */
 export function useLang() {
   const lang = useSyncExternalStore(subscribe, () => current);
   const t = useCallback((name: string) => term(name, lang), [lang]);

@@ -8,11 +8,15 @@ import { ZOMBIES_MAPS, PUZZLES } from '../data/zombies/catalog';
 import { readStored } from '../lib/storage';
 import { CAMO_STORE } from '../data/mp/camo';
 import { camoThumb, officialWeapon } from '../data/mp/arsenal';
+import { useT } from '../lib/i18n';
+import { useLang } from '../lib/lang';
 
 const HERO_IMAGE = '/img/official/DMZ_Hajin_POI_Chang-San_Air_Base.webp';
 
 export function Home() {
   const { value: dmz } = useDmz();
+  const tr = useT();
+  const { lang, t } = useLang();
   const missionsDone = STORY_MISSIONS.filter(m => dmz.missions[m.id]?.done).length;
   const camo = readStored<{ prog?: Record<string, { d?: boolean }> } | null>(CAMO_STORE, null);
   const camoDone = camo?.prog ? Object.values(camo.prog).filter(p => p?.d).length : 0;
@@ -22,25 +26,25 @@ export function Home() {
       <section className="hero">
         <img className="hero-bg" src={HERO_IMAGE} alt="" fetchPriority="high" />
         <div className="hero-copy">
-          <div className="eyebrow">Call of Duty · 现代战争4</div>
-          <h1>计划、搜刮、<span>撤离</span>。</h1>
-          <p>Hajin 交互地图与 DMZ 进度、多人迷彩追踪，以及黑色行动7 僵尸攻略和谜题求解器。官方资料优先，社区资料标注来源和可信度，进度只存在你的浏览器里。</p>
+          <div className="eyebrow">{tr('Call of Duty · 现代战争4')}</div>
+          <h1>{tr('计划、搜刮、')}<span>{tr('撤离')}</span>{tr('。')}</h1>
+          <p>{tr('Hajin 交互地图与 DMZ 进度、多人迷彩追踪，以及黑色行动7 僵尸攻略和谜题求解器。官方资料优先，社区资料标注来源和可信度，进度只存在你的浏览器里。')}</p>
           <div className="row" style={{ marginTop: 24 }}>
-            <Link className="btn primary" to="/dmz/map">打开 Hajin 地图</Link>
-            <Link className="btn" to="/dmz">DMZ 进度</Link>
-            <Link className="btn" to="/mp/camo">迷彩追踪</Link>
+            <Link className="btn primary" to="/dmz/map">{tr('打开 Hajin 地图')}</Link>
+            <Link className="btn" to="/dmz">{tr('DMZ 进度')}</Link>
+            <Link className="btn" to="/mp/camo">{tr('迷彩追踪')}</Link>
           </div>
         </div>
         <dl className="hero-readout">
-          <div><dt>DMZ 等级</dt><dd className="mono">{dmz.level}<small>/70</small></dd></div>
-          <div><dt>剧情任务</dt><dd className="mono">{missionsDone}<small>/{STORY_MISSIONS.length}</small></dd></div>
-          <div><dt>钥匙</dt><dd className="mono">{KEYS.filter(k => dmz.keys[k.id]).length}<small>/{KEYS.length}</small></dd></div>
-          <div><dt>迷彩挑战</dt><dd className="mono">{camoDone}<small> 项</small></dd></div>
+          <div><dt>{tr('DMZ 等级')}</dt><dd className="mono">{dmz.level}<small>/70</small></dd></div>
+          <div><dt>{tr('剧情任务')}</dt><dd className="mono">{missionsDone}<small>/{STORY_MISSIONS.length}</small></dd></div>
+          <div><dt>{tr('钥匙')}</dt><dd className="mono">{KEYS.filter(k => dmz.keys[k.id]).length}<small>/{KEYS.length}</small></dd></div>
+          <div><dt>{tr('迷彩挑战')}</dt><dd className="mono">{camoDone}<small> {tr('项')}</small></dd></div>
         </dl>
-        <p className="hero-credit">Chang-San 空军基地 · 官方 Hajin 战术地图 · 标点 {OFFICIAL_MAP.markers.length} 个，{OFFICIAL_MAP.fetched} 同步</p>
+        <p className="hero-credit">{t('Chang-san Air Base')} · {tr('官方 Hajin 战术地图 · 标点 {n} 个，{date} 同步', { n: OFFICIAL_MAP.markers.length, date: OFFICIAL_MAP.fetched })}</p>
       </section>
 
-      <SectionTitle meta="MW4 · DMZ">无人区</SectionTitle>
+      <SectionTitle meta="MW4 · DMZ">{tr('无人区')}</SectionTitle>
       <div className="grid grid-4">
         {[
           ['/dmz/map', 'MAP', 'Hajin 交互地图', '官方底图 + 官方标点，叠加钥匙门、军官、任务与自己的标记。'],
@@ -56,50 +60,50 @@ export function Home() {
           <Link key={to} className={`panel tile${index === 0 ? ' tile-feature' : ''}`} to={to!}>
             {index === 0 && <img src="/img/official/DMZ_Hajin_POI_Citadel.sm.webp" alt="" loading="lazy" />}
             <span className="tile-tag">{tag}</span>
-            <h3>{title}</h3>
-            <p>{desc}</p>
+            <h3>{tr(title!)}</h3>
+            <p>{tr(desc!)}</p>
           </Link>
         ))}
       </div>
 
-      <SectionTitle meta="MW4 · Multiplayer">多人</SectionTitle>
+      <SectionTitle meta="MW4 · Multiplayer">{tr('多人')}</SectionTitle>
       <div className="grid grid-2">
         <Link className="panel tile tile-media" to="/mp/camo">
           <img src={camoThumb('Gold')} alt="" loading="lazy" />
-          <div><span className="tile-tag">CAMO</span><h3>迷彩解锁追踪</h3><p>33 把武器的迷彩阶梯，勾选完成自动解锁下一步，附官方迷彩图，可导出图片 / Excel。</p></div>
+          <div><span className="tile-tag">CAMO</span><h3>{tr('迷彩解锁追踪')}</h3><p>{tr('33 把武器的迷彩阶梯，勾选完成自动解锁下一步，附官方迷彩图，可导出图片 / Excel。')}</p></div>
         </Link>
         <Link className="panel tile tile-media" to="/mp/loadouts">
           <img src={officialWeapon('iso-nightshade')?.thumb ?? ''} alt="" loading="lazy" />
-          <div><span className="tile-tag">META</span><h3>配装推荐</h3><p>首周主流配件、整套特长与装备，以及官方特长 / 装备速查。</p></div>
+          <div><span className="tile-tag">META</span><h3>{tr('配装推荐')}</h3><p>{tr('首周主流配件、整套特长与装备，以及官方特长 / 装备速查。')}</p></div>
         </Link>
         <Link className="panel tile tile-media" to="/dmz/traits">
           <img src="/img/official/DMZ_Hajin_POI_Prison.sm.webp" alt="" loading="lazy" />
-          <div><span className="tile-tag">TRAITS</span><h3>DMZ 加点流派</h3><p>搜刮、对抗、跑刀、辅助四套加点，附特性树分层。</p></div>
+          <div><span className="tile-tag">TRAITS</span><h3>{tr('DMZ 加点流派')}</h3><p>{tr('搜刮、对抗、跑刀、辅助四套加点，附特性树分层。')}</p></div>
         </Link>
         <Link className="panel tile tile-media" to="/mp/weapons">
           <img src={officialWeapon('m4')?.thumb ?? ''} alt="" loading="lazy" />
-          <div><span className="tile-tag">ARMS</span><h3>武器一览</h3><p>官方参数、Apex 配件、介绍与特殊迷彩条件。</p></div>
+          <div><span className="tile-tag">ARMS</span><h3>{tr('武器一览')}</h3><p>{tr('官方参数、Apex 配件、介绍与特殊迷彩条件。')}</p></div>
         </Link>
       </div>
 
-      <SectionTitle meta="BO7 · Zombies">僵尸</SectionTitle>
+      <SectionTitle meta="BO7 · Zombies">{tr('僵尸')}</SectionTitle>
       <div className="grid grid-3">
         {ZOMBIES_MAPS.map(map => (
           <Link key={map.slug} className="panel tile" to={`/zombies/${map.slug}`}>
-            <span className="tile-tag">{map.season}</span>
-            <h3>{map.docTitle} <span className="dim" style={{ fontWeight: 500, fontSize: 14 }}>{map.title}</span></h3>
-            <p>{map.meta.join(' · ')}</p>
+            <span className="tile-tag">{tr(map.season)}</span>
+            <h3>{lang === 'en' ? map.title : <>{map.docTitle} <span className="dim" style={{ fontWeight: 500, fontSize: 14 }}>{map.title}</span></>}</h3>
+            <p>{map.meta.map(m => tr(m)).join(' · ')}</p>
           </Link>
         ))}
       </div>
 
-      <SectionTitle meta="Solvers">求解器</SectionTitle>
+      <SectionTitle meta="Solvers">{tr('求解器')}</SectionTitle>
       <div className="grid grid-4">
         {PUZZLES.map(tool => (
           <Link key={tool.slug} className="panel tile" to={`/puzzles/${tool.slug}`}>
             <span className="tile-tag">{tool.game ?? 'PUZZLE'}</span>
-            <h3>{tool.title}</h3>
-            <p>{tool.summary}</p>
+            <h3>{tr(tool.title)}</h3>
+            <p>{tr(tool.summary)}</p>
           </Link>
         ))}
       </div>

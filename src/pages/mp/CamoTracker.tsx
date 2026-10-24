@@ -3,6 +3,7 @@ import '../../styles/camo.css';
 import { PageHead, SectionTitle } from '../../components/PageHead';
 import { SearchBox } from '../../components/Search';
 import { useToast } from '../../components/Toast';
+import { useT } from '../../lib/i18n';
 import { BackupControls } from '../../components/Backup';
 import { usePersistentState } from '../../lib/storage';
 import { useLang } from '../../lib/lang';
@@ -45,6 +46,7 @@ function useNarrow() {
 }
 
 export default function CamoTracker() {
+  const tr = useT();
   const { value: state, set, saved } = usePersistentState<CamoState>(CAMO_STORE, blankCamo, normalizeCamo);
   const model = useMemo(() => createModel(state), [state]);
   const { lang } = useLang();
@@ -100,21 +102,21 @@ export default function CamoTracker() {
     const nextWeapon = nextModel.weaponById(weapon.id)!;
     const nextItem = nextWeapon.challenges.find(c => c.key === item.key)!;
     const nowDone = nextModel.isDone(nextWeapon, nextItem);
-    if (!checked && item.auto && nowDone) window.alert('分歧按全部武器的赤律（和谐破碎）自动统计；取消对应武器的赤律，或在“编辑”里修改条件。');
+    if (!checked && item.auto && nowDone) window.alert(tr('分歧按全部武器的赤律（和谐破碎）自动统计；取消对应武器的赤律，或在“编辑”里修改条件。'));
     set(next);
     const unlocked = nextModel.stats(nextWeapon).active.filter(other => !activeBefore.has(other.id) && other.id !== item.id).map(camo);
     const message = nowDone && !wasDone
-      ? `✓ ${name(weapon)} · ${camo(item)} 完成${unlocked.length ? `，解锁 ${unlocked.join('、')}` : ''}`
-      : `已取消 ${name(weapon)} · ${camo(item)}`;
+      ? `✓ ${name(weapon)} · ${camo(item)} ${tr('完成')}${unlocked.length ? tr('，解锁 {list}', { list: unlocked.join(lang === 'en' ? ', ' : '、') }) : ''}`
+      : tr('已取消 {what}', { what: `${name(weapon)} · ${camo(item)}` });
     toast.show({ message, undo: () => set(prev => ({ ...prev, prog: before })) });
   };
   const focus = (id: string) => set(prev => ({ ...prev, focus: toggleFocus(prev.focus, id) }));
 
   const exportImage = async () => {
     setBusy(true);
-    try { await exportCamoImage(model, state, lang); } catch (error) { window.alert(`导出图片失败：${error instanceof Error ? error.message : error}`); } finally { setBusy(false); }
+    try { await exportCamoImage(model, state, lang); } catch (error) { window.alert(tr('导出图片失败：{error}', { error: String(error instanceof Error ? error.message : error) })); } finally { setBusy(false); }
   };
-  const exportXlsx = () => { try { exportCamoXlsx(model, state, lang); } catch (error) { window.alert(`导出 Excel 失败：${error instanceof Error ? error.message : error}`); } };
+  const exportXlsx = () => { try { exportCamoXlsx(model, state, lang); } catch (error) { window.alert(tr('导出 Excel 失败：{error}', { error: String(error instanceof Error ? error.message : error) })); } };
 
   let done = 0, total = 0;
   for (const weapon of model.weapons) { const s = model.stats(weapon); done += s.done; total += s.total; }
@@ -130,26 +132,26 @@ export default function CamoTracker() {
 
   return (
     <div className="camo">
-      <PageHead eyebrow="Modern Warfare 4 · Camo Tracker" title="迷彩解锁追踪">
-        选类别、点武器，完成一个迷彩就勾一下；工具按官方规则判断下一步能做什么，并统计黄金、白金、赤律、分歧与大师迷彩。条件、图片和中文名来自官方发售说明，其余来自玩家整理，均可编辑。右上角可切换简 / 繁 / 英文名。
+      <PageHead eyebrow="Modern Warfare 4 · Camo Tracker" title={tr('迷彩解锁追踪')}>
+        {tr('选类别、点武器，完成一个迷彩就勾一下；工具按官方规则判断下一步能做什么，并统计黄金、白金、赤律、分歧与大师迷彩。条件、图片和中文名来自官方发售说明，其余来自玩家整理，均可编辑。右上角可切换简 / 繁 / 英文名。')}
       </PageHead>
 
       <section className="panel camo-summary">
         <div className="camo-summary-head">
           <div>
-            <div className="camo-kicker">总完成度</div>
+            <div className="camo-kicker">{tr('总完成度')}</div>
             <strong className="mono camo-overall">{overall}<small>%</small></strong>
           </div>
           <div className="camo-summary-meta">
-            <span className="dim">{done} / {total} 项挑战 · {model.weapons.length} 把武器</span>
-            <div className="bar" role="progressbar" aria-label="全部挑战完成度" aria-valuemin={0} aria-valuemax={100} aria-valuenow={overall}><i style={{ width: `${overall}%` }} /></div>
+            <span className="dim">{tr('{done} / {total} 项挑战 · {n} 把武器', { done, total, n: model.weapons.length })}</span>
+            <div className="bar" role="progressbar" aria-label={tr('全部挑战完成度')} aria-valuemin={0} aria-valuemax={100} aria-valuenow={overall}><i style={{ width: `${overall}%` }} /></div>
           </div>
           <div className="row">
-            <button className="btn small" type="button" disabled={busy} onClick={exportImage}>导出图片</button>
-            <button className="btn small" type="button" onClick={exportXlsx}>导出 Excel</button>
+            <button className="btn small" type="button" disabled={busy} onClick={exportImage}>{tr('导出图片')}</button>
+            <button className="btn small" type="button" onClick={exportXlsx}>{tr('导出 Excel')}</button>
           </div>
         </div>
-        <div className="camo-ladder" aria-label="迷彩阶梯">
+        <div className="camo-ladder" aria-label={tr('迷彩阶梯')}>
           {LADDER_TILES.filter(([, , mode]) => visibleModes(mode)).map(([id, camoKey, mode]) => {
             let have = 0, of = 0;
             for (const weapon of model.weapons) {
@@ -162,10 +164,10 @@ export default function CamoTracker() {
             const full = camoImage(camoKey);
             return (
               <button key={id} type="button" className={`camo-tile tier-${id.replace(/\d$/, '')}${have === of && of ? ' complete' : ''}`}
-                onClick={() => full && setLightbox({ src: full, caption: `${camoName(camoKey, lang)} · ${camoKey} · 官方展示图` })} title="查看官方展示图">
+                onClick={() => full && setLightbox({ src: full, caption: `${camoName(camoKey, lang)} · ${camoKey} · ${tr('官方展示图')}` })} title={tr('查看官方展示图')}>
                 {thumb && <img src={thumb} alt="" loading="lazy" />}
                 <span className="camo-tile-body">
-                  <span className="camo-tile-name">{camoName(camoKey, lang)}{mode !== 'shared' && <em>{MODES[mode]}</em>}</span>
+                  <span className="camo-tile-name">{camoName(camoKey, lang)}{mode !== 'shared' && <em>{tr(MODES[mode])}</em>}</span>
                   <strong className="mono">{have}<small>/{of}</small></strong>
                 </span>
                 <i className="camo-tile-bar" style={{ width: `${percent(have, of)}%` }} />
@@ -175,34 +177,34 @@ export default function CamoTracker() {
         </div>
       </section>
 
-      <section className="panel camo-browser" aria-label="武器与挑战">
+      <section className="panel camo-browser" aria-label={tr('武器与挑战')}>
         <div className="camo-toolbar">
-          <SearchBox value={query} onChange={setQuery} placeholder="搜索武器（中英文都可以）" />
-          <select className="input camo-select" value={sort} onChange={event => setSort(event.target.value as Sort)} aria-label="排序">
-            {(Object.keys(SORTS) as Sort[]).map(key => <option key={key} value={key}>{SORTS[key]}</option>)}
+          <SearchBox value={query} onChange={setQuery} placeholder={tr('搜索武器（中英文都可以）')} />
+          <select className="input camo-select" value={sort} onChange={event => setSort(event.target.value as Sort)} aria-label={tr('排序')}>
+            {(Object.keys(SORTS) as Sort[]).map(key => <option key={key} value={key}>{tr(SORTS[key])}</option>)}
           </select>
-          <div className="camo-seg" role="group" aria-label="按状态筛选">
-            {(Object.keys(FILTERS) as Filter[]).map(key => <button key={key} type="button" aria-pressed={filter === key} onClick={() => setFilter(key)}>{FILTERS[key]}</button>)}
+          <div className="camo-seg" role="group" aria-label={tr('按状态筛选')}>
+            {(Object.keys(FILTERS) as Filter[]).map(key => <button key={key} type="button" aria-pressed={filter === key} onClick={() => setFilter(key)}>{tr(FILTERS[key])}</button>)}
           </div>
         </div>
         <div className="camo-toolbar">
-          <div className="camo-chips" role="group" aria-label="显示哪些额外迷彩">
-            <span className="note">额外显示</span>
+          <div className="camo-chips" role="group" aria-label={tr('显示哪些额外迷彩')}>
+            <span className="note">{tr('额外显示')}</span>
             {TOGGLE_MODES.map(mode => (
-              <label key={mode}><input type="checkbox" checked={state.ui.modes.includes(mode)} onChange={event => ui({ modes: event.target.checked ? [...state.ui.modes, mode] : state.ui.modes.filter(m => m !== mode) })} /><b>{mode === 'pres' ? '武器巅峰' : `${MODES[mode]}大师`}</b></label>
+              <label key={mode}><input type="checkbox" checked={state.ui.modes.includes(mode)} onChange={event => ui({ modes: event.target.checked ? [...state.ui.modes, mode] : state.ui.modes.filter(m => m !== mode) })} /><b>{mode === 'pres' ? tr('武器巅峰') : tr('{mode}大师', { mode: tr(MODES[mode]) })}</b></label>
             ))}
           </div>
-          <label className="check"><input type="checkbox" checked={state.ui.hideDone} onChange={event => ui({ hideDone: event.target.checked })} />隐藏已完成</label>
+          <label className="check"><input type="checkbox" checked={state.ui.hideDone} onChange={event => ui({ hideDone: event.target.checked })} />{tr('隐藏已完成')}</label>
         </div>
 
-        <div className="tabs camo-tabs" role="tablist" aria-label="武器类别">
-          <button className="tab" type="button" role="tab" aria-selected={!q && state.ui.cls === 'focus'} onClick={() => { setQuery(''); ui({ cls: 'focus', ...(narrow ? { sel: '' } : {}) }); }}>★ 正在练<small>{focusCount}</small></button>
+        <div className="tabs camo-tabs" role="tablist" aria-label={tr('武器类别')}>
+          <button className="tab" type="button" role="tab" aria-selected={!q && state.ui.cls === 'focus'} onClick={() => { setQuery(''); ui({ cls: 'focus', ...(narrow ? { sel: '' } : {}) }); }}>{tr('★ 正在练')}<small>{focusCount}</small></button>
           {CLASSES.map(cls => {
             const s = model.classStats(cls.id);
             const pct = percent(s.done, s.total);
             return (
               <button key={cls.id} className="tab" type="button" role="tab" aria-selected={!q && state.ui.cls === cls.id} onClick={() => { setQuery(''); ui({ cls: cls.id, ...(narrow ? { sel: '' } : {}) }); }}>
-                {cls.name}<small>{pct}%</small><i className="camo-tab-bar" style={{ width: `${pct}%` }} />
+                {tr(cls.name)}<small>{pct}%</small><i className="camo-tab-bar" style={{ width: `${pct}%` }} />
               </button>
             );
           })}
@@ -213,7 +215,7 @@ export default function CamoTracker() {
         ) : (
           <div className="camo-body">
             <div className="camo-list">
-              <div className="camo-list-head mono">{q ? `搜索结果 · ${listed.length}` : `${CLASS_NAMES[state.ui.cls]} · ${listed.length}`}</div>
+              <div className="camo-list-head mono">{q ? `${tr('搜索结果')} · ${listed.length}` : `${tr(CLASS_NAMES[state.ui.cls] ?? '')} · ${listed.length}`}</div>
               {listed.map(weapon => (
                 <div key={weapon.id}>
                   <WeaponCard model={model} state={state} weapon={weapon} lang={lang} selected={weapon.id === selectedId} showClass={Boolean(q)}
@@ -221,19 +223,19 @@ export default function CamoTracker() {
                   {narrow && weapon.id === selectedId && <div className="camo-detail inline"><Detail {...detailProps(weapon)} /></div>}
                 </div>
               ))}
-              {!listed.length && <p className="empty">{q ? `没有找到“${query}”。` : '没有符合筛选条件的武器。'}</p>}
-              <button className="btn small ghost camo-add-weapon" type="button" onClick={() => setAddingWeapon(q ? 'ar' : state.ui.cls)}>＋ 添加武器</button>
+              {!listed.length && <p className="empty">{q ? tr('没有找到“{q}”。', { q: query }) : tr('没有符合筛选条件的武器。')}</p>}
+              <button className="btn small ghost camo-add-weapon" type="button" onClick={() => setAddingWeapon(q ? 'ar' : state.ui.cls)}>{tr('＋ 添加武器')}</button>
             </div>
             {!narrow && (
               <div className="camo-detail">
-                {selected ? <Detail {...detailProps(selected)} /> : <div className="empty">在左侧选择一把武器查看迷彩挑战。</div>}
+                {selected ? <Detail {...detailProps(selected)} /> : <div className="empty">{tr('在左侧选择一把武器查看迷彩挑战。')}</div>}
               </div>
             )}
           </div>
         )}
       </section>
 
-      <SectionTitle meta="官方展示图">迷彩图鉴</SectionTitle>
+      <SectionTitle meta={tr('官方展示图')}>{tr('迷彩图鉴')}</SectionTitle>
       <div className="camo-gallery">
         {LADDER_TILES.map(([, camoKey]) => camoThumb(camoKey) && (
           <button key={camoKey} type="button" onClick={() => setLightbox({ src: camoImage(camoKey)!, caption: `${camoName(camoKey, lang)} · ${camoKey}` })}>
@@ -244,26 +246,26 @@ export default function CamoTracker() {
         {ARSENAL.galleries.map(gallery => (
           <button key={gallery.src} type="button" className="wide" onClick={() => setLightbox({ src: gallery.src, caption: gallery.alt })}>
             <img src={gallery.src} alt={gallery.alt} loading="lazy" />
-            <span>{galleryTitle(gallery.alt)}</span>
+            <span>{lang === 'en' ? gallery.alt : tr(galleryTitle(gallery.alt))}</span>
           </button>
         ))}
       </div>
 
       <section className="panel camo-rules">
-        <h2 style={{ fontSize: 17, marginBottom: 10 }}>迷彩结构（官方）</h2>
+        <h2 style={{ fontSize: 17, marginBottom: 10 }}>{tr('迷彩结构（官方）')}</h2>
         <ol className="list">
-          <li><strong>军用迷彩 1–8</strong>：升级武器依次解锁，各武器的等级节点不同（例如 Han 86 为 10 / 18 / 25 / 34 / 42 / 50 / 57 / 65）。</li>
-          <li><strong>特殊迷彩</strong>：每把武器 3 个，达到标注的武器等级后开放挑战，三个可同时做。完成后加入所有武器可用的共享迷彩池。DMZ 中非玩家目标也计数，所以要求更高。</li>
-          <li><strong>黄金</strong>：完成本武器全部军用与特殊迷彩后开放，单场击杀 15 名玩家（DMZ 单局 100 名敌人）。</li>
-          <li><strong>白金</strong>：本类别全部武器都拿到黄金后开放，挑战按类别不同。<strong>赤律（和谐破碎）</strong>：全部武器都拿到白金后开放。<strong>分歧</strong>：完成 33 个赤律后自动获得，并开放大师迷彩。</li>
-          <li><strong>大师迷彩</strong>：每个模式 3 个，依次开放。多人：霞流 → 重铸原子 → 重铸猎户座；DMZ：赤流 → 涟漪潮 → 日曜；战区第 1 赛季公布。</li>
-          <li><strong>武器巅峰（黑曜系列）</strong>：武器满级后可进入巅峰，依次获得黑曜、暮曜、苔曜、荧曜，在上方“额外显示 → 武器巅峰”打开。</li>
-          <li>迷彩进度在多人、DMZ 共享，第 1 赛季起加入战区；任一模式完成即可在所有模式使用。</li>
+          <li><strong>{tr('军用迷彩 1–8')}</strong>{tr('：升级武器依次解锁，各武器的等级节点不同（例如 Han 86 为 10 / 18 / 25 / 34 / 42 / 50 / 57 / 65）。')}</li>
+          <li><strong>{tr('特殊迷彩')}</strong>{tr('：每把武器 3 个，达到标注的武器等级后开放挑战，三个可同时做。完成后加入所有武器可用的共享迷彩池。DMZ 中非玩家目标也计数，所以要求更高。')}</li>
+          <li><strong>{tr('黄金')}</strong>{tr('：完成本武器全部军用与特殊迷彩后开放，单场击杀 15 名玩家（DMZ 单局 100 名敌人）。')}</li>
+          <li><strong>{tr('白金')}</strong>{tr('：本类别全部武器都拿到黄金后开放，挑战按类别不同。')}<strong>{tr('赤律（和谐破碎）')}</strong>{tr('：全部武器都拿到白金后开放。')}<strong>{tr('分歧')}</strong>{tr('：完成 33 个赤律后自动获得，并开放大师迷彩。')}</li>
+          <li><strong>{tr('大师迷彩')}</strong>{tr('：每个模式 3 个，依次开放。多人：霞流 → 重铸原子 → 重铸猎户座；DMZ：赤流 → 涟漪潮 → 日曜；战区第 1 赛季公布。')}</li>
+          <li><strong>{tr('武器巅峰（黑曜系列）')}</strong>{tr('：武器满级后可进入巅峰，依次获得黑曜、暮曜、苔曜、荧曜，在上方“额外显示 → 武器巅峰”打开。')}</li>
+          <li>{tr('迷彩进度在多人、DMZ 共享，第 1 赛季起加入战区；任一模式完成即可在所有模式使用。')}</li>
         </ol>
         <div className="callout" style={{ marginTop: 12 }}>
-          <strong>资料来源：</strong>迷彩结构、大师迷彩条件、黄金 / 突击步枪白金与赤律的多人 / DMZ 数量、Han 86 与 Sang 9mm 的特殊迷彩、武器参数与图片来自官方
-          <a href={ARSENAL.progression} target="_blank" rel="noopener noreferrer">进度与巅峰说明</a>和<a href={ARSENAL.source} target="_blank" rel="noopener noreferrer">武器说明</a>（{ARSENAL.fetched} 同步；中文名取自官方简中 / 繁中版，部分数字两版不一致时以英文版为准）。
-          其他武器的特殊迷彩条件来自玩家整理的武器表格，部分特殊迷彩名与军用迷彩等级参考 <a href="https://codmunity.gg/camo-tracker/mw4" target="_blank" rel="noopener noreferrer">CODMunity</a>。不一致时可点“编辑”修正。
+          <strong>{tr('资料来源：')}</strong>{tr('迷彩结构、大师迷彩条件、黄金 / 突击步枪白金与赤律的多人 / DMZ 数量、Han 86 与 Sang 9mm 的特殊迷彩、武器参数与图片来自官方')}
+          <a href={ARSENAL.progression} target="_blank" rel="noopener noreferrer">{tr('进度与巅峰说明')}</a>{tr('和')}<a href={ARSENAL.source} target="_blank" rel="noopener noreferrer">{tr('武器说明')}</a>{tr('（{date} 同步；中文名取自官方简中 / 繁中版，部分数字两版不一致时以英文版为准）。', { date: ARSENAL.fetched })}
+          {tr('其他武器的特殊迷彩条件来自玩家整理的武器表格，部分特殊迷彩名与军用迷彩等级参考')} <a href="https://codmunity.gg/camo-tracker/mw4" target="_blank" rel="noopener noreferrer">CODMunity</a>{tr('。不一致时可点“编辑”修正。')}
         </div>
         <div style={{ marginTop: 14 }}>
           <BackupControls name="mw4-camo-progress" value={state} saved={saved} normalize={normalizeCamo} onImport={next => set(next)} onReset={() => set(blankCamo())} />
@@ -285,7 +287,7 @@ export default function CamoTracker() {
   );
 
   function removeWeapon(weapon: Weapon) {
-    if (!window.confirm(`删除自定义武器「${weapon.name}」及其进度？`)) return;
+    if (!window.confirm(tr('删除自定义武器「{name}」及其进度？', { name: weapon.name }))) return;
     set(prev => {
       const strip = <T,>(map: Record<string, T>) => Object.fromEntries(Object.entries(map).filter(([k]) => !k.startsWith(`${weapon.id}:`)));
       const extraChallenges = { ...prev.extraChallenges };
@@ -312,7 +314,8 @@ function toggleFocus(focus: Record<string, 1>, id: string) {
 }
 
 function Star({ on, label, onClick }: { on: boolean; label: string; onClick: () => void }) {
-  return <button className="camo-star" type="button" aria-pressed={on} aria-label={`${on ? '移出' : '加入'}正在练：${label}`} title={on ? '移出正在练' : '加入正在练'} onClick={onClick}>{on ? '★' : '☆'}</button>;
+  const tr = useT();
+  return <button className="camo-star" type="button" aria-pressed={on} aria-label={tr(on ? '移出正在练：{name}' : '加入正在练：{name}', { name: label })} title={tr(on ? '移出正在练' : '加入正在练')} onClick={onClick}>{on ? '★' : '☆'}</button>;
 }
 
 /** Tiny ladder: one pip per visible challenge, coloured by status. */
@@ -326,6 +329,7 @@ function Pips({ model, weapon }: { model: CamoModel; weapon: Weapon }) {
 }
 
 function WeaponCard({ model, state, weapon, lang, selected, showClass, onSelect, onFocus }: { model: CamoModel; state: CamoState; weapon: Weapon; lang: Lang; selected: boolean; showClass: boolean; onSelect: () => void; onFocus: () => void }) {
+  const tr = useT();
   const s = model.stats(weapon);
   const official = officialWeapon(weapon.id);
   const display = weaponName(weapon.id, weapon.name, lang);
@@ -341,12 +345,12 @@ function WeaponCard({ model, state, weapon, lang, selected, showClass, onSelect,
           </span>
           <span className="camo-card-sub">
             {lang !== 'en' && display !== weapon.name && <span>{weapon.name}</span>}
-            {showClass && <em>{CLASS_NAMES[weapon.cls]}</em>}
-            {s.stage && <em className="stage">{s.stage}</em>}
-            {s.complete && <em className="done">全部完成</em>}
+            {showClass && <em>{tr(CLASS_NAMES[weapon.cls] ?? '')}</em>}
+            {s.stage && <em className="stage">{tr(s.stage)}</em>}
+            {s.complete && <em className="done">{tr('全部完成')}</em>}
           </span>
           <Pips model={model} weapon={weapon} />
-          {!s.complete && <span className="camo-next">{now.length ? <>进行中 {now.slice(0, 2).map(item => camoName(item.name, lang)).join(' · ')}{now.length > 2 ? ` 等 ${now.length} 项` : ''}</> : '等待解锁'}</span>}
+          {!s.complete && <span className="camo-next">{now.length ? <>{tr('进行中')} {now.slice(0, 2).map(item => camoName(item.name, lang)).join(' · ')}{now.length > 2 ? tr(' 等 {n} 项', { n: now.length }) : ''}</> : tr('等待解锁')}</span>}
         </span>
       </button>
       <Star on={Boolean(state.focus[weapon.id])} label={display} onClick={onFocus} />
@@ -355,43 +359,46 @@ function WeaponCard({ model, state, weapon, lang, selected, showClass, onSelect,
 }
 
 function Swatch({ item, onZoom }: { item: LiveChallenge; onZoom: (box: Lightbox) => void }) {
+  const tr = useT();
   const thumb = camoThumb(item.name);
   const full = camoImage(item.name);
   if (thumb && full) {
-    return <button type="button" className="camo-swatch" onClick={() => onZoom({ src: full, caption: `${item.name} · 官方展示图` })} title="查看官方展示图"><img src={thumb} alt="" loading="lazy" /></button>;
+    return <button type="button" className="camo-swatch" onClick={() => onZoom({ src: full, caption: `${item.name} · ${tr('官方展示图')}` })} title={tr('查看官方展示图')}><img src={thumb} alt="" loading="lazy" /></button>;
   }
   return <span className={`camo-swatch glyph ${item.mode !== 'shared' ? 'mastery' : ''}`}>{GROUP_GLYPH[item.id] ?? (item.extra ? '+' : '◇')}</span>;
 }
 
 function ChallengeRow({ model, weapon, item, status, lang, onToggle, onEdit, onZoom }: { model: CamoModel; weapon: Weapon; item: LiveChallenge; status: Status; lang: Lang; onToggle: (checked: boolean) => void; onEdit: () => void; onZoom: (box: Lightbox) => void }) {
-  const waiting = status === 'locked' ? model.blockers(weapon, item).map(other => shortName(camoName(other.name, lang))).join('、') : '';
-  const auto = model.progressText(weapon, item);
+  const tr = useT();
+  const waiting = status === 'locked' ? model.blockers(weapon, item).map(other => tr(shortName(camoName(other.name, lang)))).join(lang === 'en' ? ', ' : '、') : '';
+  const auto = tr(model.progressText(weapon, item));
   const display = camoName(item.name, lang);
   return (
     <li className={`camo-row ${status}`}>
       <Swatch item={item} onZoom={onZoom} />
       <label className="camo-row-label">
-        <input type="checkbox" checked={status === 'done'} onChange={event => onToggle(event.target.checked)} aria-label={`${display} 已完成`} />
+        <input type="checkbox" checked={status === 'done'} onChange={event => onToggle(event.target.checked)} aria-label={tr('{name} 已完成', { name: display })} />
         <span className="camo-row-main">
           <span className="camo-row-title">
             <strong>{display}</strong>
             {lang !== 'en' && display !== item.name && <span className="note">{item.name}</span>}
             {item.level ? <span className="camo-tag">Lv {item.level}</span> : null}
-            {item.mode !== 'shared' && <span className="camo-tag">{MODES[item.mode]}</span>}
-            {waiting && <span className="camo-tag lock">需先：{waiting}</span>}
+            {item.mode !== 'shared' && <span className="camo-tag">{tr(MODES[item.mode])}</span>}
+            {waiting && <span className="camo-tag lock">{tr('需先：{list}', { list: waiting })}</span>}
             {auto && <span className="camo-tag">{auto}</span>}
-            <span className={`camo-src ${item.src}`}>{SRC_LABEL[item.src] ?? '待确认'}</span>
+            <span className={`camo-src ${item.src}`}>{tr(SRC_LABEL[item.src] ?? '待确认')}</span>
           </span>
-          <span className="camo-row-req">{item.req}</span>
-          {item.dmz && <span className="camo-row-dmz">{item.dmz}</span>}
+          <span className="camo-row-req">{tr(item.req)}</span>
+          {item.dmz && <span className="camo-row-dmz">{tr(item.dmz)}</span>}
         </span>
       </label>
-      <button className="btn small ghost" type="button" onClick={onEdit} aria-label={`编辑 ${display}`}>编辑</button>
+      <button className="btn small ghost" type="button" onClick={onEdit} aria-label={tr('编辑 {name}', { name: display })}>{tr('编辑')}</button>
     </li>
   );
 }
 
 function Sections({ model, weapon, compact, lang, onToggle, onEdit, onZoom }: { model: CamoModel; weapon: Weapon; compact: boolean; lang: Lang; onToggle: (weapon: Weapon, item: LiveChallenge, checked: boolean) => void; onEdit: (item: LiveChallenge) => void; onZoom: (box: Lightbox) => void }) {
+  const tr = useT();
   const s = model.stats(weapon);
   const rows = (items: LiveChallenge[], status: Status) => (
     <ol className="camo-rows">{items.map(item => <ChallengeRow key={item.key} model={model} weapon={weapon} item={item} status={status} lang={lang} onToggle={checked => onToggle(weapon, item, checked)} onEdit={() => onEdit(item)} onZoom={onZoom} />)}</ol>
@@ -400,10 +407,10 @@ function Sections({ model, weapon, compact, lang, onToggle, onEdit, onZoom }: { 
   const fold = (title: string, items: LiveChallenge[], status: Status) => items.length ? <details className="camo-fold"><summary><span>{title}</span><small>{items.length}</small></summary>{rows(items, status)}</details> : null;
   return (
     <>
-      {s.active.length ? open('进行中', s.active, 'active') : s.complete ? null : <p className="empty" style={{ padding: 12 }}>没有可推进的挑战。先完成军用迷彩，或展开“未解锁”手动勾选。</p>}
-      {open('升级解锁（不影响后续）', s.side, 'side')}
-      {!compact && fold('未解锁', s.locked, 'locked')}
-      {!compact && fold('已完成', s.doneItems, 'done')}
+      {s.active.length ? open(tr('进行中'), s.active, 'active') : s.complete ? null : <p className="empty" style={{ padding: 12 }}>{tr('没有可推进的挑战。先完成军用迷彩，或展开“未解锁”手动勾选。')}</p>}
+      {open(tr('升级解锁（不影响后续）'), s.side, 'side')}
+      {!compact && fold(tr('未解锁'), s.locked, 'locked')}
+      {!compact && fold(tr('已完成'), s.doneItems, 'done')}
     </>
   );
 }
@@ -413,6 +420,7 @@ function Detail({ model, state, weapon, list, lang, onSelect, onToggle, onEdit, 
   onSelect: (id: string) => void; onToggle: (weapon: Weapon, item: LiveChallenge, checked: boolean) => void; onEdit: (item: LiveChallenge | null) => void;
   onFocus: () => void; onRemove: () => void; onZoom: (box: Lightbox) => void;
 }) {
+  const tr = useT();
   const s = model.stats(weapon);
   const official = officialWeapon(weapon.id);
   const display = weaponName(weapon.id, weapon.name, lang);
@@ -422,43 +430,43 @@ function Detail({ model, state, weapon, list, lang, onSelect, onToggle, onEdit, 
   return (
     <div className="camo-detail-inner">
       {official?.thumb && (
-        <button type="button" className="camo-hero" onClick={() => official.image && onZoom({ src: official.image, caption: `${display} · 官方武器图` })} title="查看官方武器图">
+        <button type="button" className="camo-hero" onClick={() => official.image && onZoom({ src: official.image, caption: `${display} · ${tr('官方武器图')}` })} title={tr('查看官方武器图')}>
           <img src={official.thumb} alt={display} />
         </button>
       )}
       <div className="camo-detail-head">
         <Star on={Boolean(state.focus[weapon.id])} label={display} onClick={onFocus} />
         <div style={{ flex: 1, minWidth: 0 }}>
-          <div className="camo-kicker">{CLASS_NAMES[weapon.cls]}{weapon.custom ? ' · 自定义' : ''}{lang !== 'en' && display !== weapon.name ? ` · ${weapon.name}` : ''}</div>
+          <div className="camo-kicker">{tr(CLASS_NAMES[weapon.cls] ?? '')}{weapon.custom ? ` · ${tr('自定义')}` : ''}{lang !== 'en' && display !== weapon.name ? ` · ${weapon.name}` : ''}</div>
           <h3>{display}</h3>
         </div>
         <div className="row" style={{ gap: 4 }}>
-          <button className="btn icon small" type="button" disabled={!prev} onClick={() => prev && onSelect(prev.id)} aria-label="上一把武器">‹</button>
-          <button className="btn icon small" type="button" disabled={!next} onClick={() => next && onSelect(next.id)} aria-label="下一把武器">›</button>
+          <button className="btn icon small" type="button" disabled={!prev} onClick={() => prev && onSelect(prev.id)} aria-label={tr('上一把武器')}>‹</button>
+          <button className="btn icon small" type="button" disabled={!next} onClick={() => next && onSelect(next.id)} aria-label={tr('下一把武器')}>›</button>
         </div>
       </div>
       {official && (
         <dl className="camo-stats">
-          <div><dt>最高等级</dt><dd className="mono">{official.levels}</dd></div>
-          {official.rpm !== null && <div><dt>射速</dt><dd className="mono">{official.rpm}<small> RPM</small></dd></div>}
-          {official.rounds !== null && <div><dt>弹匣 / 备弹</dt><dd className="mono">{official.rounds}<small> / {official.reserve}</small></dd></div>}
-          {official.unlock !== null && <div><dt>玩家等级解锁</dt><dd className="mono">{official.unlock}</dd></div>}
-          {official.apex && <div className="wide"><dt>Apex 配件（满级）</dt><dd>{pick(official.apex.name, lang)}</dd></div>}
+          <div><dt>{tr('最高等级')}</dt><dd className="mono">{official.levels}</dd></div>
+          {official.rpm !== null && <div><dt>{tr('射速')}</dt><dd className="mono">{official.rpm}<small> RPM</small></dd></div>}
+          {official.rounds !== null && <div><dt>{tr('弹匣 / 备弹')}</dt><dd className="mono">{official.rounds}<small> / {official.reserve}</small></dd></div>}
+          {official.unlock !== null && <div><dt>{tr('玩家等级解锁')}</dt><dd className="mono">{official.unlock}</dd></div>}
+          {official.apex && <div className="wide"><dt>{tr('Apex 配件（满级）')}</dt><dd>{pick(official.apex.name, lang)}</dd></div>}
         </dl>
       )}
-      <ol className="camo-stages" aria-label="解锁阶段">
+      <ol className="camo-stages" aria-label={tr('解锁阶段')}>
         {STAGES.filter(([, ids]) => s.items.some(item => ids.includes(item.id))).map(([stage, ids]) => {
           const items = s.items.filter(item => ids.includes(item.id));
           const allDone = items.every(item => model.isDone(weapon, item));
-          return <li key={stage} className={allDone ? 'done' : stage === s.stage ? 'current' : ''}>{stage}</li>;
+          return <li key={stage} className={allDone ? 'done' : stage === s.stage ? 'current' : ''}>{tr(stage)}</li>;
         })}
       </ol>
       <div className="camo-detail-progress"><span className="bar"><i style={{ width: `${percent(s.done, s.total)}%` }} /></span><b className="mono">{s.done}/{s.total}</b></div>
-      {s.complete && <div className="callout info">这把武器的可见挑战已全部完成。</div>}
+      {s.complete && <div className="callout info">{tr('这把武器的可见挑战已全部完成。')}</div>}
       <Sections model={model} weapon={weapon} compact={false} lang={lang} onToggle={onToggle} onEdit={onEdit} onZoom={onZoom} />
       <div className="row" style={{ marginTop: 12 }}>
-        <button className="btn small" type="button" onClick={() => onEdit(null)}>＋ 添加挑战</button>
-        {weapon.custom && <button className="btn small danger" type="button" onClick={onRemove}>删除武器</button>}
+        <button className="btn small" type="button" onClick={() => onEdit(null)}>{tr('＋ 添加挑战')}</button>
+        {weapon.custom && <button className="btn small danger" type="button" onClick={onRemove}>{tr('删除武器')}</button>}
       </div>
       {official && <p className="note">{pick(official.desc, lang)}</p>}
     </div>
@@ -469,10 +477,11 @@ function Board({ model, state, list, lang, onToggle, onEdit, onFocus, onOpen }: 
   model: CamoModel; state: CamoState; list: Weapon[]; lang: Lang;
   onToggle: (weapon: Weapon, item: LiveChallenge, checked: boolean) => void; onEdit: (weapon: Weapon, item: LiveChallenge) => void; onFocus: (id: string) => void; onOpen: (weapon: Weapon) => void;
 }) {
-  if (!list.length) return <p className="empty">还没有“正在练”的武器。在任意类别里点武器卡片右上角的 ☆ 加入，这里会集中显示它们当前能做的挑战。</p>;
+  const tr = useT();
+  if (!list.length) return <p className="empty">{tr('还没有“正在练”的武器。在任意类别里点武器卡片右上角的 ☆ 加入，这里会集中显示它们当前能做的挑战。')}</p>;
   return (
     <>
-      <div className="camo-list-head mono">正在练 · {list.length} 把 · 当前能做的挑战</div>
+      <div className="camo-list-head mono">{tr('正在练 · {n} 把 · 当前能做的挑战', { n: list.length })}</div>
       <div className="camo-board">
         {list.map(weapon => {
           const s = model.stats(weapon);
@@ -482,12 +491,12 @@ function Board({ model, state, list, lang, onToggle, onEdit, onFocus, onOpen }: 
             <article key={weapon.id} className={`camo-board-card${s.complete ? ' complete' : ''}`}>
               <div className="camo-detail-head">
                 {official?.thumb && <img className="camo-board-thumb" src={official.thumb} alt="" loading="lazy" />}
-                <div style={{ flex: 1, minWidth: 0 }}><div className="camo-kicker">{CLASS_NAMES[weapon.cls]}{s.stage ? ` · ${s.stage}` : ''}</div><h3>{display}</h3></div>
+                <div style={{ flex: 1, minWidth: 0 }}><div className="camo-kicker">{tr(CLASS_NAMES[weapon.cls] ?? '')}{s.stage ? ` · ${tr(s.stage)}` : ''}</div><h3>{display}</h3></div>
                 <b className="camo-count mono">{s.done}/{s.total}</b>
                 <Star on={Boolean(state.focus[weapon.id])} label={display} onClick={() => onFocus(weapon.id)} />
               </div>
-              {s.complete ? <div className="callout info">全部完成</div> : <Sections model={model} weapon={weapon} compact lang={lang} onToggle={onToggle} onEdit={item => onEdit(weapon, item)} onZoom={() => {}} />}
-              <button className="btn small ghost" type="button" onClick={() => onOpen(weapon)} style={{ justifySelf: 'start' }}>全部挑战 ›</button>
+              {s.complete ? <div className="callout info">{tr('全部完成')}</div> : <Sections model={model} weapon={weapon} compact lang={lang} onToggle={onToggle} onEdit={item => onEdit(weapon, item)} onZoom={() => {}} />}
+              <button className="btn small ghost" type="button" onClick={() => onOpen(weapon)} style={{ justifySelf: 'start' }}>{tr('全部挑战 ›')}</button>
             </article>
           );
         })}
@@ -497,6 +506,7 @@ function Board({ model, state, list, lang, onToggle, onEdit, onFocus, onOpen }: 
 }
 
 function EditDialog({ editing, model, state, lang, onClose, onSave }: { editing: NonNullable<Editing>; model: CamoModel; state: CamoState; lang: Lang; onClose: () => void; onSave: (next: CamoState) => void }) {
+  const tr = useT();
   const ref = useRef<HTMLDialogElement>(null);
   const { weapon, item } = editing;
   const isNew = !item;
@@ -528,7 +538,7 @@ function EditDialog({ editing, model, state, lang, onClose, onSave }: { editing:
     onSave({ ...state, edits });
   };
   const remove = () => {
-    if (!item || !window.confirm(`删除 ${weapon.name} 的「${camoName(item.name, lang)}」？`)) return;
+    if (!item || !window.confirm(tr('删除 {weapon} 的「{camo}」？', { weapon: weapon.name, camo: camoName(item.name, lang) }))) return;
     const next = { ...state, edits: { ...state.edits }, prog: { ...state.prog }, removed: { ...state.removed }, extraChallenges: { ...state.extraChallenges } };
     if (item.extra) next.extraChallenges[weapon.id] = (next.extraChallenges[weapon.id] ?? []).filter(c => c.id !== item.id);
     else next.removed[item.key] = 1;
@@ -546,21 +556,21 @@ function EditDialog({ editing, model, state, lang, onClose, onSave }: { editing:
   return (
     <dialog ref={ref} className="dialog" onClose={onClose} onCancel={onClose}>
       <form onSubmit={save}>
-        <h2>{isNew ? '添加挑战' : '编辑挑战'}<span className="note" style={{ marginLeft: 8 }}>{weapon.name}</span></h2>
-        <label className="field">迷彩名称<input className="input" required maxLength={60} value={form.name} onChange={e => setForm(f => ({ ...f, name: e.target.value }))} /></label>
-        <label className="field">多人条件<textarea className="input" rows={2} maxLength={300} value={form.req} onChange={e => setForm(f => ({ ...f, req: e.target.value }))} /></label>
-        <label className="field">DMZ 条件（可选）<input className="input" maxLength={200} value={form.dmz} onChange={e => setForm(f => ({ ...f, dmz: e.target.value }))} placeholder="DMZ：…" /></label>
+        <h2>{tr(isNew ? '添加挑战' : '编辑挑战')}<span className="note" style={{ marginLeft: 8 }}>{weapon.name}</span></h2>
+        <label className="field">{tr('迷彩名称')}<input className="input" required maxLength={60} value={form.name} onChange={e => setForm(f => ({ ...f, name: e.target.value }))} /></label>
+        <label className="field">{tr('多人条件')}<textarea className="input" rows={2} maxLength={300} value={form.req} onChange={e => setForm(f => ({ ...f, req: e.target.value }))} /></label>
+        <label className="field">{tr('DMZ 条件（可选）')}<input className="input" maxLength={200} value={form.dmz} onChange={e => setForm(f => ({ ...f, dmz: e.target.value }))} placeholder="DMZ：…" /></label>
         <div className="grid grid-2">
-          <label className="field">开放等级（0 = 无）<input className="input" type="number" min={0} max={999} value={form.level ?? 0} onChange={e => setForm(f => ({ ...f, level: Number(e.target.value) }))} /></label>
-          <label className="field">模式<select className="input" value={form.mode} onChange={e => setForm(f => ({ ...f, mode: e.target.value as Mode }))}>{(Object.keys(MODES) as Mode[]).map(m => <option key={m} value={m}>{m === 'shared' ? '三模式通用' : MODES[m]}</option>)}</select></label>
+          <label className="field">{tr('开放等级（0 = 无）')}<input className="input" type="number" min={0} max={999} value={form.level ?? 0} onChange={e => setForm(f => ({ ...f, level: Number(e.target.value) }))} /></label>
+          <label className="field">{tr('模式')}<select className="input" value={form.mode} onChange={e => setForm(f => ({ ...f, mode: e.target.value as Mode }))}>{(Object.keys(MODES) as Mode[]).map(m => <option key={m} value={m}>{tr(m === 'shared' ? '三模式通用' : MODES[m])}</option>)}</select></label>
         </div>
-        <label className="field">来源<select className="input" value={form.src} onChange={e => setForm(f => ({ ...f, src: e.target.value as Src }))}>{(Object.keys(SRC_LABEL) as Src[]).map(src => <option key={src} value={src}>{SRC_LABEL[src]}</option>)}</select></label>
-        {!isNew && <label className="field">应用到<select className="input" value={form.scope} onChange={e => setForm(f => ({ ...f, scope: e.target.value as 'one' | 'class' | 'all' }))}><option value="one">仅这把武器</option><option value="class">同类别全部武器的同名挑战</option><option value="all">全部武器的同名挑战</option></select></label>}
+        <label className="field">{tr('来源')}<select className="input" value={form.src} onChange={e => setForm(f => ({ ...f, src: e.target.value as Src }))}>{(Object.keys(SRC_LABEL) as Src[]).map(src => <option key={src} value={src}>{tr(SRC_LABEL[src])}</option>)}</select></label>
+        {!isNew && <label className="field">{tr('应用到')}<select className="input" value={form.scope} onChange={e => setForm(f => ({ ...f, scope: e.target.value as 'one' | 'class' | 'all' }))}><option value="one">{tr('仅这把武器')}</option><option value="class">{tr('同类别全部武器的同名挑战')}</option><option value="all">{tr('全部武器的同名挑战')}</option></select></label>}
         <div className="dialog-actions">
-          {!isNew && <button className="btn danger" type="button" onClick={remove} style={{ marginRight: 'auto' }}>删除</button>}
-          {!isNew && !item.extra && !weapon.custom && state.edits[item.key] && <button className="btn" type="button" onClick={restore}>恢复默认</button>}
-          <button className="btn" type="button" onClick={() => ref.current?.close()}>取消</button>
-          <button className="btn primary" type="submit">保存</button>
+          {!isNew && <button className="btn danger" type="button" onClick={remove} style={{ marginRight: 'auto' }}>{tr('删除')}</button>}
+          {!isNew && !item.extra && !weapon.custom && state.edits[item.key] && <button className="btn" type="button" onClick={restore}>{tr('恢复默认')}</button>}
+          <button className="btn" type="button" onClick={() => ref.current?.close()}>{tr('取消')}</button>
+          <button className="btn primary" type="submit">{tr('保存')}</button>
         </div>
       </form>
     </dialog>
@@ -568,6 +578,7 @@ function EditDialog({ editing, model, state, lang, onClose, onSave }: { editing:
 }
 
 function AddWeaponDialog({ initial, onClose, onSave }: { initial: string; onClose: () => void; onSave: (name: string, cls: string) => void }) {
+  const tr = useT();
   const ref = useRef<HTMLDialogElement>(null);
   const [value, setValue] = useState('');
   const [cls, setCls] = useState(CLASS_NAMES[initial] ? initial : 'ar');
@@ -575,13 +586,13 @@ function AddWeaponDialog({ initial, onClose, onSave }: { initial: string; onClos
   return (
     <dialog ref={ref} className="dialog" onClose={onClose} onCancel={onClose}>
       <form onSubmit={event => { event.preventDefault(); if (value.trim()) onSave(value.trim(), cls); }}>
-        <h2>添加武器</h2>
-        <label className="field">武器名称<input className="input" required maxLength={40} value={value} onChange={e => setValue(e.target.value)} /></label>
-        <label className="field">类别<select className="input" value={cls} onChange={e => setCls(e.target.value)}>{CLASSES.map(c => <option key={c.id} value={c.id}>{c.name}</option>)}</select></label>
-        <p className="note">新武器带标准迷彩阶梯（{ladder('', cls).length} 项），白金与赤律沿用所选类别的条件，之后可逐条编辑。</p>
+        <h2>{tr('添加武器')}</h2>
+        <label className="field">{tr('武器名称')}<input className="input" required maxLength={40} value={value} onChange={e => setValue(e.target.value)} /></label>
+        <label className="field">{tr('类别')}<select className="input" value={cls} onChange={e => setCls(e.target.value)}>{CLASSES.map(c => <option key={c.id} value={c.id}>{tr(c.name)}</option>)}</select></label>
+        <p className="note">{tr('新武器带标准迷彩阶梯（{n} 项），白金与赤律沿用所选类别的条件，之后可逐条编辑。', { n: ladder('', cls).length })}</p>
         <div className="dialog-actions">
-          <button className="btn" type="button" onClick={() => ref.current?.close()}>取消</button>
-          <button className="btn primary" type="submit">添加</button>
+          <button className="btn" type="button" onClick={() => ref.current?.close()}>{tr('取消')}</button>
+          <button className="btn primary" type="submit">{tr('添加')}</button>
         </div>
       </form>
     </dialog>

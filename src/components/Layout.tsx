@@ -3,8 +3,10 @@ import { Link, NavLink, Outlet, useLocation } from 'react-router-dom';
 import { ZOMBIES_MAPS, PUZZLES } from '../data/zombies/catalog';
 import { DATA_CHECKED } from '../data/sources';
 import { LangSwitch } from './LangSwitch';
+import { useT } from '../lib/i18n';
+import { useLang } from '../lib/lang';
 
-interface NavItem { to: string; label: string; meta?: string }
+interface NavItem { to: string; label: string; meta?: string; /** Shown instead of label in English. */ en?: string }
 interface NavSection { id: string; label: string; base: string; items: NavItem[] }
 
 const SECTIONS: NavSection[] = [
@@ -35,7 +37,7 @@ const SECTIONS: NavSection[] = [
     id: 'zombies', label: '僵尸', base: '/zombies',
     items: [
       { to: '/zombies', label: '全部地图', meta: 'BO7' },
-      ...ZOMBIES_MAPS.map(map => ({ to: `/zombies/${map.slug}`, label: `${map.docTitle} ${map.title}`, meta: map.season })),
+      ...ZOMBIES_MAPS.map(map => ({ to: `/zombies/${map.slug}`, label: `${map.docTitle} ${map.title}`, en: map.title, meta: map.season })),
     ],
   },
   {
@@ -58,6 +60,8 @@ export function Layout() {
   const location = useLocation();
   const [menuOpen, setMenuOpen] = useState(false);
   const fullBleed = location.pathname === '/dmz/map';
+  const tr = useT();
+  const { lang } = useLang();
 
   // Close the mobile menu and reset scroll on navigation (hash links keep their target).
   useEffect(() => {
@@ -72,29 +76,29 @@ export function Layout() {
       <header className="topbar">
         <Link className="brand" to="/">
           <Mark />
-          <span>战术情报站</span>
+          <span>{tr('战术情报站')}</span>
           <small>COD INTEL</small>
         </Link>
-        <nav className={`nav${menuOpen ? ' open' : ''}`} aria-label="主导航">
+        <nav className={`nav${menuOpen ? ' open' : ''}`} aria-label={tr('主导航')}>
           {SECTIONS.map(section => (
             <div key={section.id} className={`nav-group${location.pathname.startsWith(section.base) ? ' active' : ''}`}>
-              <button type="button" aria-haspopup="true">{section.label}</button>
-              <div className="nav-menu" data-label={section.label}>
+              <button type="button" aria-haspopup="true">{tr(section.label)}</button>
+              <div className="nav-menu" data-label={tr(section.label)}>
                 {section.items.map(item => (
                   <NavLink key={item.to} to={item.to} end>
-                    <span>{item.label}</span>
-                    {item.meta && <small>{item.meta}</small>}
+                    <span>{lang === 'en' && item.en ? item.en : tr(item.label)}</span>
+                    {item.meta && <small>{tr(item.meta)}</small>}
                   </NavLink>
                 ))}
               </div>
             </div>
           ))}
-          <NavLink to="/sources">资料来源</NavLink>
+          <NavLink to="/sources">{tr('资料来源')}</NavLink>
         </nav>
         <div className="topbar-right">
-          <span className="status-chip" title="资料核对日期"><i />数据 {DATA_CHECKED}</span>
+          <span className="status-chip" title={tr('资料核对日期')}><i />{tr('数据')} {DATA_CHECKED}</span>
           <LangSwitch />
-          <button className="btn icon menu-toggle" type="button" aria-label="菜单" aria-expanded={menuOpen} onClick={() => setMenuOpen(open => !open)}>
+          <button className="btn icon menu-toggle" type="button" aria-label={tr('菜单')} aria-expanded={menuOpen} onClick={() => setMenuOpen(open => !open)}>
             {menuOpen ? '✕' : '☰'}
           </button>
         </div>
@@ -104,8 +108,8 @@ export function Layout() {
       </main>
       {!fullBleed && (
         <footer className="footer">
-          <span>非官方玩家工具，与动视（Activision）无关。地图底图与地点数据 ©/TM/® 2026 Activision Publishing, Inc.</span>
-          <span>进度只保存在本浏览器 · <Link to="/sources">资料来源与可信度</Link></span>
+          <span>{tr('非官方玩家工具，与动视（Activision）无关。地图底图与地点数据 ©/TM/® 2026 Activision Publishing, Inc.')}</span>
+          <span>{tr('进度只保存在本浏览器')} · <Link to="/sources">{tr('资料来源与可信度')}</Link></span>
         </footer>
       )}
     </>

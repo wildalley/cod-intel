@@ -19,6 +19,7 @@ import { KEYS, type DmzKey } from '../../data/dmz/keys';
 import { BOSSES, type Boss } from '../../data/dmz/bosses';
 import { STORY_MISSIONS, type StoryMission } from '../../data/dmz/missions';
 import type { MapNote, NoteKind } from '../../data/dmz/state';
+import { useT } from '../../lib/i18n';
 
 const SIZE = OFFICIAL_MAP.size;
 // Self-hosted tiles (npm run map:download -- --tiles); a missing tile falls back
@@ -97,6 +98,10 @@ function labelIcon(text: string, sub: string, primary: boolean) {
 export default function MapPage() {
   const { value: dmz, set } = useDmz();
   const { lang, t } = useLang();
+  const tr = useT();
+  // The map's click handler is bound once; read the current translator through a ref.
+  const trRef = useRef(tr);
+  trRef.current = tr;
   const [params, setParams] = useSearchParams();
   const [addKind, setAddKind] = useState<NoteKind>('note');
   const addKindRef = useRef(addKind);
@@ -130,7 +135,7 @@ export default function MapPage() {
     });
     L.control.zoom({ position: 'bottomright' }).addTo(map);
     L.control.attribution({ position: 'bottomleft', prefix: '' })
-      .addAttribution('底图与标点 ©/TM/® 2026 Activision Publishing, Inc. · <a href="https://www.callofduty.com/guides/modernwarfare4/dmz-maps/hajin" target="_blank" rel="noopener">官方 Hajin 地图</a>')
+      .addAttribution('Map &amp; markers ©/TM/® 2026 Activision Publishing, Inc. · <a href="https://www.callofduty.com/guides/modernwarfare4/dmz-maps/hajin" target="_blank" rel="noopener">Official Hajin guide</a>')
       .addTo(map);
     const tiles = L.tileLayer(TILES, { bounds, maxNativeZoom: MAX_ZOOM, minZoom: 0, maxZoom: MAX_ZOOM + 1, tileSize: 256, noWrap: true });
     // Warn only when the base map is truly unreachable, not on a few dropped tiles.
@@ -172,10 +177,11 @@ export default function MapPage() {
       }
       if (!addingRef.current) return;
       const kind = addKindRef.current;
-      const text = window.prompt(`${NOTE_KINDS[kind].label}标记内容（${NOTE_KINDS[kind].hint}）`, kind === 'exfil' ? '撤离点' : '');
+      const tl = trRef.current;
+      const text = window.prompt(tl('{kind}标记内容（{hint}）', { kind: tl(NOTE_KINDS[kind].label), hint: tl(NOTE_KINDS[kind].hint) }), kind === 'exfil' ? tl('撤离点') : '');
       setAdding(false);
       if (text === null) return;
-      const note: MapNote = { id: `n${Date.now().toString(36)}`, x: Math.round(event.latlng.lng), y: Math.round(event.latlng.lat), text: (text.trim() || NOTE_KINDS[kind].label).slice(0, 200), kind };
+      const note: MapNote = { id: `n${Date.now().toString(36)}`, x: Math.round(event.latlng.lng), y: Math.round(event.latlng.lat), text: (text.trim() || tl(NOTE_KINDS[kind].label)).slice(0, 200), kind };
       set(prev => ({ ...prev, notes: [...prev.notes, note] }));
       setSelection({ kind: 'note', note });
     });
@@ -245,7 +251,7 @@ export default function MapPage() {
     for (const exfil of EXFILS) {
       const fixed = dmz.fixes[`exfil:${exfil.id}`];
       const { x, y } = fixed ?? exfil;
-      L.marker(toLatLng(x, y), { icon: pinIcon('↑', OVERLAYS.exfils.color, `overlay exfil${fixed ? ' fixed' : ''}`), title: `${exfilName(exfil, t, t('Exfil'))} ${gridOf(x, y)}` })
+      L.marker(toLatLng(x, y), { icon: pinIcon('↑', OVERLAYS.exfils.color, `overlay exfil${fixed ? ' fixed' : ''}`), title: `${exfilName(exfil, t, t('Exfil'), lang === 'en')} ${gridOf(x, y)}` })
         .on('click', () => setSelection({ kind: 'exfil', exfil }))
         .addTo(group('exfils'));
     }
@@ -318,8 +324,8 @@ export default function MapPage() {
         && [m.name.toLowerCase(), TERMS[m.name]?.hans, TERMS[m.name]?.hant].some(name => name?.includes(q)))
       .map(m => ({ id: `m${m.id}`, label: t(m.name), sub: m.name, go: () => { fly(m.x, m.y); setSelection({ kind: 'marker', marker: m }); } }));
     const keys = KEYS.filter(k => k.grid && (k.name.toLowerCase().includes(q) || k.room.includes(q)))
-      .map(k => ({ id: `k${k.id}`, label: k.name, sub: `钥匙 · ${k.grid}`, go: () => { const c = k.pos ?? cellCenter(k.grid!); if (c) fly(c.x, c.y, 3); setSelection({ kind: 'key', key: k }); } }));
-    const grid = square && cellCenter(square) ? [{ id: 'grid', label: `网格 ${square}`, sub: '跳到这一格', go: () => { const c = cellCenter(square)!; fly(c.x, c.y, 3); } }] : [];
+      .map(k => ({ id: `k${k.id}`, label: k.name, sub: `${tr('钥匙')} · ${k.grid}`, go: () => { const c = k.pos ?? cellCenter(k.grid!); if (c) fly(c.x, c.y, 3); setSelection({ kind: 'key', key: k }); } }));
+    const grid = square && cellCenter(square) ? [{ id: 'grid', label: `${tr('网格')} ${square}`, sub: tr('跳到这一格'), go: () => { const c = cellCenter(square)!; fly(c.x, c.y, 3); } }] : [];
     return [...grid, ...markers, ...keys].slice(0, 12);
   }, [query, t]);
 
@@ -332,84 +338,84 @@ export default function MapPage() {
 
   return (
     <div className={`map-page${panelOpen ? '' : ' collapsed'}`}>
-      <aside className="map-panel" aria-label="图层与搜索">
+      <aside className="map-panel" aria-label={tr('图层与搜索')}>
         <div className="map-panel-head">
           <div>
             <div className="eyebrow" style={{ marginBottom: 2 }}>Hajin · Tac-Map</div>
-            <h1 style={{ fontSize: 20 }}>交互地图</h1>
+            <h1 style={{ fontSize: 20 }}>{tr('交互地图')}</h1>
           </div>
-          <button className="btn small icon" type="button" onClick={() => setPanelOpen(false)} aria-label="收起面板">‹</button>
+          <button className="btn small icon" type="button" onClick={() => setPanelOpen(false)} aria-label={tr('收起面板')}>‹</button>
         </div>
-        <SearchBox value={query} onChange={setQuery} placeholder="搜索地点、钥匙或网格（如 G6）" />
+        <SearchBox value={query} onChange={setQuery} placeholder={tr('搜索地点、钥匙或网格（如 G6）')} />
         {results.length > 0 && (
           <ul className="map-results">
             {results.map(r => <li key={r.id}><button type="button" onClick={() => { r.go(); setQuery(''); }}><span>{r.label}</span><small>{r.sub}</small></button></li>)}
           </ul>
         )}
 
-        <div className="map-layer-bulk" role="group" aria-label="批量显示">
-          <button className="btn small" type="button" onClick={() => setLayers(iconLayers, false)}>全部隐藏</button>
-          <button className="btn small" type="button" onClick={() => setLayers(iconLayers, true)}>全部显示</button>
-          <button className="btn small ghost" type="button" onClick={() => set(prev => ({ ...prev, layers: {} }))}>恢复默认</button>
+        <div className="map-layer-bulk" role="group" aria-label={tr('批量显示')}>
+          <button className="btn small" type="button" onClick={() => setLayers(iconLayers, false)}>{tr('全部隐藏')}</button>
+          <button className="btn small" type="button" onClick={() => setLayers(iconLayers, true)}>{tr('全部显示')}</button>
+          <button className="btn small ghost" type="button" onClick={() => set(prev => ({ ...prev, layers: {} }))}>{tr('恢复默认')}</button>
         </div>
         {groupsByLayer.map(({ group, items }) => (
           <section key={group} className="map-layers">
             <h2>
-              {GROUP_LABELS[group]}
+              {tr(GROUP_LABELS[group])}
               {groupToggle(items.map(i => i.id))}
             </h2>
             {items.map(({ id, meta, count }) => (
               <label key={id} className="map-layer">
                 <input type="checkbox" checked={layers[id] !== false} onChange={() => toggle(id)} />
                 <i style={{ color: meta.color }}>{meta.glyph || 'Aa'}</i>
-                <span>{t(meta.name)}</span>
+                <span>{tr(t(meta.name))}</span>
                 <small>{count}</small>
               </label>
             ))}
           </section>
         ))}
         <section className="map-layers">
-          <h2>本站图层{groupToggle(iconLayers.filter(id => id in OVERLAYS))}</h2>
+          <h2>{tr('本站图层')}{groupToggle(iconLayers.filter(id => id in OVERLAYS))}</h2>
           {(Object.keys(OVERLAYS) as OverlayId[]).map(id => (
             <label key={id} className="map-layer">
               <input type="checkbox" checked={layers[id] !== false} onChange={() => toggle(id)} />
               <i style={{ color: OVERLAYS[id].color }}>{{ keys: '⚿', bosses: '☠', missions: 'T', exfils: '↑', notes: '✎', grid: '#' }[id]}</i>
-              <span>{OVERLAYS[id].zh}</span>
+              <span>{tr(OVERLAYS[id].zh)}</span>
               <small>{{ keys: KEYS.filter(k => k.grid).length, bosses: BOSSES.filter(b => b.grid).length, missions: STORY_MISSIONS.length, exfils: EXFILS.length, notes: dmz.notes.length, grid: `${GRID.cols}×${GRID.rows}` }[id]}</small>
             </label>
           ))}
         </section>
         <div className="map-add">
-          <div className="map-add-kinds" role="radiogroup" aria-label="标记类型">
+          <div className="map-add-kinds" role="radiogroup" aria-label={tr('标记类型')}>
             {(Object.keys(NOTE_KINDS) as NoteKind[]).map(kind => (
               <button key={kind} type="button" role="radio" aria-checked={addKind === kind} onClick={() => setAddKind(kind)} style={{ '--c': NOTE_KINDS[kind].color } as React.CSSProperties}>
-                <b>{NOTE_KINDS[kind].glyph}</b>{NOTE_KINDS[kind].label}
+                <b>{NOTE_KINDS[kind].glyph}</b>{tr(NOTE_KINDS[kind].label)}
               </button>
             ))}
           </div>
           <button className={`btn${adding ? ' primary' : ''}`} type="button" onClick={() => setAdding(a => !a)} style={{ width: '100%' }}>
-            {adding ? `点击地图放置「${NOTE_KINDS[addKind].label}」…（再点取消）` : `＋ 添加${NOTE_KINDS[addKind].label}标记`}
+            {adding ? tr('点击地图放置「{kind}」…（再点取消）', { kind: tr(NOTE_KINDS[addKind].label) }) : tr('＋ 添加{kind}标记', { kind: tr(NOTE_KINDS[addKind].label) })}
           </button>
         </div>
         {Object.keys(dmz.fixes).length > 0 && (
           <div className="map-fixes">
-            <span className="note">你修正了 {Object.keys(dmz.fixes).length} 个位置</span>
-            <button className="btn small" type="button" onClick={exportFixes}>导出修正</button>
+            <span className="note">{tr('你修正了 {n} 个位置', { n: Object.keys(dmz.fixes).length })}</span>
+            <button className="btn small" type="button" onClick={exportFixes}>{tr('导出修正')}</button>
           </div>
         )}
-        <p className="note">官方标点与底图来自 <a href={OFFICIAL_MAP.source} target="_blank" rel="noopener noreferrer">官方 Hajin 地图攻略</a>（{OFFICIAL_MAP.fetched} 同步）。撤离点和大部分钥匙门是社区标注的精确位置（实线图钉）；虚线图钉只知道所在地点或网格，是大致位置。和游戏里看到的不一致时，点开图钉选“修正位置”。</p>
+        <p className="note">{tr('官方标点与底图来自')} <a href={OFFICIAL_MAP.source} target="_blank" rel="noopener noreferrer">{tr('官方 Hajin 地图攻略')}</a>{tr('（{date} 同步）。撤离点和大部分钥匙门是社区标注的精确位置（实线图钉）；虚线图钉只知道所在地点或网格，是大致位置。和游戏里看到的不一致时，点开图钉选“修正位置”。', { date: OFFICIAL_MAP.fetched })}</p>
       </aside>
 
       <div className="map-stage">
-        {!panelOpen && <button className="btn map-open" type="button" onClick={() => setPanelOpen(true)}>☰ 图层</button>}
+        {!panelOpen && <button className="btn map-open" type="button" onClick={() => setPanelOpen(true)}>{tr('☰ 图层')}</button>}
         <div className="map-hud mono"><span>GRID</span><b>{cursor}</b></div>
         {fixing && (
           <div className="map-fixing" role="status">
-            <span>点击地图上「{fixing.label}」的实际位置</span>
-            <button className="btn small ghost" type="button" onClick={() => setFixing(null)}>取消</button>
+            <span>{tr('点击地图上「{name}」的实际位置', { name: fixing.label })}</span>
+            <button className="btn small ghost" type="button" onClick={() => setFixing(null)}>{tr('取消')}</button>
           </div>
         )}
-        {tilesFailed && <div className="map-warning">官方底图加载失败（可能是网络问题），标点仍可使用。</div>}
+        {tilesFailed && <div className="map-warning">{tr('官方底图加载失败（可能是网络问题），标点仍可使用。')}</div>}
         <div ref={host} className="map-canvas" />
         {selection && renderInspector(selection, () => setSelection(null))}
       </div>
@@ -419,7 +425,7 @@ export default function MapPage() {
   // Small "all / none" switch for one layer group (plain render helper).
   function groupToggle(ids: string[]) {
     const allOn = ids.every(id => layers[id] !== false);
-    return <button type="button" className="map-group-toggle" onClick={() => setLayers(ids, !allOn)}>{allOn ? '全不选' : '全选'}</button>;
+    return <button type="button" className="map-group-toggle" onClick={() => setLayers(ids, !allOn)}>{tr(allOn ? '全不选' : '全选')}</button>;
   }
 
   function exportFixes() {
@@ -433,11 +439,11 @@ export default function MapPage() {
     const fixed = dmz.fixes[pin];
     return (
       <div className="fix-row">
-        {source && <p className="note">{source}</p>}
-        {fixed && <p className="note" style={{ color: 'var(--accent)' }}>正在显示你的修正位置（{gridOf(fixed.x, fixed.y)}）。</p>}
+        {source && <p className="note">{tr(source)}</p>}
+        {fixed && <p className="note" style={{ color: 'var(--accent)' }}>{tr('正在显示你的修正位置（{square}）。', { square: gridOf(fixed.x, fixed.y) })}</p>}
         <div className="row">
-          <button className="btn small" type="button" onClick={() => { setFixing({ id: pin, label }); setSelection(null); }}>{fixed ? '重新修正' : '位置不对？修正位置'}</button>
-          {fixed && <button className="btn small ghost" type="button" onClick={() => set(prev => { const fixes = { ...prev.fixes }; delete fixes[pin]; return { ...prev, fixes }; })}>恢复默认</button>}
+          <button className="btn small" type="button" onClick={() => { setFixing({ id: pin, label }); setSelection(null); }}>{tr(fixed ? '重新修正' : '位置不对？修正位置')}</button>
+          {fixed && <button className="btn small ghost" type="button" onClick={() => set(prev => { const fixes = { ...prev.fixes }; delete fixes[pin]; return { ...prev, fixes }; })}>{tr('恢复默认')}</button>}
         </div>
       </div>
     );
@@ -457,21 +463,21 @@ export default function MapPage() {
         const missions = STORY_MISSIONS.filter(m => poi && m.poi === poi.slug);
         return (
           <>
-            <div className="note">{t(meta.name)} · <GridTag square={square} /></div>
+            <div className="note">{tr(t(meta.name))} · <GridTag square={square} /></div>
             <h2>{t(marker.name)}</h2>
-            {lang !== 'en' && <div className="dim">{marker.name}{TERMS[marker.name]?.own && <span className="note"> · 本站译名</span>}</div>}
+            {lang !== 'en' && <div className="dim">{marker.name}{TERMS[marker.name]?.own && <span className="note"> {tr('· 本站译名')}</span>}</div>}
             {detail?.images[0] && <img src={detail.images[0].thumb ?? detail.images[0].src} alt={detail.images[0].alt} loading="lazy" />}
             {poi && (
               <>
-                <p className="dim">{poi.summary}</p>
+                <p className="dim">{tr(poi.summary)}</p>
                 <div className="inspector-threats">{poi.threats.map(area => <div key={area.name} className="spread"><span>{t(area.name)}</span><ThreatTag level={area.level} /></div>)}</div>
               </>
             )}
             {!poi && detail?.paragraphs.length ? <p className="dim">{detail.paragraphs.join(' ')}</p> : null}
-            {missions.length > 0 && <Related title="剧情任务">{missions.map(m => <li key={m.id}><Link to="/dmz/missions">{m.name}</Link>{dmz.missions[m.id]?.done && ' ✓'}</li>)}</Related>}
-            {bosses.length > 0 && <Related title="军官">{bosses.map(b => <li key={b.id}><Link to="/dmz/bosses">{b.name}</Link> <span className="note">{b.place}</span></li>)}</Related>}
-            {keys.length > 0 && <Related title={`钥匙门（${keys.length}）`}>{keys.map(k => <li key={k.id}><Link to="/dmz/keys">{k.name}</Link> <span className="note">{k.grid ?? ''} {dmz.keys[k.id] === 'have' ? '· 已获得' : dmz.keys[k.id] === 'used' ? '· 已开过' : ''}</span></li>)}</Related>}
-            <div className="row" style={{ marginTop: 6 }}><ConfidenceBadge level="official" /><span className="note">位置为官方标点</span></div>
+            {missions.length > 0 && <Related title={tr('剧情任务')}>{missions.map(m => <li key={m.id}><Link to="/dmz/missions">{m.name}</Link>{dmz.missions[m.id]?.done && ' ✓'}</li>)}</Related>}
+            {bosses.length > 0 && <Related title={tr('军官')}>{bosses.map(b => <li key={b.id}><Link to="/dmz/bosses">{b.name}</Link> <span className="note">{tr(b.place)}</span></li>)}</Related>}
+            {keys.length > 0 && <Related title={tr('钥匙门（{n}）', { n: keys.length })}>{keys.map(k => <li key={k.id}><Link to="/dmz/keys">{k.name}</Link> <span className="note">{k.grid ?? ''} {dmz.keys[k.id] === 'have' ? `· ${tr('已获得')}` : dmz.keys[k.id] === 'used' ? `· ${tr('已开过')}` : ''}</span></li>)}</Related>}
+            <div className="row" style={{ marginTop: 6 }}><ConfidenceBadge level="official" /><span className="note">{tr('位置为官方标点')}</span></div>
           </>
         );
       }
@@ -480,13 +486,13 @@ export default function MapPage() {
         const status = dmz.keys[key.id];
         return (
           <>
-            <div className="note">钥匙门 · <GridTag square={key.grid} /></div>
+            <div className="note">{tr('钥匙门 ·')} <GridTag square={key.grid} /></div>
             <h2>{key.name}</h2>
-            <div className="dim">{key.room}</div>
-            <p className="dim">{key.place}</p>
-            {key.obtain && <p className="note">获取：{key.obtain}</p>}
-            {key.contents && <p className="note">见过：{key.contents}</p>}
-            {key.note && <p className="note" style={{ color: 'var(--amber)' }}>{key.note}</p>}
+            <div className="dim">{tr(key.room)}</div>
+            <p className="dim">{tr(key.place)}</p>
+            {key.obtain && <p className="note">{tr('获取：{text}', { text: tr(key.obtain) })}</p>}
+            {key.contents && <p className="note">{tr('见过：{items}', { items: tr(key.contents) })}</p>}
+            {key.note && <p className="note" style={{ color: 'var(--amber)' }}>{tr(key.note)}</p>}
             <div className="row">
               <ConfidenceBadge level={key.confidence} />
               <button className="btn small" type="button" onClick={() => set(prev => {
@@ -494,7 +500,7 @@ export default function MapPage() {
                 const next = !keys[key.id] ? 'have' : keys[key.id] === 'have' ? 'used' : undefined;
                 if (next) keys[key.id] = next; else delete keys[key.id];
                 return { ...prev, keys };
-              })}>{!status ? '标记已获得' : status === 'have' ? '标记已开过' : '清除状态'}</button>
+              })}>{tr(!status ? '标记已获得' : status === 'have' ? '标记已开过' : '清除状态')}</button>
             </div>
             {selection.pin && fixRow(selection.pin, key.name, key.pos ? '位置取自 DMZ Codex 的标点。' : selection.approx ? '只知道所在地点 / 网格，图钉是大致位置，门的确切位置请看描述。' : '')}
           </>
@@ -504,13 +510,13 @@ export default function MapPage() {
         const { boss } = selection;
         return (
           <>
-            <div className="note">军官 · <GridTag square={boss.grid} /></div>
-            <h2>{boss.name} {boss.zh && <span className="dim" style={{ fontSize: 14 }}>{boss.zh}</span>}</h2>
-            <p className="dim">{boss.place}</p>
-            {boss.desc && <p className="dim">{boss.desc}</p>}
-            {boss.key && <p className="note">专属钥匙：{boss.key}</p>}
-            {boss.note && <p className="note" style={{ color: 'var(--amber)' }}>{boss.note}</p>}
-            <div className="row"><ConfidenceBadge level={boss.confidence} /><Link className="btn small" to="/dmz/bosses">击杀记录</Link></div>
+            <div className="note">{tr('军官 ·')} <GridTag square={boss.grid} /></div>
+            <h2>{boss.name} {boss.zh && lang !== 'en' && <span className="dim" style={{ fontSize: 14 }}>{boss.zh}</span>}</h2>
+            <p className="dim">{tr(boss.place)}</p>
+            {boss.desc && <p className="dim">{tr(boss.desc)}</p>}
+            {boss.key && <p className="note">{tr('专属钥匙：')}{boss.key}</p>}
+            {boss.note && <p className="note" style={{ color: 'var(--amber)' }}>{tr(boss.note)}</p>}
+            <div className="row"><ConfidenceBadge level={boss.confidence} /><Link className="btn small" to="/dmz/bosses">{tr('击杀记录')}</Link></div>
           </>
         );
       }
@@ -518,12 +524,12 @@ export default function MapPage() {
         const { mission } = selection;
         return (
           <>
-            <div className="note">剧情任务 · 第 {mission.tier} 梯队 · <ThreatTag level={mission.threat} /></div>
+            <div className="note">{tr('剧情任务')} · {tr('第 {n} 梯队', { n: mission.tier })} · <ThreatTag level={mission.threat} /></div>
             <h2>{mission.name}</h2>
-            <p className="dim">{mission.place}</p>
-            <ul className="list">{mission.rewards.map(r => <li key={r}>{r}</li>)}</ul>
+            <p className="dim">{tr(mission.place)}</p>
+            <ul className="list">{mission.rewards.map(r => <li key={r}>{tr(r)}</li>)}</ul>
             <div className="row">
-              <label className="check"><input type="checkbox" checked={Boolean(dmz.missions[mission.id]?.done)} onChange={() => set(prev => ({ ...prev, missions: { ...prev.missions, [mission.id]: { ...prev.missions[mission.id], done: !prev.missions[mission.id]?.done } } }))} />已完成</label>
+              <label className="check"><input type="checkbox" checked={Boolean(dmz.missions[mission.id]?.done)} onChange={() => set(prev => ({ ...prev, missions: { ...prev.missions, [mission.id]: { ...prev.missions[mission.id], done: !prev.missions[mission.id]?.done } } }))} />{tr('已完成')}</label>
               <ConfidenceBadge level={mission.confidence} />
             </div>
           </>
@@ -532,13 +538,13 @@ export default function MapPage() {
       if (selection.kind === 'exfil') {
         return (
           <>
-            <div className="note">撤离点 · <GridTag square={gridOf(selection.exfil.x, selection.exfil.y)} /></div>
-            <h2>{exfilName(selection.exfil, t, t('Exfil'))}</h2>
-            {selection.exfil.seen && <p className="note" style={{ color: 'var(--green)' }}>{selection.exfil.seen}</p>}
-            <p className="dim">撤离点池中的一个位置，每局不一定开放。位置取自 DMZ Codex 的地图标点（与官方地图同一坐标系；官方深度解析截图里的两个撤离点与之吻合）。{selection.exfil.final && '“最终撤离点”是 DMZ Codex 的标注，具体机制以游戏内为准。'}</p>
-            <ul className="list">{EXFIL_RULES.map(rule => <li key={rule}>{rule}</li>)}</ul>
+            <div className="note">{tr('撤离点 ·')} <GridTag square={gridOf(selection.exfil.x, selection.exfil.y)} /></div>
+            <h2>{exfilName(selection.exfil, t, t('Exfil'), lang === 'en')}</h2>
+            {selection.exfil.seen && <p className="note" style={{ color: 'var(--green)' }}>{tr(selection.exfil.seen)}</p>}
+            <p className="dim">{tr('撤离点池中的一个位置，每局不一定开放。位置取自 DMZ Codex 的地图标点（与官方地图同一坐标系；官方深度解析截图里的两个撤离点与之吻合）。')}{selection.exfil.final && tr('“最终撤离点”是 DMZ Codex 的标注，具体机制以游戏内为准。')}</p>
+            <ul className="list">{EXFIL_RULES.map(rule => <li key={rule}>{tr(rule)}</li>)}</ul>
             <div className="row"><ConfidenceBadge level="reported" /><SourceLinks ids={EXFIL_SOURCES} /></div>
-            {fixRow(`exfil:${selection.exfil.id}`, exfilName(selection.exfil, t, t('Exfil')), '')}
+            {fixRow(`exfil:${selection.exfil.id}`, exfilName(selection.exfil, t, t('Exfil'), lang === 'en'), '')}
           </>
         );
       }
@@ -546,12 +552,12 @@ export default function MapPage() {
       const kind = NOTE_KINDS[note.kind ?? 'note'];
       return (
         <>
-          <div className="note">我的标记 · <span style={{ color: kind.color }}>{kind.glyph} {kind.label}</span> · <GridTag square={gridOf(note.x, note.y)} /></div>
+          <div className="note">{tr('我的标记 ·')} <span style={{ color: kind.color }}>{kind.glyph} {tr(kind.label)}</span> · <GridTag square={gridOf(note.x, note.y)} /></div>
           <div className="map-add-kinds">
             {(Object.keys(NOTE_KINDS) as NoteKind[]).map(k => (
               <button key={k} type="button" aria-pressed={(note.kind ?? 'note') === k} style={{ '--c': NOTE_KINDS[k].color } as React.CSSProperties}
                 onClick={() => { set(prev => ({ ...prev, notes: prev.notes.map(n => (n.id === note.id ? { ...n, kind: k } : n)) })); setSelection({ kind: 'note', note: { ...note, kind: k } }); }}>
-                <b>{NOTE_KINDS[k].glyph}</b>{NOTE_KINDS[k].label}
+                <b>{NOTE_KINDS[k].glyph}</b>{tr(NOTE_KINDS[k].label)}
               </button>
             ))}
           </div>
@@ -560,15 +566,15 @@ export default function MapPage() {
             set(prev => ({ ...prev, notes: prev.notes.map(n => (n.id === note.id ? { ...n, text } : n)) }));
           }} />
           <div className="row">
-            <button className="btn small danger" type="button" onClick={() => { set(prev => ({ ...prev, notes: prev.notes.filter(n => n.id !== note.id) })); onClose(); }}>删除标记</button>
-            <span className="note">只保存在本浏览器</span>
+            <button className="btn small danger" type="button" onClick={() => { set(prev => ({ ...prev, notes: prev.notes.filter(n => n.id !== note.id) })); onClose(); }}>{tr('删除标记')}</button>
+            <span className="note">{tr('只保存在本浏览器')}</span>
           </div>
         </>
       );
     })();
     return (
       <aside className="map-inspector">
-        <button className="btn small icon map-inspector-close" type="button" onClick={() => { onClose(); if (params.size) setParams({}, { replace: true }); }} aria-label="关闭">✕</button>
+        <button className="btn small icon map-inspector-close" type="button" onClick={() => { onClose(); if (params.size) setParams({}, { replace: true }); }} aria-label={tr('关闭')}>✕</button>
         {body}
       </aside>
     );

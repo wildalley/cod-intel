@@ -6,6 +6,7 @@ import { Layout } from './components/Layout';
 import { Home } from './pages/Home';
 import { NotFound } from './pages/NotFound';
 import { RouteError, reloadForNewBuild } from './components/RouteError';
+import { useLang } from './lib/lang';
 
 // Heavy pages load on demand so the dashboard stays light.
 const DmzOverview = lazy(() => import('./pages/dmz/Overview'));
@@ -63,8 +64,15 @@ const router = createBrowserRouter([
 // Vite reports failed chunk preloads here (e.g. CSS of a page from an old build).
 window.addEventListener('vite:preloadError', event => { if (reloadForNewBuild()) event.preventDefault(); });
 
+// Leaving Traditional remounts the tree: the OpenCC pass rewrote text nodes in
+// place, and React only restores the ones it re-renders.
+function App() {
+  const { lang } = useLang();
+  return <RouterProvider key={lang === 'hant' ? 'hant' : 'zh'} router={router} />;
+}
+
 createRoot(document.getElementById('root')!).render(
   <StrictMode>
-    <RouterProvider router={router} />
+    <App />
   </StrictMode>,
 );

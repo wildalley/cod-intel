@@ -55,6 +55,15 @@ npm run map:download -- --out ~/Pictures
 - **DMZ 加点流派**：`src/data/dmz/traits.ts` 的 `TRAIT_BUILDS`，测试会检查每个选择都在对应的树和层。
 - **僵尸攻略与求解器**：`node scripts/import-legacy.mjs ../blog` 从博客仓库的生成页面一次性导入（已完成）。之后直接编辑 `src/data/zombies/guides/*.html` 和 `src/pages/zombies/solvers/`。
 
+## 多语言
+
+右上角 简 / 繁 / EN 切换整个网站，选择保存在浏览器里。
+
+- **官方名称**（地名、威胁等级、武器、迷彩、特长、装备等）直接用官方博客的简体、繁体和英文版，见 `src/data/dmz/terms.ts`、`official-arsenal.json`、`gear.json`。
+- **英文**：界面和资料以简体原文为键查 `src/i18n/en-ui.ts`（界面）和 `src/i18n/en-data.ts`（资料）；带数字的挑战条件查 `src/i18n/en-patterns.ts`（数字替换成 `#`）。组件里用 `const tr = useT(); tr('全部隐藏')`，需要变量时写 `tr('你修正了 {n} 个位置', { n })`。`npm test` 会检查资料和页面里的每条中文都有英文。
+- **繁体**：不维护词表，`src/lib/hant.ts` 在选择繁体时按需加载 OpenCC（简→繁，台湾用语），把页面上的文字整体转换，再用 `HANT_FIXES` 纠正它误转的游戏术语（如“刷新点”不能变成“重新整理點”）。不想被转换的元素加 `translate="no"`。
+- 僵尸长篇攻略正文和两个旧版求解器只有中文，英文模式下会提示。
+
 ## 部署（1Panel 静态网站）
 
 1. `npm run build`

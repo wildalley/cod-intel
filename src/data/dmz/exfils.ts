@@ -51,9 +51,14 @@ export const EXFILS: Exfil[] = [
 ];
 
 const DIR_ZH = { N: '北', S: '南', W: '西', 'N-island': '北岛' } as const;
+const DIR_EN = { N: 'North', S: 'South', W: 'West', 'N-island': 'North Island' } as const;
 
-/** Display name, e.g. 狼队体育场北撤离点 / 最终撤离点. */
-export function exfilName(exfil: Exfil, place: (name: string) => string, exfilWord: string): string {
+/** Display name, e.g. 狼队体育场北撤离点 / Wolves Stadium North Exfil / 最终撤离点. */
+export function exfilName(exfil: Exfil, place: (name: string) => string, exfilWord: string, english = false): string {
+  if (english) {
+    const where = exfil.place ? `${place(exfil.place)}${exfil.dir ? ` ${DIR_EN[exfil.dir]}` : ''} ` : '';
+    return `${where}${exfil.final ? 'Final ' : ''}${exfilWord}`;
+  }
   const where = exfil.place ? `${place(exfil.place)}${exfil.dir ? DIR_ZH[exfil.dir] : ''}` : '';
   return `${where}${exfil.final ? '最终' : ''}${exfilWord}`;
 }

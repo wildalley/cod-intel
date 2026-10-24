@@ -10,8 +10,12 @@ import pillarHtml from './solvers/pillar.html?raw';
 import clawHtml from './solvers/claw.html?raw';
 import { mount as mountPillar } from './solvers/pillar.js';
 import { mount as mountClaw } from './solvers/claw.js';
+import { useT } from '../../lib/i18n';
+import { useLang } from '../../lib/lang';
 
 export default function Puzzle() {
+  const tr = useT();
+  const { lang } = useLang();
   const { slug } = useParams();
   const tool = PUZZLES.find(t => t.slug === slug);
   const [flipGuide, setFlipGuide] = useState<string | null>(null);
@@ -21,15 +25,17 @@ export default function Puzzle() {
   }, [slug]);
 
   if (!tool) return <NotFound />;
-  const crumbs = <div className="row note" style={{ marginBottom: 14 }}><Link to="/zombies">僵尸</Link><span>/</span><span>求解器</span><span>/</span><span>{tool.title}</span></div>;
+  const crumbs = <div className="row note" style={{ marginBottom: 14 }}><Link to="/zombies">{tr('僵尸')}</Link><span>/</span><span>{tr('求解器')}</span><span>/</span><span>{tr(tool.title)}</span></div>;
 
-  if (slug === 'rex-infernus-pillar-solver') return <>{crumbs}<LegacyHtml html={pillarHtml} mount={mountPillar} /></>;
-  if (slug === 'totenreich-claw-solver') return <>{crumbs}<LegacyHtml html={clawHtml} mount={mountClaw} /></>;
-  if (slug === 'flip-guide') return <>{crumbs}{flipGuide ? <LegacyHtml html={flipGuide} className="legacy-flip" /> : <div className="empty mono">LOADING…</div>}</>;
+  const zhOnly = tr('（这个工具目前只有中文界面）');
+  const note = lang === 'en' ? <p className="callout info" style={{ marginBottom: 14 }}>{zhOnly}</p> : null;
+  if (slug === 'rex-infernus-pillar-solver') return <>{crumbs}{note}<LegacyHtml html={pillarHtml} mount={mountPillar} /></>;
+  if (slug === 'totenreich-claw-solver') return <>{crumbs}{note}<LegacyHtml html={clawHtml} mount={mountClaw} /></>;
+  if (slug === 'flip-guide') return <>{crumbs}{note}{flipGuide ? <LegacyHtml html={flipGuide} className="legacy-flip" /> : <div className="empty mono">LOADING…</div>}</>;
   return (
     <>
       {crumbs}
-      <PageHead eyebrow="Puzzle Solver" title={tool.title}>{tool.summary} 规则与解法见 <Link to="/puzzles/flip-guide">九宫格翻转攻略</Link>。</PageHead>
+      <PageHead eyebrow="Puzzle Solver" title={tr(tool.title)}>{tr(tool.summary)} {tr('规则与解法见')} <Link to="/puzzles/flip-guide">{tr('九宫格翻转攻略')}</Link>{tr('。')}</PageHead>
       <FlipSolver />
     </>
   );
