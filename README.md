@@ -13,6 +13,7 @@
 | | 军官与指挥官 | 刷新点、专属钥匙、击杀与兵牌箱计数 |
 | | 地点 / 等级 / 3D 打印 / 特性 / 载具 | 官方资料整理；打印计算器按库存算可做数量与缺口，可添加游戏内配方 |
 | 多人 | 迷彩追踪 | 按官方规则判断解锁（白金需同类全金、赤律需全白金、分歧需 33 个赤律）；官方迷彩展示图、武器图与参数、多人 / DMZ 双条件、武器巅峰（黑曜系列）；排序、按状态筛选、图鉴与大图查看。存储键与格式不变，博客旧备份可直接导入；导出 PNG / Excel |
+| | 配装推荐 | 首周社区配件（多人 / DMZ）、整套特长与装备（按官方“选三”槽位校验）、主流梯队、官方特长与装备速查 |
 | | 武器一览 | 官方参数、解锁等级、Apex 配件、介绍与武器图，三语名称 |
 | 僵尸 | 6 张地图攻略 | 从博客迁移的完整攻略（主线、奇迹武器、遗物） |
 | 求解器 | 石柱谜语 / 抓娃娃机 / 九宫格 | 迁移自博客工具箱 |
@@ -48,7 +49,10 @@ npm run map:download -- --out ~/Pictures
 - **网格**：官方没有公布网格位置，`src/data/dmz/map.ts` 的 `GRID` 按社区报告的格子反推；codcentral 列出的 5 座军官猎杀塔网格与官方坐标换算结果 4 座完全一致、1 座在格线边上（测试里有对照用例）。游戏内确认后如有偏差，改 `originX / originY` 即可，所有按网格放置的图钉会跟着移动。
 - **钥匙、Boss、任务**：`src/data/dmz/*.ts`，每条带 `confidence` 和 `sources`。
 - **撤离点**：官方只说明撤离点从一组固定位置中每局随机开放，没有公布位置。`src/data/dmz/exfils.ts` 记录 DMZ Codex 地图上 24 个撤离点所在的网格（只到格子，不是精确位置）。
-- **官方武器与迷彩数据**：`npm run arsenal:sync` 抓取官方发售说明（英 / 简 / 繁）的武器参数、介绍、Apex 配件、武器图和迷彩展示图，写入 `src/data/mp/official-arsenal.json`，并裁出列表用的缩略图到 `public/img/arsenal/`（大图仍链接官方）。
+- **官方武器与迷彩数据**：`npm run arsenal:sync` 抓取官方发售说明（英 / 简 / 繁）的武器参数、介绍、Apex 配件、武器图和迷彩展示图，写入 `src/data/mp/official-arsenal.json`，并裁出列表用的缩略图到 `public/img/arsenal/`。
+- **官方图片本地化**：`npm run images:sync`（`arsenal:sync` / `map:sync` 结束后会自动执行）把快照里引用的官方图片下载到 `public/img/official/`，生成 ≤1600px 大图和 640px 卡片图，映射写入 `src/data/local-images.json`。页面只从本站加载图片。
+- **配装与特长**：`src/data/mp/builds.json` 是 CODMunity 各武器免费配装的快照，`src/data/mp/loadouts.ts` 是整套配装（`KITS`）和主流梯队；`src/data/mp/gear.json` 是官方特长、装备、战场升级、连杀奖励的三语数据。新增整套配装后跑 `npm test`，会检查特长是否各占一个槽位、装备类别是否正确。
+- **DMZ 加点流派**：`src/data/dmz/traits.ts` 的 `TRAIT_BUILDS`，测试会检查每个选择都在对应的树和层。
 - **僵尸攻略与求解器**：`node scripts/import-legacy.mjs ../blog` 从博客仓库的生成页面一次性导入（已完成）。之后直接编辑 `src/data/zombies/guides/*.html` 和 `src/pages/zombies/solvers/`。
 
 ## 部署（1Panel 静态网站）
@@ -59,11 +63,7 @@ npm run map:download -- --out ~/Pictures
 
 ### 地图底图
 
-默认直接加载官方攻略的瓦片（`imgs.callofduty.com`）。如需自托管，把瓦片放到 `public/tiles/{z}/{x}/{y}.png`，构建时设置：
-
-```bash
-VITE_MAP_TILES=/tiles/{z}/{x}/{y}.png npm run build
-```
+默认使用本站的瓦片 `public/tiles/{z}/{x}/{y}.webp`（`npm run map:download -- --tiles` 生成，约 4.5MB）；某块瓦片缺失时自动回退到官方 CDN。如需改用其他地址，构建时设置 `VITE_MAP_TILES`。
 
 ## 版权
 

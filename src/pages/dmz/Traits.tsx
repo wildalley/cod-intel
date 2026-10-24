@@ -1,31 +1,109 @@
+import '../../styles/loadouts.css';
+import { useState, type ReactNode } from 'react';
 import { PageHead, SectionTitle } from '../../components/PageHead';
 import { ConfidenceBadge } from '../../components/Badges';
-import { TRAITS, TREES, TREE_RULES, type TraitTree } from '../../data/dmz/traits';
+import { TRAITS, TREES, TREE_RULES, TRAIT_BUILDS, TRAIT_BUILD_NOTES, type TraitTree, type Trait } from '../../data/dmz/traits';
+
+const TREE_IDS = Object.keys(TREES) as TraitTree[];
+const ROWS = [3, 6, 9] as const;
+const byName = new Map(TRAITS.map(t => [t.name, t]));
 
 export default function Traits() {
+  const [build, setBuild] = useState(TRAIT_BUILDS[0]!.id);
+  const active = TRAIT_BUILDS.find(b => b.id === build)!;
+  const picked = new Set(Object.values(active.picks).flat().filter(Boolean) as string[]);
+
   return (
     <>
-      <PageHead eyebrow="DMZ · Traits" title="特性" actions={<ConfidenceBadge level="official" />}>
-        66 个特性平均分在三棵树里。官方目前只公开了每棵树的 6 个主要特性，以及示例特遣队员随机到的 1 个次要特性，共 21 个；其余要进游戏才能看到。中文名为官方简体中文博客的译名。
+      <PageHead eyebrow="DMZ · Traits" title="特性与加点" actions={<ConfidenceBadge level="official" />}>
+        每个特遣队员 18 点，三棵树各 9 层，最多点满两棵。特性效果与中文名来自官方简体中文博客；主要特性的分层和加点流派来自社区，已标出处。
       </PageHead>
-      <section className="panel"><ul className="list">{TREE_RULES.map(rule => <li key={rule}>{rule}</li>)}</ul></section>
-      {(Object.keys(TREES) as TraitTree[]).map(tree => (
-        <section key={tree}>
-          <SectionTitle meta={`${tree} · ${TREES[tree].desc}`}>{TREES[tree].zh}</SectionTitle>
-          <div className="grid grid-3">
-            {TRAITS.filter(t => t.tree === tree).map(trait => (
-              <article key={trait.name} className="panel">
-                <div className="spread">
-                  <h3 style={{ fontSize: 16 }}>{trait.zh}</h3>
-                  <span className={`badge ${trait.kind === 'major' ? 'confirmed' : 'plain'}`}>{trait.kind === 'major' ? '主要' : '次要'}</span>
-                </div>
-                <div className="note">{trait.name}</div>
-                <p className="dim" style={{ marginTop: 8, fontSize: 14 }}>{trait.desc}</p>
-              </article>
+
+      <SectionTitle meta={`${TRAIT_BUILDS.length} 套 · 社区推荐`}>加点流派</SectionTitle>
+      <div className="trait-builds" role="tablist" aria-label="加点流派">
+        {TRAIT_BUILDS.map(b => (
+          <button key={b.id} type="button" role="tab" aria-selected={b.id === build} className="trait-build-tab" onClick={() => setBuild(b.id)}>
+            <strong>{b.name}</strong>
+            <small>{b.forWho}</small>
+          </button>
+        ))}
+      </div>
+      <article className="panel trait-build">
+        <div className="trait-build-head">
+          <div>
+            <h3>{active.name}</h3>
+            <p className="dim">{active.why}</p>
+            {active.minors && <p className="note" style={{ marginTop: 6 }}>{active.minors}</p>}
+          </div>
+          <div className="trait-points" aria-label="点数分配">
+            {TREE_IDS.map(tree => (
+              <div key={tree} className={active.picks[tree] ? 'on' : ''}>
+                <span>{TREES[tree].zh}</span><b className="mono">{active.picks[tree] ? 9 : 0}</b>
+              </div>
             ))}
           </div>
-        </section>
-      ))}
+        </div>
+        <div className="trait-build-trees">
+          {TREE_IDS.filter(tree => active.picks[tree]).map(tree => (
+            <div key={tree}>
+              <div className="panel-title"><span>{TREES[tree].zh} · {tree}</span></div>
+              <ol className="trait-picks">
+                {active.picks[tree]!.map((name, i) => {
+                  const trait = name ? byName.get(name) : undefined;
+                  return (
+                    <li key={ROWS[i]}>
+                      <span className="mono">第 {ROWS[i]} 层</span>
+                      {trait ? <><strong>{trait.zh}</strong><small>{trait.name}</small></> : <strong className="muted">二选一均可</strong>}
+                    </li>
+                  );
+                })}
+              </ol>
+            </div>
+          ))}
+        </div>
+        <p className="note">来源：{active.sources.map((s, i) => <span key={s.url}>{i ? '、' : ''}<a href={s.url} target="_blank" rel="noopener">{s.name}</a></span>)} · <ConfidenceBadge level="reported" /></p>
+      </article>
+      <ul className="list" style={{ marginTop: 12 }}>{TRAIT_BUILD_NOTES.map(note => <li key={note}>{note}</li>)}</ul>
+
+      <SectionTitle meta="高亮 = 当前流派选择">特性树</SectionTitle>
+      <section className="panel"><ul className="list">{TREE_RULES.map(rule => <li key={rule}>{rule}</li>)}</ul></section>
+      <div className="trait-trees">
+        {TREE_IDS.map(tree => {
+          const traits = TRAITS.filter(t => t.tree === tree);
+          const starter = traits.find(t => t.kind === 'minor');
+          return (
+            <section key={tree} className="panel trait-tree">
+              <header><h3>{TREES[tree].zh}</h3><span className="note">{tree} · {TREES[tree].desc}</span></header>
+              {starter && <TreeRow label="第 1 层" hint="随机起始次要特性，官方示例"><TraitCell trait={starter} on={false} /></TreeRow>}
+              {ROWS.map(row => (
+                <TreeRow key={row} label={`第 ${row} 层`} hint="主要特性 · 二选一">
+                  {traits.filter(t => t.row === row).map(t => <TraitCell key={t.name} trait={t} on={picked.has(t.name)} />)}
+                </TreeRow>
+              ))}
+              <p className="note">其余 5 层为次要特性三选一，每个特遣队员随机。</p>
+            </section>
+          );
+        })}
+      </div>
     </>
+  );
+}
+
+function TreeRow({ label, hint, children }: { label: string; hint: string; children: ReactNode }) {
+  return (
+    <div className="trait-row">
+      <div className="trait-row-label"><span className="mono">{label}</span><small>{hint}</small></div>
+      <div className="trait-row-cells">{children}</div>
+    </div>
+  );
+}
+
+function TraitCell({ trait, on }: { trait: Trait; on: boolean }) {
+  return (
+    <div className={`trait-cell${on ? ' on' : ''}`}>
+      <strong>{trait.zh}</strong>
+      <small>{trait.name}</small>
+      <p>{trait.desc}</p>
+    </div>
   );
 }

@@ -19,6 +19,7 @@ const Traits = lazy(() => import('./pages/dmz/Traits'));
 const World = lazy(() => import('./pages/dmz/World'));
 const CamoTracker = lazy(() => import('./pages/mp/CamoTracker'));
 const Weapons = lazy(() => import('./pages/mp/Weapons'));
+const Loadouts = lazy(() => import('./pages/mp/Loadouts'));
 const ZombiesHub = lazy(() => import('./pages/zombies/ZombiesHub'));
 const Guide = lazy(() => import('./pages/zombies/Guide'));
 const Puzzle = lazy(() => import('./pages/zombies/Puzzle'));
@@ -43,6 +44,7 @@ const router = createBrowserRouter([
       { path: '/dmz/world', element: page(<World />) },
       { path: '/mp/camo', element: page(<CamoTracker />) },
       { path: '/mp/weapons', element: page(<Weapons />) },
+      { path: '/mp/loadouts', element: page(<Loadouts />) },
       { path: '/zombies', element: page(<ZombiesHub />) },
       { path: '/zombies/:slug', element: page(<Guide />) },
       { path: '/puzzles/:slug', element: page(<Puzzle />) },

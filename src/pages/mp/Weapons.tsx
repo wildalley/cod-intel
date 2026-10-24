@@ -5,6 +5,7 @@ import { ConfidenceBadge } from '../../components/Badges';
 import { Lightbox, type LightboxState } from '../../components/Lightbox';
 import { CLASSES, ladder, slug } from '../../data/mp/camo';
 import { ARSENAL, camoName, officialWeapon, pick } from '../../data/mp/arsenal';
+import { weaponBuilds } from '../../data/mp/loadouts';
 import { useLang } from '../../lib/lang';
 
 export default function Weapons() {
@@ -61,6 +62,7 @@ export default function Weapons() {
                   )}
                   <div className="row" style={{ marginTop: 'auto' }}>
                     {w && <button className="btn small ghost" type="button" onClick={() => setOpen(expanded ? null : id)}>{expanded ? '收起' : '介绍 · 特殊迷彩'}</button>}
+                    {weaponBuilds(id) && <Link className="btn small ghost" to={`/mp/loadouts#build-${id}`}>推荐配件 ›</Link>}
                     <Link className="btn small ghost" to="/mp/camo">迷彩进度 ›</Link>
                   </div>
                 </article>

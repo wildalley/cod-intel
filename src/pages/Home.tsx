@@ -50,7 +50,7 @@ export function Home() {
           ['/dmz/bosses', 'BOSS', '军官与指挥官', '刷新点、专属钥匙与击杀记录。'],
           ['/dmz/progression', 'PROG', '等级 · 巅峰', '设施解锁、兵牌 18 级、三档巅峰要求。'],
           ['/dmz/locations', 'POI', '地点与威胁', '13 个主要地点的方位与威胁等级。'],
-          ['/dmz/traits', 'TRAIT', '特性', '三棵树规则与已公开特性。'],
+          ['/dmz/traits', 'TRAIT', '特性与加点', '四套加点流派与三棵特性树。'],
           ['/dmz/world', 'INTEL', '载具 · 敌人 · 设施', '载具、AI 敌人类型与据点设施速查。'],
         ].map(([to, tag, title, desc], index) => (
           <Link key={to} className={`panel tile${index === 0 ? ' tile-feature' : ''}`} to={to!}>
@@ -67,6 +67,14 @@ export function Home() {
         <Link className="panel tile tile-media" to="/mp/camo">
           <img src={camoThumb('Gold')} alt="" loading="lazy" />
           <div><span className="tile-tag">CAMO</span><h3>迷彩解锁追踪</h3><p>33 把武器的迷彩阶梯，勾选完成自动解锁下一步，附官方迷彩图，可导出图片 / Excel。</p></div>
+        </Link>
+        <Link className="panel tile tile-media" to="/mp/loadouts">
+          <img src={officialWeapon('iso-nightshade')?.thumb ?? ''} alt="" loading="lazy" />
+          <div><span className="tile-tag">META</span><h3>配装推荐</h3><p>首周主流配件、整套特长与装备，以及官方特长 / 装备速查。</p></div>
+        </Link>
+        <Link className="panel tile tile-media" to="/dmz/traits">
+          <img src="/img/official/DMZ_Hajin_POI_Prison.sm.webp" alt="" loading="lazy" />
+          <div><span className="tile-tag">TRAITS</span><h3>DMZ 加点流派</h3><p>搜刮、对抗、跑刀、辅助四套加点，附特性树分层。</p></div>
         </Link>
         <Link className="panel tile tile-media" to="/mp/weapons">
           <img src={officialWeapon('m4')?.thumb ?? ''} alt="" loading="lazy" />

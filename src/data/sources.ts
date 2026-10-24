@@ -86,7 +86,7 @@ export const SOURCES = {
     date: '2026-10',
   },
   codWeapons: {
-    title: 'Ready for Launch: Operators, Weapons, Equipment, and Create-a-Class（武器参数、Apex 配件、武器图）',
+    title: 'Ready for Launch: Operators, Weapons, Equipment, and Create-a-Class（武器参数、Apex 配件、武器图、特长与装备）',
     publisher: 'Call of Duty 官方博客',
     url: 'https://www.callofduty.com/blog/2026/10/call-of-duty-modern-warfare-4-launch-multiplayer-operators-weapons-equipment-create-a-class',
     date: '2026-10',
@@ -96,6 +96,36 @@ export const SOURCES = {
     publisher: 'Game Rant 等',
     url: 'https://gamerant.com/call-of-duty-cod-modern-warfare-4-mw4-dmz-boss-locations-lieutenants-commanders/',
     date: '2026-10-23',
+  },
+  codmunity: {
+    title: 'CODMunity MW4 Meta & Weapon Builds（各武器多人 / DMZ 配件、主流梯队、使用率）',
+    publisher: 'CODMunity',
+    url: 'https://codmunity.gg/mw4',
+    date: '2026-10-23',
+  },
+  skycoach: {
+    title: 'Modern Warfare 4 Best Loadouts（ISO 夜影、M4、卡斯托夫762 整套配装）',
+    publisher: 'Skycoach',
+    url: 'https://skycoach.gg/blog/call-of-duty/articles/mw4-best-loadouts',
+    date: '2026-10-23',
+  },
+  leprestore: {
+    title: 'Best MW4 Loadouts & Class Setups（整套配装模板，已剔除特长槽位冲突的两套）',
+    publisher: 'LePrestore',
+    url: 'https://leprestore.com/guides/cod-guides/mw4-best-loadouts-class-setups/',
+    date: '2026-10-22',
+  },
+  codcentralTraits: {
+    title: 'MW4 DMZ Traits: Every Trait, Prestige and Best Builds（主要特性分层、加点流派）',
+    publisher: 'CODCentral',
+    url: 'https://codcentral.net/blog/mw4-dmz-traits/',
+    date: '2026-10',
+  },
+  dmzradar: {
+    title: 'MW4 DMZ Best Traits: Meta Trait Build（搜刮制作流派）',
+    publisher: 'DMZ Radar',
+    url: 'https://dmzradar.com/meta-traits.html',
+    date: '2026-10',
   },
 } satisfies Record<string, Source>;
 

@@ -1,0 +1,988 @@
+[
+ {
+  "cat": "tactical",
+  "level": 4,
+  "name": {
+   "en": "Flash Grenade",
+   "hans": "闪光弹",
+   "hant": "閃光彈"
+  },
+  "desc": {
+   "en": "Blinds and deafens targets.",
+   "hans": "使目标失明失聪。",
+   "hant": "干擾目標的視覺與聽覺。"
+  }
+ },
+ {
+  "cat": "tactical",
+  "level": 4,
+  "name": {
+   "en": "Smoke Grenade",
+   "hans": "烟雾弹",
+   "hant": "煙霧彈"
+  },
+  "desc": {
+   "en": "Smoke screen that blocks vision and automated targeting systems. Weapon fire and explosions rip through the coverage.",
+   "hans": "烟雾弹炮击可遮挡视线，并干扰自动瞄准系统。武器火力和爆炸会撕开烟幕掩护。",
+   "hant": "煙幕能阻礙視線和自動化的瞄準系統。槍林彈雨和爆炸能驅散煙幕。"
+  }
+ },
+ {
+  "cat": "tactical",
+  "level": 10,
+  "name": {
+   "en": "Snapshot Grenade",
+   "hans": "探测手雷",
+   "hant": "快照彈"
+  },
+  "desc": {
+   "en": "Provides a momentary glimpse of enemies within the immediate area for your team.",
+   "hans": "可让你的队伍短暂发现周边区域内的敌人。",
+   "hant": "能短暫顯示附近區域內的敵人位置，供隊伍參考。"
+  }
+ },
+ {
+  "cat": "tactical",
+  "level": 15,
+  "name": {
+   "en": "Concussion Grenade",
+   "hans": "震撼手雷",
+   "hant": "震撼彈"
+  },
+  "desc": {
+   "en": "Disorients enemies, resulting in reduced reaction speeds and blurred vision.",
+   "hans": "使敌人失去方向感，从而降低其反应速度并使视野模糊。",
+   "hant": "使敵人失去方向感，降低其反應速度並造成視線模糊。"
+  }
+ },
+ {
+  "cat": "tactical",
+  "level": 23,
+  "name": {
+   "en": "Heartbeat Sensor",
+   "hans": "心跳探测器",
+   "hant": "心跳感應器"
+  },
+  "desc": {
+   "en": "Battery-powered tablet that displays nearby enemy locations.",
+   "hans": "由电池供电的平板设备，可显示附近敌人的位置。",
+   "hant": "電池供電的平板電腦，可顯示附近敵人的位置。"
+  }
+ },
+ {
+  "cat": "tactical",
+  "level": 29,
+  "name": {
+   "en": "Shock Stick",
+   "hans": "电击陷阱",
+   "hant": "電棍"
+  },
+  "desc": {
+   "en": "Electrical device that sticks to surfaces, electrocutes enemies, destroys equipment, and causes vehicles to go haywire.",
+   "hans": "可附着于表面的电击装置，能电击敌人、摧毁装备，并使载具电路混乱。",
+   "hant": "能夠黏在表面與敵方身上的電流裝置。 該裝備能夠電擊敵人、摧毀裝備、讓敵人武器與載具失去控制。"
+  }
+ },
+ {
+  "cat": "tactical",
+  "level": 42,
+  "name": {
+   "en": "Decoy Grenade",
+   "hans": "诱饵手雷",
+   "hant": "誘餌彈"
+  },
+  "desc": {
+   "en": "Counter-intel grenade that stimulates gunfire, movement, and radar signatures to confuse the enemy.",
+   "hans": "反情报手雷，可模拟枪声、移动迹象和雷达信号，以迷惑敌人。",
+   "hant": "反情報手榴彈，可模擬砲火和雷達信號，把敵人騙得團團轉。"
+  }
+ },
+ {
+  "cat": "tactical",
+  "level": 47,
+  "name": {
+   "en": "Stim",
+   "hans": "强心针",
+   "hant": "興奮劑"
+  },
+  "desc": {
+   "en": "Military stimulant that immediately starts health regeneration and refreshes Tactical Sprint. Mitigates flash and stun effects.",
+   "hans": "军用兴奋剂，可立即启动生命值恢复并刷新战术冲刺。减轻闪光弹和震撼弹效果。",
+   "hant": "軍用興奮劑，能立即開始恢復生命值並重置戰術衝刺。減輕閃光彈和震撼彈效果。"
+  }
+ },
+ {
+  "cat": "tactical",
+  "level": 53,
+  "name": {
+   "en": "Screamer Mine",
+   "hans": "告警器",
+   "hant": "警報地雷"
+  },
+  "desc": {
+   "en": "Proximity-triggered mine that suppresses and marks all enemies in range.",
+   "hans": "接近触发式地雷，可压制并标记范围内的所有敌人。",
+   "hant": "有人靠近就會觸發的地雷，能壓制並標記範圍內的所有敵人。"
+  }
+ },
+ {
+  "cat": "lethal",
+  "level": 4,
+  "name": {
+   "en": "Frag Grenade",
+   "hans": "破片手雷",
+   "hant": "破片手榴彈"
+  },
+  "desc": {
+   "en": "Cookable fragmentation grenade.",
+   "hans": "能在投掷前提前拉出保险栓。",
+   "hant": "可延遲引爆的破片手榴彈。"
+  }
+ },
+ {
+  "cat": "lethal",
+  "level": 4,
+  "name": {
+   "en": "Sticky Grenade",
+   "hans": "蛛网手雷",
+   "hant": "黏網爆彈"
+  },
+  "desc": {
+   "en": "Timed sticky grenade.",
+   "hans": "定时黏性手雷。",
+   "hant": "定時黏性榴彈。"
+  }
+ },
+ {
+  "cat": "lethal",
+  "level": 7,
+  "name": {
+   "en": "Drill Charge",
+   "hans": "穿墙炸弹",
+   "hant": "鑽地炸彈"
+  },
+  "desc": {
+   "en": "Thermal lance that burrows through surfaces before releasing an explosive round.",
+   "hans": "热能钻头，可钻透表面后释放一枚爆炸弹。",
+   "hant": "熱能鑽頭會穿透表面，然後釋放爆炸性彈藥。"
+  }
+ },
+ {
+  "cat": "lethal",
+  "level": 13,
+  "name": {
+   "en": "Proximity Mine",
+   "hans": "近炸地雷",
+   "hant": "感應地雷"
+  },
+  "desc": {
+   "en": "Proximity-triggered explosive that launches and detonates in the air. Can also stick to vehicles that pass over it before exploding.",
+   "hans": "接近触发式爆炸物，会弹射至空中并爆炸。还可附着在从其上方驶过的载具上，随后爆炸。",
+   "hant": "接近時觸發的爆炸物，會彈起並在空中引爆。也能黏附在駛過它的載具上，然後引爆。"
+  }
+ },
+ {
+  "cat": "lethal",
+  "level": 17,
+  "name": {
+   "en": "Zip Gun",
+   "hans": "简易手枪",
+   "hant": "土製手槍"
+  },
+  "desc": {
+   "en": "3D printed, single-use pistol that can be quickly deployed to take out close ranged targets.",
+   "hans": "3D打印制成的一次性手枪，可快速部署，用于消灭近距离目标。",
+   "hant": "3D列印的一次性手槍，能快速部署以消滅近距離目標。"
+  }
+ },
+ {
+  "cat": "lethal",
+  "level": 22,
+  "name": {
+   "en": "Trip Wire",
+   "hans": "绊雷",
+   "hant": "詭雷"
+  },
+  "desc": {
+   "en": "Thrown explosive trap that deploys a detonation wire upon landing. Multiple Trip Wires can link together, creating a connected network of explosives.",
+   "hans": "投掷式爆炸陷阱，落地后会展开引爆线。多枚绊雷可相互连接，形成连通的爆炸网络。",
+   "hant": "投擲式爆炸陷阱，落地後會部署引爆線。多個詭雷可以彼此相連，形成相互連通的爆炸物網路。"
+  }
+ },
+ {
+  "cat": "lethal",
+  "level": 26,
+  "name": {
+   "en": "Thermite",
+   "hans": "铝热剂",
+   "hant": "鋁熱劑"
+  },
+  "desc": {
+   "en": "Sticky incendiary device that deals heavy damage to vehicles and armored targets.",
+   "hans": "可黏附的燃烧装置，能对载具和装甲目标造成高额伤害。",
+   "hant": "黏性燃燒裝置，能對載具和裝甲目標造成嚴重傷害。"
+  }
+ },
+ {
+  "cat": "lethal",
+  "level": 28,
+  "name": {
+   "en": "Molotov Cocktail",
+   "hans": "燃烧瓶",
+   "hant": "汽油彈"
+  },
+  "desc": {
+   "en": "Improvised incendiary device that explodes on impact, leaving flammable pools in the area.",
+   "hans": "自制燃烧弹，碰撞时爆炸，并在区域内留下易燃液池。",
+   "hant": "臨時製作的燃燒裝置，撞擊後會爆炸，並在區域內留下易燃液體。"
+  }
+ },
+ {
+  "cat": "lethal",
+  "level": 37,
+  "name": {
+   "en": "Claymore",
+   "hans": "阔剑地雷",
+   "hant": "闊刀式地雷"
+  },
+  "desc": {
+   "en": "Proximity-activated explosive mine.",
+   "hans": "接近触发的爆炸地雷。",
+   "hant": "感應式誘餌地雷。"
+  }
+ },
+ {
+  "cat": "lethal",
+  "level": 43,
+  "name": {
+   "en": "C4",
+   "hans": "塑胶炸弹",
+   "hant": "C4炸藥"
+  },
+  "desc": {
+   "en": "Large explosive that sticks to surfaces and can be detonated remotely.",
+   "hans": "可附着于表面、可远程引爆的大型爆炸物。",
+   "hant": "與物體接觸時會黏住的大型炸藥，可遠端遙控引爆。"
+  }
+ },
+ {
+  "cat": "lethal",
+  "level": 49,
+  "name": {
+   "en": "Throwing Knife",
+   "hans": "飞刀",
+   "hant": "投擲小刀"
+  },
+  "desc": {
+   "en": "Retrievable throwing knife that’s lethal on impact.",
+   "hans": "可回收的飞刀，命中即可致命。",
+   "hant": "投擲後可取回的致命飛刀。"
+  }
+ },
+ {
+  "cat": "field",
+  "level": 4,
+  "name": {
+   "en": "Portable Radar",
+   "hans": "单兵雷达",
+   "hant": "可攜式雷達"
+  },
+  "desc": {
+   "en": "Emits a periodic radar ping to detect nearby enemies.",
+   "hans": "间歇性地发出雷达波，探测附近的敌人。",
+   "hant": "發射定期雷達標記偵測附近敵人。"
+  },
+  "recharge": "Medium"
+ },
+ {
+  "cat": "field",
+  "level": 4,
+  "name": {
+   "en": "DDOS",
+   "hans": "阻网器",
+   "hant": "阻斷服務攻擊"
+  },
+  "desc": {
+   "en": "Emits a localized pulse that temporarily jams and disables nearby enemy electronics and sensors.",
+   "hans": "释放局部脉冲，使附近的敌方电子设备和传感器暂时受到干扰并失效。",
+   "hant": "定向發射脈衝，可在短時間內干擾並癱瘓附近的敵方電子設備和感應器。"
+  },
+  "recharge": "Fast"
+ },
+ {
+  "cat": "field",
+  "level": 6,
+  "name": {
+   "en": "Munitions Box",
+   "hans": "弹药箱",
+   "hant": "軍備箱"
+  },
+  "desc": {
+   "en": "Deploy a box of ammo and equipment for you and your teammates.",
+   "hans": "部署一箱弹药和装备，供你和队友使用。",
+   "hant": "為你自己和隊友們部署一個內含彈藥以及裝備的箱子。"
+  },
+  "recharge": "Medium"
+ },
+ {
+  "cat": "field",
+  "level": 8,
+  "name": {
+   "en": "SAM Airburst Turret",
+   "hans": "防空导弹",
+   "hant": "空炸防空砲塔"
+  },
+  "desc": {
+   "en": "Portable missile turret that incinerates aerial threats.",
+   "hans": "便携式导弹炮塔，可焚毁空中威胁。",
+   "hant": "可攜式飛彈砲塔，能攔截空中威脅。"
+  },
+  "recharge": "Slow"
+ },
+ {
+  "cat": "field",
+  "level": 11,
+  "name": {
+   "en": "Riot Shield",
+   "hans": "防暴盾",
+   "hant": "鎮暴盾"
+  },
+  "desc": {
+   "en": "Destructible shield that can be planted to provide cover for your team.",
+   "hans": "可部署、可摧毁的护盾，可为你的队伍提供掩护。",
+   "hant": "可破壞的盾牌，能放置在地面上為隊伍提供掩護。"
+  },
+  "recharge": "Medium"
+ },
+ {
+  "cat": "field",
+  "level": 14,
+  "name": {
+   "en": "Trophy System",
+   "hans": "主动防御系统",
+   "hant": "主動防禦系統"
+  },
+  "desc": {
+   "en": "Deployable defense system that destroys up to three airborne projectiles. Larger targets will take multiple shots to counter.",
+   "hans": "可部署的防御系统，最多可摧毁三枚空中来袭投射物。反制较大型目标时，需要多次射击。",
+   "hant": "可部署的防禦系統，能摧毀最多3個空中投射物。較大的目標需要多次射擊才能攔截。"
+  },
+  "recharge": "Fast"
+ },
+ {
+  "cat": "field",
+  "level": 19,
+  "name": {
+   "en": "Seeker Drone",
+   "hans": "觅敌无人机",
+   "hant": "搜索者無人機"
+  },
+  "desc": {
+   "en": "Deployable drone that seeks out nearby enemies to snapshot them.",
+   "hans": "可部署的无人机，会自动搜寻附近敌人，并将其短暂标记。",
+   "hant": "可部署的無人機，會搜尋附近敵人並以快照顯示其位置。"
+  },
+  "recharge": "Slow"
+ },
+ {
+  "cat": "field",
+  "level": 25,
+  "name": {
+   "en": "Inflatable Decoy",
+   "hans": "充气诱饵",
+   "hant": "充氣式誘餌"
+  },
+  "desc": {
+   "en": "Proximity activated decoy dummy. Upon activation, the reinforced fiber target is violently deployed to confuse and distract. Also supports manual activation.",
+   "hans": "靠近时激活的诱饵人偶。激活后，加固纤维靶标会迅猛展开，以迷惑并分散敌人的注意力。同时支持手动激活。",
+   "hant": "感應式誘餌假人。啟動後，強化纖維目標物會猛烈彈出，用來混淆和分散敵人的注意力。也可以手動啟動。"
+  },
+  "recharge": "Medium"
+ },
+ {
+  "cat": "field",
+  "level": 29,
+  "name": {
+   "en": "Smoke Wall",
+   "hans": "烟幕",
+   "hant": "煙霧牆"
+  },
+  "desc": {
+   "en": "Hand-held rocket that emits a long trail of heavy smoke coverage.",
+   "hans": "手持式火箭弹，可释放一道延伸距离较长的浓密烟幕。",
+   "hant": "手持式火箭，會釋放長長的濃煙，形成煙霧掩護。"
+  },
+  "recharge": "Medium"
+ },
+ {
+  "cat": "field",
+  "level": 33,
+  "name": {
+   "en": "Recon Drone",
+   "hans": "侦察无人机",
+   "hant": "偵察無人機"
+  },
+  "desc": {
+   "en": "Remote-controlled drone that has manual and auto marking capabilities.",
+   "hans": "支持手动和自动标记的遥控无人机。",
+   "hant": "有手動與自動標記能力的遙控無人機。"
+  },
+  "recharge": "Slow"
+ },
+ {
+  "cat": "field",
+  "level": 41,
+  "name": {
+   "en": "Razor Wire Trap",
+   "hans": "铁丝网地雷",
+   "hant": "刺鐵絲地雷"
+  },
+  "desc": {
+   "en": "Proximity activated mine that ensnares enemies in a mesh of barbed wire.",
+   "hans": "接近触发式地雷，可用带刺铁丝网困住敌人。",
+   "hant": "能發射刺鐵絲網束縛敵人的感應式地雷。"
+  },
+  "recharge": "Medium"
+ },
+ {
+  "cat": "field",
+  "level": 45,
+  "name": {
+   "en": "Tactical Insertion",
+   "hans": "战术投送",
+   "hant": "戰術標定器"
+  },
+  "desc": {
+   "en": "Mark a location to act as your next spawn point.",
+   "hans": "标记一个位置，作为你的下一个生成点。",
+   "hant": "將一個地點標記為下一個重生點。"
+  },
+  "recharge": "Medium"
+ },
+ {
+  "cat": "streak",
+  "level": 4,
+  "name": {
+   "en": "UAV",
+   "hans": "无人侦察机",
+   "hant": "UAV"
+  },
+  "desc": {
+   "en": "UAV recon ship that reveals enemy locations on the minimap.",
+   "hans": "能够在您全队的迷你地图上显示敌人位置的无人侦察机。",
+   "hant": "能顯示出小地圖上物資箱的UAV偵察機。"
+  },
+  "kills": 4
+ },
+ {
+  "cat": "streak",
+  "level": 6,
+  "name": {
+   "en": "Bomb Glider",
+   "hans": "炸弹小飞机",
+   "hant": "炸彈滑翔機"
+  },
+  "desc": {
+   "en": "Hand-held glider with an explosive payload.",
+   "hans": "携带爆炸载荷的手持式滑翔器。",
+   "hant": "搭載爆炸性彈頭的手持滑翔機。"
+  },
+  "kills": 4
+ },
+ {
+  "cat": "streak",
+  "level": 9,
+  "name": {
+   "en": "Care Package",
+   "hans": "空投补给",
+   "hant": "補給箱"
+  },
+  "desc": {
+   "en": "Call in a random Killstreak care package to your location.",
+   "hans": "呼叫一份内含随机连杀奖励的空投补给，投送至你所在的位置。",
+   "hant": "呼叫隨機連殺獎勵補給箱到你的位置中。"
+  },
+  "kills": 4
+ },
+ {
+  "cat": "streak",
+  "level": 12,
+  "name": {
+   "en": "Impact Warhead",
+   "hans": "钻地弹",
+   "hant": "衝擊彈頭"
+  },
+  "desc": {
+   "en": "Explosive payload that drills through multiple floors.",
+   "hans": "可钻穿多层楼板的爆炸载荷。",
+   "hant": "爆炸性彈頭，可穿透多個樓層。"
+  },
+  "kills": 4
+ },
+ {
+  "cat": "streak",
+  "level": 4,
+  "name": {
+   "en": "Artillery Beacon",
+   "hans": "炮击信标",
+   "hant": "火砲信標"
+  },
+  "desc": {
+   "en": "Call in heat seeking missiles that track the deployed beacon.",
+   "hans": "呼叫会追踪已部署信标的热追踪导弹。",
+   "hant": "呼救熱追蹤飛彈，鎖定部署信標。"
+  },
+  "kills": 6
+ },
+ {
+  "cat": "streak",
+  "level": 20,
+  "name": {
+   "en": "Crossfire",
+   "hans": "交叉空袭",
+   "hant": "交叉火網"
+  },
+  "desc": {
+   "en": "Call in dual airstrikes to annihilate enemies from both directions.",
+   "hans": "呼叫从两个方向发动的双重空袭，歼灭敌人。",
+   "hant": "呼叫兩道空襲，從兩個方向殲滅敵人。"
+  },
+  "kills": 6
+ },
+ {
+  "cat": "streak",
+  "level": 26,
+  "name": {
+   "en": "Combat Drone",
+   "hans": "战斗无人机",
+   "hant": "戰鬥無人機"
+  },
+  "desc": {
+   "en": "Remote controlled anti-personnel drone.",
+   "hans": "遥控反步兵无人机。",
+   "hant": "殺傷人員用遙控無人機。"
+  },
+  "kills": 6
+ },
+ {
+  "cat": "streak",
+  "level": 31,
+  "name": {
+   "en": "Counter UAV",
+   "hans": "电子干扰机",
+   "hant": "反制UAV"
+  },
+  "desc": {
+   "en": "A drone that scrambles all enemy minimaps.",
+   "hans": "能够干扰敌方迷你地图的无人机。",
+   "hant": "可干擾所有敵人小地圖的無人機。"
+  },
+  "kills": 6
+ },
+ {
+  "cat": "streak",
+  "level": 16,
+  "name": {
+   "en": "Wheelson",
+   "hans": "遥控战车",
+   "hant": "遙控坦克"
+  },
+  "desc": {
+   "en": "AI controlled vehicle that hunts down nearby targets or guards the area around the owner.",
+   "hans": "由AI控制的载具，可搜寻并追击附近目标，或守卫使用者周边区域。",
+   "hant": "由AI控制的載具，會追擊附近目標或守護擁有者周圍的區域。"
+  },
+  "kills": 8
+ },
+ {
+  "cat": "streak",
+  "level": 24,
+  "name": {
+   "en": "Missile Salvo",
+   "hans": "导弹齐射",
+   "hant": "飛彈齊射"
+  },
+  "desc": {
+   "en": "Aerial missile platform that fires lock on missiles.",
+   "hans": "空中导弹发射平台，可发射能够锁定目标的导弹。",
+   "hant": "空中飛彈平台，會發射鎖定型飛彈。"
+  },
+  "kills": 8
+ },
+ {
+  "cat": "streak",
+  "level": 38,
+  "name": {
+   "en": "Railgun Sentry",
+   "hans": "电磁炮",
+   "hant": "軌道砲機槍"
+  },
+  "desc": {
+   "en": "Electromagnetic cannon that fires tungsten flechette rounds at hypersonic velocity. Deployable as an autonomous sentry.",
+   "hans": "电磁大炮，能以高超音速发射钨制飞箭手雷弹药。可部署为自主预警雷达。",
+   "hant": "能發射超音速鎢飛鏢榴彈的電磁砲。可自動部署，化身定點機槍。"
+  },
+  "kills": 8
+ },
+ {
+  "cat": "streak",
+  "level": 4,
+  "name": {
+   "en": "Attack Helicopter",
+   "hans": "攻击直升机",
+   "hant": "突擊直升機"
+  },
+  "desc": {
+   "en": "Overwatch helicopter that provides overhead support and target tracking.",
+   "hans": "战场监控直升机，提供空中支援并追踪目标。",
+   "hant": "負責空中支援與目標追蹤的全域監控直升機。"
+  },
+  "kills": 10,
+  "alt": {
+   "hant": "攻擊直升機"
+  }
+ },
+ {
+  "cat": "streak",
+  "level": 35,
+  "name": {
+   "en": "Deathstalker",
+   "hans": "死神无人机",
+   "hant": "死神獵手"
+  },
+  "desc": {
+   "en": "Remote controlled helicopter with twin mounted turrets that overheat.",
+   "hans": "遥控直升机，配备会过热的双联装炮塔。",
+   "hant": "搭載雙聯砲塔且有過熱機制的遙控直升機。"
+  },
+  "kills": 10
+ },
+ {
+  "cat": "streak",
+  "level": 40,
+  "name": {
+   "en": "Advanced UAV",
+   "hans": "尖端无人机",
+   "hant": "進階UAV"
+  },
+  "desc": {
+   "en": "Orbital UAV that reveals the enemy’s direction on the minimap in real time. Immune to lock-on capabilities.",
+   "hans": "轨道无人侦察机，可在小地图上实时显示敌方方位。无法被锁定。",
+   "hant": "即時在小地圖揭露敵人動向的軌道UAV。無法當作目標。"
+  },
+  "kills": 10
+ },
+ {
+  "cat": "streak",
+  "level": 45,
+  "name": {
+   "en": "Argonaut",
+   "hans": "突击装甲",
+   "hant": "迷你巨力戰甲"
+  },
+  "desc": {
+   "en": "Equip heavy assault armor with a pump action cluster grenade launcher and burst fire sidearm.",
+   "hans": "装备重型突袭护甲，并配备一把泵动式子母手雷榴弹发射器和一把点射副武器。",
+   "hant": "裝備重型突擊裝甲，並搭載一把泵動式集束榴彈發射器和可持續射擊的手槍。"
+  },
+  "kills": 10
+ },
+ {
+  "cat": "streak",
+  "level": 51,
+  "name": {
+   "en": "Gunship",
+   "hans": "空中炮艇",
+   "hant": "砲艇機"
+  },
+  "desc": {
+   "en": "Heavy assault gunship equipped with 105mm, 40mm, and 25mm cannons.",
+   "hans": "重型突袭空中炮艇，已装备105毫米、40毫米和25毫米大炮。",
+   "hant": "搭載105mm、40mm和25mm火砲的重型突擊砲艇機。"
+  },
+  "kills": 12
+ },
+ {
+  "cat": "streak",
+  "level": 55,
+  "name": {
+   "en": "Air Lockdown",
+   "hans": "空域拒止",
+   "hant": "空域封鎖"
+  },
+  "desc": {
+   "en": "Call in a series of bombing runs with additional anti-aerial coverage while active.",
+   "hans": "呼叫一系列战术轰炸，激活期间还会提供额外的防空掩护。",
+   "hant": "呼叫連續定點轟炸，外加防空掩護。"
+  },
+  "kills": 12
+ },
+ {
+  "cat": "perk1",
+  "level": 4,
+  "name": {
+   "en": "Quick Fix",
+   "hans": "越战越勇",
+   "hant": "迅速恢復"
+  },
+  "desc": {
+   "en": "Killing players and capturing or holding objectives immediately triggers health regeneration.",
+   "hans": "击杀玩家，以及夺取或坚守目标，均可立即触发生命值恢复。",
+   "hant": "擊殺玩家、佔領或守住目標，可即時回復血量。"
+  }
+ },
+ {
+  "cat": "perk1",
+  "level": 4,
+  "name": {
+   "en": "Overkill",
+   "hans": "双倍火力",
+   "hant": "火力全開"
+  },
+  "desc": {
+   "en": "Carry two primary weapons.",
+   "hans": "可携带两把主武器。",
+   "hant": "可攜帶兩把主要武器。"
+  }
+ },
+ {
+  "cat": "perk1",
+  "level": 8,
+  "name": {
+   "en": "High Alert",
+   "hans": "高度警戒",
+   "hant": "高度警戒"
+  },
+  "desc": {
+   "en": "Vision pulses when spotted by an enemy player outside of view.",
+   "hans": "当你被视野范围外的敌方玩家发现时，画面会出现脉冲扫描。",
+   "hant": "當視野外的敵方玩家發現你時，視野會產生脈衝效果。"
+  }
+ },
+ {
+  "cat": "perk1",
+  "level": 24,
+  "name": {
+   "en": "Ghost",
+   "hans": "幽灵",
+   "hant": "幽靈"
+  },
+  "desc": {
+   "en": "Undetectable by Enemy Callouts, UAVs, Portable Radars, and Heartbeat Sensors.",
+   "hans": "不会被敌方呼叫、无人侦察机、单兵雷达及心跳探测器发现。",
+   "hant": "敵方通報、UAV、可攜式雷達和心跳感應器偵測不到自己。"
+  },
+  "alt": {
+   "hans": "神出鬼没"
+  }
+ },
+ {
+  "cat": "perk1",
+  "level": 31,
+  "name": {
+   "en": "Resupply",
+   "hans": "装备补给",
+   "hant": "補給"
+  },
+  "desc": {
+   "en": "Equipment recharges over time and maximum capacity is increased by 1. Field Upgrade earn rate increased.",
+   "hans": "装备会随时间重新充能，最大携带量增加1。战场升级的获取速率提高。",
+   "hant": "裝備會自動充能且容量上限增加1個。提升戰地升級充能速度。"
+  },
+  "alt": {
+   "hans": "补充弹药"
+  }
+ },
+ {
+  "cat": "perk1",
+  "level": 48,
+  "name": {
+   "en": "Kill Chain",
+   "hans": "连环杀戮",
+   "hant": "連鎖擊殺"
+  },
+  "desc": {
+   "en": "Kills from Killstreaks and award half streak points.",
+   "hans": "通过连杀奖励取得的击杀可获得一半连胜点数。",
+   "hant": "使用連殺獎勵擊殺敵人，可獲得一半連殺分數。"
+  }
+ },
+ {
+  "cat": "perk2",
+  "level": 4,
+  "name": {
+   "en": "Hardline",
+   "hans": "强硬路线",
+   "hant": "強硬路線"
+  },
+  "desc": {
+   "en": "Reduce Killstreak cost by 1.",
+   "hans": "连杀奖励所需连胜点数降低1点。",
+   "hant": "連殺獎勵需求減1。"
+  }
+ },
+ {
+  "cat": "perk2",
+  "level": 4,
+  "name": {
+   "en": "Blood Rush",
+   "hans": "嗜血冲刺",
+   "hant": "血性爆發"
+  },
+  "desc": {
+   "en": "Enables Tactical Sprint for a burst of speed. Kills replenish your stamina.",
+   "hans": "启用战术冲刺，获得爆发式加速。击杀可恢复你的耐力。",
+   "hant": "啟用戰術衝刺，速度大幅提升。擊殺敵人可恢復持久力。"
+  }
+ },
+ {
+  "cat": "perk2",
+  "level": 16,
+  "name": {
+   "en": "Bomb Squad",
+   "hans": "排弹",
+   "hant": "拆彈行動"
+  },
+  "desc": {
+   "en": "Take reduced damage from non-Killstreak explosives. Reset fuse timers when picking up live grenades. Immune to Knockdown.",
+   "hans": "受到非连杀奖励爆炸物造成的伤害降低。拾取易爆手雷时，重置其引信计时器。免疫击倒。",
+   "hant": "減少來自非連殺獎勵的爆炸傷害。 撿起已投擲的手榴彈時會重置引爆時間。免疫擊倒效果。"
+  },
+  "alt": {
+   "hans": "爆破小队",
+   "hant": "爆破處理"
+  }
+ },
+ {
+  "cat": "perk2",
+  "level": 20,
+  "name": {
+   "en": "Fast Hands",
+   "hans": "心灵手巧",
+   "hant": "快手"
+  },
+  "desc": {
+   "en": "Reload, use equipment, and swap weapons faster.",
+   "hans": "换弹、使用装备，切换武器速度加快。",
+   "hant": "提高武器裝填、使用道具和更換武器的速度。"
+  },
+  "alt": {
+   "hant": "快槍手"
+  }
+ },
+ {
+  "cat": "perk2",
+  "level": 30,
+  "name": {
+   "en": "Ninja",
+   "hans": "忍者",
+   "hant": "忍者"
+  },
+  "desc": {
+   "en": "Your footsteps are quieter, with significantly reduced range.",
+   "hans": "你的脚步声更轻，可被听到的范围大幅缩小。",
+   "hant": "你的腳步聲會變得更安靜，且可偵測範圍大幅縮小。"
+  }
+ },
+ {
+  "cat": "perk2",
+  "level": 40,
+  "name": {
+   "en": "Birdseye",
+   "hans": "详细情报",
+   "hant": "禽鳥之眼"
+  },
+  "desc": {
+   "en": "Zoomed out minimap. UAV and Radar pings reveal the enemy’s direction.",
+   "hans": "显示范围更广的小地图。无人侦察机和雷达标记会显示敌方方位。",
+   "hant": "縮小小地圖。UAV及雷達會顯示敵人的方向。"
+  }
+ },
+ {
+  "cat": "perk3",
+  "level": 4,
+  "name": {
+   "en": "Lethal Reach",
+   "hans": "臂力强劲",
+   "hant": "致命距離"
+  },
+  "desc": {
+   "en": "Throw equipment farther with a visible trajectory. Automatically use your dedicated melee attack when you perform a weapon butt.",
+   "hans": "可将装备投掷得更远，并显示其轨迹。当你用枪托攻击时，会自动改用你的专属近战攻击。",
+   "hant": "投擲道具時距離更遠，且會顯示清晰可見的軌跡。使用武器槍托時，自動變為你專屬的近戰攻擊。"
+  }
+ },
+ {
+  "cat": "perk3",
+  "level": 4,
+  "name": {
+   "en": "Combat Grid",
+   "hans": "战斗扫描",
+   "hant": "戰鬥感測"
+  },
+  "desc": {
+   "en": "Spot enemy Equipment, Field Upgrades, Killstreaks, and vehicles through walls. Friendly players are also highlighted.",
+   "hans": "可透过墙壁发现敌方装备、战场升级、连杀奖励和载具。友方玩家也会被高亮显示。",
+   "hant": "可透視牆壁查看敵方裝備、戰地升級、連殺獎勵與載具。也會標出友方玩家。"
+  }
+ },
+ {
+  "cat": "perk3",
+  "level": 12,
+  "name": {
+   "en": "Battle Hardened",
+   "hans": "身经百战",
+   "hant": "身經百戰"
+  },
+  "desc": {
+   "en": "Reduce the effect of enemy Tacticals.",
+   "hans": "降低敌方战术型装备的效果。",
+   "hant": "降低敵方戰術道具的效果。"
+  }
+ },
+ {
+  "cat": "perk3",
+  "level": 28,
+  "name": {
+   "en": "Scavenger",
+   "hans": "清道夫",
+   "hant": "資源回收"
+  },
+  "desc": {
+   "en": "Enemies drop a retrievable ammo cache on death. Launcher ammo is not included.",
+   "hans": "敌人死亡时会掉落可拾取的弹药箱。不包括发射器弹药。",
+   "hant": "擊殺敵人時會掉落可回收的彈藥箱。不含發射器彈藥。"
+  },
+  "alt": {
+   "hans": "打扫战场"
+  }
+ },
+ {
+  "cat": "perk3",
+  "level": 32,
+  "name": {
+   "en": "Tracker",
+   "hans": "猎物追踪",
+   "hant": "追蹤覓影"
+  },
+  "desc": {
+   "en": "Enemies leave behind a footprint trail and their Death markers become visible. Kill markers are hidden.",
+   "hans": "敌人会留下足迹，其死亡标记也会显示出来。击杀标记不会显示。",
+   "hant": "敵人會留下足跡，更可看見敵人的死亡標記。不會顯示死亡標記。"
+  }
+ },
+ {
+  "cat": "perk3",
+  "level": 36,
+  "name": {
+   "en": "Cold-Blooded",
+   "hans": "冷血动物",
+   "hant": "冷血動物"
+  },
+  "desc": {
+   "en": "Undetectable by AI Targeting Systems, Thermal Optics, Recon Drones, Spotter Scopes, Snapshot Grenades, and High Alert.",
+   "hans": "无法被AI瞄准系统、热成像瞄具、侦察无人机、望远镜、探测手雷及高度警戒发现。",
+   "hant": "AI瞄準系統、熱成像瞄準鏡、偵察無人機、觀測望遠鏡、快照彈和高度警戒偵測不到自己。"
+  }
+ }
+]

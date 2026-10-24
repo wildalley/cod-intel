@@ -19,7 +19,7 @@ const SECTIONS: NavSection[] = [
       { to: '/dmz/locations', label: '地点与威胁等级', meta: '13' },
       { to: '/dmz/progression', label: '等级 · 兵牌 · 巅峰', meta: '1–70' },
       { to: '/dmz/crafting', label: '3D 打印计算器', meta: 'CRAFT' },
-      { to: '/dmz/traits', label: '特性', meta: '66' },
+      { to: '/dmz/traits', label: '特性与加点', meta: '66' },
       { to: '/dmz/world', label: '载具 · 敌人 · 设施', meta: 'INTEL' },
     ],
   },
@@ -27,6 +27,7 @@ const SECTIONS: NavSection[] = [
     id: 'mp', label: '多人', base: '/mp',
     items: [
       { to: '/mp/camo', label: 'MW4 迷彩解锁追踪', meta: '33' },
+      { to: '/mp/loadouts', label: '配装推荐', meta: 'META' },
       { to: '/mp/weapons', label: '武器一览', meta: 'ARMS' },
     ],
   },
