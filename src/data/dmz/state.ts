@@ -27,6 +27,8 @@ export interface DmzState {
   stash: Record<string, number>;
   customRecipes: Recipe[];
   notes: MapNote[];
+  /** Your corrections to this site's exfil / key pins, keyed by pin id. */
+  fixes: Record<string, { x: number; y: number }>;
   layers: Record<string, boolean>;
 }
 
@@ -41,6 +43,7 @@ export const blankDmz = (): DmzState => ({
   stash: {},
   customRecipes: [],
   notes: [],
+  fixes: {},
   layers: {},
 });
 
@@ -94,6 +97,11 @@ export function normalizeDmz(raw: unknown): DmzState {
       text: String(n.text ?? '').slice(0, 200),
       kind: n.kind === 'exfil' || n.kind === 'loot' || n.kind === 'danger' ? n.kind : 'note',
     }));
+  }
+  if (isRecord(raw.fixes)) {
+    for (const [id, value] of Object.entries(raw.fixes).slice(0, 500)) {
+      if (isRecord(value)) base.fixes[id.slice(0, 80)] = { x: clampInt(value.x, 0, 4096, 2048), y: clampInt(value.y, 0, 4096, 2048) };
+    }
   }
   if (isRecord(raw.layers)) {
     for (const [name, value] of Object.entries(raw.layers)) base.layers[name] = Boolean(value);

@@ -71,6 +71,14 @@ describe('data integrity', () => {
     }
   });
 
+  it('can place every key: exact position, a POI marker or a grid square', () => {
+    for (const key of KEYS) {
+      if (key.pos || !key.grid && !key.poi) continue;
+      const anchored = key.poi && officialMarker(MAJOR_POIS.find(p => p.slug === key.poi)?.marker ?? '');
+      expect(anchored || cellCenter(key.grid ?? ''), key.id).toBeTruthy();
+    }
+  });
+
   it('places all 24 exfils inside the grid', () => {
     expect(EXFILS).toHaveLength(24);
     for (const exfil of EXFILS) expect(gridOf(exfil.x, exfil.y), `${exfil.x},${exfil.y}`).not.toBe('—');
@@ -108,6 +116,12 @@ describe('DMZ progress store', () => {
   it('rejects files that are not ours', () => {
     expect(() => normalizeDmz({ v: 2 })).toThrow();
     expect(() => normalizeDmz(null)).toThrow();
+  });
+
+  it('keeps pin corrections, clamped to the map', () => {
+    const state = normalizeDmz({ ...blankDmz(), fixes: { 'exfil:e1-2': { x: 5000, y: '300' }, bad: 3 } });
+    expect(state.fixes).toEqual({ 'exfil:e1-2': { x: 4096, y: 300 } });
+    expect(normalizeDmz({ v: 1 }).fixes).toEqual({});
   });
 
   it('clamps and filters imported values', () => {

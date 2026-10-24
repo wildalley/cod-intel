@@ -8,11 +8,12 @@ import { SearchBox } from '../../components/Search';
 import { useDmz } from '../../data/dmz/useDmz';
 import {
   CATEGORIES, GRID, GRID_LETTERS, GROUP_LABELS, MAJOR_POIS, OFFICIAL_MAP,
-  categoryOf, cellCenter, gridOf, type LayerGroup, type OfficialMarker,
+  categoryOf, cellCenter, gridOf, officialMarker, type LayerGroup, type OfficialMarker,
 } from '../../data/dmz/map';
 import { TERMS } from '../../data/dmz/terms';
 import { EXFIL_RULES, EXFIL_SOURCES, EXFILS, exfilName, type Exfil } from '../../data/dmz/exfils';
 import { SourceLinks } from '../../components/Badges';
+import { downloadBlob, today } from '../../lib/storage';
 import { useLang } from '../../lib/lang';
 import { KEYS, type DmzKey } from '../../data/dmz/keys';
 import { BOSSES, type Boss } from '../../data/dmz/bosses';
@@ -39,7 +40,7 @@ type OverlayId = keyof typeof OVERLAYS;
 
 type Selection =
   | { kind: 'marker'; marker: OfficialMarker }
-  | { kind: 'key'; key: DmzKey }
+  | { kind: 'key'; key: DmzKey; pin?: string; approx?: boolean }
   | { kind: 'boss'; boss: Boss }
   | { kind: 'mission'; mission: StoryMission }
   | { kind: 'note'; note: MapNote }
@@ -107,6 +108,10 @@ export default function MapPage() {
   const [cursor, setCursor] = useState('—');
   const [query, setQuery] = useState('');
   const [adding, setAdding] = useState(false);
+  // Correcting a built-in pin: the next map click moves it (stored per browser).
+  const [fixing, setFixing] = useState<{ id: string; label: string } | null>(null);
+  const fixingRef = useRef(fixing);
+  fixingRef.current = fixing;
   const [panelOpen, setPanelOpen] = useState(() => window.matchMedia('(min-width: 861px)').matches);
   const [tilesFailed, setTilesFailed] = useState(false);
 
@@ -158,6 +163,13 @@ export default function MapPage() {
     syncZoom();
     map.on('mousemove', event => setCursor(gridOf(event.latlng.lng, event.latlng.lat)));
     map.on('click', event => {
+      const fix = fixingRef.current;
+      if (fix) {
+        const pos = { x: Math.round(event.latlng.lng), y: Math.round(event.latlng.lat) };
+        set(prev => ({ ...prev, fixes: { ...prev.fixes, [fix.id]: pos } }));
+        setFixing(null);
+        return;
+      }
       if (!addingRef.current) return;
       const kind = addKindRef.current;
       const text = window.prompt(`${NOTE_KINDS[kind].label}标记内容（${NOTE_KINDS[kind].hint}）`, kind === 'exfil' ? '撤离点' : '');
@@ -193,18 +205,31 @@ export default function MapPage() {
         .addTo(group(id));
     }
 
-    const keyPins = [
-      ...KEYS.filter(key => key.pos).map(item => ({ item, x: item.pos!.x, y: item.pos!.y })),
-      ...spread(KEYS.filter(key => !key.pos), key => key.grid),
-    ];
-    for (const { item, x, y } of keyPins) {
+    // Exact doors first; keys known only by place sit around that place's marker
+    // (dashed), and only by square at the square's centre.
+    const keyPins: { item: DmzKey; x: number; y: number; pin: string; approx: boolean }[] = [];
+    for (const item of KEYS) {
+      [item.pos, ...(item.alsoAt ?? [])].forEach((p, i) => { if (p) keyPins.push({ item, ...p, pin: i ? `key:${item.id}:${i}` : `key:${item.id}`, approx: false }); });
+    }
+    const around: Record<string, number> = {};
+    for (const item of KEYS.filter(k => !k.pos)) {
+      const anchor = item.poi ? officialMarker(MAJOR_POIS.find(p => p.slug === item.poi)?.marker ?? '') : undefined;
+      if (anchor) {
+        const n = (around[item.poi!] = (around[item.poi!] ?? 0) + 1);
+        keyPins.push({ item, x: anchor.x + Math.cos(n * 2.4) * 70, y: anchor.y + Math.sin(n * 2.4) * 70, pin: `key:${item.id}`, approx: true });
+      }
+    }
+    for (const p of spread(KEYS.filter(k => !k.pos && !(k.poi && MAJOR_POIS.some(m => m.slug === k.poi))), key => key.grid)) keyPins.push({ ...p, pin: `key:${p.item.id}`, approx: true });
+    for (const { item, x: x0, y: y0, pin, approx } of keyPins) {
       const status = dmz.keys[item.id];
-      L.marker(toLatLng(x, y), { icon: pinIcon('⚿', status ? '#73c08f' : OVERLAYS.keys.color, `overlay${status === 'used' ? ' used' : ''}`), title: item.name })
-        .on('click', () => setSelection({ kind: 'key', key: item }))
+      const fixed = dmz.fixes[pin];
+      const { x, y } = fixed ?? { x: x0, y: y0 };
+      L.marker(toLatLng(x, y), { icon: pinIcon('⚿', status ? '#73c08f' : OVERLAYS.keys.color, `overlay${status === 'used' ? ' used' : ''}${approx && !fixed ? ' approx' : ''}${fixed ? ' fixed' : ''}`), title: item.name })
+        .on('click', () => setSelection({ kind: 'key', key: item, pin, approx: approx && !fixed }))
         .addTo(group('keys'));
     }
     for (const { item, x, y } of spread(BOSSES.filter(b => b.kind === 'lieutenant'), boss => boss.grid)) {
-      L.marker(toLatLng(x, y), { icon: pinIcon('☠', OVERLAYS.bosses.color, 'overlay'), title: item.name })
+      L.marker(toLatLng(x, y), { icon: pinIcon('☠', OVERLAYS.bosses.color, 'overlay approx'), title: item.name })
         .on('click', () => setSelection({ kind: 'boss', boss: item }))
         .addTo(group('bosses'));
     }
@@ -218,7 +243,9 @@ export default function MapPage() {
         .addTo(group('missions'));
     }
     for (const exfil of EXFILS) {
-      L.marker(toLatLng(exfil.x, exfil.y), { icon: pinIcon('↑', OVERLAYS.exfils.color, 'overlay exfil'), title: `${exfilName(exfil, t, t('Exfil'))} ${gridOf(exfil.x, exfil.y)}` })
+      const fixed = dmz.fixes[`exfil:${exfil.id}`];
+      const { x, y } = fixed ?? exfil;
+      L.marker(toLatLng(x, y), { icon: pinIcon('↑', OVERLAYS.exfils.color, `overlay exfil${fixed ? ' fixed' : ''}`), title: `${exfilName(exfil, t, t('Exfil'))} ${gridOf(x, y)}` })
         .on('click', () => setSelection({ kind: 'exfil', exfil }))
         .addTo(group('exfils'));
     }
@@ -243,7 +270,7 @@ export default function MapPage() {
 
     for (const [id, layer] of Object.entries(next)) if (layers[id] !== false) layer.addTo(map);
     groups.current = next;
-  }, [dmz.keys, dmz.missions, dmz.notes, layers, lang, t]);
+  }, [dmz.keys, dmz.missions, dmz.notes, dmz.fixes, layers, lang, t]);
 
   // --- Deep links: ?focus=<poi slug>, ?marker=<id>, ?grid=G6 --------------
   useEffect(() => {
@@ -265,7 +292,13 @@ export default function MapPage() {
     }
   }, [params]);
 
-  useEffect(() => { mapRef.current?.getContainer().classList.toggle('adding', adding); }, [adding]);
+  useEffect(() => { mapRef.current?.getContainer().classList.toggle('adding', adding || Boolean(fixing)); }, [adding, fixing]);
+  useEffect(() => {
+    if (!fixing) return;
+    const onKey = (event: KeyboardEvent) => { if (event.key === 'Escape') setFixing(null); };
+    window.addEventListener('keydown', onKey);
+    return () => window.removeEventListener('keydown', onKey);
+  }, [fixing]);
 
   // Resize Leaflet when the side panel opens or closes.
   useEffect(() => { const t = window.setTimeout(() => mapRef.current?.invalidateSize(), 220); return () => window.clearTimeout(t); }, [panelOpen]);
@@ -347,18 +380,51 @@ export default function MapPage() {
             {adding ? `点击地图放置「${NOTE_KINDS[addKind].label}」…（再点取消）` : `＋ 添加${NOTE_KINDS[addKind].label}标记`}
           </button>
         </div>
-        <p className="note">官方标点与底图来自 <a href={OFFICIAL_MAP.source} target="_blank" rel="noopener noreferrer">官方 Hajin 地图攻略</a>（{OFFICIAL_MAP.fetched} 同步）。钥匙门与军官只知道网格，按格子中心摆放；网格位置由社区报告反推，靠近格线时可能差一格。</p>
+        {Object.keys(dmz.fixes).length > 0 && (
+          <div className="map-fixes">
+            <span className="note">你修正了 {Object.keys(dmz.fixes).length} 个位置</span>
+            <button className="btn small" type="button" onClick={exportFixes}>导出修正</button>
+          </div>
+        )}
+        <p className="note">官方标点与底图来自 <a href={OFFICIAL_MAP.source} target="_blank" rel="noopener noreferrer">官方 Hajin 地图攻略</a>（{OFFICIAL_MAP.fetched} 同步）。撤离点和大部分钥匙门是社区标注的精确位置（实线图钉）；虚线图钉只知道所在地点或网格，是大致位置。和游戏里看到的不一致时，点开图钉选“修正位置”。</p>
       </aside>
 
       <div className="map-stage">
         {!panelOpen && <button className="btn map-open" type="button" onClick={() => setPanelOpen(true)}>☰ 图层</button>}
         <div className="map-hud mono"><span>GRID</span><b>{cursor}</b></div>
+        {fixing && (
+          <div className="map-fixing" role="status">
+            <span>点击地图上「{fixing.label}」的实际位置</span>
+            <button className="btn small ghost" type="button" onClick={() => setFixing(null)}>取消</button>
+          </div>
+        )}
         {tilesFailed && <div className="map-warning">官方底图加载失败（可能是网络问题），标点仍可使用。</div>}
         <div ref={host} className="map-canvas" />
         {selection && renderInspector(selection, () => setSelection(null))}
       </div>
     </div>
   );
+
+  function exportFixes() {
+    const text = JSON.stringify({ site: location.host, exported: new Date().toISOString(), fixes: dmz.fixes }, null, 1);
+    navigator.clipboard?.writeText(text).catch(() => undefined);
+    downloadBlob(new Blob([text], { type: 'application/json' }), `hajin-pin-fixes-${today()}.json`);
+  }
+
+  // The inspector's correction row (a plain render function, like renderInspector).
+  function fixRow(pin: string, label: string, source: string) {
+    const fixed = dmz.fixes[pin];
+    return (
+      <div className="fix-row">
+        {source && <p className="note">{source}</p>}
+        {fixed && <p className="note" style={{ color: 'var(--accent)' }}>正在显示你的修正位置（{gridOf(fixed.x, fixed.y)}）。</p>}
+        <div className="row">
+          <button className="btn small" type="button" onClick={() => { setFixing({ id: pin, label }); setSelection(null); }}>{fixed ? '重新修正' : '位置不对？修正位置'}</button>
+          {fixed && <button className="btn small ghost" type="button" onClick={() => set(prev => { const fixes = { ...prev.fixes }; delete fixes[pin]; return { ...prev, fixes }; })}>恢复默认</button>}
+        </div>
+      </div>
+    );
+  }
 
   // A plain render function (not a component) so the panel is not remounted on every render.
   function renderInspector(selection: Selection, onClose: () => void) {
@@ -413,7 +479,7 @@ export default function MapPage() {
                 return { ...prev, keys };
               })}>{!status ? '标记已获得' : status === 'have' ? '标记已开过' : '清除状态'}</button>
             </div>
-            <p className="note">图钉放在网格中心，门的确切位置请看描述。</p>
+            {selection.pin && fixRow(selection.pin, key.name, key.pos ? '位置取自 DMZ Codex 的标点。' : selection.approx ? '只知道所在地点 / 网格，图钉是大致位置，门的确切位置请看描述。' : '')}
           </>
         );
       }
@@ -454,6 +520,7 @@ export default function MapPage() {
             <p className="dim">撤离点池中的一个位置，每局不一定开放。位置取自 DMZ Codex 的地图标点（与官方地图同一坐标系；官方深度解析截图里的两个撤离点与之吻合）。{selection.exfil.final && '“最终撤离点”是 DMZ Codex 的标注，具体机制以游戏内为准。'}</p>
             <ul className="list">{EXFIL_RULES.map(rule => <li key={rule}>{rule}</li>)}</ul>
             <div className="row"><ConfidenceBadge level="reported" /><SourceLinks ids={EXFIL_SOURCES} /></div>
+            {fixRow(`exfil:${selection.exfil.id}`, exfilName(selection.exfil, t, t('Exfil')), '')}
           </>
         );
       }

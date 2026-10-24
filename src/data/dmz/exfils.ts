@@ -8,6 +8,8 @@ import type { SourceId } from '../sources';
 // fire station land on the official markers exactly). The two exfils in the
 // official deep dive's Tac-Map screenshot match its pins within 15px.
 export interface Exfil {
+  /** Stable pin id (from the Codex position). */
+  id: string;
   x: number;
   y: number;
   /** TERMS key of the place the name refers to. */
@@ -18,30 +20,30 @@ export interface Exfil {
 }
 
 export const EXFILS: Exfil[] = [
-  { x: 1012, y: 1155, final: true },
-  { x: 1341, y: 1592 },
-  { x: 1710, y: 1812 },
-  { x: 1480, y: 2022 },
-  { x: 1934, y: 2040 },
-  { x: 2049, y: 2050, final: true },
-  { x: 1324, y: 2198 },
-  { x: 1311, y: 2297 },
-  { x: 2416, y: 2316, place: 'Mirae General Hospital', dir: 'S' },
-  { x: 2644, y: 2317 },
-  { x: 1996, y: 2320, place: 'Mujin Pass' },
-  { x: 1185, y: 2323 },
-  { x: 3020, y: 2392, place: 'Songdo Wharf', dir: 'N-island', final: true },
-  { x: 1397, y: 2404 },
-  { x: 1272, y: 2460, place: 'Deadtown', dir: 'N' },
-  { x: 2698, y: 2552 },
-  { x: 1763, y: 2653 },
-  { x: 1040, y: 2676, place: 'Deadtown', dir: 'W' },
-  { x: 2412, y: 2700, place: 'Wolves Stadium', dir: 'N' },
-  { x: 3070, y: 2739 },
-  { x: 2025, y: 2827 },
-  { x: 2373, y: 2833 },
-  { x: 2248, y: 2988, place: 'Wolves Stadium', dir: 'S' },
-  { x: 2272, y: 3102 },
+  { id: 'e1012-1155', x: 1012, y: 1155, final: true },
+  { id: 'e1341-1592', x: 1341, y: 1592 },
+  { id: 'e1710-1812', x: 1710, y: 1812 },
+  { id: 'e1480-2022', x: 1480, y: 2022 },
+  { id: 'e1934-2040', x: 1934, y: 2040 },
+  { id: 'e2049-2050', x: 2049, y: 2050, final: true },
+  { id: 'e1324-2198', x: 1324, y: 2198 },
+  { id: 'e1311-2297', x: 1311, y: 2297 },
+  { id: 'e2416-2316', x: 2416, y: 2316, place: 'Mirae General Hospital', dir: 'S' },
+  { id: 'e2644-2317', x: 2644, y: 2317 },
+  { id: 'e1996-2320', x: 1996, y: 2320, place: 'Mujin Pass' },
+  { id: 'e1185-2323', x: 1185, y: 2323 },
+  { id: 'e3020-2392', x: 3020, y: 2392, place: 'Songdo Wharf', dir: 'N-island', final: true },
+  { id: 'e1397-2404', x: 1397, y: 2404 },
+  { id: 'e1272-2460', x: 1272, y: 2460, place: 'Deadtown', dir: 'N' },
+  { id: 'e2698-2552', x: 2698, y: 2552 },
+  { id: 'e1763-2653', x: 1763, y: 2653 },
+  { id: 'e1040-2676', x: 1040, y: 2676, place: 'Deadtown', dir: 'W' },
+  { id: 'e2412-2700', x: 2412, y: 2700, place: 'Wolves Stadium', dir: 'N' },
+  { id: 'e3070-2739', x: 3070, y: 2739, place: 'Songdo Pier' },
+  { id: 'e2025-2827', x: 2025, y: 2827 },
+  { id: 'e2373-2833', x: 2373, y: 2833 },
+  { id: 'e2248-2988', x: 2248, y: 2988, place: 'Wolves Stadium', dir: 'S' },
+  { id: 'e2272-3102', x: 2272, y: 3102 },
 ];
 
 const DIR_ZH = { N: '北', S: '南', W: '西', 'N-island': '北岛' } as const;

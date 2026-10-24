@@ -13,6 +13,8 @@ export interface DmzKey {
   grid?: string;
   /** Door position on the official 4096px map (DMZ Codex pin). */
   pos?: { x: number; y: number };
+  /** Further doors the same key is reported to open. */
+  alsoAt?: { x: number; y: number }[];
   obtain?: string;
   contents?: string;
   note?: string;
@@ -94,7 +96,8 @@ export const KEYS: DmzKey[] = [
 // Exact door positions from DMZ Codex's map, which shares the official map's
 // coordinates. Where a position is known its square is recomputed with the
 // in-game grid (map.ts), replacing hand-reported squares that used other grids.
-const KEY_POSITIONS: Record<string, { x: number; y: number }> = {
+type Pos = { x: number; y: number };
+const KEY_POSITIONS: Record<string, Pos | Pos[]> = {
   'counting-room': { x: 2233, y: 1922 },
   'coin-mining-den': { x: 2506, y: 2380 },
   'roze-armory': { x: 2495, y: 2511 },
@@ -117,7 +120,10 @@ const KEY_POSITIONS: Record<string, { x: number; y: number }> = {
   'executive-auction': { x: 2547, y: 2488 },
   'hanex-guard': { x: 2589, y: 2527 },
   'lucera-703': { x: 2610, y: 2597 },
-  'construction-gas-electrica': { x: 2710, y: 2717 },
+  'construction-gas-electrical': { x: 2710, y: 2717 },
+  'shopping-drc': { x: 2663, y: 2379 },
+  'gun-store-locker': [{ x: 2906, y: 2546 }, { x: 2028, y: 1897 }],
+  'black-market-locker': [{ x: 1464, y: 1403 }, { x: 1109, y: 2779 }],
   'shop-records': { x: 2261, y: 2824 },
   'police-depository': { x: 2437, y: 2772 },
   'militia-depot': { x: 2568, y: 2864 },
@@ -125,6 +131,10 @@ const KEY_POSITIONS: Record<string, { x: number; y: number }> = {
   'old-barber': { x: 2910, y: 2795 },
 };
 for (const key of KEYS) {
-  const pos = KEY_POSITIONS[key.id];
-  if (pos) { key.pos = pos; key.grid = gridOf(pos.x, pos.y); }
+  const found = KEY_POSITIONS[key.id];
+  if (!found) continue;
+  const [pos, ...rest] = Array.isArray(found) ? found : [found];
+  key.pos = pos;
+  key.grid = gridOf(pos!.x, pos!.y);
+  if (rest.length) key.alsoAt = rest;
 }
