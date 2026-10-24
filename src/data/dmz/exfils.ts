@@ -17,6 +17,8 @@ export interface Exfil {
   dir?: 'N' | 'S' | 'W' | 'N-island';
   /** DMZ Codex labels these "Final Exfil". */
   final?: boolean;
+  /** Set when a player's in-game sighting moved the pin. */
+  seen?: string;
 }
 
 export const EXFILS: Exfil[] = [
@@ -39,7 +41,9 @@ export const EXFILS: Exfil[] = [
   { id: 'e1763-2653', x: 1763, y: 2653 },
   { id: 'e1040-2676', x: 1040, y: 2676, place: 'Deadtown', dir: 'W' },
   { id: 'e2412-2700', x: 2412, y: 2700, place: 'Wolves Stadium', dir: 'N' },
-  { id: 'e3070-2739', x: 3070, y: 2739, place: 'Songdo Pier' },
+  // Codex pin was at the pier head (3070, 2739); in game the smoke is on the
+  // easternmost of the three finger jetties.
+  { id: 'e3070-2739', x: 3132, y: 2713, place: 'Songdo Pier', seen: '2026-10-24 玩家实地确认：三条栈桥中最右边（最东）那一条' },
   { id: 'e2025-2827', x: 2025, y: 2827 },
   { id: 'e2373-2833', x: 2373, y: 2833 },
   { id: 'e2248-2988', x: 2248, y: 2988, place: 'Wolves Stadium', dir: 'S' },

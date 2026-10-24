@@ -364,7 +364,7 @@ export default function MapPage() {
               <input type="checkbox" checked={layers[id] !== false} onChange={() => toggle(id)} />
               <i style={{ color: OVERLAYS[id].color }}>{{ keys: '⚿', bosses: '☠', missions: 'T', exfils: '↑', notes: '✎', grid: '#' }[id]}</i>
               <span>{OVERLAYS[id].zh}</span>
-              <small>{{ keys: KEYS.filter(k => k.grid).length, bosses: BOSSES.filter(b => b.grid).length, missions: STORY_MISSIONS.length, exfils: EXFILS.length, notes: dmz.notes.length, grid: '9×9' }[id]}</small>
+              <small>{{ keys: KEYS.filter(k => k.grid).length, bosses: BOSSES.filter(b => b.grid).length, missions: STORY_MISSIONS.length, exfils: EXFILS.length, notes: dmz.notes.length, grid: `${GRID.cols}×${GRID.rows}` }[id]}</small>
             </label>
           ))}
         </section>
@@ -517,6 +517,7 @@ export default function MapPage() {
           <>
             <div className="note">撤离点 · <GridTag square={gridOf(selection.exfil.x, selection.exfil.y)} /></div>
             <h2>{exfilName(selection.exfil, t, t('Exfil'))}</h2>
+            {selection.exfil.seen && <p className="note" style={{ color: 'var(--green)' }}>{selection.exfil.seen}</p>}
             <p className="dim">撤离点池中的一个位置，每局不一定开放。位置取自 DMZ Codex 的地图标点（与官方地图同一坐标系；官方深度解析截图里的两个撤离点与之吻合）。{selection.exfil.final && '“最终撤离点”是 DMZ Codex 的标注，具体机制以游戏内为准。'}</p>
             <ul className="list">{EXFIL_RULES.map(rule => <li key={rule}>{rule}</li>)}</ul>
             <div className="row"><ConfidenceBadge level="reported" /><SourceLinks ids={EXFIL_SOURCES} /></div>

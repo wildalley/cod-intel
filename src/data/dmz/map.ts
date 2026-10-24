@@ -36,9 +36,10 @@ for (const detail of Object.values(OFFICIAL_MAP.details)) {
 // = Imjin Farmland" example, AllThingsHow's key squares (Mechanic's Shack F5,
 // Coin Mining Den G6, Militia Arms Depot G7, Shop Records Room F7) and
 // codcentral's five Lieutenant tower squares all match. Squares near a line
-// can still be ±1 against hand-reported ones.
-export const GRID = { originX: 705.6, originY: 994.7, cell: 267.4, cols: 9, rows: 9 } as const;
-export const GRID_LETTERS = 'ABCDEFGHI';
+// can still be ±1 against hand-reported ones. Column J holds only the easternmost
+// Songdo jetties (a player-confirmed exfil sits there); rows stop at 9.
+export const GRID = { originX: 705.6, originY: 994.7, cell: 267.4, cols: 10, rows: 9 } as const;
+export const GRID_LETTERS = 'ABCDEFGHIJ';
 
 export function gridOf(x: number, y: number): string {
   const col = Math.floor((x - GRID.originX) / GRID.cell);
@@ -49,7 +50,7 @@ export function gridOf(x: number, y: number): string {
 
 /** Centre of a grid square such as "G6"; null for anything unparseable. */
 export function cellCenter(square: string): { x: number; y: number } | null {
-  const match = /^([A-I])(\d)$/.exec(square.trim().toUpperCase());
+  const match = /^([A-J])(\d)$/.exec(square.trim().toUpperCase());
   if (!match) return null;
   const col = GRID_LETTERS.indexOf(match[1]!);
   const row = Number(match[2]);

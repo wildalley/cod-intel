@@ -49,7 +49,7 @@ describe('grid calibration', () => {
       const center = cellCenter(square)!;
       expect(gridOf(center.x, center.y)).toBe(square);
     }
-    expect(cellCenter('J1')).toBeNull();
+    expect(cellCenter('K1')).toBeNull();
     expect(cellCenter('A10')).toBeNull();
   });
 });
