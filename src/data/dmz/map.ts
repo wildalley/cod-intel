@@ -52,7 +52,8 @@ export function cellCenter(square: string): { x: number; y: number } | null {
 export type LayerGroup = 'poi' | 'fortress' | 'utility' | 'combat';
 
 export interface CategoryMeta {
-  zh: string;
+  /** Official English type name (looked up in TERMS), or a Chinese UI label for label layers. */
+  name: string;
   group: LayerGroup;
   color: string;
   glyph: string;
@@ -60,23 +61,23 @@ export interface CategoryMeta {
 
 // Official marker categories → display. Glyphs are drawn in CSS, not Activision icons.
 export const CATEGORIES: Record<string, CategoryMeta> = {
-  poiLabel: { zh: '主要地点', group: 'poi', color: '#e6ead9', glyph: '' },
-  poiLabelSecondary: { zh: '次要地点', group: 'poi', color: '#a7ae98', glyph: '' },
-  fortress: { zh: '要塞', group: 'fortress', color: '#ef5b4c', glyph: '◆' },
-  dmz_compound: { zh: '据点', group: 'combat', color: '#f2a93b', glyph: '■' },
-  dmz_lieutenantHunt: { zh: '军官猎杀塔', group: 'combat', color: '#ef5b4c', glyph: '▲' },
-  dmz_uavTower: { zh: '无人机塔', group: 'combat', color: '#c8e65a', glyph: '◎' },
-  dmz_ammoCache: { zh: '弹药护甲补给', group: 'utility', color: '#c8e65a', glyph: '+' },
-  dmz_gasStation: { zh: '加油站', group: 'utility', color: '#f2a93b', glyph: 'G' },
-  dmz_marineGasStation: { zh: '海上加油站', group: 'utility', color: '#5fd3d0', glyph: 'M' },
-  dmz_fireStation: { zh: '消防局', group: 'utility', color: '#ef7b5c', glyph: 'F' },
-  dmz_policeStation: { zh: '警察局', group: 'utility', color: '#6b9cff', glyph: 'P' },
-  dmz_clinic: { zh: '诊所', group: 'utility', color: '#58d68d', glyph: 'C' },
+  poiLabel: { name: '主要地点', group: 'poi', color: '#e6ead9', glyph: '' },
+  poiLabelSecondary: { name: '次要地点', group: 'poi', color: '#a7ae98', glyph: '' },
+  fortress: { name: 'Fortress', group: 'fortress', color: '#ef5b4c', glyph: '◆' },
+  dmz_compound: { name: 'Compound', group: 'combat', color: '#f2a93b', glyph: '■' },
+  dmz_lieutenantHunt: { name: 'Lieutenant Tower', group: 'combat', color: '#ef5b4c', glyph: '▲' },
+  dmz_uavTower: { name: 'UAV Tower', group: 'combat', color: '#c8e65a', glyph: '◎' },
+  dmz_ammoCache: { name: 'Ammo Armor Cache', group: 'utility', color: '#c8e65a', glyph: '+' },
+  dmz_gasStation: { name: 'Gas Station', group: 'utility', color: '#f2a93b', glyph: 'G' },
+  dmz_marineGasStation: { name: 'Marine Gas Station', group: 'utility', color: '#5fd3d0', glyph: 'M' },
+  dmz_fireStation: { name: 'Fire Station', group: 'utility', color: '#ef7b5c', glyph: 'F' },
+  dmz_policeStation: { name: 'Police Station', group: 'utility', color: '#6b9cff', glyph: 'P' },
+  dmz_clinic: { name: 'Clinic', group: 'utility', color: '#58d68d', glyph: 'C' },
 };
 
 export function categoryOf(marker: OfficialMarker): CategoryMeta {
   if (marker.category.startsWith('dmz_fortress')) return CATEGORIES.fortress!;
-  return CATEGORIES[marker.category] ?? { zh: marker.category, group: 'utility', color: '#a7ae98', glyph: '•' };
+  return CATEGORIES[marker.category] ?? { name: marker.category, group: 'utility', color: '#a7ae98', glyph: '•' };
 }
 
 export const GROUP_LABELS: Record<LayerGroup, string> = {
@@ -86,62 +87,14 @@ export const GROUP_LABELS: Record<LayerGroup, string> = {
   utility: '补给与设施',
 };
 
-// Chinese names: official Simplified Chinese blog where it is usable, otherwise
-// our own translation (marked `own`). English stays visible everywhere.
-export const PLACE_ZH: Record<string, { zh: string; own?: boolean }> = {
-  '14th Political Prison': { zh: '第14号政治监狱' },
-  'Chang-san Air Base': { zh: '长山空军基地' },
-  Deadtown: { zh: '鬼村' },
-  'Imjin Farmland': { zh: '临津农场' },
-  'Cheongun Village': { zh: '清云村' },
-  'Haneul Nuclear Reactor': { zh: '天空核反应堆' },
-  'Mirae General Hospital': { zh: '未来综合医院' },
-  'NuriGo Mall': { zh: '努里戈商场' },
-  'NuriGO Mall': { zh: '努里戈商场' },
-  'Cheonwang Peak Array': { zh: '天王峰天线阵' },
-  'The Grid': { zh: '网格区' },
-  'Songdo Wharf': { zh: '松岛码头' },
-  'Wolves Stadium': { zh: '狼队体育场' },
-  'Hajin River Heights': { zh: '河津河高地' },
-  'Jayon Warehouses': { zh: '自然仓库', own: true },
-  'Russian Border Crossing (West)': { zh: '俄罗斯边境口岸（西）' },
-  'Russian Border Crossing': { zh: '俄罗斯边境口岸' },
-  'Russian Border Crossing (East)': { zh: '俄罗斯边境口岸（东）' },
-  'Hanrim Village': { zh: '翰林村', own: true },
-  'Revolution Dam': { zh: '革命大坝' },
-  'Tong-il Village': { zh: '统一村' },
-  'Pyonghwa Village': { zh: '平和村' },
-  'Namjin Riverside': { zh: '南进河畔' },
-  'South Island': { zh: '南岛' },
-  'Cheongun Outskirts': { zh: '清云郊区' },
-  'Imjin Suburb': { zh: '临津郊区' },
-  'Mujin Pass': { zh: '木槿山口' },
-  'Daesong Ridge': { zh: '大松岭' },
-  'Oamsik Turtle Islands': { zh: '奥姆西克龟岛' },
-  'NuriGO West': { zh: '努里戈西区' },
-  'Shoreline Station': { zh: '海岸站' },
-  'NuriGO East': { zh: '努里戈东区' },
-  'DBN Headquarters': { zh: 'DBN 总部' },
-  'Hanex Bank': { zh: '韩士银行' },
-  'Construction Zone': { zh: '施工区' },
-  'Songdo Pier': { zh: '松岛栈桥', own: true },
-  'The Citadel': { zh: '城塞', own: true },
-  'Heavenly Luck Casino': { zh: '天运赌场' },
-  'Admin Complex No. 2': { zh: '第2行政综合楼', own: true },
-  'Re-Education Center': { zh: '再教育中心' },
-  'Rice Mill': { zh: '碾米厂' },
-};
-
-export const zhName = (name: string): string => PLACE_ZH[name]?.zh ?? name;
-
 export type Threat = 'Low' | 'Medium' | 'High' | 'Critical' | 'Extreme';
 
-export const THREAT: Record<Threat, { zh: string; rank: number }> = {
-  Low: { zh: '低', rank: 1 },
-  Medium: { zh: '中', rank: 2 },
-  High: { zh: '高', rank: 3 },
-  Critical: { zh: '重大', rank: 4 },
-  Extreme: { zh: '极高', rank: 5 },
+export const THREAT: Record<Threat, { rank: number }> = {
+  Low: { rank: 1 },
+  Medium: { rank: 2 },
+  High: { rank: 3 },
+  Critical: { rank: 4 },
+  Extreme: { rank: 5 },
 };
 
 export interface MajorPoi {

@@ -61,6 +61,24 @@ export const SOURCES = {
     url: 'https://gamerant.com/modern-warfare-4-all-dmz-story-missions-rewards/',
     date: '2026-10-22',
   },
+  codexMap: {
+    title: 'MW4 DMZ Hajin Interactive Map（撤离点网格）',
+    publisher: 'DMZ Codex',
+    url: 'https://dmzcodex.com/map/',
+    date: '2026-10-24',
+  },
+  codcentralMap: {
+    title: 'MW4 DMZ Map: Interactive Hajin Map（军官猎杀塔网格，用于校验网格位置）',
+    publisher: 'codcentral',
+    url: 'https://codcentral.net/blog/mw4-dmz-map/',
+    date: '2026-10-24',
+  },
+  codTw: {
+    title: 'DMZ 深度解析（繁體中文版，用於官方譯名）',
+    publisher: 'Call of Duty 官方部落格',
+    url: 'https://www.callofduty.com/tw/zh/blog/2026/10/call-of-duty-modern-warfare-4-dmz-deep-dive-hajin',
+    date: '2026-10-05',
+  },
   bosses: {
     title: 'All DMZ Boss Locations in COD Modern Warfare 4（Game Rant / Insider Gaming / codcentral 交叉对照）',
     publisher: 'Game Rant 等',

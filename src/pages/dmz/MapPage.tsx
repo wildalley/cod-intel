@@ -7,13 +7,17 @@ import { ConfidenceBadge, GridTag, ThreatTag } from '../../components/Badges';
 import { SearchBox } from '../../components/Search';
 import { useDmz } from '../../data/dmz/useDmz';
 import {
-  CATEGORIES, GRID, GRID_LETTERS, GROUP_LABELS, MAJOR_POIS, OFFICIAL_MAP, PLACE_ZH,
-  categoryOf, cellCenter, gridOf, zhName, type LayerGroup, type OfficialMarker,
+  CATEGORIES, GRID, GRID_LETTERS, GROUP_LABELS, MAJOR_POIS, OFFICIAL_MAP,
+  categoryOf, cellCenter, gridOf, type LayerGroup, type OfficialMarker,
 } from '../../data/dmz/map';
+import { TERMS } from '../../data/dmz/terms';
+import { EXFIL_RULES, EXFIL_SOURCES, EXFIL_SQUARES } from '../../data/dmz/exfils';
+import { SourceLinks } from '../../components/Badges';
+import { useLang } from '../../lib/lang';
 import { KEYS, type DmzKey } from '../../data/dmz/keys';
 import { BOSSES, type Boss } from '../../data/dmz/bosses';
 import { STORY_MISSIONS, type StoryMission } from '../../data/dmz/missions';
-import type { MapNote } from '../../data/dmz/state';
+import type { MapNote, NoteKind } from '../../data/dmz/state';
 
 const SIZE = OFFICIAL_MAP.size;
 // Self-hosting the tiles: set VITE_MAP_TILES=/tiles/{z}/{x}/{y}.png at build time.
@@ -26,6 +30,7 @@ const OVERLAYS = {
   keys: { zh: '钥匙门（社区网格）', color: '#f2a93b' },
   bosses: { zh: '军官（社区网格）', color: '#ef5b4c' },
   missions: { zh: '剧情任务', color: '#5fd3d0' },
+  exfils: { zh: '撤离点（社区网格）', color: '#58d68d' },
   notes: { zh: '我的标记', color: '#c8e65a' },
   grid: { zh: '网格线', color: '#737c66' },
 } as const;
@@ -36,13 +41,22 @@ type Selection =
   | { kind: 'key'; key: DmzKey }
   | { kind: 'boss'; boss: Boss }
   | { kind: 'mission'; mission: StoryMission }
-  | { kind: 'note'; note: MapNote };
+  | { kind: 'note'; note: MapNote }
+  | { kind: 'exfil'; square: string; count: number };
+
+// Personal markers: what the pin means decides its glyph and colour.
+const NOTE_KINDS: Record<NoteKind, { label: string; glyph: string; color: string; hint: string }> = {
+  note: { label: '备注', glyph: '✎', color: '#c8e65a', hint: '例如：这里有 Rare 背包刷新' },
+  exfil: { label: '撤离点', glyph: '↑', color: '#58d68d', hint: '例如：屋顶撤离点，常有人蹲' },
+  loot: { label: '物资', glyph: '$', color: '#f2a93b', hint: '例如：军械库柜子，常出武器手册' },
+  danger: { label: '危险', glyph: '!', color: '#ef5b4c', hint: '例如：狙击点 / 机器狗巡逻' },
+};
 
 const DEFAULT_ON: Record<string, boolean> = {
   poiLabel: true, poiLabelSecondary: true, fortress: true, dmz_compound: true, dmz_lieutenantHunt: true,
   dmz_uavTower: false, dmz_ammoCache: false, dmz_gasStation: false, dmz_marineGasStation: false,
   dmz_fireStation: false, dmz_policeStation: false, dmz_clinic: false,
-  keys: false, bosses: true, missions: true, notes: true, grid: true,
+  keys: false, bosses: true, missions: true, exfils: true, notes: true, grid: true,
 };
 
 const layerKey = (marker: OfficialMarker) => (marker.category.startsWith('dmz_fortress') ? 'fortress' : marker.category);
@@ -80,7 +94,11 @@ function labelIcon(text: string, sub: string, primary: boolean) {
 
 export default function MapPage() {
   const { value: dmz, set } = useDmz();
+  const { lang, t } = useLang();
   const [params, setParams] = useSearchParams();
+  const [addKind, setAddKind] = useState<NoteKind>('note');
+  const addKindRef = useRef(addKind);
+  addKindRef.current = addKind;
   const host = useRef<HTMLDivElement>(null);
   const mapRef = useRef<L.Map | null>(null);
   const groups = useRef<Record<string, L.LayerGroup>>({});
@@ -109,8 +127,11 @@ export default function MapPage() {
       .addAttribution('底图与标点 ©/TM/® 2026 Activision Publishing, Inc. · <a href="https://www.callofduty.com/guides/modernwarfare4/dmz-maps/hajin" target="_blank" rel="noopener">官方 Hajin 地图</a>')
       .addTo(map);
     const tiles = L.tileLayer(TILES, { bounds, maxNativeZoom: MAX_ZOOM, minZoom: 0, maxZoom: MAX_ZOOM + 1, tileSize: 256, noWrap: true });
+    // Warn only when the base map is truly unreachable, not on a few dropped tiles.
     let failures = 0;
-    tiles.on('tileerror', () => { failures += 1; if (failures > 6) setTilesFailed(true); });
+    let loaded = 0;
+    tiles.on('tileerror', () => { failures += 1; if (failures > 6 && loaded === 0) setTilesFailed(true); });
+    tiles.on('tileload', () => { loaded += 1; setTilesFailed(false); });
     tiles.addTo(map);
     // Frame the Tac-Map grid rather than the whole 4096 canvas.
     map.fitBounds(L.latLngBounds(toLatLng(GRID.originX, GRID.originY), toLatLng(GRID.originX + GRID.cols * GRID.cell, GRID.originY + GRID.rows * GRID.cell)));
@@ -127,10 +148,11 @@ export default function MapPage() {
     map.on('mousemove', event => setCursor(gridOf(event.latlng.lng, event.latlng.lat)));
     map.on('click', event => {
       if (!addingRef.current) return;
-      const text = window.prompt('标记内容（例如：这里有 Rare 背包刷新）');
+      const kind = addKindRef.current;
+      const text = window.prompt(`${NOTE_KINDS[kind].label}标记内容（${NOTE_KINDS[kind].hint}）`, kind === 'exfil' ? '撤离点' : '');
       setAdding(false);
-      if (!text?.trim()) return;
-      const note: MapNote = { id: `n${Date.now().toString(36)}`, x: Math.round(event.latlng.lng), y: Math.round(event.latlng.lat), text: text.trim().slice(0, 200) };
+      if (text === null) return;
+      const note: MapNote = { id: `n${Date.now().toString(36)}`, x: Math.round(event.latlng.lng), y: Math.round(event.latlng.lat), text: (text.trim() || NOTE_KINDS[kind].label).slice(0, 200), kind };
       set(prev => ({ ...prev, notes: [...prev.notes, note] }));
       setSelection({ kind: 'note', note });
     });
@@ -151,11 +173,11 @@ export default function MapPage() {
     for (const marker of OFFICIAL_MAP.markers) {
       const meta = categoryOf(marker);
       const id = layerKey(marker);
-      const zh = zhName(marker.name);
+      const name = t(marker.name);
       const icon = meta.group === 'poi'
-        ? labelIcon(zh, marker.name, marker.category === 'poiLabel')
+        ? labelIcon(name, lang === 'en' ? '' : marker.name, marker.category === 'poiLabel')
         : pinIcon(meta.glyph, meta.color, meta.group === 'fortress' ? 'fortress' : '');
-      L.marker(toLatLng(marker.x, marker.y), { icon, title: `${zh} ${marker.name}`, riseOnHover: true, keyboard: true })
+      L.marker(toLatLng(marker.x, marker.y), { icon, title: lang === 'en' ? name : `${name} ${marker.name}`, riseOnHover: true, keyboard: true })
         .on('click', () => setSelection({ kind: 'marker', marker }))
         .addTo(group(id));
     }
@@ -180,8 +202,14 @@ export default function MapPage() {
         .on('click', () => setSelection({ kind: 'mission', mission }))
         .addTo(group('missions'));
     }
+    for (const { item, x, y } of spread(EXFIL_SQUARES, exfil => exfil.square)) {
+      L.marker(toLatLng(x, y), { icon: pinIcon(item.count > 1 ? `↑${item.count}` : '↑', OVERLAYS.exfils.color, 'overlay exfil'), title: `撤离点 ${item.square}` })
+        .on('click', () => setSelection({ kind: 'exfil', square: item.square, count: item.count }))
+        .addTo(group('exfils'));
+    }
     for (const note of dmz.notes) {
-      L.marker(toLatLng(note.x, note.y), { icon: pinIcon('✎', OVERLAYS.notes.color, 'overlay note'), title: note.text })
+      const kind = NOTE_KINDS[note.kind ?? 'note'];
+      L.marker(toLatLng(note.x, note.y), { icon: pinIcon(kind.glyph, kind.color, 'overlay note'), title: note.text })
         .on('click', () => setSelection({ kind: 'note', note }))
         .addTo(group('notes'));
     }
@@ -200,7 +228,7 @@ export default function MapPage() {
 
     for (const [id, layer] of Object.entries(next)) if (layers[id] !== false) layer.addTo(map);
     groups.current = next;
-  }, [dmz.keys, dmz.missions, dmz.notes, layers]);
+  }, [dmz.keys, dmz.missions, dmz.notes, layers, lang, t]);
 
   // --- Deep links: ?focus=<poi slug>, ?marker=<id>, ?grid=G6 --------------
   useEffect(() => {
@@ -235,13 +263,14 @@ export default function MapPage() {
     if (!q) return [];
     const square = /^[a-i]\d$/i.test(q) ? q.toUpperCase() : '';
     const markers = OFFICIAL_MAP.markers
-      .filter(m => (m.category === 'poiLabel' || m.category === 'poiLabelSecondary' || m.category.startsWith('dmz_fortress')) && (m.name.toLowerCase().includes(q) || zhName(m.name).includes(q)))
-      .map(m => ({ id: `m${m.id}`, label: zhName(m.name), sub: m.name, go: () => { fly(m.x, m.y); setSelection({ kind: 'marker', marker: m }); } }));
+      .filter(m => (m.category === 'poiLabel' || m.category === 'poiLabelSecondary' || m.category.startsWith('dmz_fortress'))
+        && [m.name.toLowerCase(), TERMS[m.name]?.hans, TERMS[m.name]?.hant].some(name => name?.includes(q)))
+      .map(m => ({ id: `m${m.id}`, label: t(m.name), sub: m.name, go: () => { fly(m.x, m.y); setSelection({ kind: 'marker', marker: m }); } }));
     const keys = KEYS.filter(k => k.grid && (k.name.toLowerCase().includes(q) || k.room.includes(q)))
       .map(k => ({ id: `k${k.id}`, label: k.name, sub: `钥匙 · ${k.grid}`, go: () => { const c = cellCenter(k.grid!); if (c) fly(c.x, c.y, 3); setSelection({ kind: 'key', key: k }); } }));
     const grid = square && cellCenter(square) ? [{ id: 'grid', label: `网格 ${square}`, sub: '跳到这一格', go: () => { const c = cellCenter(square)!; fly(c.x, c.y, 3); } }] : [];
     return [...grid, ...markers, ...keys].slice(0, 12);
-  }, [query]);
+  }, [query, t]);
 
   const groupsByLayer = (Object.keys(GROUP_LABELS) as LayerGroup[]).map(g => ({
     group: g,
@@ -274,7 +303,7 @@ export default function MapPage() {
               <label key={id} className="map-layer">
                 <input type="checkbox" checked={layers[id] !== false} onChange={() => toggle(id)} />
                 <i style={{ color: meta.color }}>{meta.glyph || 'Aa'}</i>
-                <span>{meta.zh}</span>
+                <span>{t(meta.name)}</span>
                 <small>{count}</small>
               </label>
             ))}
@@ -285,15 +314,24 @@ export default function MapPage() {
           {(Object.keys(OVERLAYS) as OverlayId[]).map(id => (
             <label key={id} className="map-layer">
               <input type="checkbox" checked={layers[id] !== false} onChange={() => toggle(id)} />
-              <i style={{ color: OVERLAYS[id].color }}>{{ keys: '⚿', bosses: '☠', missions: 'T', notes: '✎', grid: '#' }[id]}</i>
+              <i style={{ color: OVERLAYS[id].color }}>{{ keys: '⚿', bosses: '☠', missions: 'T', exfils: '↑', notes: '✎', grid: '#' }[id]}</i>
               <span>{OVERLAYS[id].zh}</span>
-              <small>{{ keys: KEYS.filter(k => k.grid).length, bosses: BOSSES.filter(b => b.grid).length, missions: STORY_MISSIONS.length, notes: dmz.notes.length, grid: '9×8' }[id]}</small>
+              <small>{{ keys: KEYS.filter(k => k.grid).length, bosses: BOSSES.filter(b => b.grid).length, missions: STORY_MISSIONS.length, exfils: EXFIL_SQUARES.reduce((n, e) => n + e.count, 0), notes: dmz.notes.length, grid: '9×8' }[id]}</small>
             </label>
           ))}
         </section>
-        <button className={`btn${adding ? ' primary' : ''}`} type="button" onClick={() => setAdding(a => !a)} style={{ width: '100%' }}>
-          {adding ? '点击地图放置标记…（再点取消）' : '＋ 添加我的标记'}
-        </button>
+        <div className="map-add">
+          <div className="map-add-kinds" role="radiogroup" aria-label="标记类型">
+            {(Object.keys(NOTE_KINDS) as NoteKind[]).map(kind => (
+              <button key={kind} type="button" role="radio" aria-checked={addKind === kind} onClick={() => setAddKind(kind)} style={{ '--c': NOTE_KINDS[kind].color } as React.CSSProperties}>
+                <b>{NOTE_KINDS[kind].glyph}</b>{NOTE_KINDS[kind].label}
+              </button>
+            ))}
+          </div>
+          <button className={`btn${adding ? ' primary' : ''}`} type="button" onClick={() => setAdding(a => !a)} style={{ width: '100%' }}>
+            {adding ? `点击地图放置「${NOTE_KINDS[addKind].label}」…（再点取消）` : `＋ 添加${NOTE_KINDS[addKind].label}标记`}
+          </button>
+        </div>
         <p className="note">官方标点与底图来自 <a href={OFFICIAL_MAP.source} target="_blank" rel="noopener noreferrer">官方 Hajin 地图攻略</a>（{OFFICIAL_MAP.fetched} 同步）。钥匙门与军官只知道网格，按格子中心摆放；网格位置由社区报告反推，靠近格线时可能差一格。</p>
       </aside>
 
@@ -321,14 +359,14 @@ export default function MapPage() {
         const missions = STORY_MISSIONS.filter(m => poi && m.poi === poi.slug);
         return (
           <>
-            <div className="note">{meta.zh} · <GridTag square={square} /></div>
-            <h2>{zhName(marker.name)}</h2>
-            <div className="dim">{marker.name}{PLACE_ZH[marker.name]?.own && <span className="note"> · 本站译名</span>}</div>
+            <div className="note">{t(meta.name)} · <GridTag square={square} /></div>
+            <h2>{t(marker.name)}</h2>
+            {lang !== 'en' && <div className="dim">{marker.name}{TERMS[marker.name]?.own && <span className="note"> · 本站译名</span>}</div>}
             {detail?.images[0] && <img src={detail.images[0].src} alt={detail.images[0].alt} loading="lazy" />}
             {poi && (
               <>
                 <p className="dim">{poi.summary}</p>
-                <div className="inspector-threats">{poi.threats.map(t => <div key={t.name} className="spread"><span>{t.name}</span><ThreatTag level={t.level} /></div>)}</div>
+                <div className="inspector-threats">{poi.threats.map(area => <div key={area.name} className="spread"><span>{t(area.name)}</span><ThreatTag level={area.level} /></div>)}</div>
               </>
             )}
             {!poi && detail?.paragraphs.length ? <p className="dim">{detail.paragraphs.join(' ')}</p> : null}
@@ -393,10 +431,30 @@ export default function MapPage() {
           </>
         );
       }
+      if (selection.kind === 'exfil') {
+        return (
+          <>
+            <div className="note">撤离点 · <GridTag square={selection.square} /></div>
+            <h2>{t('Exfil')}{selection.count > 1 ? ` ×${selection.count}` : ''}</h2>
+            <p className="dim">这一格里有 {selection.count} 个撤离点。图钉只表示所在网格，不是精确位置；在游戏里看到确切位置后，可以用左侧“撤离点”标记记下来。</p>
+            <ul className="list">{EXFIL_RULES.map(rule => <li key={rule}>{rule}</li>)}</ul>
+            <div className="row"><ConfidenceBadge level="reported" /><SourceLinks ids={EXFIL_SOURCES} /></div>
+          </>
+        );
+      }
       const { note } = selection;
+      const kind = NOTE_KINDS[note.kind ?? 'note'];
       return (
         <>
-          <div className="note">我的标记 · <GridTag square={gridOf(note.x, note.y)} /></div>
+          <div className="note">我的标记 · <span style={{ color: kind.color }}>{kind.glyph} {kind.label}</span> · <GridTag square={gridOf(note.x, note.y)} /></div>
+          <div className="map-add-kinds">
+            {(Object.keys(NOTE_KINDS) as NoteKind[]).map(k => (
+              <button key={k} type="button" aria-pressed={(note.kind ?? 'note') === k} style={{ '--c': NOTE_KINDS[k].color } as React.CSSProperties}
+                onClick={() => { set(prev => ({ ...prev, notes: prev.notes.map(n => (n.id === note.id ? { ...n, kind: k } : n)) })); setSelection({ kind: 'note', note: { ...note, kind: k } }); }}>
+                <b>{NOTE_KINDS[k].glyph}</b>{NOTE_KINDS[k].label}
+              </button>
+            ))}
+          </div>
           <textarea key={note.id} className="input" defaultValue={note.text} maxLength={200} onBlur={event => {
             const text = event.target.value.trim();
             set(prev => ({ ...prev, notes: prev.notes.map(n => (n.id === note.id ? { ...n, text } : n)) }));

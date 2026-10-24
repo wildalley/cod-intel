@@ -1,5 +1,7 @@
 import { describe, expect, it } from 'vitest';
-import { CATEGORIES, MAJOR_POIS, OFFICIAL_MAP, PLACE_ZH, cellCenter, gridOf, officialMarker } from './dmz/map';
+import { CATEGORIES, MAJOR_POIS, OFFICIAL_MAP, cellCenter, gridOf, officialMarker } from './dmz/map';
+import { TERMS } from './dmz/terms';
+import { EXFIL_SQUARES } from './dmz/exfils';
 import { KEYS } from './dmz/keys';
 import { BOSSES } from './dmz/bosses';
 import { STORY_MISSIONS } from './dmz/missions';
@@ -25,6 +27,14 @@ describe('grid calibration', () => {
     expect(at(name)).toBe(square);
   });
 
+  // Independent check: codcentral's list of Lieutenant Hunt tower squares
+  // against the official tower coordinates. Four match exactly; the fifth
+  // (H8 there) sits 50px from the H7/H8 line, within the documented ±1.
+  it('agrees with codcentral on Lieutenant tower squares', () => {
+    const towers = OFFICIAL_MAP.markers.filter(m => m.category === 'dmz_lieutenantHunt').map(m => gridOf(m.x, m.y)).sort();
+    expect(towers).toEqual(['B7', 'D3', 'F7', 'G4', 'H7']);
+  });
+
   it('round-trips cell centres', () => {
     for (const square of ['A1', 'D7', 'I8', 'F4']) {
       const center = cellCenter(square)!;
@@ -42,9 +52,19 @@ describe('data integrity', () => {
     for (const poi of MAJOR_POIS) expect(officialMarker(poi.marker), poi.marker).toBeDefined();
   });
 
-  it('translates every labelled official place', () => {
-    const labelled = OFFICIAL_MAP.markers.filter(m => m.category.startsWith('poiLabel') || m.category.startsWith('dmz_fortress'));
-    for (const marker of labelled) expect(PLACE_ZH[marker.name], marker.name).toBeDefined();
+  it('has Simplified and Traditional names for every labelled place and area', () => {
+    const labelled = OFFICIAL_MAP.markers.filter(m => m.category.startsWith('poiLabel') || m.category.startsWith('dmz_fortress')).map(m => m.name);
+    const areas = MAJOR_POIS.flatMap(p => [p.name, ...p.threats.map(t => t.name)]);
+    const categories = Object.values(CATEGORIES).map(c => c.name).filter(name => /^[A-Za-z]/.test(name));
+    for (const name of [...labelled, ...areas, ...categories, 'Low', 'Medium', 'High', 'Critical', 'Extreme', 'Exfil']) {
+      expect(TERMS[name]?.hans, `${name} (简)`).toBeTruthy();
+      expect(TERMS[name]?.hant, `${name} (繁)`).toBeTruthy();
+    }
+  });
+
+  it('places every exfil square on the grid', () => {
+    for (const exfil of EXFIL_SQUARES) expect(cellCenter(exfil.square), exfil.square).not.toBeNull();
+    expect(EXFIL_SQUARES.reduce((n, e) => n + e.count, 0)).toBe(24);
   });
 
   it('knows how to draw every official category', () => {

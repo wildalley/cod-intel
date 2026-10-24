@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react';
 import { Link, NavLink, Outlet, useLocation } from 'react-router-dom';
 import { ZOMBIES_MAPS, PUZZLES } from '../data/zombies/catalog';
 import { DATA_CHECKED } from '../data/sources';
+import { LangSwitch } from './LangSwitch';
 
 interface NavItem { to: string; label: string; meta?: string }
 interface NavSection { id: string; label: string; base: string; items: NavItem[] }
@@ -90,6 +91,7 @@ export function Layout() {
         </nav>
         <div className="topbar-right">
           <span className="status-chip"><i />DATA {DATA_CHECKED}</span>
+          <LangSwitch />
           <button className="btn icon menu-toggle" type="button" aria-label="菜单" aria-expanded={menuOpen} onClick={() => setMenuOpen(open => !open)}>
             {menuOpen ? '✕' : '☰'}
           </button>

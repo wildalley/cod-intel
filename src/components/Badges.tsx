@@ -1,5 +1,6 @@
 import { CONFIDENCE, SOURCES, type Confidence, type SourceId } from '../data/sources';
 import { THREAT, type Threat } from '../data/dmz/map';
+import { useLang } from '../lib/lang';
 
 export function ConfidenceBadge({ level }: { level: Confidence }) {
   const meta = CONFIDENCE[level];
@@ -7,8 +8,8 @@ export function ConfidenceBadge({ level }: { level: Confidence }) {
 }
 
 export function ThreatTag({ level }: { level: Threat }) {
-  const meta = THREAT[level];
-  return <span className={`threat threat-${meta.rank}`} title={level}>{meta.zh}</span>;
+  const { t } = useLang();
+  return <span className={`threat threat-${THREAT[level].rank}`} title={level}>{t(level)}</span>;
 }
 
 export function GridTag({ square }: { square?: string }) {

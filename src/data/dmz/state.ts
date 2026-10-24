@@ -5,11 +5,14 @@ export const DMZ_STORE = `${STORAGE_PREFIX}dmz:v1`;
 
 export type KeyStatus = 'have' | 'used';
 
+export type NoteKind = 'note' | 'exfil' | 'loot' | 'danger';
+
 export interface MapNote {
   id: string;
   x: number;
   y: number;
   text: string;
+  kind?: NoteKind;
 }
 
 export interface DmzState {
@@ -89,6 +92,7 @@ export function normalizeDmz(raw: unknown): DmzState {
       x: clampInt(n.x, 0, 4096, 2048),
       y: clampInt(n.y, 0, 4096, 2048),
       text: String(n.text ?? '').slice(0, 200),
+      kind: n.kind === 'exfil' || n.kind === 'loot' || n.kind === 'danger' ? n.kind : 'note',
     }));
   }
   if (isRecord(raw.layers)) {

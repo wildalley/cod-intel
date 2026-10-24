@@ -1,8 +1,10 @@
 import { PageHead, SectionTitle } from '../../components/PageHead';
 import { ConfidenceBadge } from '../../components/Badges';
 import { ENEMIES, LOCATION_TYPES, VEHICLES, VEHICLE_NOTES } from '../../data/dmz/world';
+import { useLang } from '../../lib/lang';
 
 export default function World() {
+  const { lang, t } = useLang();
   return (
     <>
       <PageHead eyebrow="DMZ · Field Intel" title="载具 · 敌人 · 设施" actions={<ConfidenceBadge level="official" />}>
@@ -16,7 +18,7 @@ export default function World() {
           <tbody>
             {VEHICLES.map(v => (
               <tr key={v.name}>
-                <td><strong>{v.zh}</strong><div className="note">{v.name}</div></td>
+                <td><strong>{t(v.name)}</strong>{lang !== 'en' && <div className="note">{v.name}</div>}</td>
                 <td className="mono" data-label="类型">{v.type}</td>
                 <td className="dim">{v.desc}</td>
                 <td className="mono" data-label="玩家驾驶" style={{ color: v.playable ? 'var(--accent)' : 'var(--muted)' }}>{v.playable ? '可以' : '否'}</td>

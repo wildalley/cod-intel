@@ -1,9 +1,12 @@
 import { Link } from 'react-router-dom';
 import { PageHead, SectionTitle } from '../../components/PageHead';
 import { ConfidenceBadge, GridTag, ThreatTag } from '../../components/Badges';
-import { MAJOR_POIS, OFFICIAL_MAP, THREAT, gridOf, officialMarker, zhName, PLACE_ZH } from '../../data/dmz/map';
+import { MAJOR_POIS, OFFICIAL_MAP, THREAT, gridOf, officialMarker, type Threat } from '../../data/dmz/map';
+import { TERMS } from '../../data/dmz/terms';
+import { useLang } from '../../lib/lang';
 
 export default function Locations() {
+  const { lang, t } = useLang();
   const secondary = OFFICIAL_MAP.markers.filter(m => m.category === 'poiLabelSecondary');
   return (
     <>
@@ -21,7 +24,7 @@ export default function Locations() {
               {image && <img src={image.src} alt={image.alt} loading="lazy" style={{ width: '100%', aspectRatio: '16 / 7', objectFit: 'cover', borderRadius: 2, border: '1px solid var(--line)' }} />}
               <div className="spread">
                 <div>
-                  <h3 style={{ fontSize: 18 }}>{zhName(poi.marker)} <span className="dim" style={{ fontSize: 13, fontWeight: 500 }}>{poi.name}</span></h3>
+                  <h3 style={{ fontSize: 18 }}>{t(poi.name)} {lang !== 'en' && <span className="dim" style={{ fontSize: 13, fontWeight: 500 }}>{poi.name}</span>}</h3>
                   <div className="note">{poi.region} · 原属{poi.side === 'NK' ? '朝鲜' : '韩国'}</div>
                 </div>
                 <div className="row" style={{ gap: 6 }}>
@@ -33,13 +36,13 @@ export default function Locations() {
               <div className="table-wrap">
                 <table className="data">
                   <tbody>
-                    {poi.threats.map(t => (
-                      <tr key={t.name}><td>{t.name}{PLACE_ZH[t.name] && <span className="note"> {PLACE_ZH[t.name]!.zh}</span>}</td><td style={{ textAlign: 'right' }}><ThreatTag level={t.level} />{t.note && <span className="note"> · {t.note}</span>}</td></tr>
+                    {poi.threats.map(area => (
+                      <tr key={area.name}><td>{t(area.name)}{lang !== 'en' && <span className="note"> {area.name}</span>}</td><td style={{ textAlign: 'right' }}><ThreatTag level={area.level} />{area.note && <span className="note"> · {area.note}</span>}</td></tr>
                     ))}
                   </tbody>
                 </table>
               </div>
-              <div className="spread"><span className="note">最高威胁 <span className={`threat threat-${top}`}>{Object.values(THREAT).find(v => v.rank === top)?.zh}</span></span><ConfidenceBadge level="official" /></div>
+              <div className="spread"><span className="note">最高威胁 <span className={`threat threat-${top}`}>{t((Object.keys(THREAT) as Threat[]).find(k => THREAT[k].rank === top)!)}</span></span><ConfidenceBadge level="official" /></div>
             </article>
           );
         })}
@@ -48,12 +51,12 @@ export default function Locations() {
       <SectionTitle meta={`${secondary.length} 处 · 官方地图`}>次要地名</SectionTitle>
       <div className="table-wrap">
         <table className="data">
-          <thead><tr><th>地名</th><th>中文</th><th>网格</th><th /></tr></thead>
+          <thead><tr><th>地名</th><th>English</th><th>网格</th><th /></tr></thead>
           <tbody>
             {secondary.map(m => (
               <tr key={m.id}>
-                <td>{m.name}</td>
-                <td className="dim">{zhName(m.name)}{PLACE_ZH[m.name]?.own && <span className="note"> （本站译名）</span>}</td>
+                <td>{t(m.name)}{lang !== 'en' && TERMS[m.name]?.own && <span className="note"> （本站译名）</span>}</td>
+                <td className="dim">{m.name}</td>
                 <td><GridTag square={gridOf(m.x, m.y)} /></td>
                 <td style={{ textAlign: 'right' }}><Link to={`/dmz/map?marker=${m.id}`}>在地图上看</Link></td>
               </tr>
@@ -61,7 +64,7 @@ export default function Locations() {
           </tbody>
         </table>
       </div>
-      <p className="note" style={{ marginTop: 8 }}>中文名优先用官方简体中文博客的译名；官方没有的标“本站译名”。网格由官方坐标换算，靠近格线的地点可能差一格。</p>
+      <p className="note" style={{ marginTop: 8 }}>右上角可切换简体 / 繁体 / 英文。中文名取自官方博客的简体中文版和繁体中文版（两者是各自独立翻译）；官方没有的标“本站译名”。网格由官方坐标换算，靠近格线的地点可能差一格。</p>
     </>
   );
 }

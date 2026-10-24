@@ -78,7 +78,8 @@ button, input, select, textarea { font: inherit; color: inherit; }
 .topbar {
   position: sticky;
   top: 0;
-  z-index: 50;
+  /* Above Leaflet's panes (400) and controls (1000) so menus open over the map. */
+  z-index: 2000;
   display: flex;
   align-items: center;
   gap: 18px;
@@ -310,7 +311,7 @@ table.data .num { text-align: right; font-family: var(--mono); font-variant-nume
   position: fixed;
   bottom: 20px;
   left: 50%;
-  z-index: 100;
+  z-index: 2100;
   display: flex;
   align-items: center;
   gap: 14px;
@@ -419,3 +420,10 @@ dialog.dialog form { display: grid; gap: 12px; }
 .flip-step { display: grid; gap: 6px; }
 @media (max-width: 700px) { .flip-layout { grid-template-columns: 1fr; } }
 .zombie-card img { width: 100%; aspect-ratio: 16 / 8; object-fit: cover; border: 1px solid var(--line); border-radius: 2px; }
+
+/* ---------- Language switch ---------- */
+.lang-switch { display: inline-flex; border: 1px solid var(--line-2); border-radius: var(--radius); overflow: hidden; }
+.lang-switch button { min-width: 34px; height: 30px; padding: 0 8px; border: 0; background: none; color: var(--muted); font: 700 12px var(--mono); cursor: pointer; }
+.lang-switch button + button { border-left: 1px solid var(--line); }
+.lang-switch button[aria-pressed="true"] { background: rgba(var(--accent-rgb), 0.12); color: var(--accent); }
+.lang-switch button:hover { color: var(--text); }

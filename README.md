@@ -7,7 +7,7 @@
 | 板块 | 页面 | 说明 |
 | --- | --- | --- |
 | DMZ | 总览 | DMZ 等级、兵牌、巅峰次数、任务 / 钥匙 / Boss 进度汇总，JSON 备份 |
-| | Hajin 交互地图 | 官方底图瓦片 + 138 个官方标点；叠加钥匙门、军官、剧情任务、自定义标记；图层开关、搜索、网格坐标、详情面板（官方航拍图与介绍） |
+| | Hajin 交互地图 | 官方底图瓦片 + 138 个官方标点；叠加钥匙门、军官、剧情任务、撤离点（社区网格）、自定义标记（备注 / 撤离点 / 物资 / 危险）；图层开关、搜索、网格坐标、详情面板（官方航拍图与介绍） |
 | | 剧情任务 | 6 个任务三梯队解锁，完成状态与备注 |
 | | 钥匙与密室 | 40 多把钥匙，网格、获取方式、可信度，已获得 / 已开过 |
 | | 军官与指挥官 | 刷新点、专属钥匙、击杀与兵牌箱计数 |
@@ -15,6 +15,8 @@
 | 多人 | 迷彩追踪 | 从博客迁移，存储键与格式不变，旧备份可直接导入；导出 PNG / Excel |
 | 僵尸 | 6 张地图攻略 | 从博客迁移的完整攻略（主线、奇迹武器、遗物） |
 | 求解器 | 石柱谜语 / 抓娃娃机 / 九宫格 | 迁移自博客工具箱 |
+
+右上角的 **简 / 繁 / EN** 切换地名、子区域、威胁等级、设施类型和载具等官方名称：简体与繁体分别取自官方博客的 zh-CN、zh-TW 版本（两者是独立翻译，例如 Deadtown 为「鬼村」/「死寂鎮」），官方地图攻略本身只有英文。界面文字仍为简体中文。词表在 `src/data/dmz/terms.ts`。
 
 每条非官方数据都标注可信度：官方、多源一致、社区报告、来源冲突、待确认。来源列表在 `/sources` 页面和 `src/data/sources.ts`。
 
@@ -27,11 +29,24 @@ npm test           # vitest：网格校准、数据交叉引用、迷彩模型�
 npm run build      # 类型检查 + 构建到 dist/
 ```
 
+## 下载地图图片
+
+```bash
+npm run map:download                    # maps/hajin.jpg（4096×4096 原图）+ maps/hajin-labeled-hans.jpg（带网格与地名）
+npm run map:download -- --lang all      # 标注版输出简体、繁体、英文三张
+npm run map:download -- --png           # 另存无损 PNG（每张约 35 MB）
+npm run map:download -- --tiles         # 同时把 z0–4 瓦片存到 public/tiles/，用于自托管
+npm run map:download -- --out ~/Pictures
+```
+
+瓦片缓存在 `maps/.cache/`，重复运行只需几秒。标注版会画上网格、主要 / 次要地名、要塞、据点、军官猎杀塔、无人机塔和撤离点网格。
+
 ## 数据维护
 
 - **官方地图标点**：`node scripts/sync-official-map.mjs` 从官方 Hajin 地图攻略接口拉取标点与地点介绍，写入 `src/data/dmz/official-map.json`。补丁新增标点后重跑一次。网站运行时不请求官方接口。
-- **网格**：官方没有公布网格位置，`src/data/dmz/map.ts` 的 `GRID` 按社区报告的格子反推（测试里有对照用例）。游戏内确认后如有偏差，改 `originX / originY` 即可，所有按网格放置的图钉会跟着移动。
+- **网格**：官方没有公布网格位置，`src/data/dmz/map.ts` 的 `GRID` 按社区报告的格子反推；codcentral 列出的 5 座军官猎杀塔网格与官方坐标换算结果 4 座完全一致、1 座在格线边上（测试里有对照用例）。游戏内确认后如有偏差，改 `originX / originY` 即可，所有按网格放置的图钉会跟着移动。
 - **钥匙、Boss、任务**：`src/data/dmz/*.ts`，每条带 `confidence` 和 `sources`。
+- **撤离点**：官方只说明撤离点从一组固定位置中每局随机开放，没有公布位置。`src/data/dmz/exfils.ts` 记录 DMZ Codex 地图上 24 个撤离点所在的网格（只到格子，不是精确位置）。
 - **僵尸攻略与求解器**：`node scripts/import-legacy.mjs ../blog` 从博客仓库的生成页面一次性导入（已完成）。之后直接编辑 `src/data/zombies/guides/*.html` 和 `src/pages/zombies/solvers/`。
 
 ## 部署（1Panel 静态网站）
