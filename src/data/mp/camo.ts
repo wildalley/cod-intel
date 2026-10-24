@@ -3,11 +3,11 @@
 
 export const CAMO_STORE = 'mw4-camo-tracker:v1';
 
-export type Mode = 'shared' | 'mp' | 'dmz' | 'wz';
+export type Mode = 'shared' | 'mp' | 'dmz' | 'wz' | 'pres';
 export type Src = 'sheet' | 'reported' | 'inferred' | 'rumor' | 'unknown' | 'custom' | 'official';
 
-export const MODES: Record<Mode, string> = { shared: '通用', mp: '多人', dmz: 'DMZ', wz: '战区' };
-export const SRC_LABEL: Record<Src, string> = { sheet: '玩家表格', reported: '早期录像', inferred: '同类推断', rumor: '传闻', unknown: '待确认', custom: '已自定义', official: '游戏内确认' };
+export const MODES: Record<Mode, string> = { shared: '通用', mp: '多人', dmz: 'DMZ', wz: '战区', pres: '武器巅峰' };
+export const SRC_LABEL: Record<Src, string> = { sheet: '玩家表格', reported: '早期录像', inferred: '同类推断', rumor: '传闻', unknown: '待确认', custom: '已自定义', official: '官方' };
 
 // Weapon roster from the early-build tracker; ids are the storage keys, so never rename them.
 export const CLASSES = [
@@ -24,7 +24,7 @@ export const CLASSES = [
 export type ClassId = (typeof CLASSES)[number]['id'];
 export const CLASS_NAMES = Object.fromEntries(CLASSES.map(cls => [cls.id, cls.name])) as Record<string, string>;
 
-export const GROUPS = [['base', '基础迷彩'], ['completionist', '完成者迷彩'], ['mastery', '大师迷彩'], ['extra', '自定义挑战']] as const;
+export const GROUPS = [['base', '基础迷彩'], ['completionist', '完成者迷彩'], ['mastery', '大师迷彩'], ['prestige', '武器巅峰迷彩'], ['extra', '自定义挑战']] as const;
 
 // "黄金 Gold" → "黄金"; "Night Ops" and "特殊 1" stay whole.
 const SHORT_NAME = /^([一-鿿]\S*) [A-Za-z].*$/;
@@ -67,11 +67,33 @@ const SPECIALS: Record<string, [number | null, string, number][]> = {
   'pm-40-anvil': [[16, '直接命中击杀 25 次', 25], [31, '不换弹连续击杀 2 人，共 5 次', 5], [46, '移动中击杀 40 次', 40]],
   'fss-carbon-edge-1095': [[16, '跳跃中击杀 25 次', 25], [31, '强力近战处决 25 次', 25], [46, '5 秒内击杀 2 人，共 25 次', 25]],
 };
-const SPECIAL_NAMES: Record<string, string[]> = {
+// Names by slot. Han 86 and Sang 9mm: official launch post. ISO Nightshade, FiNN,
+// MAR-9 and the single slots below: CODMunity / AllThingsHow (levels match the sheet).
+const SPECIAL_NAMES: Record<string, (string | undefined)[]> = {
   'han-86': ['Smoke', 'Stormwave', 'Red'], m4: ['Myriad', 'Night Ops', 'Green'],
   'hyeon-burst': ['Ponderosa', 'Red Rain', 'Kitty Kaos'], 'kastov-762': ['Samnim', 'Raster Aux', 'Yellow'],
   'patriot-xmr': ['Dune Sea', 'Scorch', 'Disperse'], 'kg-7-vulcan': ['Treeline', 'Spidersilk', 'Tension'],
   'rezi-12': ['Struck Oil', 'Brushstroke', 'White Pine'],
+  'iso-nightshade': ['Asphalt', 'Black Topo', 'Brown'], 'finn-lmg': ['Desert Tactics', 'Green Tiger', 'Thunderhead'],
+  'mar-9': ['Mangrove', 'Fungal Grid', 'White'], 'sang-9mm': ['Autumn', 'Snakeskin', 'Space Time'],
+  'cronen-squall': ['Oni'], 'signal-50': ['Anaconda'], warlord: [undefined, undefined, 'Magma Ire'],
+};
+
+// Official per-mode requirements from the launch post (the sheet only had Multiplayer).
+const OFFICIAL_SPECIALS: Record<string, [string, string][]> = {
+  'han-86': [['架枪击杀玩家 20 次', 'DMZ：架枪击杀 75 次'], ['使用消音器击杀玩家 50 次', 'DMZ：使用消音器击杀敌人 125 次'], ['不死亡连续击杀 3 名玩家（次数以游戏内为准）', 'DMZ：未受伤害连续击杀 3 名敌人 50 次']],
+  'sang-9mm': [['开镜击杀玩家 25 次', 'DMZ：开镜击杀敌人 75 次'], ['不死亡连续击杀 3 人，共 5 次', 'DMZ：未受伤害连续击杀 3 名敌人 15 次'], ['双持击杀玩家 50 次', 'DMZ：双持击杀敌人 125 次']],
+};
+
+// Military Camo unlock levels. Han 86: official; the others: CODMunity.
+export const MILITARY_LEVELS: Record<string, { levels: number[]; src: Src }> = {
+  'han-86': { levels: [10, 18, 25, 34, 42, 50, 57, 65], src: 'official' },
+  'kg-7-vulcan': { levels: [13, 22, 31, 38, 47, 54, 61, 69], src: 'reported' },
+  'rezi-12': { levels: [11, 18, 26, 30, 38, 42, 47, 54], src: 'reported' },
+  'iso-nightshade': { levels: [12, 19, 25, 31, 38, 44, 50, 57], src: 'reported' },
+  'finn-lmg': { levels: [12, 18, 24, 31, 37, 42, 48, 53], src: 'reported' },
+  'mar-9': { levels: [10, 19, 29, 38, 45, 52, 58, 69], src: 'reported' },
+  'sang-9mm': { levels: [9, 13, 17, 21, 25, 28, 31, 35], src: 'reported' },
 };
 // Platinum and Harmonic Break are shared per class in the sheet: [requirement, target].
 const PLATINUM: Record<string, [string, number]> = {
@@ -88,15 +110,15 @@ const HARMONIC: Record<string, [string, number]> = {
 };
 // Official Chinese names from the in-game mastery screen; English kept for search and guides.
 const MASTERY: [string, string, Mode, string, Src][] = [
-  ['mp1', '霞流 Mercurial Drift', 'mp', '获得分歧后开放：单场 10 杀，达成 250 次', 'official'],
-  ['mp2', '重铸原子 Polyatomic Reforged', 'mp', '完成霞流后开放：未受伤害连杀 3 人，达成 300 次', 'official'],
-  ['mp3', '重铸猎户座 Orion Reforged', 'mp', '完成重铸原子后开放：不死亡连杀 5 人，达成 500 次', 'official'],
-  ['dmz1', '赤流 Chiral', 'dmz', '获得分歧后开放：击杀 2,500 名三级及以上敌人', 'official'],
-  ['dmz2', '涟漪潮 Ripple Tide', 'dmz', '完成赤流后开放：单次部署带出 2 枚中尉兵牌，达成 50 次', 'official'],
-  ['dmz3', '日曜 Helio', 'dmz', '完成涟漪潮后开放：用满级特遣队员持传奇武器击杀 25,000 次', 'official'],
-  ['wz1', '幻彩 Parallax', 'wz', '战区大师迷彩 1，条件第 1 赛季公布', 'unknown'],
-  ['wz2', '重铸大马士革 Damascus Reforged', 'wz', '战区大师迷彩 2，条件第 1 赛季公布', 'unknown'],
-  ['wz3', '炽焰 Empyros', 'wz', '战区大师迷彩 3，条件第 1 赛季公布', 'unknown'],
+  ['mp1', 'Mercurial Drift', 'mp', '获得分歧后开放：单场 10 杀，达成 250 次', 'official'],
+  ['mp2', 'Polyatomic Reforged', 'mp', '完成霞流后开放：未受伤害连杀 3 人，达成 300 次', 'official'],
+  ['mp3', 'Orion Reforged', 'mp', '完成重铸原子后开放：不死亡连杀 5 人，达成 500 次', 'official'],
+  ['dmz1', 'Chiral', 'dmz', '获得分歧后开放：击杀 2,500 名三级及以上敌人', 'official'],
+  ['dmz2', 'Ripple Tide', 'dmz', '完成赤流后开放：单次部署带出 2 枚中尉兵牌，达成 50 次', 'official'],
+  ['dmz3', 'Helio', 'dmz', '完成涟漪潮后开放：用满级特遣队员持传奇武器击杀 25,000 次', 'official'],
+  ['wz1', 'Parallax', 'wz', '战区大师迷彩 1，条件第 1 赛季公布', 'unknown'],
+  ['wz2', 'Damascus Reforged', 'wz', '战区大师迷彩 2，条件第 1 赛季公布', 'unknown'],
+  ['wz3', 'Empyros', 'wz', '战区大师迷彩 3，条件第 1 赛季公布', 'unknown'],
 ];
 // Summary tiles count weapons that finished these challenge ids.
 export const TIERS: [string, string, Mode][] = [
@@ -104,11 +126,20 @@ export const TIERS: [string, string, Mode][] = [
   ['mp1', '霞流', 'mp'], ['mp2', '重铸原子', 'mp'], ['mp3', '重铸猎户座', 'mp'],
   ['dmz1', '赤流', 'dmz'], ['dmz2', '涟漪潮', 'dmz'], ['dmz3', '日曜', 'dmz'],
   ['wz1', '幻彩', 'wz'], ['wz2', '重铸大马士革', 'wz'], ['wz3', '炽焰', 'wz'],
+  ['p1', '黑曜', 'pres'], ['p2', '暮曜', 'pres'], ['p3', '苔曜', 'pres'], ['p4', '荧曜', 'pres'],
+];
+
+// Weapon Prestige camos (official): four stages of the evolving Pyroclast camo.
+const PRESTIGE_CAMOS: [string, string, string][] = [
+  ['p1', 'Pyroclast', '进入武器巅峰 1 并达到 1 级'],
+  ['p2', 'Pyroclast Terminus', '武器巅峰 1 达到满级'],
+  ['p3', 'Pyroclast Scatter', '武器巅峰大师等级 150'],
+  ['p4', 'Pyroclast Cascade', '武器巅峰大师等级 250'],
 ];
 // Unlock chain: gold after the three specials comes from the sheet; the rest follows the
 // usual CoD ladder. Locked rows can still be ticked in case the game differs.
-const REQUIRES: Record<string, string[]> = { gold: ['s1', 's2', 's3'], plat: ['gold'], hb: ['plat'], div: ['hb'], mp1: ['div'], mp2: ['mp1'], mp3: ['mp2'], dmz1: ['div'], dmz2: ['dmz1'], dmz3: ['dmz2'], wz1: ['div'], wz2: ['wz1'], wz3: ['wz2'] };
-export const STAGES: [string, string[]][] = [['特殊迷彩', ['s1', 's2', 's3']], ['黄金', ['gold']], ['白金', ['plat']], ['和谐破碎', ['hb']], ['分歧', ['div']], ['大师迷彩', ['mp1', 'mp2', 'mp3', 'dmz1', 'dmz2', 'dmz3', 'wz1', 'wz2', 'wz3']]];
+const REQUIRES: Record<string, string[]> = { gold: ['s1', 's2', 's3'], plat: ['gold'], hb: ['plat'], div: ['hb'], mp1: ['div'], mp2: ['mp1'], mp3: ['mp2'], dmz1: ['div'], dmz2: ['dmz1'], dmz3: ['dmz2'], wz1: ['div'], wz2: ['wz1'], wz3: ['wz2'], p2: ['p1'], p3: ['p2'], p4: ['p3'] };
+export const STAGES: [string, string[]][] = [['特殊迷彩', ['s1', 's2', 's3']], ['黄金', ['gold']], ['白金', ['plat']], ['赤律', ['hb']], ['分歧', ['div']], ['大师迷彩', ['mp1', 'mp2', 'mp3', 'dmz1', 'dmz2', 'dmz3', 'wz1', 'wz2', 'wz3']], ['武器巅峰', ['p1', 'p2', 'p3', 'p4']]];
 
 export interface Challenge {
   id: string;
@@ -118,6 +149,8 @@ export interface Challenge {
   mode: Mode;
   src: Src;
   level?: number | null;
+  /** DMZ version of the requirement, when published. */
+  dmz?: string;
   auto?: string;
   extra?: boolean;
 }
@@ -139,19 +172,35 @@ export interface CamoState {
 export function ladder(id: string, cls: string): Challenge[] {
   const specials = SPECIALS[id] ?? [];
   const names = SPECIAL_NAMES[id] ?? [];
-  const list: Challenge[] = [{ id: 'mil', name: '军用迷彩 1–8', req: '武器升到满级即全部解锁', target: 8, mode: 'shared', src: 'sheet' }];
+  const official = OFFICIAL_SPECIALS[id];
+  const military = MILITARY_LEVELS[id];
+  const list: Challenge[] = [{
+    id: 'mil', name: 'Military Camo 1–8', target: 8, mode: 'shared', src: military?.src ?? 'official',
+    req: military ? `武器等级 ${military.levels.join(' / ')} 依次解锁` : '升级武器依次解锁 8 个军用迷彩（各武器等级不同）',
+  }];
   for (let index = 0; index < 3; index += 1) {
     const special = specials[index];
     const [level, req, target] = special ?? [null, '条件待游戏内确认', 0];
-    list.push({ id: `s${index + 1}`, name: names[index] ?? `特殊 ${index + 1}`, level, req, target, mode: 'shared', src: special ? 'sheet' : 'unknown' });
+    const fromBlog = official?.[index];
+    list.push({
+      id: `s${index + 1}`, name: names[index] ?? `Special ${index + 1}`, level, target, mode: 'shared',
+      req: fromBlog ? fromBlog[0] : req, dmz: fromBlog?.[1], src: fromBlog ? 'official' : special ? 'sheet' : 'unknown',
+    });
   }
-  list.push({ id: 'gold', name: '黄金 Gold', req: '完成 3 个特殊迷彩后解锁：单场击杀 15 名玩家', target: 15, mode: 'shared', src: 'sheet' });
+  list.push({ id: 'gold', name: 'Gold', req: '完成全部军用与特殊迷彩后开放：单场击杀 15 名玩家', dmz: 'DMZ：单局击杀 100 名敌人', target: 15, mode: 'shared', src: 'official' });
   const plat = PLATINUM_WEAPON[id] ?? PLATINUM[cls];
-  list.push({ id: 'plat', name: '白金 Platinum', req: plat?.[0] ?? '条件待游戏内确认', target: plat?.[1] ?? 0, mode: 'shared', src: plat ? 'sheet' : 'unknown' });
+  list.push({
+    id: 'plat', name: 'Platinum', req: plat?.[0] ?? '条件待游戏内确认', target: plat?.[1] ?? 0, mode: 'shared',
+    dmz: cls === 'ar' ? 'DMZ：爆头击杀敌人 100 次' : undefined, src: cls === 'ar' ? 'official' : plat ? 'sheet' : 'unknown',
+  });
   const hb = HARMONIC[cls];
-  list.push({ id: 'hb', name: '和谐破碎 Harmonic Break', req: hb?.[0] ?? '条件待游戏内确认', target: hb?.[1] ?? 0, mode: 'shared', src: hb ? 'sheet' : 'unknown' });
-  list.push({ id: 'div', name: '分歧 Divergence', req: '完成全部 33 把武器的和谐破碎（赤律）后获得（自动统计）', target: 'all', auto: 'hb', mode: 'shared', src: 'official' });
+  list.push({
+    id: 'hb', name: 'Harmonic Break', req: hb?.[0] ?? '条件待游戏内确认', target: hb?.[1] ?? 0, mode: 'shared',
+    dmz: cls === 'ar' ? 'DMZ：双杀敌人 50 次' : undefined, src: cls === 'ar' ? 'official' : hb ? 'sheet' : 'unknown',
+  });
+  list.push({ id: 'div', name: 'Divergence', req: '完成全部 33 把武器的赤律（和谐破碎）后获得（自动统计）', target: 'all', auto: 'hb', mode: 'shared', src: 'official' });
   for (const [mid, name, mode, req, src] of MASTERY) list.push({ id: mid, name, req, target: 0, mode, src });
+  for (const [pid, name, req] of PRESTIGE_CAMOS) list.push({ id: pid, name, req, target: 0, mode: 'pres', src: 'official' });
   return list;
 }
 
@@ -248,7 +297,7 @@ export function createModel(state: CamoState) {
     const target = targetOf(weapon, item);
     return item.auto && target ? `${item.target === 'all' ? '全部' : '本类'} ${Math.min(countOf(weapon, item), target)}/${target}` : '';
   };
-  const groupOf = (item: Challenge) => (item.extra ? 'extra' : ['gold', 'plat', 'hb', 'div'].includes(item.id) ? 'completionist' : item.mode === 'shared' ? 'base' : 'mastery');
+  const groupOf = (item: Challenge) => (item.extra ? 'extra' : ['gold', 'plat', 'hb', 'div'].includes(item.id) ? 'completionist' : item.mode === 'pres' ? 'prestige' : item.mode === 'shared' ? 'base' : 'mastery');
   return { weapons, weaponById, classSize, targetOf, countOf, rawDone, isDone, visible, blockers, statusOf, stats, classStats, progressText, groupOf };
 }
 

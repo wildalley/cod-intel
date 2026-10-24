@@ -1,9 +1,11 @@
 import { CLASSES, CLASS_NAMES, GROUPS, MODES, SRC_LABEL, TIERS, ladder, percent, type CamoModel, type CamoState, type Status, type Weapon } from '../../data/mp/camo';
 import { downloadBlob, today } from '../../lib/storage';
+import { camoName, weaponName } from '../../data/mp/arsenal';
+import type { Lang } from '../../data/dmz/terms';
 import { workbook, type Cell } from '../../lib/xlsx';
 
 // Both exports share one matrix: weapons as rows, the standard ladder as columns.
-const SHORT: Record<string, string> = { mil: '军用', s1: '特殊1', s2: '特殊2', s3: '特殊3', gold: '黄金', plat: '白金', hb: '和谐', div: '分歧', mp1: '霞流', mp2: '原子', mp3: '猎户座', dmz1: '赤流', dmz2: '涟漪潮', dmz3: '日曜', wz1: '幻彩', wz2: '大马士革', wz3: '炽焰' };
+const SHORT: Record<string, string> = { mil: '军用', s1: '特殊1', s2: '特殊2', s3: '特殊3', gold: '黄金', plat: '白金', hb: '赤律', div: '分歧', mp1: '霞流', mp2: '原子', mp3: '猎户座', dmz1: '赤流', dmz2: '涟漪潮', dmz3: '日曜', wz1: '幻彩', wz2: '大马士革', wz3: '炽焰', p1: '黑曜', p2: '暮曜', p3: '苔曜', p4: '荧曜' };
 const STATUS_TEXT: Record<Status, string> = { done: '已完成', active: '进行中', locked: '未解锁', side: '升级解锁' };
 
 const matrixColumns = (model: CamoModel) => ladder('', 'ar').filter(model.visible).map(item => item.id);
@@ -14,7 +16,7 @@ function cellState(model: CamoModel, weapon: Weapon, id: string) {
   return { item, done: model.isDone(weapon, item) };
 }
 
-export async function exportCamoImage(model: CamoModel, state: CamoState) {
+export async function exportCamoImage(model: CamoModel, state: CamoState, lang: Lang = 'hans') {
   if (document.fonts?.ready) await document.fonts.ready;
   const colors = { bg: '#0a0c0a', surface: '#151a12', border: 'rgba(196,214,160,0.22)', text: '#e6ead9', muted: '#737c66', accent: '#c8e65a', green: '#58d68d', yellow: '#f2a93b', onAccent: '#11160a' };
   const font = (size: number, weight = 500) => `${weight} ${size}px Inter, -apple-system, "PingFang SC", "Microsoft YaHei", sans-serif`;
@@ -84,7 +86,7 @@ export async function exportCamoImage(model: CamoModel, state: CamoState) {
     y += classH;
     for (const weapon of group.items) {
       const s = model.stats(weapon);
-      text(`${state.focus[weapon.id] ? '★ ' : ''}${weapon.name}`, pad, y + rowH / 2, 13, s.complete ? colors.green : colors.text, 600, 'left', nameW - 12);
+      text(`${state.focus[weapon.id] ? '★ ' : ''}${weaponName(weapon.id, weapon.name, lang)}`, pad, y + rowH / 2, 13, s.complete ? colors.green : colors.text, 600, 'left', nameW - 12);
       columns.forEach((id, index) => {
         const cell = cellState(model, weapon, id);
         const x = pad + nameW + index * cellW + 3;
@@ -121,17 +123,17 @@ export async function exportCamoImage(model: CamoModel, state: CamoState) {
   downloadBlob(blob, `mw4-camo-progress-${today()}.png`);
 }
 
-export function exportCamoXlsx(model: CamoModel, state: CamoState) {
+export function exportCamoXlsx(model: CamoModel, state: CamoState, lang: Lang = 'hans') {
   const columns = matrixColumns(model);
-  const columnLabels = Object.fromEntries(ladder('', 'ar').map(item => [item.id, item.name]));
+  const columnLabels = Object.fromEntries(ladder('', 'ar').map(item => [item.id, camoName(item.name, lang)]));
   const summary: Cell[][] = [['类别', '武器', '正在练', '已完成', '总数', '完成度', '进行中', '进行中条件', ...columns.map(id => columnLabels[id] ?? id)]];
   const detail: Cell[][] = [['类别', '武器', '分组', '迷彩', '解锁条件', '开放等级', '模式', '状态', '来源']];
   for (const weapon of model.weapons) {
     const s = model.stats(weapon);
     const now = s.active.length ? s.active : s.side;
     summary.push([
-      CLASS_NAMES[weapon.cls] ?? weapon.cls, weapon.name, state.focus[weapon.id] ? '★' : '', s.done, s.total,
-      { v: s.total ? s.done / s.total : 0, s: 3 }, s.complete ? '全部完成' : now.map(item => item.name).join('；'), now.map(item => item.req || '').join('；'),
+      CLASS_NAMES[weapon.cls] ?? weapon.cls, weaponName(weapon.id, weapon.name, lang), state.focus[weapon.id] ? '★' : '', s.done, s.total,
+      { v: s.total ? s.done / s.total : 0, s: 3 }, s.complete ? '全部完成' : now.map(item => camoName(item.name, lang)).join('；'), now.map(item => item.req || '').join('；'),
       ...columns.map((id): Cell => {
         const cell = cellState(model, weapon, id);
         if (!cell) return '—';
@@ -142,7 +144,7 @@ export function exportCamoXlsx(model: CamoModel, state: CamoState) {
     for (const item of s.items) {
       const status = model.statusOf(weapon, item);
       const style = status === 'done' ? 2 : 0;
-      detail.push([CLASS_NAMES[weapon.cls] ?? weapon.cls, weapon.name, GROUPS.find(([id]) => id === model.groupOf(item))?.[1] ?? '', { v: item.name, s: style }, item.req || '',
+      detail.push([CLASS_NAMES[weapon.cls] ?? weapon.cls, weaponName(weapon.id, weapon.name, lang), GROUPS.find(([id]) => id === model.groupOf(item))?.[1] ?? '', { v: camoName(item.name, lang), s: style }, [item.req, item.dmz].filter(Boolean).join('；'),
         item.level ? Number(item.level) : '', MODES[item.mode] ?? '', { v: STATUS_TEXT[status], s: style }, SRC_LABEL[item.src] ?? '']);
     }
   }

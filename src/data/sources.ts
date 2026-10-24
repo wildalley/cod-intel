@@ -79,6 +79,18 @@ export const SOURCES = {
     url: 'https://www.callofduty.com/tw/zh/blog/2026/10/call-of-duty-modern-warfare-4-dmz-deep-dive-hajin',
     date: '2026-10-05',
   },
+  codProgression: {
+    title: 'Ready for Launch: Modern Warfare 4 Progression and Prestige（迷彩规则、大师迷彩、武器巅峰）',
+    publisher: 'Call of Duty 官方博客',
+    url: 'https://www.callofduty.com/blog/2026/10/call-of-duty-modern-warfare-4-ready-for-launch-progression-prestige',
+    date: '2026-10',
+  },
+  codWeapons: {
+    title: 'Ready for Launch: Operators, Weapons, Equipment, and Create-a-Class（武器参数、Apex 配件、武器图）',
+    publisher: 'Call of Duty 官方博客',
+    url: 'https://www.callofduty.com/blog/2026/10/call-of-duty-modern-warfare-4-launch-multiplayer-operators-weapons-equipment-create-a-class',
+    date: '2026-10',
+  },
   bosses: {
     title: 'All DMZ Boss Locations in COD Modern Warfare 4（Game Rant / Insider Gaming / codcentral 交叉对照）',
     publisher: 'Game Rant 等',

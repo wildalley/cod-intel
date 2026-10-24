@@ -5,7 +5,8 @@
 // The weapons post lists every launch weapon with stats, unlock level, Apex
 // attachment and a render; the progression post has a showcase image for each
 // Completionist, Mastery and Weapon Prestige camo.
-import { writeFile } from 'node:fs/promises';
+import { mkdir, writeFile } from 'node:fs/promises';
+import sharp from 'sharp';
 
 const BLOG = 'https://www.callofduty.com';
 const WEAPONS = '/blog/2026/10/call-of-duty-modern-warfare-4-launch-multiplayer-operators-weapons-equipment-create-a-class';
@@ -130,6 +131,28 @@ for (const img of images(progression, 'rfl-progression')) {
   if (name && name !== img.alt) camoImages[name] = img.src;
 }
 
-const snapshot = { source: BLOG + WEAPONS, progression: BLOG + PROGRESSION, fetched: new Date().toISOString().slice(0, 10), weapons, camoImages, galleries };
+// Small crops for list views; the page links the full official image for detail.
+// Weapon renders: the gun sits in the upper middle of the 1920×1080 card.
+// Camo showcases: the top-left panel is the full-weapon shot.
+const thumbDir = new URL('../public/img/arsenal/', import.meta.url);
+await mkdir(thumbDir, { recursive: true });
+const slug = name => name.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+async function thumb(src, file, region, width) {
+  const response = await fetch(src, { headers: { 'User-Agent': UA } });
+  if (!response.ok) throw new Error(`${response.status} ${src}`);
+  const input = Buffer.from(await response.arrayBuffer());
+  await sharp(input).extract(region).resize(width).webp({ quality: 78 }).toFile(new URL(file, thumbDir).pathname);
+  return `/img/arsenal/${file}`;
+}
+for (const weapon of weapons) {
+  if (!weapon.image) { weapon.thumb = null; continue; }
+  weapon.thumb = await thumb(weapon.image, `weapon-${slug(weapon.name.en)}.webp`, { left: 180, top: 110, width: 1560, height: 520 }, 480);
+}
+const camoThumbs = {};
+for (const [name, src] of Object.entries(camoImages)) {
+  camoThumbs[name] = await thumb(src, `camo-${slug(name)}.webp`, { left: 72, top: 108, width: 884, height: 392 }, 360);
+}
+
+const snapshot = { source: BLOG + WEAPONS, progression: BLOG + PROGRESSION, fetched: new Date().toISOString().slice(0, 10), weapons, camoImages, camoThumbs, galleries };
 await writeFile(OUT, JSON.stringify(snapshot, null, 1) + '\n');
 console.log(`${weapons.length} weapons (${weapons.filter(w => w.image).length} with images), ${Object.keys(camoImages).length} camo images, ${galleries.length} galleries -> ${OUT.pathname}`);

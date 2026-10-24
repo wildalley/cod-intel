@@ -66,7 +66,8 @@
      "hant": "這套先進武器系統配備特殊瞄準鏡和空炸發射器。Han X20破空者能鎖定射程內的指定區域，並發射20mm空炸彈，在空中目標位置引爆，造成毀滅性傷害。能有效將敵人從掩體後逼出來。直接命中目標只會白忙一場。與瞄準鏡、槍托及槍管配件衝突。"
     }
    },
-   "image": "https://imgs.callofduty.com/content/dam/atvi/callofduty/cod-touchui/blog/body/mw4/rfl-ops-and-weapons/MW4-RFL-OPS-WEAPONS-009.webp"
+   "image": "https://imgs.callofduty.com/content/dam/atvi/callofduty/cod-touchui/blog/body/mw4/rfl-ops-and-weapons/MW4-RFL-OPS-WEAPONS-009.webp",
+   "thumb": "/img/arsenal/weapon-han-86.webp"
   },
   {
    "name": {
@@ -131,7 +132,8 @@
      "hant": "M4的變體，採用頂部裝填設計，彈匣容量大，使用5.7x28mm口徑彈藥。這把靈活的步槍借鑑其他無托步槍的設計，重量輕、機動性高，且擁有極高的射速。與槍管及彈匣配件衝突。"
     }
    },
-   "image": "https://imgs.callofduty.com/content/dam/atvi/callofduty/cod-touchui/blog/body/mw4/rfl-ops-and-weapons/MW4-RFL-OPS-WEAPONS-010.webp"
+   "image": "https://imgs.callofduty.com/content/dam/atvi/callofduty/cod-touchui/blog/body/mw4/rfl-ops-and-weapons/MW4-RFL-OPS-WEAPONS-010.webp",
+   "thumb": "/img/arsenal/weapon-m4.webp"
   },
   {
    "name": {
@@ -196,7 +198,8 @@
      "hant": "炫風超頻機匣配備超頻機匣，能以極快速度進行三發點放，接著轉為緩慢、好控制的全自動射擊。先以點放進行精準攻擊，再持續開火，擊殺還站著的敵人。"
     }
    },
-   "image": "https://imgs.callofduty.com/content/dam/atvi/callofduty/cod-touchui/blog/body/mw4/rfl-ops-and-weapons/MW4-RFL-OPS-WEAPONS-011.webp"
+   "image": "https://imgs.callofduty.com/content/dam/atvi/callofduty/cod-touchui/blog/body/mw4/rfl-ops-and-weapons/MW4-RFL-OPS-WEAPONS-011.webp",
+   "thumb": "/img/arsenal/weapon-hyeon-burst.webp"
   },
   {
    "name": {
@@ -261,7 +264,8 @@
      "hant": "使用Patriot XMR伏特，以驚人的效率電擊目標並清理狹窄空間。這個下掛發射器能發射多枚50,000V電擊飛鏢。雖然不致命，但威力足以干擾精細動作控制，讓目標成為待宰羔羊。與槍管配件衝突。"
     }
    },
-   "image": "https://imgs.callofduty.com/content/dam/atvi/callofduty/cod-touchui/blog/body/mw4/rfl-ops-and-weapons/MW4-RFL-OPS-WEAPONS-012.webp"
+   "image": "https://imgs.callofduty.com/content/dam/atvi/callofduty/cod-touchui/blog/body/mw4/rfl-ops-and-weapons/MW4-RFL-OPS-WEAPONS-012.webp",
+   "thumb": "/img/arsenal/weapon-patriot-xmr.webp"
   },
   {
    "name": {
@@ -326,7 +330,8 @@
      "hant": "實驗性的干擾槍管，附帶整合式瞄準鏡。釋放集中的高強度射頻脈衝，能使步兵失去戰鬥能力、癱瘓電子設備，並使瞄準範圍內的載具失控。與槍管配件衝突。"
     }
    },
-   "image": "https://imgs.callofduty.com/content/dam/atvi/callofduty/cod-touchui/blog/body/mw4/rfl-ops-and-weapons/MW4-RFL-OPS-WEAPONS-013.webp"
+   "image": "https://imgs.callofduty.com/content/dam/atvi/callofduty/cod-touchui/blog/body/mw4/rfl-ops-and-weapons/MW4-RFL-OPS-WEAPONS-013.webp",
+   "thumb": "/img/arsenal/weapon-kastov-762.webp"
   },
   {
    "name": {
@@ -391,7 +396,8 @@
      "hant": "將強大火力化為精準控制力。本改裝將武器變成了半自動狙擊步槍，還搭載腳架、特製消音器和狙擊鏡，每發子彈都能完美狙殺遠處目標。與槍管及槍口配件衝突。"
     }
    },
-   "image": "https://imgs.callofduty.com/content/dam/atvi/callofduty/cod-touchui/blog/body/mw4/rfl-ops-and-weapons/MW4-RFL-OPS-WEAPONS-014.webp"
+   "image": "https://imgs.callofduty.com/content/dam/atvi/callofduty/cod-touchui/blog/body/mw4/rfl-ops-and-weapons/MW4-RFL-OPS-WEAPONS-014.webp",
+   "thumb": "/img/arsenal/weapon-oden.webp"
   },
   {
    "name": {
@@ -456,7 +462,8 @@
      "hant": "拆除原本的槍托和手槍握把，改用特製的鏈鋸型後握把配置，藉此應對快速突擊。裝備垂直前握把、腰射雷射與側身瞄準系統，提升高機動性腰射戰的反應速度。與瞄準鏡、雷射、下掛、槍托及後握把配件衝突。"
     }
    },
-   "image": "https://imgs.callofduty.com/content/dam/atvi/callofduty/cod-touchui/blog/body/mw4/rfl-ops-and-weapons/MW4-RFL-OPS-WEAPONS-015.webp"
+   "image": "https://imgs.callofduty.com/content/dam/atvi/callofduty/cod-touchui/blog/body/mw4/rfl-ops-and-weapons/MW4-RFL-OPS-WEAPONS-015.webp",
+   "thumb": "/img/arsenal/weapon-axion.webp"
   },
   {
    "name": {
@@ -521,7 +528,8 @@
      "hant": "發射精準導引飛彈，開啟瞄準鏡時，使用紅外線瞄準雷射控制飛行軌跡。也可以不用雷射控制飛行軌跡，但遠距離準度會大幅降低。與雷射及下掛配件衝突。"
     }
    },
-   "image": null
+   "image": null,
+   "thumb": null
   },
   {
    "name": {
@@ -586,7 +594,8 @@
      "hant": "特殊RFID彈藥擊中目標後會留下標記，並將即時追蹤資料傳送至瞄準鏡的整合顯示器，以紅點顯示目標的移動方向。與瞄準鏡及彈藥配件衝突。"
     }
    },
-   "image": "https://imgs.callofduty.com/content/dam/atvi/callofduty/cod-touchui/blog/body/mw4/rfl-ops-and-weapons/MW4-RFL-OPS-WEAPONS-017.webp"
+   "image": "https://imgs.callofduty.com/content/dam/atvi/callofduty/cod-touchui/blog/body/mw4/rfl-ops-and-weapons/MW4-RFL-OPS-WEAPONS-017.webp",
+   "thumb": "/img/arsenal/weapon-iso-nightshade.webp"
   },
   {
    "name": {
@@ -651,7 +660,8 @@
      "hant": "這款戰術槍背帶雖無法加裝槍托，卻能讓玩家在近距離戰鬥中迅速迎敵，專為極致出槍速度而設。搭配「火力全開」使用，便能快速拔槍。與槍托配件衝突。"
     }
    },
-   "image": "https://imgs.callofduty.com/content/dam/atvi/callofduty/cod-touchui/blog/body/mw4/rfl-ops-and-weapons/MW4-RFL-OPS-WEAPONS-018.webp"
+   "image": "https://imgs.callofduty.com/content/dam/atvi/callofduty/cod-touchui/blog/body/mw4/rfl-ops-and-weapons/MW4-RFL-OPS-WEAPONS-018.webp",
+   "thumb": "/img/arsenal/weapon-vel-46.webp"
   },
   {
    "name": {
@@ -716,7 +726,8 @@
      "hant": "經過改裝後，便能雙持Wz.55 Striga，不僅保有原本的機動性，近距離火力直接增加一倍。雖然更講究控制力，但速度與火力不容小覷。與瞄準鏡、槍托及下掛配件衝突。"
     }
    },
-   "image": "https://imgs.callofduty.com/content/dam/atvi/callofduty/cod-touchui/blog/body/mw4/rfl-ops-and-weapons/MW4-RFL-OPS-WEAPONS-019.webp"
+   "image": "https://imgs.callofduty.com/content/dam/atvi/callofduty/cod-touchui/blog/body/mw4/rfl-ops-and-weapons/MW4-RFL-OPS-WEAPONS-019.webp",
+   "thumb": "/img/arsenal/weapon-wz-55-striga.webp"
   },
   {
    "name": {
@@ -778,7 +789,8 @@
      "hant": "獨特的下掛配件，能快速發射先進的燃燒投射物，形成短時間持續燃燒的強烈火力區域，達到區域控制效果。與槍管、下掛及彈匣配件衝突。"
     }
    },
-   "image": "https://imgs.callofduty.com/content/dam/atvi/callofduty/cod-touchui/blog/body/mw4/rfl-ops-and-weapons/MW4-RFL-OPS-WEAPONS-020.webp"
+   "image": "https://imgs.callofduty.com/content/dam/atvi/callofduty/cod-touchui/blog/body/mw4/rfl-ops-and-weapons/MW4-RFL-OPS-WEAPONS-020.webp",
+   "thumb": "/img/arsenal/weapon-ppsh-41.webp"
   },
   {
    "name": {
@@ -843,7 +855,8 @@
      "hant": "堪稱匿蹤作戰的巔峰之作，這款次音速改裝能產生極為安靜的槍聲、隱藏敵人死亡時的骷髏標記，並將方向命中指示降到最低，讓其他人不易發現你的攻擊。與槍管及彈藥配件衝突。"
     }
    },
-   "image": "https://imgs.callofduty.com/content/dam/atvi/callofduty/cod-touchui/blog/body/mw4/rfl-ops-and-weapons/MW4-RFL-OPS-WEAPONS-021.webp"
+   "image": "https://imgs.callofduty.com/content/dam/atvi/callofduty/cod-touchui/blog/body/mw4/rfl-ops-and-weapons/MW4-RFL-OPS-WEAPONS-021.webp",
+   "thumb": "/img/arsenal/weapon-x-58-nyx.webp"
   },
   {
    "name": {
@@ -914,7 +927,8 @@
      "hant": "啟用泵動式循環，並配備裝載爆炸性彈丸的側鞍。這項額外功能讓這把霰彈槍的交戰範圍遠遠超出傳統12號口徑霰彈槍。"
     }
    },
-   "image": "https://imgs.callofduty.com/content/dam/atvi/callofduty/cod-touchui/blog/body/mw4/rfl-ops-and-weapons/MW4-RFL-OPS-WEAPONS-022.webp"
+   "image": "https://imgs.callofduty.com/content/dam/atvi/callofduty/cod-touchui/blog/body/mw4/rfl-ops-and-weapons/MW4-RFL-OPS-WEAPONS-022.webp",
+   "thumb": "/img/arsenal/weapon-rezi-12.webp"
   },
   {
    "name": {
@@ -982,7 +996,8 @@
      "hant": "瞄準時立即啟動致盲閃光燈模式，干擾敵人視野。使用後，必須為攔截燈重新充能。與瞄準鏡及雷射配件衝突。"
     }
    },
-   "image": "https://imgs.callofduty.com/content/dam/atvi/callofduty/cod-touchui/blog/body/mw4/rfl-ops-and-weapons/MW4-RFL-OPS-WEAPONS-023.webp"
+   "image": "https://imgs.callofduty.com/content/dam/atvi/callofduty/cod-touchui/blog/body/mw4/rfl-ops-and-weapons/MW4-RFL-OPS-WEAPONS-023.webp",
+   "thumb": "/img/arsenal/weapon-warlord.webp"
   },
   {
    "name": {
@@ -1047,7 +1062,8 @@
      "hant": "由Tempest Armament打造的武器改裝，能解除射速限制，使射速超越武器原本的操作能力。持續射擊會使武器過熱，必須等武器冷卻後才能恢復全自動射擊。"
     }
    },
-   "image": "https://imgs.callofduty.com/content/dam/atvi/callofduty/cod-touchui/blog/body/mw4/rfl-ops-and-weapons/MW4-RFL-OPS-WEAPONS-024.webp"
+   "image": "https://imgs.callofduty.com/content/dam/atvi/callofduty/cod-touchui/blog/body/mw4/rfl-ops-and-weapons/MW4-RFL-OPS-WEAPONS-024.webp",
+   "thumb": "/img/arsenal/weapon-finn-lmg.webp"
   },
   {
    "name": {
@@ -1112,7 +1128,8 @@
      "hant": "一套特殊武器套件，能改裝Type 73機匣，容納裝填爆炸彈的頂部彈匣。雖然彈藥容量有限，但壓倒性的制止力足以彌補這項缺點。與彈匣及彈藥配件衝突。"
     }
    },
-   "image": "https://imgs.callofduty.com/content/dam/atvi/callofduty/cod-touchui/blog/body/mw4/rfl-ops-and-weapons/MW4-RFL-OPS-WEAPONS-025.webp"
+   "image": "https://imgs.callofduty.com/content/dam/atvi/callofduty/cod-touchui/blog/body/mw4/rfl-ops-and-weapons/MW4-RFL-OPS-WEAPONS-025.webp",
+   "thumb": "/img/arsenal/weapon-type-73.webp"
   },
   {
    "name": {
@@ -1177,7 +1194,8 @@
      "hant": "以十發裝高威力彈鏈取代彈匣，將APOC-338限制為半自動模式，雖然失去了持續開火的能力，但重量更輕、單發子彈殺傷力更強。與彈匣配件衝突。"
     }
    },
-   "image": "https://imgs.callofduty.com/content/dam/atvi/callofduty/cod-touchui/blog/body/mw4/rfl-ops-and-weapons/MW4-RFL-OPS-WEAPONS-026.webp"
+   "image": "https://imgs.callofduty.com/content/dam/atvi/callofduty/cod-touchui/blog/body/mw4/rfl-ops-and-weapons/MW4-RFL-OPS-WEAPONS-026.webp",
+   "thumb": "/img/arsenal/weapon-apoc-338.webp"
   },
   {
    "name": {
@@ -1245,7 +1263,8 @@
      "hant": "布魯恩推出全自動MAR-9 Auto。這把強大的武器射速極快，制止力也比半自動版本高很多。與扳機配件衝突。"
     }
    },
-   "image": "https://imgs.callofduty.com/content/dam/atvi/callofduty/cod-touchui/blog/body/mw4/rfl-ops-and-weapons/MW4-RFL-OPS-WEAPONS-027.webp"
+   "image": "https://imgs.callofduty.com/content/dam/atvi/callofduty/cod-touchui/blog/body/mw4/rfl-ops-and-weapons/MW4-RFL-OPS-WEAPONS-027.webp",
+   "thumb": "/img/arsenal/weapon-mar-9.webp"
   },
   {
    "name": {
@@ -1313,7 +1332,8 @@
      "hant": "安裝在機匣上的小型刀片模組，最多可容納三把可快速取用的投擲小刀，用於近距離、低調的戰鬥。這是可靠的備用方案，在需要匿蹤或節省彈藥時尤其實用。與下掛配件衝突。"
     }
    },
-   "image": "https://imgs.callofduty.com/content/dam/atvi/callofduty/cod-touchui/blog/body/mw4/rfl-ops-and-weapons/MW4-RFL-OPS-WEAPONS-028.webp"
+   "image": "https://imgs.callofduty.com/content/dam/atvi/callofduty/cod-touchui/blog/body/mw4/rfl-ops-and-weapons/MW4-RFL-OPS-WEAPONS-028.webp",
+   "thumb": "/img/arsenal/weapon-oris-8-6.webp"
   },
   {
    "name": {
@@ -1378,7 +1398,8 @@
      "hant": "裝備先進的彈道刺刀，讓Mosin-Nagant擁有近戰優勢。不僅刺得更遠，彈簧刺刀還能當作投擲小刀攻擊敵人，回收後即可反覆使用。與槍管及槍口配件衝突。"
     }
    },
-   "image": "https://imgs.callofduty.com/content/dam/atvi/callofduty/cod-touchui/blog/body/mw4/rfl-ops-and-weapons/MW4-RFL-OPS-WEAPONS-029.webp"
+   "image": "https://imgs.callofduty.com/content/dam/atvi/callofduty/cod-touchui/blog/body/mw4/rfl-ops-and-weapons/MW4-RFL-OPS-WEAPONS-029.webp",
+   "thumb": "/img/arsenal/weapon-mosin-nagant.webp"
   },
   {
    "name": {
@@ -1446,7 +1467,8 @@
      "hant": "可將KG-9鑽地炸彈側掛於步槍上。每發投射物都會鑽入表面，然後迅速引爆。最適合用來逼出固守陣地的戰鬥人員。"
     }
    },
-   "image": "https://imgs.callofduty.com/content/dam/atvi/callofduty/cod-touchui/blog/body/mw4/rfl-ops-and-weapons/MW4-RFL-OPS-WEAPONS-030.webp"
+   "image": "https://imgs.callofduty.com/content/dam/atvi/callofduty/cod-touchui/blog/body/mw4/rfl-ops-and-weapons/MW4-RFL-OPS-WEAPONS-030.webp",
+   "thumb": "/img/arsenal/weapon-kg-7-vulcan.webp"
   },
   {
    "name": {
@@ -1505,7 +1527,8 @@
      "hant": "滲透專家透過聲納和無線電波脈衝，能穿透掩體和牆壁偵測敵蹤。雖然射頻訊號的穿透力有限，但只要運用得當，這項偵察手段會帶來巨大的優勢。彈匣容量降至1發。與瞄準鏡配件衝突。"
     }
    },
-   "image": "https://imgs.callofduty.com/content/dam/atvi/callofduty/cod-touchui/blog/body/mw4/rfl-ops-and-weapons/MW4-RFL-OPS-WEAPONS-031.webp"
+   "image": "https://imgs.callofduty.com/content/dam/atvi/callofduty/cod-touchui/blog/body/mw4/rfl-ops-and-weapons/MW4-RFL-OPS-WEAPONS-031.webp",
+   "thumb": "/img/arsenal/weapon-astaroth-57.webp"
   },
   {
    "name": {
@@ -1570,7 +1593,8 @@
      "hant": "讓「準備開火」有了新的意義。XRK推出的這款後市場改裝能讓Signal 50裝填.50口徑燃燒彈，大幅提高對載具和連殺獎勵的傷害。與彈藥配件衝突。"
     }
    },
-   "image": "https://imgs.callofduty.com/content/dam/atvi/callofduty/cod-touchui/blog/body/mw4/rfl-ops-and-weapons/MW4-RFL-OPS-WEAPONS-032.webp"
+   "image": "https://imgs.callofduty.com/content/dam/atvi/callofduty/cod-touchui/blog/body/mw4/rfl-ops-and-weapons/MW4-RFL-OPS-WEAPONS-032.webp",
+   "thumb": "/img/arsenal/weapon-signal-50.webp"
   },
   {
    "name": {
@@ -1632,7 +1656,8 @@
      "hant": "可裝填一組12號口徑彈藥的下掛霰彈槍配件。側身瞄準能抵銷12號口徑彈藥的後座力。隨身攜帶，以便隨時應對近身戰。與雷射配件衝突。"
     }
    },
-   "image": "https://imgs.callofduty.com/content/dam/atvi/callofduty/cod-touchui/blog/body/mw4/rfl-ops-and-weapons/MW4-RFL-OPS-WEAPONS-033.webp"
+   "image": "https://imgs.callofduty.com/content/dam/atvi/callofduty/cod-touchui/blog/body/mw4/rfl-ops-and-weapons/MW4-RFL-OPS-WEAPONS-033.webp",
+   "thumb": "/img/arsenal/weapon-sang-9mm.webp"
   },
   {
    "name": {
@@ -1694,7 +1719,8 @@
      "hant": "以冰錐握法持握，這把近距離戰鬥戰術小刀隨時都能投入戰鬥。提升近戰傷害和近戰突刺距離。副手握持能穩定武器，提升後座力控制。"
     }
    },
-   "image": "https://imgs.callofduty.com/content/dam/atvi/callofduty/cod-touchui/blog/body/mw4/rfl-ops-and-weapons/MW4-RFL-OPS-WEAPONS-034.webp"
+   "image": "https://imgs.callofduty.com/content/dam/atvi/callofduty/cod-touchui/blog/body/mw4/rfl-ops-and-weapons/MW4-RFL-OPS-WEAPONS-034.webp",
+   "thumb": "/img/arsenal/weapon-krait-p68.webp"
   },
   {
    "name": {
@@ -1759,7 +1785,8 @@
      "hant": "具備毀滅性的火力與雷鳴般的射速，這把全自動.50GS每次扣下扳機，都會展現出驚人的威力。警告：不適合用於精準射擊。與扳機配件衝突。"
     }
    },
-   "image": "https://imgs.callofduty.com/content/dam/atvi/callofduty/cod-touchui/blog/body/mw4/rfl-ops-and-weapons/MW4-RFL-OPS-WEAPONS-035.webp"
+   "image": "https://imgs.callofduty.com/content/dam/atvi/callofduty/cod-touchui/blog/body/mw4/rfl-ops-and-weapons/MW4-RFL-OPS-WEAPONS-035.webp",
+   "thumb": "/img/arsenal/weapon-50-gs.webp"
   },
   {
    "name": {
@@ -1821,7 +1848,8 @@
      "hant": "快速撥動撞針，從腰間連續射擊，用準確度換速度。與扳機配件衝突。"
     }
    },
-   "image": "https://imgs.callofduty.com/content/dam/atvi/callofduty/cod-touchui/blog/body/mw4/rfl-ops-and-weapons/MW4-RFL-OPS-WEAPONS-036.webp"
+   "image": "https://imgs.callofduty.com/content/dam/atvi/callofduty/cod-touchui/blog/body/mw4/rfl-ops-and-weapons/MW4-RFL-OPS-WEAPONS-036.webp",
+   "thumb": "/img/arsenal/weapon-mojave-357.webp"
   },
   {
    "name": {
@@ -1845,7 +1873,8 @@
     "hant": "PILA是一款輕盈、好攜帶的防空系統，能視需要發射導引或非導引飛彈。飛彈發射後，飛出11公尺後才能進入引爆狀態，但只要命中載具，無論多遠都會引爆。"
    },
    "apex": null,
-   "image": "https://imgs.callofduty.com/content/dam/atvi/callofduty/cod-touchui/blog/body/mw4/rfl-ops-and-weapons/MW4-RFL-OPS-WEAPONS-037.webp"
+   "image": "https://imgs.callofduty.com/content/dam/atvi/callofduty/cod-touchui/blog/body/mw4/rfl-ops-and-weapons/MW4-RFL-OPS-WEAPONS-037.webp",
+   "thumb": "/img/arsenal/weapon-pila.webp"
   },
   {
    "name": {
@@ -1869,7 +1898,8 @@
     "hant": "這是能發射非導引火箭榴彈的單兵可攜式反載具發射器。雖然飛彈飛出9公尺後才會進入引爆狀態，但只要命中載具，無論多遠都會引爆。"
    },
    "apex": null,
-   "image": "https://imgs.callofduty.com/content/dam/atvi/callofduty/cod-touchui/blog/body/mw4/rfl-ops-and-weapons/MW4-RFL-OPS-WEAPONS-038.webp"
+   "image": "https://imgs.callofduty.com/content/dam/atvi/callofduty/cod-touchui/blog/body/mw4/rfl-ops-and-weapons/MW4-RFL-OPS-WEAPONS-038.webp",
+   "thumb": "/img/arsenal/weapon-rpg-8.webp"
   },
   {
    "name": {
@@ -1893,7 +1923,8 @@
     "hant": "鎖定、發射，然後轉移陣地。JOKR會發射高爆彈頭，從裝甲最薄弱的上方精準攻擊敵方載具。"
    },
    "apex": null,
-   "image": "https://imgs.callofduty.com/content/dam/atvi/callofduty/cod-touchui/blog/body/mw4/rfl-ops-and-weapons/MW4-RFL-OPS-WEAPONS-039.webp"
+   "image": "https://imgs.callofduty.com/content/dam/atvi/callofduty/cod-touchui/blog/body/mw4/rfl-ops-and-weapons/MW4-RFL-OPS-WEAPONS-039.webp",
+   "thumb": "/img/arsenal/weapon-jokr.webp"
   },
   {
    "name": {
@@ -1917,7 +1948,8 @@
     "hant": "這把泵動式43mm榴彈發射器的近距離和中距離壓制力極強，專為區域封鎖和掃蕩室內敵人而設。"
    },
    "apex": null,
-   "image": null
+   "image": null,
+   "thumb": null
   },
   {
    "name": {
@@ -1941,7 +1973,8 @@
     "hant": "這款匕首型戰鬥小刀採用1095碳鋼打造，是把快速、安靜的危險利器。"
    },
    "apex": null,
-   "image": "https://imgs.callofduty.com/content/dam/atvi/callofduty/cod-touchui/blog/body/mw4/rfl-ops-and-weapons/MW4-RFL-OPS-WEAPONS-041.webp"
+   "image": "https://imgs.callofduty.com/content/dam/atvi/callofduty/cod-touchui/blog/body/mw4/rfl-ops-and-weapons/MW4-RFL-OPS-WEAPONS-041.webp",
+   "thumb": "/img/arsenal/weapon-fss-carbon-edge-1095.webp"
   }
  ],
  "camoImages": {
@@ -1962,6 +1995,25 @@
   "Pyroclast Terminus": "https://imgs.callofduty.com/content/dam/atvi/callofduty/cod-touchui/blog/body/mw4/rfl-progression/MW4-RFL-PROGRESSION-045.webp",
   "Pyroclast Scatter": "https://imgs.callofduty.com/content/dam/atvi/callofduty/cod-touchui/blog/body/mw4/rfl-progression/MW4-RFL-PROGRESSION-046.webp",
   "Pyroclast Cascade": "https://imgs.callofduty.com/content/dam/atvi/callofduty/cod-touchui/blog/body/mw4/rfl-progression/MW4-RFL-PROGRESSION-047.webp"
+ },
+ "camoThumbs": {
+  "Gold": "/img/arsenal/camo-gold.webp",
+  "Platinum": "/img/arsenal/camo-platinum.webp",
+  "Harmonic Break": "/img/arsenal/camo-harmonic-break.webp",
+  "Divergence": "/img/arsenal/camo-divergence.webp",
+  "Mercurial Drift": "/img/arsenal/camo-mercurial-drift.webp",
+  "Polyatomic Reforged": "/img/arsenal/camo-polyatomic-reforged.webp",
+  "Orion Reforged": "/img/arsenal/camo-orion-reforged.webp",
+  "Chiral": "/img/arsenal/camo-chiral.webp",
+  "Ripple Tide": "/img/arsenal/camo-ripple-tide.webp",
+  "Helio": "/img/arsenal/camo-helio.webp",
+  "Parallax": "/img/arsenal/camo-parallax.webp",
+  "Damascus Reforged": "/img/arsenal/camo-damascus-reforged.webp",
+  "Empyros": "/img/arsenal/camo-empyros.webp",
+  "Pyroclast": "/img/arsenal/camo-pyroclast.webp",
+  "Pyroclast Terminus": "/img/arsenal/camo-pyroclast-terminus.webp",
+  "Pyroclast Scatter": "/img/arsenal/camo-pyroclast-scatter.webp",
+  "Pyroclast Cascade": "/img/arsenal/camo-pyroclast-cascade.webp"
  },
  "galleries": [
   {
