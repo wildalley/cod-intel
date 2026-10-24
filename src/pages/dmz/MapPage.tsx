@@ -20,19 +20,20 @@ import { STORY_MISSIONS, type StoryMission } from '../../data/dmz/missions';
 import type { MapNote, NoteKind } from '../../data/dmz/state';
 
 const SIZE = OFFICIAL_MAP.size;
-// Self-hosting the tiles: set VITE_MAP_TILES=/tiles/{z}/{x}/{y}.png at build time.
-const TILES = import.meta.env.VITE_MAP_TILES || OFFICIAL_MAP.tiles;
+// Self-hosted tiles (npm run map:download -- --tiles); a missing tile falls back
+// to the official CDN. VITE_MAP_TILES overrides the template at build time.
+const TILES = import.meta.env.VITE_MAP_TILES || '/tiles/{z}/{x}/{y}.webp';
 const MAX_ZOOM = OFFICIAL_MAP.maxZoom;
 const toLatLng = (x: number, y: number) => L.latLng(y, x);
 
 // Overlay layers we add on top of the official categories.
 const OVERLAYS = {
-  keys: { zh: '钥匙门（社区网格）', color: '#f2a93b' },
-  bosses: { zh: '军官（社区网格）', color: '#ef5b4c' },
-  missions: { zh: '剧情任务', color: '#5fd3d0' },
-  exfils: { zh: '撤离点（社区网格）', color: '#58d68d' },
-  notes: { zh: '我的标记', color: '#c8e65a' },
-  grid: { zh: '网格线', color: '#737c66' },
+  keys: { zh: '钥匙门（社区网格）', color: '#e3a840' },
+  bosses: { zh: '军官（社区网格）', color: '#e0564c' },
+  missions: { zh: '剧情任务', color: '#6cc4c8' },
+  exfils: { zh: '撤离点（社区网格）', color: '#73c08f' },
+  notes: { zh: '我的标记', color: '#f26a2e' },
+  grid: { zh: '网格线', color: '#74716a' },
 } as const;
 type OverlayId = keyof typeof OVERLAYS;
 
@@ -46,10 +47,10 @@ type Selection =
 
 // Personal markers: what the pin means decides its glyph and colour.
 const NOTE_KINDS: Record<NoteKind, { label: string; glyph: string; color: string; hint: string }> = {
-  note: { label: '备注', glyph: '✎', color: '#c8e65a', hint: '例如：这里有 Rare 背包刷新' },
-  exfil: { label: '撤离点', glyph: '↑', color: '#58d68d', hint: '例如：屋顶撤离点，常有人蹲' },
-  loot: { label: '物资', glyph: '$', color: '#f2a93b', hint: '例如：军械库柜子，常出武器手册' },
-  danger: { label: '危险', glyph: '!', color: '#ef5b4c', hint: '例如：狙击点 / 机器狗巡逻' },
+  note: { label: '备注', glyph: '✎', color: '#f26a2e', hint: '例如：这里有 Rare 背包刷新' },
+  exfil: { label: '撤离点', glyph: '↑', color: '#73c08f', hint: '例如：屋顶撤离点，常有人蹲' },
+  loot: { label: '物资', glyph: '$', color: '#e3a840', hint: '例如：军械库柜子，常出武器手册' },
+  danger: { label: '危险', glyph: '!', color: '#e0564c', hint: '例如：狙击点 / 机器狗巡逻' },
 };
 
 const DEFAULT_ON: Record<string, boolean> = {
@@ -130,7 +131,17 @@ export default function MapPage() {
     // Warn only when the base map is truly unreachable, not on a few dropped tiles.
     let failures = 0;
     let loaded = 0;
-    tiles.on('tileerror', () => { failures += 1; if (failures > 6 && loaded === 0) setTilesFailed(true); });
+    tiles.on('tileerror', (event: L.TileErrorEvent) => {
+      const tile = event.tile as HTMLImageElement;
+      if (!tile.dataset.fallback) {
+        tile.dataset.fallback = '1';
+        const { x, y, z } = event.coords;
+        tile.src = OFFICIAL_MAP.tiles.replace('{z}', String(z)).replace('{x}', String(x)).replace('{y}', String(y));
+        return;
+      }
+      failures += 1;
+      if (failures > 6 && loaded === 0) setTilesFailed(true);
+    });
     tiles.on('tileload', () => { loaded += 1; setTilesFailed(false); });
     tiles.addTo(map);
     // Frame the Tac-Map grid rather than the whole 4096 canvas.
@@ -184,7 +195,7 @@ export default function MapPage() {
 
     for (const { item, x, y } of spread(KEYS, key => key.grid)) {
       const status = dmz.keys[item.id];
-      L.marker(toLatLng(x, y), { icon: pinIcon('⚿', status ? '#c8e65a' : OVERLAYS.keys.color, `overlay${status === 'used' ? ' used' : ''}`), title: item.name })
+      L.marker(toLatLng(x, y), { icon: pinIcon('⚿', status ? '#73c08f' : OVERLAYS.keys.color, `overlay${status === 'used' ? ' used' : ''}`), title: item.name })
         .on('click', () => setSelection({ kind: 'key', key: item }))
         .addTo(group('keys'));
     }
@@ -216,7 +227,7 @@ export default function MapPage() {
 
     const grid = group('grid');
     const { originX, originY, cell, cols, rows } = GRID;
-    const lineStyle = { color: '#c8e65a', weight: 1, opacity: 0.35, interactive: false } as const;
+    const lineStyle = { color: '#edeae3', weight: 1, opacity: 0.28, interactive: false } as const;
     for (let c = 0; c <= cols; c += 1) L.polyline([toLatLng(originX + c * cell, originY), toLatLng(originX + c * cell, originY + rows * cell)], lineStyle).addTo(grid);
     for (let r = 0; r <= rows; r += 1) L.polyline([toLatLng(originX, originY + r * cell), toLatLng(originX + cols * cell, originY + r * cell)], lineStyle).addTo(grid);
     for (let c = 0; c < cols; c += 1) {
@@ -362,7 +373,7 @@ export default function MapPage() {
             <div className="note">{t(meta.name)} · <GridTag square={square} /></div>
             <h2>{t(marker.name)}</h2>
             {lang !== 'en' && <div className="dim">{marker.name}{TERMS[marker.name]?.own && <span className="note"> · 本站译名</span>}</div>}
-            {detail?.images[0] && <img src={detail.images[0].src} alt={detail.images[0].alt} loading="lazy" />}
+            {detail?.images[0] && <img src={detail.images[0].thumb ?? detail.images[0].src} alt={detail.images[0].alt} loading="lazy" />}
             {poi && (
               <>
                 <p className="dim">{poi.summary}</p>

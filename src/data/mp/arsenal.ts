@@ -1,5 +1,6 @@
 import official from './official-arsenal.json';
 import type { Lang } from '../dmz/terms';
+import { localImage } from '../../lib/images';
 
 type Tri = { en: string; hans: string; hant: string };
 
@@ -26,6 +27,10 @@ export const ARSENAL = official as {
   camoThumbs: Record<string, string>;
   galleries: { src: string; alt: string }[];
 };
+// Serve the self-hosted copies; the snapshot keeps the official URLs.
+for (const weapon of ARSENAL.weapons) weapon.image = localImage(weapon.image);
+for (const name of Object.keys(ARSENAL.camoImages)) ARSENAL.camoImages[name] = localImage(ARSENAL.camoImages[name]!);
+ARSENAL.galleries = ARSENAL.galleries.map(gallery => ({ ...gallery, src: localImage(gallery.src) }));
 
 const slug = (name: string) => name.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
 const byId = new Map(ARSENAL.weapons.map(w => [slug(w.name.en), w]));

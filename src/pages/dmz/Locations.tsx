@@ -21,7 +21,7 @@ export default function Locations() {
           const image = detail?.images[0];
           return (
             <article key={poi.slug} id={poi.slug} className="panel" style={{ display: 'grid', gap: 10 }}>
-              {image && <img src={image.src} alt={image.alt} loading="lazy" style={{ width: '100%', aspectRatio: '16 / 7', objectFit: 'cover', borderRadius: 2, border: '1px solid var(--line)' }} />}
+              {image && <img src={image.thumb ?? image.src} alt={image.alt} loading="lazy" style={{ width: '100%', aspectRatio: '16 / 7', objectFit: 'cover', borderRadius: 2, border: '1px solid var(--line)' }} />}
               <div className="spread">
                 <div>
                   <h3 style={{ fontSize: 18 }}>{t(poi.name)} {lang !== 'en' && <span className="dim" style={{ fontSize: 13, fontWeight: 500 }}>{poi.name}</span>}</h3>

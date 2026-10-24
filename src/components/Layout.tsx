@@ -43,13 +43,12 @@ const SECTIONS: NavSection[] = [
   },
 ];
 
+// A rank chevron on a signal-orange plate; same drawing as public/favicon.svg.
 function Mark() {
   return (
     <svg className="brand-mark" viewBox="0 0 64 64" aria-hidden="true">
-      <rect x="5" y="5" width="54" height="54" rx="6" fill="none" stroke="currentColor" strokeWidth="3" strokeDasharray="10 6" />
-      <circle cx="32" cy="32" r="12" fill="none" stroke="currentColor" strokeWidth="4" />
-      <path d="M32 12v10M32 42v10M12 32h10M42 32h10" stroke="currentColor" strokeWidth="4" strokeLinecap="round" />
-      <circle cx="32" cy="32" r="3" fill="var(--amber)" />
+      <rect width="64" height="64" rx="14" fill="var(--accent)" />
+      <path d="M16 40 32 26l16 14M16 28l16-14 16 14" fill="none" stroke="#1a0b04" strokeWidth="6" strokeLinejoin="miter" />
     </svg>
   );
 }
@@ -68,9 +67,9 @@ export function Layout() {
   return (
     <>
       <header className="topbar">
-        <Link className="brand" to="/" style={{ color: 'var(--accent)' }}>
+        <Link className="brand" to="/">
           <Mark />
-          <span style={{ color: 'var(--text)' }}>战术情报站</span>
+          <span>战术情报站</span>
           <small>COD INTEL</small>
         </Link>
         <nav className={`nav${menuOpen ? ' open' : ''}`} aria-label="主导航">
@@ -90,7 +89,7 @@ export function Layout() {
           <NavLink to="/sources">资料来源</NavLink>
         </nav>
         <div className="topbar-right">
-          <span className="status-chip"><i />DATA {DATA_CHECKED}</span>
+          <span className="status-chip" title="资料核对日期"><i />数据 {DATA_CHECKED}</span>
           <LangSwitch />
           <button className="btn icon menu-toggle" type="button" aria-label="菜单" aria-expanded={menuOpen} onClick={() => setMenuOpen(open => !open)}>
             {menuOpen ? '✕' : '☰'}

@@ -4,7 +4,7 @@
 //   npm run map:download                       # maps/hajin.jpg + maps/hajin-labeled-hans.jpg
 //   npm run map:download -- --png              # lossless PNG as well (~35 MB each)
 //   npm run map:download -- --lang hant        # labels in Traditional Chinese (hans | hant | en | all)
-//   npm run map:download -- --tiles            # also save z0–4 tiles to public/tiles/ for self-hosting
+//   npm run map:download -- --tiles            # also save z0–4 tiles to public/tiles/ (webp) — the map page serves these
 //   npm run map:download -- --out ~/Pictures   # choose the output folder
 //
 // Tiles come from the official map guide's CDN; already-downloaded tiles are
@@ -87,7 +87,7 @@ function overlaySvg(lang: Lang, size: number): string {
   const { originX, originY, cell, cols, rows } = GRID;
   for (let c = 0; c <= cols; c += 1) parts.push(`<line x1="${originX + c * cell}" y1="${originY}" x2="${originX + c * cell}" y2="${originY + rows * cell}" />`);
   for (let r = 0; r <= rows; r += 1) parts.push(`<line x1="${originX}" y1="${originY + r * cell}" x2="${originX + cols * cell}" y2="${originY + r * cell}" />`);
-  const grid = `<g stroke="#c8e65a" stroke-opacity="0.45" stroke-width="2">${parts.join('')}</g>`;
+  const grid = `<g stroke="#edeae3" stroke-opacity="0.45" stroke-width="2">${parts.join('')}</g>`;
   const gridLabels: string[] = [];
   for (let c = 0; c < cols; c += 1) gridLabels.push(`<text x="${originX + (c + 0.5) * cell}" y="${originY + 34}">${GRID_LETTERS[c]}</text>`);
   for (let r = 0; r < rows; r += 1) gridLabels.push(`<text x="${originX + 26}" y="${originY + (r + 0.5) * cell + 10}">${r + 1}</text>`);
@@ -103,7 +103,7 @@ function overlaySvg(lang: Lang, size: number): string {
   }
   for (const exfil of EXFIL_SQUARES) {
     const c = cellCenter(exfil.square)!;
-    pins.push(`<g stroke="#58d68d" stroke-width="3" stroke-dasharray="6 4" fill="rgba(10,12,10,0.6)"><circle cx="${c.x}" cy="${c.y}" r="16" /></g><text x="${c.x}" y="${c.y + 7}" fill="#58d68d" font-size="20" font-weight="800" text-anchor="middle">${exfil.count > 1 ? exfil.count : '↑'}</text>`);
+    pins.push(`<g stroke="#73c08f" stroke-width="3" stroke-dasharray="6 4" fill="rgba(15,15,16,0.6)"><circle cx="${c.x}" cy="${c.y}" r="16" /></g><text x="${c.x}" y="${c.y + 7}" fill="#73c08f" font-size="20" font-weight="800" text-anchor="middle">${exfil.count > 1 ? exfil.count : '↑'}</text>`);
   }
 
   const labels: string[] = [];
@@ -113,23 +113,23 @@ function overlaySvg(lang: Lang, size: number): string {
     const name = escape(term(marker.name, lang));
     labels.push(primary
       ? `<text x="${marker.x}" y="${marker.y - 30}" font-size="44" font-weight="800" fill="#ffffff">${name}</text>`
-        + (lang === 'en' ? '' : `<text x="${marker.x}" y="${marker.y + 6}" font-size="22" font-weight="700" fill="#c8e65a" letter-spacing="2">${escape(marker.name.toUpperCase())}</text>`)
+        + (lang === 'en' ? '' : `<text x="${marker.x}" y="${marker.y + 6}" font-size="22" font-weight="700" fill="#edeae3" letter-spacing="2">${escape(marker.name.toUpperCase())}</text>`)
       : `<text x="${marker.x}" y="${marker.y}" font-size="26" font-weight="600" fill="#d8dcc9">${name}</text>`);
   }
 
   const legend = [
-    ['#ef5b4c', '●', term('Fortress', lang)],
-    ['#f2a93b', '■', term('Compound', lang)],
-    ['#ef5b4c', '■', term('Lieutenant Tower', lang)],
-    ['#c8e65a', '■', term('UAV Tower', lang)],
-    ['#58d68d', '◌', lang === 'en' ? 'Exfil (community, grid only)' : `${term('Exfil', lang)}（社区网格）`],
-  ].map(([color, glyph, text], i) => `<text x="${originX}" y="${originY + rows * cell + 70 + i * 36}" font-size="26"><tspan fill="${color}" font-weight="800">${glyph}</tspan><tspan fill="#e6ead9" dx="12">${escape(text!)}</tspan></text>`).join('');
-  const credit = `<text x="${size - 40}" y="${size - 40}" font-size="22" fill="#b0b7a1" text-anchor="end">Base map and markers ©/TM/® 2026 Activision Publishing, Inc. · callofduty.com Hajin guide · grid fitted by COD Intel</text>`;
+    ['#e0564c', '●', term('Fortress', lang)],
+    ['#e3a840', '■', term('Compound', lang)],
+    ['#e0564c', '■', term('Lieutenant Tower', lang)],
+    ['#edeae3', '■', term('UAV Tower', lang)],
+    ['#73c08f', '◌', lang === 'en' ? 'Exfil (community, grid only)' : `${term('Exfil', lang)}（社区网格）`],
+  ].map(([color, glyph, text], i) => `<text x="${originX}" y="${originY + rows * cell + 70 + i * 36}" font-size="26"><tspan fill="${color}" font-weight="800">${glyph}</tspan><tspan fill="#edeae3" dx="12">${escape(text!)}</tspan></text>`).join('');
+  const credit = `<text x="${size - 40}" y="${size - 40}" font-size="22" fill="#aaa69d" text-anchor="end">Base map and markers ©/TM/® 2026 Activision Publishing, Inc. · callofduty.com Hajin guide · grid fitted by COD Intel</text>`;
 
   return `<svg xmlns="http://www.w3.org/2000/svg" width="${size}" height="${size}" font-family="${font}">
   <style>text { paint-order: stroke; stroke: #000; stroke-width: 6px; stroke-linejoin: round; }</style>
   ${grid}
-  <g fill="#c8e65a" font-size="30" font-weight="800" text-anchor="middle">${gridLabels.join('')}</g>
+  <g fill="#edeae3" font-size="30" font-weight="800" text-anchor="middle">${gridLabels.join('')}</g>
   ${pins.join('')}
   <g text-anchor="middle">${labels.join('')}</g>
   ${legend}
@@ -175,12 +175,12 @@ async function main() {
       const zoomTiles = z === MAX ? tiles : await downloadZoom(z);
       for (const [key, body] of zoomTiles) {
         const [x, y] = key.split('/');
-        const path = join(tileRoot, String(z), x!, `${y}.png`);
+        const path = join(tileRoot, String(z), x!, `${y}.webp`);
         await mkdir(dirname(path), { recursive: true });
-        await writeFile(path, body);
+        await sharp(body).webp({ quality: 82 }).toFile(path);
       }
     }
-    console.log(`  ✓ 瓦片已保存到 ${tileRoot}；自托管时用 VITE_MAP_TILES=/tiles/{z}/{x}/{y}.png npm run build`);
+    console.log(`  ✓ 瓦片已保存到 ${tileRoot}；页面默认使用本站瓦片，缺失时回退到官方 CDN`);
   }
 
 }

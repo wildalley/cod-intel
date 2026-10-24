@@ -5,9 +5,11 @@ import { STORY_MISSIONS } from '../data/dmz/missions';
 import { KEYS } from '../data/dmz/keys';
 import { OFFICIAL_MAP } from '../data/dmz/map';
 import { ZOMBIES_MAPS, PUZZLES } from '../data/zombies/catalog';
-import { DATA_CHECKED } from '../data/sources';
 import { readStored } from '../lib/storage';
 import { CAMO_STORE } from '../data/mp/camo';
+import { camoThumb, officialWeapon } from '../data/mp/arsenal';
+
+const HERO_IMAGE = '/img/official/DMZ_Hajin_POI_Chang-San_Air_Base.webp';
 
 export function Home() {
   const { value: dmz } = useDmz();
@@ -18,26 +20,24 @@ export function Home() {
   return (
     <>
       <section className="hero">
-        <div>
-          <div className="eyebrow">Call of Duty · Field Intel</div>
+        <img className="hero-bg" src={HERO_IMAGE} alt="" fetchPriority="high" />
+        <div className="hero-copy">
+          <div className="eyebrow">Call of Duty · 现代战争4</div>
           <h1>计划、搜刮、<span>撤离</span>。</h1>
-          <p>现代战争4 DMZ 的 Hajin 交互地图与进度追踪、多人迷彩追踪，以及黑色行动7 僵尸地图攻略和谜题求解器。官方资料优先，社区资料标注来源和可信度，进度只存在你的浏览器里。</p>
-          <div className="row" style={{ marginTop: 20 }}>
+          <p>Hajin 交互地图与 DMZ 进度、多人迷彩追踪，以及黑色行动7 僵尸攻略和谜题求解器。官方资料优先，社区资料标注来源和可信度，进度只存在你的浏览器里。</p>
+          <div className="row" style={{ marginTop: 24 }}>
             <Link className="btn primary" to="/dmz/map">打开 Hajin 地图</Link>
             <Link className="btn" to="/dmz">DMZ 进度</Link>
             <Link className="btn" to="/mp/camo">迷彩追踪</Link>
           </div>
         </div>
-        <div className="hero-readout panel">
-          <div className="panel-title"><span>SITREP</span><b className="mono">{DATA_CHECKED}</b></div>
-          <dl>
-            <div><dt>DMZ 等级</dt><dd className="mono">{dmz.level}<small>/70</small></dd></div>
-            <div><dt>剧情任务</dt><dd className="mono">{missionsDone}<small>/{STORY_MISSIONS.length}</small></dd></div>
-            <div><dt>钥匙</dt><dd className="mono">{KEYS.filter(k => dmz.keys[k.id]).length}<small>/{KEYS.length}</small></dd></div>
-            <div><dt>迷彩挑战</dt><dd className="mono">{camoDone}<small> 项完成</small></dd></div>
-          </dl>
-          <p className="note">地图标点 {OFFICIAL_MAP.markers.length} 个，来自官方 Hajin 战术地图，{OFFICIAL_MAP.fetched} 同步。</p>
-        </div>
+        <dl className="hero-readout">
+          <div><dt>DMZ 等级</dt><dd className="mono">{dmz.level}<small>/70</small></dd></div>
+          <div><dt>剧情任务</dt><dd className="mono">{missionsDone}<small>/{STORY_MISSIONS.length}</small></dd></div>
+          <div><dt>钥匙</dt><dd className="mono">{KEYS.filter(k => dmz.keys[k.id]).length}<small>/{KEYS.length}</small></dd></div>
+          <div><dt>迷彩挑战</dt><dd className="mono">{camoDone}<small> 项</small></dd></div>
+        </dl>
+        <p className="hero-credit">Chang-San 空军基地 · 官方 Hajin 战术地图 · 标点 {OFFICIAL_MAP.markers.length} 个，{OFFICIAL_MAP.fetched} 同步</p>
       </section>
 
       <SectionTitle meta="MW4 · DMZ">无人区</SectionTitle>
@@ -51,9 +51,11 @@ export function Home() {
           ['/dmz/progression', 'PROG', '等级 · 巅峰', '设施解锁、兵牌 18 级、三档巅峰要求。'],
           ['/dmz/locations', 'POI', '地点与威胁', '13 个主要地点的方位与威胁等级。'],
           ['/dmz/traits', 'TRAIT', '特性', '三棵树规则与已公开特性。'],
-        ].map(([to, tag, title, desc]) => (
-          <Link key={to} className="panel tile" to={to!}>
-            <span className="tile-tag mono">{tag}</span>
+          ['/dmz/world', 'INTEL', '载具 · 敌人 · 设施', '载具、AI 敌人类型与据点设施速查。'],
+        ].map(([to, tag, title, desc], index) => (
+          <Link key={to} className={`panel tile${index === 0 ? ' tile-feature' : ''}`} to={to!}>
+            {index === 0 && <img src="/img/official/DMZ_Hajin_POI_Citadel.sm.webp" alt="" loading="lazy" />}
+            <span className="tile-tag">{tag}</span>
             <h3>{title}</h3>
             <p>{desc}</p>
           </Link>
@@ -62,15 +64,21 @@ export function Home() {
 
       <SectionTitle meta="MW4 · Multiplayer">多人</SectionTitle>
       <div className="grid grid-2">
-        <Link className="panel tile" to="/mp/camo"><span className="tile-tag mono">CAMO</span><h3>MW4 迷彩解锁追踪</h3><p>33 把武器的迷彩阶梯，勾选完成自动解锁下一步，支持编辑条件、导出图片 / Excel / 备份。</p></Link>
-        <Link className="panel tile" to="/mp/weapons"><span className="tile-tag mono">ARMS</span><h3>武器一览</h3><p>发售武器按类别列出，附特殊迷彩开放等级。</p></Link>
+        <Link className="panel tile tile-media" to="/mp/camo">
+          <img src={camoThumb('Gold')} alt="" loading="lazy" />
+          <div><span className="tile-tag">CAMO</span><h3>迷彩解锁追踪</h3><p>33 把武器的迷彩阶梯，勾选完成自动解锁下一步，附官方迷彩图，可导出图片 / Excel。</p></div>
+        </Link>
+        <Link className="panel tile tile-media" to="/mp/weapons">
+          <img src={officialWeapon('m4')?.thumb ?? ''} alt="" loading="lazy" />
+          <div><span className="tile-tag">ARMS</span><h3>武器一览</h3><p>官方参数、Apex 配件、介绍与特殊迷彩条件。</p></div>
+        </Link>
       </div>
 
       <SectionTitle meta="BO7 · Zombies">僵尸</SectionTitle>
       <div className="grid grid-3">
         {ZOMBIES_MAPS.map(map => (
           <Link key={map.slug} className="panel tile" to={`/zombies/${map.slug}`}>
-            <span className="tile-tag mono">{map.season}</span>
+            <span className="tile-tag">{map.season}</span>
             <h3>{map.docTitle} <span className="dim" style={{ fontWeight: 500, fontSize: 14 }}>{map.title}</span></h3>
             <p>{map.meta.join(' · ')}</p>
           </Link>
@@ -81,7 +89,7 @@ export function Home() {
       <div className="grid grid-4">
         {PUZZLES.map(tool => (
           <Link key={tool.slug} className="panel tile" to={`/puzzles/${tool.slug}`}>
-            <span className="tile-tag mono">{tool.game ?? 'PUZZLE'}</span>
+            <span className="tile-tag">{tool.game ?? 'PUZZLE'}</span>
             <h3>{tool.title}</h3>
             <p>{tool.summary}</p>
           </Link>

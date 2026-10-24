@@ -18,7 +18,7 @@ function cellState(model: CamoModel, weapon: Weapon, id: string) {
 
 export async function exportCamoImage(model: CamoModel, state: CamoState, lang: Lang = 'hans') {
   if (document.fonts?.ready) await document.fonts.ready;
-  const colors = { bg: '#0a0c0a', surface: '#151a12', border: 'rgba(196,214,160,0.22)', text: '#e6ead9', muted: '#737c66', accent: '#c8e65a', green: '#58d68d', yellow: '#f2a93b', onAccent: '#11160a' };
+  const colors = { bg: '#0f0f10', surface: '#1e1e20', border: 'rgba(237,232,222,0.15)', text: '#edeae3', muted: '#74716a', accent: '#f26a2e', green: '#73b98c', yellow: '#f26a2e', onAccent: '#0f0f10' };
   const font = (size: number, weight = 500) => `${weight} ${size}px Inter, -apple-system, "PingFang SC", "Microsoft YaHei", sans-serif`;
   const columns = matrixColumns(model);
   const list = model.weapons;
