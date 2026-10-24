@@ -113,12 +113,13 @@ button, input, select, textarea { font: inherit; color: inherit; }
   background: var(--panel-2);
   box-shadow: 0 18px 40px rgba(0, 0, 0, 0.55);
 }
-/* Hover opens a menu, and so does keyboard focus anywhere in the group — but not
-   a mouse-clicked button, which would keep its menu open while the pointer moves on. */
-.nav-group:hover .nav-menu,
-.nav-group:focus-within:not(:has(> button:focus:not(:focus-visible))) .nav-menu,
-.nav-group.open .nav-menu { display: grid; }
-@media (min-width: 861px) { .nav:hover .nav-group:not(:hover) .nav-menu { display: none; } }
+/* Desktop dropdowns open from Layout's hover / click state (.open, with a close
+   delay); keyboard focus inside a group opens it too — but not a mouse-clicked
+   button, whose focus would otherwise hold the menu open. */
+.nav-group.open .nav-menu,
+.nav-group:focus-within:not(:has(> button:focus:not(:focus-visible))) .nav-menu { display: grid; }
+/* Invisible bridge over the gap between the button and its menu. */
+.nav-group.open::after { content: ""; position: absolute; top: 100%; left: 0; width: max(100%, 220px); height: 10px; }
 .nav-menu a { justify-content: space-between; height: 36px; }
 .nav-menu a small { color: var(--muted); font: 500 11px var(--mono); }
 .topbar-right { margin-left: auto; display: flex; align-items: center; gap: 10px; }

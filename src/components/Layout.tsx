@@ -1,5 +1,5 @@
-import { useEffect, useState } from 'react';
-import { Link, NavLink, Outlet, useLocation } from 'react-router-dom';
+import { useEffect, useRef, useState } from 'react';
+import { Link, NavLink, Navigate, Outlet, useLocation } from 'react-router-dom';
 import { ZOMBIES_MAPS, PUZZLES } from '../data/zombies/catalog';
 import { DATA_CHECKED } from '../data/sources';
 import { LangSwitch } from './LangSwitch';
@@ -59,17 +59,42 @@ function Mark() {
 export function Layout() {
   const location = useLocation();
   const [menuOpen, setMenuOpen] = useState(false);
-  const fullBleed = location.pathname === '/dmz/map';
+  const [dropdown, setDropdown] = useState<string | null>(null);
+  const navRef = useRef<HTMLElement>(null);
+  const timer = useRef(0);
+  const fullBleed = location.pathname.replace(/\/$/, '') === '/dmz/map';
   const tr = useT();
   const { lang } = useLang();
 
   // Close the mobile menu and reset scroll on navigation (hash links keep their target).
   useEffect(() => {
     setMenuOpen(false);
+    setDropdown(null);
     // A clicked menu link keeps focus; drop it so its dropdown closes.
     if (document.activeElement instanceof HTMLElement && document.activeElement.closest('.nav')) document.activeElement.blur();
     if (!location.hash) window.scrollTo(0, 0);
   }, [location.pathname, location.hash]);
+
+  // Desktop dropdowns: open on hover, close after a short grace period so the
+  // pointer can cross the gap or graze a neighbouring item; switching to another
+  // group while one is open waits a beat for the same reason. Click toggles (touch).
+  const later = (fn: () => void, ms: number) => { window.clearTimeout(timer.current); timer.current = window.setTimeout(fn, ms); };
+  const enter = (id: string) => (dropdown && dropdown !== id ? later(() => setDropdown(id), 120) : (window.clearTimeout(timer.current), setDropdown(id)));
+  const leave = () => later(() => setDropdown(null), 300);
+  useEffect(() => () => window.clearTimeout(timer.current), []);
+  useEffect(() => {
+    if (!dropdown) return;
+    const close = (event: PointerEvent) => { if (!navRef.current?.contains(event.target as Node)) setDropdown(null); };
+    const esc = (event: KeyboardEvent) => { if (event.key === 'Escape') setDropdown(null); };
+    document.addEventListener('pointerdown', close);
+    document.addEventListener('keydown', esc);
+    return () => { document.removeEventListener('pointerdown', close); document.removeEventListener('keydown', esc); };
+  }, [dropdown]);
+
+  // Static hosts serve the per-route copies as /dmz/map/; drop the trailing slash.
+  if (location.pathname.length > 1 && location.pathname.endsWith('/')) {
+    return <Navigate replace to={{ ...location, pathname: location.pathname.replace(/\/+$/, '') }} />;
+  }
 
   return (
     <>
@@ -79,10 +104,12 @@ export function Layout() {
           <span>{tr('战术情报站')}</span>
           <small>COD INTEL</small>
         </Link>
-        <nav className={`nav${menuOpen ? ' open' : ''}`} aria-label={tr('主导航')}>
+        <nav ref={navRef} className={`nav${menuOpen ? ' open' : ''}`} aria-label={tr('主导航')}>
           {SECTIONS.map(section => (
-            <div key={section.id} className={`nav-group${location.pathname.startsWith(section.base) ? ' active' : ''}`}>
-              <button type="button" aria-haspopup="true">{tr(section.label)}</button>
+            <div key={section.id} className={`nav-group${location.pathname.startsWith(section.base) ? ' active' : ''}${dropdown === section.id ? ' open' : ''}`}
+              onMouseEnter={() => enter(section.id)} onMouseLeave={leave}>
+              <button type="button" aria-haspopup="true" aria-expanded={dropdown === section.id}
+                onClick={() => { window.clearTimeout(timer.current); setDropdown(open => (open === section.id ? null : section.id)); }}>{tr(section.label)}</button>
               <div className="nav-menu" data-label={tr(section.label)}>
                 {section.items.map(item => (
                   <NavLink key={item.to} to={item.to} end>

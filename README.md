@@ -68,7 +68,7 @@ npm run map:download -- --out ~/Pictures
 
 1. `npm run build`
 2. 把 `dist/` 里的全部内容上传到站点根目录。
-3. 把 `deploy/rewrite.conf` 粘贴到站点的“伪静态”设置里。单页应用需要把未知路径回退到 `index.html`，否则直接打开 `/dmz/map` 会 404。
+3. （推荐）把 `deploy/rewrite.conf` 粘贴到站点的“伪静态”设置里。构建时已为每个页面生成 `dist/<路径>/index.html` 和 `404.html`，不配置也能直接打开或刷新 `/dmz/map` 这类地址；配置后不会多一次加斜杠的跳转，静态资源也会带上长缓存。
 
 ### 地图底图
 
