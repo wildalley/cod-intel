@@ -46,9 +46,9 @@ npm run map:download -- --out ~/Pictures
 ## 数据维护
 
 - **官方地图标点**：`node scripts/sync-official-map.mjs` 从官方 Hajin 地图攻略接口拉取标点与地点介绍，写入 `src/data/dmz/official-map.json`。补丁新增标点后重跑一次。网站运行时不请求官方接口。
-- **网格**：官方没有公布网格位置，`src/data/dmz/map.ts` 的 `GRID` 按社区报告的格子反推；codcentral 列出的 5 座军官猎杀塔网格与官方坐标换算结果 4 座完全一致、1 座在格线边上（测试里有对照用例）。游戏内确认后如有偏差，改 `originX / originY` 即可，所有按网格放置的图钉会跟着移动。
+- **网格**：官方地图攻略不画网格，`src/data/dmz/map.ts` 的 `GRID` 量自官方 Hajin 深度解析里的游戏内战术地图截图（MW4-DMZ-TOUR-OF-HAJIN-015：列标 C/D/E、行标 6/7 间距一致，同图 4 个官方标点定比例），格子 267.4px、9×9。官方“D7 = Imjin Farmland”示例、AllThingsHow 的 4 个钥匙门网格和 codcentral 的 5 座军官塔网格全部吻合（测试里有对照用例）。
 - **钥匙、Boss、任务**：`src/data/dmz/*.ts`，每条带 `confidence` 和 `sources`。
-- **撤离点**：官方只说明撤离点从一组固定位置中每局随机开放，没有公布位置。`src/data/dmz/exfils.ts` 记录 DMZ Codex 地图上 24 个撤离点所在的网格（只到格子，不是精确位置）。
+- **撤离点 / 钥匙门坐标**：官方只说明撤离点每局从固定池中随机开放。`src/data/dmz/exfils.ts` 是 DMZ Codex 地图上 24 个撤离点的精确坐标（它与官方地图同一坐标系，据点和各类设施完全重合；官方截图里的两个撤离点也与之吻合）。`keys.ts` 末尾的 `KEY_POSITIONS` 同样来自 DMZ Codex，有坐标的钥匙门网格按坐标自动计算。
 - **官方武器与迷彩数据**：`npm run arsenal:sync` 抓取官方发售说明（英 / 简 / 繁）的武器参数、介绍、Apex 配件、武器图和迷彩展示图，写入 `src/data/mp/official-arsenal.json`，并裁出列表用的缩略图到 `public/img/arsenal/`。
 - **官方图片本地化**：`npm run images:sync`（`arsenal:sync` / `map:sync` 结束后会自动执行）把快照里引用的官方图片下载到 `public/img/official/`，生成 ≤1600px 大图和 640px 卡片图，映射写入 `src/data/local-images.json`。页面只从本站加载图片。
 - **配装与特长**：`src/data/mp/builds.json` 是 CODMunity 各武器免费配装的快照，`src/data/mp/loadouts.ts` 是整套配装（`KITS`）和主流梯队；`src/data/mp/gear.json` 是官方特长、装备、战场升级、连杀奖励的三语数据。新增整套配装后跑 `npm test`，会检查特长是否各占一个槽位、装备类别是否正确。

@@ -1,4 +1,5 @@
 import type { Confidence, SourceId } from '../sources';
+import { gridOf } from './map';
 
 export interface DmzKey {
   id: string;
@@ -8,8 +9,10 @@ export interface DmzKey {
   /** Major POI slug (see map.ts) when the door sits inside one. */
   poi?: string;
   place: string;
-  /** Grid square printed on the key card, when reported. */
+  /** Grid square: from `pos` when known, else as reported for the key card. */
   grid?: string;
+  /** Door position on the official 4096px map (DMZ Codex pin). */
+  pos?: { x: number; y: number };
   obtain?: string;
   contents?: string;
   note?: string;
@@ -87,3 +90,41 @@ export const KEYS: DmzKey[] = [
   { id: 'police-station-key', name: 'Police Station Key', room: '对应警局的门', place: '未确认', obtain: '侦察装备包（L19）', confidence: 'unknown', sources: ['codexKeys'] },
   { id: 'bank-vault', name: 'Bank Branch Vault Access', room: '银行分行金库', place: '韩国侧各银行分行', confidence: 'reported', sources: ['codexKeys'] },
 ];
+
+// Exact door positions from DMZ Codex's map, which shares the official map's
+// coordinates. Where a position is known its square is recomputed with the
+// in-game grid (map.ts), replacing hand-reported squares that used other grids.
+const KEY_POSITIONS: Record<string, { x: number; y: number }> = {
+  'counting-room': { x: 2233, y: 1922 },
+  'coin-mining-den': { x: 2506, y: 2380 },
+  'roze-armory': { x: 2495, y: 2511 },
+  'reactor-drc': { x: 2869, y: 1857 },
+  'doctor-office': { x: 2237, y: 2211 },
+  'jin-tae-lounge': { x: 2191, y: 1909 },
+  'iskra-control': { x: 2064, y: 2605 },
+  'commandant-office': { x: 1056, y: 2328 },
+  'field-depot': { x: 1117, y: 2227 },
+  'prison-encampment': { x: 1382, y: 1707 },
+  'haksan-armory': { x: 1209, y: 2633 },
+  're-ed-annex': { x: 1138, y: 2708 },
+  'propaganda-store': { x: 1143, y: 2681 },
+  'rice-mill-bunker': { x: 1684, y: 2944 },
+  'mill-foreman': { x: 1696, y: 2948 },
+  'hoesik-supply': { x: 1717, y: 3046 },
+  'vault-armory': { x: 2181, y: 1922 },
+  'mechanic-shack': { x: 2078, y: 2110 },
+  'netshin-it': { x: 2460, y: 2485 },
+  'executive-auction': { x: 2547, y: 2488 },
+  'hanex-guard': { x: 2589, y: 2527 },
+  'lucera-703': { x: 2610, y: 2597 },
+  'construction-gas-electrica': { x: 2710, y: 2717 },
+  'shop-records': { x: 2261, y: 2824 },
+  'police-depository': { x: 2437, y: 2772 },
+  'militia-depot': { x: 2568, y: 2864 },
+  'gangbyeon-b': { x: 2553, y: 2862 },
+  'old-barber': { x: 2910, y: 2795 },
+};
+for (const key of KEYS) {
+  const pos = KEY_POSITIONS[key.id];
+  if (pos) { key.pos = pos; key.grid = gridOf(pos.x, pos.y); }
+}

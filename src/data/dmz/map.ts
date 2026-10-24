@@ -27,13 +27,17 @@ for (const detail of Object.values(OFFICIAL_MAP.details)) {
   detail.images = detail.images.map(image => ({ ...image, src: localImage(image.src), thumb: smallImage(image.src) }));
 }
 
-// The Tac-Map grid: letters west→east, numbers north→south (official blog).
-// The official guide does not publish the grid, so its placement on the 4096px
-// base map is fitted to community-reported squares (Imjin/Rice Mill D7, Casino
-// F4, Hospital F5, Prison B3, Air Base B5, Reactor H4 …). Treat squares near a
-// cell edge as ±1.
-// Columns J and rows 9–10 would fall entirely in the out-of-bounds fog, so they are not drawn.
-export const GRID = { originX: 660, originY: 870, cell: 300, cols: 9, rows: 8 } as const;
+// The Tac-Map grid: letters west→east, numbers north→south. The official map
+// guide does not draw it, so it is measured from the in-game Tac-Map screenshot
+// in the official Hajin deep dive (MW4-DMZ-TOUR-OF-HAJIN-015): the C/D/E and
+// 6/7 labels sit 446px apart at cell centres, and four official markers in the
+// same shot (gas station, clinic, UAV tower, ammo cache) pin the scale to
+// 0.5996 map px per screen px → 267.4px cells. Cross-checks: the official "D7
+// = Imjin Farmland" example, AllThingsHow's key squares (Mechanic's Shack F5,
+// Coin Mining Den G6, Militia Arms Depot G7, Shop Records Room F7) and
+// codcentral's five Lieutenant tower squares all match. Squares near a line
+// can still be ±1 against hand-reported ones.
+export const GRID = { originX: 705.6, originY: 994.7, cell: 267.4, cols: 9, rows: 9 } as const;
 export const GRID_LETTERS = 'ABCDEFGHI';
 
 export function gridOf(x: number, y: number): string {

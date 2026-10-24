@@ -11,7 +11,7 @@ import {
   categoryOf, cellCenter, gridOf, type LayerGroup, type OfficialMarker,
 } from '../../data/dmz/map';
 import { TERMS } from '../../data/dmz/terms';
-import { EXFIL_RULES, EXFIL_SOURCES, EXFIL_SQUARES } from '../../data/dmz/exfils';
+import { EXFIL_RULES, EXFIL_SOURCES, EXFILS, exfilName, type Exfil } from '../../data/dmz/exfils';
 import { SourceLinks } from '../../components/Badges';
 import { useLang } from '../../lib/lang';
 import { KEYS, type DmzKey } from '../../data/dmz/keys';
@@ -28,10 +28,10 @@ const toLatLng = (x: number, y: number) => L.latLng(y, x);
 
 // Overlay layers we add on top of the official categories.
 const OVERLAYS = {
-  keys: { zh: '钥匙门（社区网格）', color: '#e3a840' },
+  keys: { zh: '钥匙门（社区标注）', color: '#e3a840' },
   bosses: { zh: '军官（社区网格）', color: '#e0564c' },
   missions: { zh: '剧情任务', color: '#6cc4c8' },
-  exfils: { zh: '撤离点（社区网格）', color: '#73c08f' },
+  exfils: { zh: '撤离点（社区标注）', color: '#73c08f' },
   notes: { zh: '我的标记', color: '#f26a2e' },
   grid: { zh: '网格线', color: '#74716a' },
 } as const;
@@ -43,7 +43,7 @@ type Selection =
   | { kind: 'boss'; boss: Boss }
   | { kind: 'mission'; mission: StoryMission }
   | { kind: 'note'; note: MapNote }
-  | { kind: 'exfil'; square: string; count: number };
+  | { kind: 'exfil'; exfil: Exfil };
 
 // Personal markers: what the pin means decides its glyph and colour.
 const NOTE_KINDS: Record<NoteKind, { label: string; glyph: string; color: string; hint: string }> = {
@@ -193,7 +193,11 @@ export default function MapPage() {
         .addTo(group(id));
     }
 
-    for (const { item, x, y } of spread(KEYS, key => key.grid)) {
+    const keyPins = [
+      ...KEYS.filter(key => key.pos).map(item => ({ item, x: item.pos!.x, y: item.pos!.y })),
+      ...spread(KEYS.filter(key => !key.pos), key => key.grid),
+    ];
+    for (const { item, x, y } of keyPins) {
       const status = dmz.keys[item.id];
       L.marker(toLatLng(x, y), { icon: pinIcon('⚿', status ? '#73c08f' : OVERLAYS.keys.color, `overlay${status === 'used' ? ' used' : ''}`), title: item.name })
         .on('click', () => setSelection({ kind: 'key', key: item }))
@@ -213,9 +217,9 @@ export default function MapPage() {
         .on('click', () => setSelection({ kind: 'mission', mission }))
         .addTo(group('missions'));
     }
-    for (const { item, x, y } of spread(EXFIL_SQUARES, exfil => exfil.square)) {
-      L.marker(toLatLng(x, y), { icon: pinIcon(item.count > 1 ? `↑${item.count}` : '↑', OVERLAYS.exfils.color, 'overlay exfil'), title: `撤离点 ${item.square}` })
-        .on('click', () => setSelection({ kind: 'exfil', square: item.square, count: item.count }))
+    for (const exfil of EXFILS) {
+      L.marker(toLatLng(exfil.x, exfil.y), { icon: pinIcon('↑', OVERLAYS.exfils.color, 'overlay exfil'), title: `${exfilName(exfil, t, t('Exfil'))} ${gridOf(exfil.x, exfil.y)}` })
+        .on('click', () => setSelection({ kind: 'exfil', exfil }))
         .addTo(group('exfils'));
     }
     for (const note of dmz.notes) {
@@ -278,7 +282,7 @@ export default function MapPage() {
         && [m.name.toLowerCase(), TERMS[m.name]?.hans, TERMS[m.name]?.hant].some(name => name?.includes(q)))
       .map(m => ({ id: `m${m.id}`, label: t(m.name), sub: m.name, go: () => { fly(m.x, m.y); setSelection({ kind: 'marker', marker: m }); } }));
     const keys = KEYS.filter(k => k.grid && (k.name.toLowerCase().includes(q) || k.room.includes(q)))
-      .map(k => ({ id: `k${k.id}`, label: k.name, sub: `钥匙 · ${k.grid}`, go: () => { const c = cellCenter(k.grid!); if (c) fly(c.x, c.y, 3); setSelection({ kind: 'key', key: k }); } }));
+      .map(k => ({ id: `k${k.id}`, label: k.name, sub: `钥匙 · ${k.grid}`, go: () => { const c = k.pos ?? cellCenter(k.grid!); if (c) fly(c.x, c.y, 3); setSelection({ kind: 'key', key: k }); } }));
     const grid = square && cellCenter(square) ? [{ id: 'grid', label: `网格 ${square}`, sub: '跳到这一格', go: () => { const c = cellCenter(square)!; fly(c.x, c.y, 3); } }] : [];
     return [...grid, ...markers, ...keys].slice(0, 12);
   }, [query, t]);
@@ -327,7 +331,7 @@ export default function MapPage() {
               <input type="checkbox" checked={layers[id] !== false} onChange={() => toggle(id)} />
               <i style={{ color: OVERLAYS[id].color }}>{{ keys: '⚿', bosses: '☠', missions: 'T', exfils: '↑', notes: '✎', grid: '#' }[id]}</i>
               <span>{OVERLAYS[id].zh}</span>
-              <small>{{ keys: KEYS.filter(k => k.grid).length, bosses: BOSSES.filter(b => b.grid).length, missions: STORY_MISSIONS.length, exfils: EXFIL_SQUARES.reduce((n, e) => n + e.count, 0), notes: dmz.notes.length, grid: '9×8' }[id]}</small>
+              <small>{{ keys: KEYS.filter(k => k.grid).length, bosses: BOSSES.filter(b => b.grid).length, missions: STORY_MISSIONS.length, exfils: EXFILS.length, notes: dmz.notes.length, grid: '9×9' }[id]}</small>
             </label>
           ))}
         </section>
@@ -445,9 +449,9 @@ export default function MapPage() {
       if (selection.kind === 'exfil') {
         return (
           <>
-            <div className="note">撤离点 · <GridTag square={selection.square} /></div>
-            <h2>{t('Exfil')}{selection.count > 1 ? ` ×${selection.count}` : ''}</h2>
-            <p className="dim">这一格里有 {selection.count} 个撤离点。图钉只表示所在网格，不是精确位置；在游戏里看到确切位置后，可以用左侧“撤离点”标记记下来。</p>
+            <div className="note">撤离点 · <GridTag square={gridOf(selection.exfil.x, selection.exfil.y)} /></div>
+            <h2>{exfilName(selection.exfil, t, t('Exfil'))}</h2>
+            <p className="dim">撤离点池中的一个位置，每局不一定开放。位置取自 DMZ Codex 的地图标点（与官方地图同一坐标系；官方深度解析截图里的两个撤离点与之吻合）。{selection.exfil.final && '“最终撤离点”是 DMZ Codex 的标注，具体机制以游戏内为准。'}</p>
             <ul className="list">{EXFIL_RULES.map(rule => <li key={rule}>{rule}</li>)}</ul>
             <div className="row"><ConfidenceBadge level="reported" /><SourceLinks ids={EXFIL_SOURCES} /></div>
           </>

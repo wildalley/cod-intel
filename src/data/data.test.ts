@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { CATEGORIES, MAJOR_POIS, OFFICIAL_MAP, cellCenter, gridOf, officialMarker } from './dmz/map';
 import { TERMS } from './dmz/terms';
-import { EXFIL_SQUARES } from './dmz/exfils';
+import { EXFILS } from './dmz/exfils';
 import { KEYS } from './dmz/keys';
 import { BOSSES } from './dmz/bosses';
 import { STORY_MISSIONS } from './dmz/missions';
@@ -14,25 +14,34 @@ const at = (name: string) => {
 };
 
 describe('grid calibration', () => {
-  // Squares reported by the community / the official blog's D7 example.
+  // The official blog's example ("D7 … identifies Imjin Farmland") plus squares
+  // community guides agree on. The reactor island is column I (AllThingsHow:
+  // Hazard Storehouse "column I … rows 4/5").
   it.each([
-    ['Rice Mill', 'D7'],
+    ['Imjin Farmland', 'D7'],
     ['Heavenly Luck Casino', 'F4'],
     ['Mirae General Hospital', 'F5'],
     ['The Citadel', 'B3'],
     ['Admin Complex No. 2', 'B5'],
     ['Re-Education Center', 'B7'],
-    ['Haneul Nuclear Reactor', 'H4'],
+    ['Haneul Nuclear Reactor', 'I4'],
   ])('%s sits in %s', (name, square) => {
     expect(at(name)).toBe(square);
   });
 
-  // Independent check: codcentral's list of Lieutenant Hunt tower squares
-  // against the official tower coordinates. Four match exactly; the fifth
-  // (H8 there) sits 50px from the H7/H8 line, within the documented ±1.
+  // Independent checks against the official coordinates.
   it('agrees with codcentral on Lieutenant tower squares', () => {
     const towers = OFFICIAL_MAP.markers.filter(m => m.category === 'dmz_lieutenantHunt').map(m => gridOf(m.x, m.y)).sort();
-    expect(towers).toEqual(['B7', 'D3', 'F7', 'G4', 'H7']);
+    expect(towers).toEqual(['B7', 'D3', 'F7', 'G4', 'H8']);
+  });
+
+  it.each([
+    ["mechanic-shack", 'F5'],
+    ['coin-mining-den', 'G6'],
+    ['militia-depot', 'G7'],
+    ['shop-records', 'F7'],
+  ])('agrees with AllThingsHow on key %s in %s', (id, square) => {
+    expect(KEYS.find(k => k.id === id)?.grid).toBe(square);
   });
 
   it('round-trips cell centres', () => {
@@ -41,7 +50,7 @@ describe('grid calibration', () => {
       expect(gridOf(center.x, center.y)).toBe(square);
     }
     expect(cellCenter('J1')).toBeNull();
-    expect(cellCenter('A9')).toBeNull();
+    expect(cellCenter('A10')).toBeNull();
   });
 });
 
@@ -62,9 +71,9 @@ describe('data integrity', () => {
     }
   });
 
-  it('places every exfil square on the grid', () => {
-    for (const exfil of EXFIL_SQUARES) expect(cellCenter(exfil.square), exfil.square).not.toBeNull();
-    expect(EXFIL_SQUARES.reduce((n, e) => n + e.count, 0)).toBe(24);
+  it('places all 24 exfils inside the grid', () => {
+    expect(EXFILS).toHaveLength(24);
+    for (const exfil of EXFILS) expect(gridOf(exfil.x, exfil.y), `${exfil.x},${exfil.y}`).not.toBe('—');
   });
 
   it('knows how to draw every official category', () => {

@@ -13,8 +13,8 @@ import { mkdir, readFile, writeFile, access } from 'node:fs/promises';
 import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import sharp from 'sharp';
-import { GRID, GRID_LETTERS, OFFICIAL_MAP, categoryOf, cellCenter } from '../src/data/dmz/map';
-import { EXFIL_SQUARES } from '../src/data/dmz/exfils';
+import { GRID, GRID_LETTERS, OFFICIAL_MAP, categoryOf } from '../src/data/dmz/map';
+import { EXFILS } from '../src/data/dmz/exfils';
 import { term, type Lang } from '../src/data/dmz/terms';
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '..');
@@ -101,9 +101,8 @@ function overlaySvg(lang: Lang, size: number): string {
       : `<rect x="${marker.x - 11}" y="${marker.y - 11}" width="22" height="22" />`;
     pins.push(`<g stroke="${meta.color}" stroke-width="3" fill="rgba(10,12,10,0.85)">${shape}</g>`);
   }
-  for (const exfil of EXFIL_SQUARES) {
-    const c = cellCenter(exfil.square)!;
-    pins.push(`<g stroke="#73c08f" stroke-width="3" stroke-dasharray="6 4" fill="rgba(15,15,16,0.6)"><circle cx="${c.x}" cy="${c.y}" r="16" /></g><text x="${c.x}" y="${c.y + 7}" fill="#73c08f" font-size="20" font-weight="800" text-anchor="middle">${exfil.count > 1 ? exfil.count : '↑'}</text>`);
+  for (const c of EXFILS) {
+    pins.push(`<g stroke="#73c08f" stroke-width="3" fill="rgba(15,15,16,0.7)"><circle cx="${c.x}" cy="${c.y}" r="16" /></g><text x="${c.x}" y="${c.y + 7}" fill="#73c08f" font-size="20" font-weight="800" text-anchor="middle">↑</text>`);
   }
 
   const labels: string[] = [];
@@ -122,7 +121,7 @@ function overlaySvg(lang: Lang, size: number): string {
     ['#e3a840', '■', term('Compound', lang)],
     ['#e0564c', '■', term('Lieutenant Tower', lang)],
     ['#edeae3', '■', term('UAV Tower', lang)],
-    ['#73c08f', '◌', lang === 'en' ? 'Exfil (community, grid only)' : `${term('Exfil', lang)}（社区网格）`],
+    ['#73c08f', '◌', lang === 'en' ? 'Exfil (community-marked pool)' : `${term('Exfil', lang)}（社区标注）`],
   ].map(([color, glyph, text], i) => `<text x="${originX}" y="${originY + rows * cell + 70 + i * 36}" font-size="26"><tspan fill="${color}" font-weight="800">${glyph}</tspan><tspan fill="#edeae3" dx="12">${escape(text!)}</tspan></text>`).join('');
   const credit = `<text x="${size - 40}" y="${size - 40}" font-size="22" fill="#aaa69d" text-anchor="end">Base map and markers ©/TM/® 2026 Activision Publishing, Inc. · callofduty.com Hajin guide · grid fitted by COD Intel</text>`;
 

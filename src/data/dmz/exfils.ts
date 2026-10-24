@@ -3,19 +3,54 @@ import type { SourceId } from '../sources';
 // Exfil sites are enabled from a fixed pool each deployment (official Hajin deep
 // dive: "Exfil sites are enabled from a pool of locations across Hajin and
 // marked by a plume of green smoke"). The official map guide does not publish
-// the pool, so these are only the grid squares DMZ Codex's map lists for its 24
-// exfil pins (2026-10-24) — cell-level, not exact spots. Add the exact places
-// you see in game as "撤离点" markers on the map.
-export const EXFIL_SQUARES: { square: string; count: number }[] = [
-  { square: 'B1', count: 1 }, { square: 'B5', count: 1 }, { square: 'B6', count: 1 },
-  { square: 'C2', count: 1 }, { square: 'C4', count: 1 }, { square: 'C5', count: 3 }, { square: 'C6', count: 1 },
-  { square: 'D3', count: 1 }, { square: 'D6', count: 1 },
-  { square: 'E4', count: 2 }, { square: 'E5', count: 1 }, { square: 'E7', count: 1 },
-  { square: 'F7', count: 1 }, { square: 'F8', count: 1 },
-  { square: 'G5', count: 1 }, { square: 'G6', count: 1 }, { square: 'G7', count: 1 },
-  { square: 'H5', count: 1 }, { square: 'H6', count: 1 },
-  { square: 'I5', count: 1 }, { square: 'I7', count: 1 },
+// the pool. These are DMZ Codex's 24 exfil pins (2026-10-24); its map uses the
+// official 4096px coordinates (13 strongholds and every gas station / police /
+// fire station land on the official markers exactly). The two exfils in the
+// official deep dive's Tac-Map screenshot match its pins within 15px.
+export interface Exfil {
+  x: number;
+  y: number;
+  /** TERMS key of the place the name refers to. */
+  place?: string;
+  dir?: 'N' | 'S' | 'W' | 'N-island';
+  /** DMZ Codex labels these "Final Exfil". */
+  final?: boolean;
+}
+
+export const EXFILS: Exfil[] = [
+  { x: 1012, y: 1155, final: true },
+  { x: 1341, y: 1592 },
+  { x: 1710, y: 1812 },
+  { x: 1480, y: 2022 },
+  { x: 1934, y: 2040 },
+  { x: 2049, y: 2050, final: true },
+  { x: 1324, y: 2198 },
+  { x: 1311, y: 2297 },
+  { x: 2416, y: 2316, place: 'Mirae General Hospital', dir: 'S' },
+  { x: 2644, y: 2317 },
+  { x: 1996, y: 2320, place: 'Mujin Pass' },
+  { x: 1185, y: 2323 },
+  { x: 3020, y: 2392, place: 'Songdo Wharf', dir: 'N-island', final: true },
+  { x: 1397, y: 2404 },
+  { x: 1272, y: 2460, place: 'Deadtown', dir: 'N' },
+  { x: 2698, y: 2552 },
+  { x: 1763, y: 2653 },
+  { x: 1040, y: 2676, place: 'Deadtown', dir: 'W' },
+  { x: 2412, y: 2700, place: 'Wolves Stadium', dir: 'N' },
+  { x: 3070, y: 2739 },
+  { x: 2025, y: 2827 },
+  { x: 2373, y: 2833 },
+  { x: 2248, y: 2988, place: 'Wolves Stadium', dir: 'S' },
+  { x: 2272, y: 3102 },
 ];
+
+const DIR_ZH = { N: '北', S: '南', W: '西', 'N-island': '北岛' } as const;
+
+/** Display name, e.g. 狼队体育场北撤离点 / 最终撤离点. */
+export function exfilName(exfil: Exfil, place: (name: string) => string, exfilWord: string): string {
+  const where = exfil.place ? `${place(exfil.place)}${exfil.dir ? DIR_ZH[exfil.dir] : ''}` : '';
+  return `${where}${exfil.final ? '最终' : ''}${exfilWord}`;
+}
 
 export const EXFIL_SOURCES: SourceId[] = ['codexMap'];
 
