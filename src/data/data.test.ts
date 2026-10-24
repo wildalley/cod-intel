@@ -1,0 +1,91 @@
+import { describe, expect, it } from 'vitest';
+import { CATEGORIES, MAJOR_POIS, OFFICIAL_MAP, PLACE_ZH, cellCenter, gridOf, officialMarker } from './dmz/map';
+import { KEYS } from './dmz/keys';
+import { BOSSES } from './dmz/bosses';
+import { STORY_MISSIONS } from './dmz/missions';
+import { blankDmz, normalizeDmz } from './dmz/state';
+
+const at = (name: string) => {
+  const marker = officialMarker(name);
+  if (!marker) throw new Error(`no official marker ${name}`);
+  return gridOf(marker.x, marker.y);
+};
+
+describe('grid calibration', () => {
+  // Squares reported by the community / the official blog's D7 example.
+  it.each([
+    ['Rice Mill', 'D7'],
+    ['Heavenly Luck Casino', 'F4'],
+    ['Mirae General Hospital', 'F5'],
+    ['The Citadel', 'B3'],
+    ['Admin Complex No. 2', 'B5'],
+    ['Re-Education Center', 'B7'],
+    ['Haneul Nuclear Reactor', 'H4'],
+  ])('%s sits in %s', (name, square) => {
+    expect(at(name)).toBe(square);
+  });
+
+  it('round-trips cell centres', () => {
+    for (const square of ['A1', 'D7', 'I8', 'F4']) {
+      const center = cellCenter(square)!;
+      expect(gridOf(center.x, center.y)).toBe(square);
+    }
+    expect(cellCenter('J1')).toBeNull();
+    expect(cellCenter('A9')).toBeNull();
+  });
+});
+
+describe('data integrity', () => {
+  const pois = new Set(MAJOR_POIS.map(p => p.slug));
+
+  it('links every major POI to an official marker', () => {
+    for (const poi of MAJOR_POIS) expect(officialMarker(poi.marker), poi.marker).toBeDefined();
+  });
+
+  it('translates every labelled official place', () => {
+    const labelled = OFFICIAL_MAP.markers.filter(m => m.category.startsWith('poiLabel') || m.category.startsWith('dmz_fortress'));
+    for (const marker of labelled) expect(PLACE_ZH[marker.name], marker.name).toBeDefined();
+  });
+
+  it('knows how to draw every official category', () => {
+    for (const marker of OFFICIAL_MAP.markers) {
+      if (marker.category.startsWith('dmz_fortress')) continue;
+      expect(CATEGORIES[marker.category], marker.category).toBeDefined();
+    }
+  });
+
+  it('keeps key, boss and mission references valid', () => {
+    const ids = new Set<string>();
+    for (const key of KEYS) {
+      expect(ids.has(key.id), `duplicate key ${key.id}`).toBe(false);
+      ids.add(key.id);
+      if (key.poi) expect(pois.has(key.poi), key.id).toBe(true);
+      if (key.grid) expect(cellCenter(key.grid), `${key.id} grid ${key.grid}`).not.toBeNull();
+    }
+    for (const boss of BOSSES) {
+      if (boss.poi) expect(pois.has(boss.poi), boss.id).toBe(true);
+      if (boss.grid) expect(cellCenter(boss.grid), boss.id).not.toBeNull();
+    }
+    for (const mission of STORY_MISSIONS) expect(pois.has(mission.poi), mission.id).toBe(true);
+  });
+
+  it('pairs each story mission reward key with a key entry', () => {
+    const rewardKeys = ['mirae-electrical', 'counting-room', 'coin-mining-den', 'supreme-leader-card', 'roze-armory', 'reactor-drc'];
+    for (const id of rewardKeys) expect(KEYS.find(k => k.id === id), id).toBeDefined();
+  });
+});
+
+describe('DMZ progress store', () => {
+  it('rejects files that are not ours', () => {
+    expect(() => normalizeDmz({ v: 2 })).toThrow();
+    expect(() => normalizeDmz(null)).toThrow();
+  });
+
+  it('clamps and filters imported values', () => {
+    const state = normalizeDmz({ ...blankDmz(), level: 999, dogTag: -3, keys: { a: 'have', b: 'bogus' }, stash: { Metals: '12.4' } });
+    expect(state.level).toBe(70);
+    expect(state.dogTag).toBe(0);
+    expect(state.keys).toEqual({ a: 'have' });
+    expect(state.stash.Metals).toBe(12);
+  });
+});

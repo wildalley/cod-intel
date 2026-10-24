@@ -1,0 +1,67 @@
+import { Link } from 'react-router-dom';
+import { PageHead, SectionTitle } from '../../components/PageHead';
+import { ConfidenceBadge, GridTag, ThreatTag } from '../../components/Badges';
+import { MAJOR_POIS, OFFICIAL_MAP, THREAT, gridOf, officialMarker, zhName, PLACE_ZH } from '../../data/dmz/map';
+
+export default function Locations() {
+  const secondary = OFFICIAL_MAP.markers.filter(m => m.category === 'poiLabelSecondary');
+  return (
+    <>
+      <PageHead eyebrow="DMZ · Hajin" title="地点与威胁等级">
+        13 个主要地点的方位、原属阵营和战前威胁等级来自官方 Hajin 深度介绍，网格按官方地图坐标换算。威胁等级从低到高：低、中、高、重大、极高；交战会让当前区域威胁上升。
+      </PageHead>
+      <div className="grid grid-2">
+        {MAJOR_POIS.map(poi => {
+          const marker = officialMarker(poi.marker);
+          const top = Math.max(...poi.threats.map(t => THREAT[t.level].rank));
+          const detail = marker ? OFFICIAL_MAP.details[String(officialMarker(poi.name)?.id ?? marker.id)] ?? OFFICIAL_MAP.details[String(marker.id)] : undefined;
+          const image = detail?.images[0];
+          return (
+            <article key={poi.slug} id={poi.slug} className="panel" style={{ display: 'grid', gap: 10 }}>
+              {image && <img src={image.src} alt={image.alt} loading="lazy" style={{ width: '100%', aspectRatio: '16 / 7', objectFit: 'cover', borderRadius: 2, border: '1px solid var(--line)' }} />}
+              <div className="spread">
+                <div>
+                  <h3 style={{ fontSize: 18 }}>{zhName(poi.marker)} <span className="dim" style={{ fontSize: 13, fontWeight: 500 }}>{poi.name}</span></h3>
+                  <div className="note">{poi.region} · 原属{poi.side === 'NK' ? '朝鲜' : '韩国'}</div>
+                </div>
+                <div className="row" style={{ gap: 6 }}>
+                  <GridTag square={marker ? gridOf(marker.x, marker.y) : undefined} />
+                  <Link className="btn small" to={`/dmz/map?focus=${poi.slug}`}>地图</Link>
+                </div>
+              </div>
+              <p className="dim" style={{ fontSize: 14 }}>{poi.summary}</p>
+              <div className="table-wrap">
+                <table className="data">
+                  <tbody>
+                    {poi.threats.map(t => (
+                      <tr key={t.name}><td>{t.name}{PLACE_ZH[t.name] && <span className="note"> {PLACE_ZH[t.name]!.zh}</span>}</td><td style={{ textAlign: 'right' }}><ThreatTag level={t.level} />{t.note && <span className="note"> · {t.note}</span>}</td></tr>
+                    ))}
+                  </tbody>
+                </table>
+              </div>
+              <div className="spread"><span className="note">最高威胁 <span className={`threat threat-${top}`}>{Object.values(THREAT).find(v => v.rank === top)?.zh}</span></span><ConfidenceBadge level="official" /></div>
+            </article>
+          );
+        })}
+      </div>
+
+      <SectionTitle meta={`${secondary.length} 处 · 官方地图`}>次要地名</SectionTitle>
+      <div className="table-wrap">
+        <table className="data">
+          <thead><tr><th>地名</th><th>中文</th><th>网格</th><th /></tr></thead>
+          <tbody>
+            {secondary.map(m => (
+              <tr key={m.id}>
+                <td>{m.name}</td>
+                <td className="dim">{zhName(m.name)}{PLACE_ZH[m.name]?.own && <span className="note"> （本站译名）</span>}</td>
+                <td><GridTag square={gridOf(m.x, m.y)} /></td>
+                <td style={{ textAlign: 'right' }}><Link to={`/dmz/map?marker=${m.id}`}>在地图上看</Link></td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+      <p className="note" style={{ marginTop: 8 }}>中文名优先用官方简体中文博客的译名；官方没有的标“本站译名”。网格由官方坐标换算，靠近格线的地点可能差一格。</p>
+    </>
+  );
+}

@@ -1,0 +1,81 @@
+<svg role="img" aria-labelledby="diagram-title diagram-desc" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 1040" width="360" height="1040" data-generator="fireworks-tech-graph" data-schema-version="1" data-text-metrics="heuristic-v1" data-style-id="7" data-visual-theme="OpenAI" data-diagram-type="architecture" data-motion-scene="" data-semantic-profile="generic" data-semantic-valid="true" data-quality-profile="showcase" data-max-bends-per-edge="2" data-max-total-bends="8" data-max-route-stretch="1.35" data-max-bridged-crossings="0" data-min-node-gap="40.0" data-min-container-gutter="20.0" data-min-label-clearance="4.0" data-min-segment-length="16.0">
+<title id="diagram-title">主线流程总览</title>
+<desc id="diagram-desc">按正文步骤分阶段阅读</desc>
+  <defs>
+    <marker id="arrowA" markerWidth="10" markerHeight="7" refX="9" refY="3.5" orient="auto">
+      <polygon points="0 0, 10 3.5, 0 7" fill="#10a37f"/>
+    </marker>
+    <marker id="arrowB" markerWidth="10" markerHeight="7" refX="9" refY="3.5" orient="auto">
+      <polygon points="0 0, 10 3.5, 0 7" fill="#0f766e"/>
+    </marker>
+    <marker id="arrowC" markerWidth="10" markerHeight="7" refX="9" refY="3.5" orient="auto">
+      <polygon points="0 0, 10 3.5, 0 7" fill="#0891b2"/>
+    </marker>
+    <marker id="arrowE" markerWidth="10" markerHeight="7" refX="9" refY="3.5" orient="auto">
+      <polygon points="0 0, 10 3.5, 0 7" fill="#f59e0b"/>
+    </marker>
+    <marker id="arrowF" markerWidth="10" markerHeight="7" refX="9" refY="3.5" orient="auto">
+      <polygon points="0 0, 10 3.5, 0 7" fill="#64748b"/>
+    </marker>
+    <marker id="arrowG" markerWidth="10" markerHeight="7" refX="9" refY="3.5" orient="auto">
+      <polygon points="0 0, 10 3.5, 0 7" fill="#475569"/>
+    </marker>
+    <marker id="arrowH" markerWidth="10" markerHeight="7" refX="9" refY="3.5" orient="auto">
+      <polygon points="0 0, 10 3.5, 0 7" fill="#94a3b8"/>
+    </marker>
+    <style>
+    text { font-family: 'Helvetica Neue', Helvetica, Arial, 'PingFang SC', 'Noto Sans CJK SC', 'Microsoft YaHei', 'Microsoft JhengHei', 'SimHei', sans-serif; }
+    .title { font-size: 22px; font-weight: 700; fill: #0d0d0d; }
+    .subtitle { font-size: 13px; font-weight: 500; fill: #64748b; }
+    .section { font-size: 13px; font-weight: 700; fill: #087f5b; letter-spacing: 1.4px; }
+    .section-sub { font-size: 12px; font-weight: 500; fill: #64748b; }
+    .node-title { font-weight: 700; fill: #0d0d0d; }
+    .node-sub { font-weight: 500; fill: #6e6e80; }
+    .node-type { font-size: 11px; font-weight: 700; fill: #64748b; letter-spacing: 0.08em; }
+    .arrow-label { font-size: 12px; font-weight: 600; fill: #475569; }
+    .legend { font-size: 12px; font-weight: 500; fill: #475569; }
+    .footnote { font-size: 12px; font-weight: 500; fill: #64748b; }
+    .metric-label { font-size: 8.5px; font-weight: 700; fill: #64748b; text-transform: uppercase; }
+    .metric-value { font-size: 9.5px; font-weight: 700; fill: #0d0d0d; }
+    </style>
+  </defs>
+  <rect data-graph-role="background" width="360.0" height="1040.0" fill="#ffffff"/>
+  <text x="48.0" y="48" text-anchor="start" class="title">主线流程总览</text>
+  <text x="48.0" y="72" text-anchor="start" class="subtitle">按正文步骤分阶段阅读</text>
+  <line x1="48" y1="100" x2="312.0" y2="100" stroke="#e2e8f0" stroke-width="1"/>
+  <path id="phase-1-phase-2" data-graph-role="edge" data-edge-id="phase-1-phase-2" data-source="phase-1" data-target="phase-2" data-edge-kind="flow" data-topic-id="" data-flow="control" data-motion-role="" data-motion-stage="" data-motion-order="" data-protocol="" data-via="" data-critical-path-id="" data-critical-hop="" data-critical-hops="" data-critical="false" data-bends="0" data-route-stretch="1.0" data-bridges="" d="M 180,220 L 180,280" fill="none" stroke="#10a37f" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrowA)"/>
+  <path id="phase-2-phase-3" data-graph-role="edge" data-edge-id="phase-2-phase-3" data-source="phase-2" data-target="phase-3" data-edge-kind="flow" data-topic-id="" data-flow="control" data-motion-role="" data-motion-stage="" data-motion-order="" data-protocol="" data-via="" data-critical-path-id="" data-critical-hop="" data-critical-hops="" data-critical="false" data-bends="0" data-route-stretch="1.0" data-bridges="" d="M 180,370 L 180,430" fill="none" stroke="#10a37f" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrowA)"/>
+  <path id="phase-3-phase-4" data-graph-role="edge" data-edge-id="phase-3-phase-4" data-source="phase-3" data-target="phase-4" data-edge-kind="flow" data-topic-id="" data-flow="control" data-motion-role="" data-motion-stage="" data-motion-order="" data-protocol="" data-via="" data-critical-path-id="" data-critical-hop="" data-critical-hops="" data-critical="false" data-bends="0" data-route-stretch="1.0" data-bridges="" d="M 180,520 L 180,580" fill="none" stroke="#10a37f" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrowA)"/>
+  <path id="phase-4-phase-5" data-graph-role="edge" data-edge-id="phase-4-phase-5" data-source="phase-4" data-target="phase-5" data-edge-kind="flow" data-topic-id="" data-flow="control" data-motion-role="" data-motion-stage="" data-motion-order="" data-protocol="" data-via="" data-critical-path-id="" data-critical-hop="" data-critical-hops="" data-critical="false" data-bends="0" data-route-stretch="1.0" data-bridges="" d="M 180,670 L 180,730" fill="none" stroke="#10a37f" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrowA)"/>
+  <path id="phase-5-phase-6" data-graph-role="edge" data-edge-id="phase-5-phase-6" data-source="phase-5" data-target="phase-6" data-edge-kind="flow" data-topic-id="" data-flow="control" data-motion-role="" data-motion-stage="" data-motion-order="" data-protocol="" data-via="" data-critical-path-id="" data-critical-hop="" data-critical-hops="" data-critical="false" data-bends="0" data-route-stretch="1.0" data-bridges="" d="M 180,820 L 180,880" fill="none" stroke="#10a37f" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrowA)"/>
+  <g id="node-phase-1" data-graph-role="node" data-node-id="phase-1" data-semantic-role="rect" data-motion-role="" data-motion-stage="" data-motion-order="" data-parent="" data-deployment-id="" data-topic-id="" data-span-id="" data-station-order="" data-status="" data-start-ms="" data-duration-ms="" data-parent-span="" data-graph-bounds="40,130,320,220">
+  <rect x="40.0" y="130.0" width="280.0" height="90.0" rx="8.0" fill="#ffffff" stroke="#e5e5e5" stroke-width="1.5"/>
+  <text data-text-role="title" data-full-text="1. 强化与猫灵术士" data-text-max-width="256.0" x="180.0" y="175.0" text-anchor="middle" class="node-title" font-size="20.0">1. 强化与猫灵术士</text>
+  <text data-text-role="subtitle" data-full-text="正文步骤 1–2" data-text-max-width="256.0" x="180.0" y="197.0" text-anchor="middle" class="node-sub" font-size="12">正文步骤 1–2</text>
+  </g>
+  <g id="node-phase-2" data-graph-role="node" data-node-id="phase-2" data-semantic-role="rect" data-motion-role="" data-motion-stage="" data-motion-order="" data-parent="" data-deployment-id="" data-topic-id="" data-span-id="" data-station-order="" data-status="" data-start-ms="" data-duration-ms="" data-parent-span="" data-graph-bounds="40,280,320,370">
+  <rect x="40.0" y="280.0" width="280.0" height="90.0" rx="8.0" fill="#ffffff" stroke="#e5e5e5" stroke-width="1.5"/>
+  <text data-text-role="title" data-full-text="2. 灯笼与狐狸面具" data-text-max-width="256.0" x="180.0" y="325.0" text-anchor="middle" class="node-title" font-size="20.0">2. 灯笼与狐狸面具</text>
+  <text data-text-role="subtitle" data-full-text="正文步骤 3–4" data-text-max-width="256.0" x="180.0" y="347.0" text-anchor="middle" class="node-sub" font-size="12">正文步骤 3–4</text>
+  </g>
+  <g id="node-phase-3" data-graph-role="node" data-node-id="phase-3" data-semantic-role="rect" data-motion-role="" data-motion-stage="" data-motion-order="" data-parent="" data-deployment-id="" data-topic-id="" data-span-id="" data-station-order="" data-status="" data-start-ms="" data-duration-ms="" data-parent-span="" data-graph-bounds="40,430,320,520">
+  <rect x="40.0" y="430.0" width="280.0" height="90.0" rx="8.0" fill="#ffffff" stroke="#e5e5e5" stroke-width="1.5"/>
+  <text data-text-role="title" data-full-text="3. 面具记忆挑战" data-text-max-width="256.0" x="180.0" y="475.0" text-anchor="middle" class="node-title" font-size="20.0">3. 面具记忆挑战</text>
+  <text data-text-role="subtitle" data-full-text="正文步骤 5" data-text-max-width="256.0" x="180.0" y="497.0" text-anchor="middle" class="node-sub" font-size="12">正文步骤 5</text>
+  </g>
+  <g id="node-phase-4" data-graph-role="node" data-node-id="phase-4" data-semantic-role="rect" data-motion-role="" data-motion-stage="" data-motion-order="" data-parent="" data-deployment-id="" data-topic-id="" data-span-id="" data-station-order="" data-status="" data-start-ms="" data-duration-ms="" data-parent-span="" data-graph-bounds="40,580,320,670">
+  <rect x="40.0" y="580.0" width="280.0" height="90.0" rx="8.0" fill="#ffffff" stroke="#e5e5e5" stroke-width="1.5"/>
+  <text data-text-role="title" data-full-text="4. 收集案件证据" data-text-max-width="256.0" x="180.0" y="625.0" text-anchor="middle" class="node-title" font-size="20.0">4. 收集案件证据</text>
+  <text data-text-role="subtitle" data-full-text="正文步骤 6–11" data-text-max-width="256.0" x="180.0" y="647.0" text-anchor="middle" class="node-sub" font-size="12">正文步骤 6–11</text>
+  </g>
+  <g id="node-phase-5" data-graph-role="node" data-node-id="phase-5" data-semantic-role="rect" data-motion-role="" data-motion-stage="" data-motion-order="" data-parent="" data-deployment-id="" data-topic-id="" data-span-id="" data-station-order="" data-status="" data-start-ms="" data-duration-ms="" data-parent-span="" data-graph-bounds="40,730,320,820">
+  <rect x="40.0" y="730.0" width="280.0" height="90.0" rx="8.0" fill="#ffffff" stroke="#e5e5e5" stroke-width="1.5"/>
+  <text data-text-role="title" data-full-text="5. 案件板推理" data-text-max-width="256.0" x="180.0" y="775.0" text-anchor="middle" class="node-title" font-size="20.0">5. 案件板推理</text>
+  <text data-text-role="subtitle" data-full-text="正文步骤 12" data-text-max-width="256.0" x="180.0" y="797.0" text-anchor="middle" class="node-sub" font-size="12">正文步骤 12</text>
+  </g>
+  <g id="node-phase-6" data-graph-role="node" data-node-id="phase-6" data-semantic-role="rect" data-motion-role="" data-motion-stage="" data-motion-order="" data-parent="" data-deployment-id="" data-topic-id="" data-span-id="" data-station-order="" data-status="" data-start-ms="" data-duration-ms="" data-parent-span="" data-graph-bounds="40,880,320,970">
+  <rect x="40.0" y="880.0" width="280.0" height="90.0" rx="8.0" fill="#ffffff" stroke="#e5e5e5" stroke-width="1.5"/>
+  <text data-text-role="title" data-full-text="6. 准备与巨龙终战" data-text-max-width="256.0" x="180.0" y="925.0" text-anchor="middle" class="node-title" font-size="20.0">6. 准备与巨龙终战</text>
+  <text data-text-role="subtitle" data-full-text="正文步骤 13–14" data-text-max-width="256.0" x="180.0" y="947.0" text-anchor="middle" class="node-sub" font-size="12">正文步骤 13–14</text>
+  </g>
+</svg>

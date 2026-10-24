@@ -1,0 +1,427 @@
+import { useEffect, useMemo, useRef, useState } from 'react';
+import { Link, useSearchParams } from 'react-router-dom';
+import L from 'leaflet';
+import 'leaflet/dist/leaflet.css';
+import '../../styles/map.css';
+import { ConfidenceBadge, GridTag, ThreatTag } from '../../components/Badges';
+import { SearchBox } from '../../components/Search';
+import { useDmz } from '../../data/dmz/useDmz';
+import {
+  CATEGORIES, GRID, GRID_LETTERS, GROUP_LABELS, MAJOR_POIS, OFFICIAL_MAP, PLACE_ZH,
+  categoryOf, cellCenter, gridOf, zhName, type LayerGroup, type OfficialMarker,
+} from '../../data/dmz/map';
+import { KEYS, type DmzKey } from '../../data/dmz/keys';
+import { BOSSES, type Boss } from '../../data/dmz/bosses';
+import { STORY_MISSIONS, type StoryMission } from '../../data/dmz/missions';
+import type { MapNote } from '../../data/dmz/state';
+
+const SIZE = OFFICIAL_MAP.size;
+// Self-hosting the tiles: set VITE_MAP_TILES=/tiles/{z}/{x}/{y}.png at build time.
+const TILES = import.meta.env.VITE_MAP_TILES || OFFICIAL_MAP.tiles;
+const MAX_ZOOM = OFFICIAL_MAP.maxZoom;
+const toLatLng = (x: number, y: number) => L.latLng(y, x);
+
+// Overlay layers we add on top of the official categories.
+const OVERLAYS = {
+  keys: { zh: '钥匙门（社区网格）', color: '#f2a93b' },
+  bosses: { zh: '军官（社区网格）', color: '#ef5b4c' },
+  missions: { zh: '剧情任务', color: '#5fd3d0' },
+  notes: { zh: '我的标记', color: '#c8e65a' },
+  grid: { zh: '网格线', color: '#737c66' },
+} as const;
+type OverlayId = keyof typeof OVERLAYS;
+
+type Selection =
+  | { kind: 'marker'; marker: OfficialMarker }
+  | { kind: 'key'; key: DmzKey }
+  | { kind: 'boss'; boss: Boss }
+  | { kind: 'mission'; mission: StoryMission }
+  | { kind: 'note'; note: MapNote };
+
+const DEFAULT_ON: Record<string, boolean> = {
+  poiLabel: true, poiLabelSecondary: true, fortress: true, dmz_compound: true, dmz_lieutenantHunt: true,
+  dmz_uavTower: false, dmz_ammoCache: false, dmz_gasStation: false, dmz_marineGasStation: false,
+  dmz_fireStation: false, dmz_policeStation: false, dmz_clinic: false,
+  keys: false, bosses: true, missions: true, notes: true, grid: true,
+};
+
+const layerKey = (marker: OfficialMarker) => (marker.category.startsWith('dmz_fortress') ? 'fortress' : marker.category);
+
+// Spread several pins that share one grid square so they stay clickable.
+function spread<T>(items: T[], square: (item: T) => string | undefined) {
+  const seen: Record<string, number> = {};
+  return items.flatMap(item => {
+    const sq = square(item);
+    const center = sq ? cellCenter(sq) : null;
+    if (!sq || !center) return [];
+    const n = (seen[sq] = (seen[sq] ?? 0) + 1) - 1;
+    const angle = n * 2.4;
+    const radius = n === 0 ? 0 : 38 + n * 10;
+    return [{ item, x: center.x + Math.cos(angle) * radius, y: center.y + Math.sin(angle) * radius }];
+  });
+}
+
+function pinIcon(glyph: string, color: string, extra = '') {
+  return L.divIcon({
+    className: `hud-pin ${extra}`,
+    html: `<span style="--c:${color}">${glyph}</span>`,
+    iconSize: [24, 24],
+    iconAnchor: [12, 12],
+  });
+}
+
+function labelIcon(text: string, sub: string, primary: boolean) {
+  return L.divIcon({
+    className: `hud-label${primary ? ' primary' : ''}`,
+    html: `<span>${text}</span>${primary ? `<small>${sub}</small>` : ''}`,
+    iconSize: [0, 0],
+  });
+}
+
+export default function MapPage() {
+  const { value: dmz, set } = useDmz();
+  const [params, setParams] = useSearchParams();
+  const host = useRef<HTMLDivElement>(null);
+  const mapRef = useRef<L.Map | null>(null);
+  const groups = useRef<Record<string, L.LayerGroup>>({});
+  const [selection, setSelection] = useState<Selection | null>(null);
+  const [cursor, setCursor] = useState('—');
+  const [query, setQuery] = useState('');
+  const [adding, setAdding] = useState(false);
+  const [panelOpen, setPanelOpen] = useState(() => window.matchMedia('(min-width: 861px)').matches);
+  const [tilesFailed, setTilesFailed] = useState(false);
+
+  const layers = useMemo(() => ({ ...DEFAULT_ON, ...dmz.layers }), [dmz.layers]);
+  const addingRef = useRef(adding);
+  addingRef.current = adding;
+
+  // --- Build the map once -------------------------------------------------
+  useEffect(() => {
+    if (!host.current || mapRef.current) return;
+    const crs = L.extend({}, L.CRS.Simple, { transformation: new L.Transformation(2 ** -MAX_ZOOM, 0, 2 ** -MAX_ZOOM, 0) });
+    const bounds = L.latLngBounds(toLatLng(0, SIZE), toLatLng(SIZE, 0));
+    const map = L.map(host.current, {
+      crs, minZoom: 0, maxZoom: MAX_ZOOM + 1, zoomSnap: 0.25, zoomDelta: 0.5, wheelPxPerZoomLevel: 90,
+      attributionControl: false, zoomControl: false, maxBounds: bounds.pad(0.25), maxBoundsViscosity: 0.8,
+    });
+    L.control.zoom({ position: 'bottomright' }).addTo(map);
+    L.control.attribution({ position: 'bottomleft', prefix: '' })
+      .addAttribution('底图与标点 ©/TM/® 2026 Activision Publishing, Inc. · <a href="https://www.callofduty.com/guides/modernwarfare4/dmz-maps/hajin" target="_blank" rel="noopener">官方 Hajin 地图</a>')
+      .addTo(map);
+    const tiles = L.tileLayer(TILES, { bounds, maxNativeZoom: MAX_ZOOM, minZoom: 0, maxZoom: MAX_ZOOM + 1, tileSize: 256, noWrap: true });
+    let failures = 0;
+    tiles.on('tileerror', () => { failures += 1; if (failures > 6) setTilesFailed(true); });
+    tiles.addTo(map);
+    // Frame the Tac-Map grid rather than the whole 4096 canvas.
+    map.fitBounds(L.latLngBounds(toLatLng(GRID.originX, GRID.originY), toLatLng(GRID.originX + GRID.cols * GRID.cell, GRID.originY + GRID.rows * GRID.cell)));
+
+    // Declutter labels by zoom: secondary names and English captions appear as you zoom in.
+    const syncZoom = () => {
+      const z = map.getZoom();
+      const el = map.getContainer();
+      el.classList.toggle('z-lo', z < 2.5);
+      el.classList.toggle('z-mid', z >= 2.5 && z < 3.25);
+    };
+    map.on('zoomend', syncZoom);
+    syncZoom();
+    map.on('mousemove', event => setCursor(gridOf(event.latlng.lng, event.latlng.lat)));
+    map.on('click', event => {
+      if (!addingRef.current) return;
+      const text = window.prompt('标记内容（例如：这里有 Rare 背包刷新）');
+      setAdding(false);
+      if (!text?.trim()) return;
+      const note: MapNote = { id: `n${Date.now().toString(36)}`, x: Math.round(event.latlng.lng), y: Math.round(event.latlng.lat), text: text.trim().slice(0, 200) };
+      set(prev => ({ ...prev, notes: [...prev.notes, note] }));
+      setSelection({ kind: 'note', note });
+    });
+    mapRef.current = map;
+    return () => { map.remove(); mapRef.current = null; groups.current = {}; };
+    // set is stable; the map is created exactly once.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
+
+  // --- (Re)draw markers when data or toggles change ----------------------
+  useEffect(() => {
+    const map = mapRef.current;
+    if (!map) return;
+    for (const group of Object.values(groups.current)) group.remove();
+    const next: Record<string, L.LayerGroup> = {};
+    const group = (id: string) => (next[id] ??= L.layerGroup());
+
+    for (const marker of OFFICIAL_MAP.markers) {
+      const meta = categoryOf(marker);
+      const id = layerKey(marker);
+      const zh = zhName(marker.name);
+      const icon = meta.group === 'poi'
+        ? labelIcon(zh, marker.name, marker.category === 'poiLabel')
+        : pinIcon(meta.glyph, meta.color, meta.group === 'fortress' ? 'fortress' : '');
+      L.marker(toLatLng(marker.x, marker.y), { icon, title: `${zh} ${marker.name}`, riseOnHover: true, keyboard: true })
+        .on('click', () => setSelection({ kind: 'marker', marker }))
+        .addTo(group(id));
+    }
+
+    for (const { item, x, y } of spread(KEYS, key => key.grid)) {
+      const status = dmz.keys[item.id];
+      L.marker(toLatLng(x, y), { icon: pinIcon('⚿', status ? '#c8e65a' : OVERLAYS.keys.color, `overlay${status === 'used' ? ' used' : ''}`), title: item.name })
+        .on('click', () => setSelection({ kind: 'key', key: item }))
+        .addTo(group('keys'));
+    }
+    for (const { item, x, y } of spread(BOSSES.filter(b => b.kind === 'lieutenant'), boss => boss.grid)) {
+      L.marker(toLatLng(x, y), { icon: pinIcon('☠', OVERLAYS.bosses.color, 'overlay'), title: item.name })
+        .on('click', () => setSelection({ kind: 'boss', boss: item }))
+        .addTo(group('bosses'));
+    }
+    for (const mission of STORY_MISSIONS) {
+      const poi = MAJOR_POIS.find(p => p.slug === mission.poi);
+      const marker = poi && OFFICIAL_MAP.markers.find(m => m.name === poi.marker);
+      if (!marker) continue;
+      const done = dmz.missions[mission.id]?.done;
+      L.marker(toLatLng(marker.x - 150, marker.y - 70), { icon: pinIcon(done ? '✓' : `T${mission.tier}`, OVERLAYS.missions.color, 'overlay mission'), title: mission.name })
+        .on('click', () => setSelection({ kind: 'mission', mission }))
+        .addTo(group('missions'));
+    }
+    for (const note of dmz.notes) {
+      L.marker(toLatLng(note.x, note.y), { icon: pinIcon('✎', OVERLAYS.notes.color, 'overlay note'), title: note.text })
+        .on('click', () => setSelection({ kind: 'note', note }))
+        .addTo(group('notes'));
+    }
+
+    const grid = group('grid');
+    const { originX, originY, cell, cols, rows } = GRID;
+    const lineStyle = { color: '#c8e65a', weight: 1, opacity: 0.35, interactive: false } as const;
+    for (let c = 0; c <= cols; c += 1) L.polyline([toLatLng(originX + c * cell, originY), toLatLng(originX + c * cell, originY + rows * cell)], lineStyle).addTo(grid);
+    for (let r = 0; r <= rows; r += 1) L.polyline([toLatLng(originX, originY + r * cell), toLatLng(originX + cols * cell, originY + r * cell)], lineStyle).addTo(grid);
+    for (let c = 0; c < cols; c += 1) {
+      L.marker(toLatLng(originX + (c + 0.5) * cell, originY + 22), { icon: L.divIcon({ className: 'hud-grid-label', html: GRID_LETTERS[c]!, iconSize: [0, 0] }), interactive: false }).addTo(grid);
+    }
+    for (let r = 0; r < rows; r += 1) {
+      L.marker(toLatLng(originX + 22, originY + (r + 0.5) * cell), { icon: L.divIcon({ className: 'hud-grid-label', html: String(r + 1), iconSize: [0, 0] }), interactive: false }).addTo(grid);
+    }
+
+    for (const [id, layer] of Object.entries(next)) if (layers[id] !== false) layer.addTo(map);
+    groups.current = next;
+  }, [dmz.keys, dmz.missions, dmz.notes, layers]);
+
+  // --- Deep links: ?focus=<poi slug>, ?marker=<id>, ?grid=G6 --------------
+  useEffect(() => {
+    const map = mapRef.current;
+    if (!map) return;
+    const focus = params.get('focus');
+    const markerId = params.get('marker');
+    const square = params.get('grid');
+    if (focus) {
+      const poi = MAJOR_POIS.find(p => p.slug === focus);
+      const marker = poi && OFFICIAL_MAP.markers.find(m => m.name === poi.marker);
+      if (marker) { map.flyTo(toLatLng(marker.x, marker.y), 3, { duration: 0.6 }); setSelection({ kind: 'marker', marker }); }
+    } else if (markerId) {
+      const marker = OFFICIAL_MAP.markers.find(m => String(m.id) === markerId);
+      if (marker) { map.flyTo(toLatLng(marker.x, marker.y), 3.5, { duration: 0.6 }); setSelection({ kind: 'marker', marker }); }
+    } else if (square) {
+      const center = cellCenter(square);
+      if (center) map.flyTo(toLatLng(center.x, center.y), 3, { duration: 0.6 });
+    }
+  }, [params]);
+
+  useEffect(() => { mapRef.current?.getContainer().classList.toggle('adding', adding); }, [adding]);
+
+  // Resize Leaflet when the side panel opens or closes.
+  useEffect(() => { const t = window.setTimeout(() => mapRef.current?.invalidateSize(), 220); return () => window.clearTimeout(t); }, [panelOpen]);
+
+  const toggle = (id: string) => set(prev => ({ ...prev, layers: { ...prev.layers, [id]: !({ ...DEFAULT_ON, ...prev.layers }[id] ?? true) } }));
+  const fly = (x: number, y: number, zoom = 3.5) => mapRef.current?.flyTo(toLatLng(x, y), zoom, { duration: 0.5 });
+
+  const results = useMemo(() => {
+    const q = query.trim().toLowerCase();
+    if (!q) return [];
+    const square = /^[a-i]\d$/i.test(q) ? q.toUpperCase() : '';
+    const markers = OFFICIAL_MAP.markers
+      .filter(m => (m.category === 'poiLabel' || m.category === 'poiLabelSecondary' || m.category.startsWith('dmz_fortress')) && (m.name.toLowerCase().includes(q) || zhName(m.name).includes(q)))
+      .map(m => ({ id: `m${m.id}`, label: zhName(m.name), sub: m.name, go: () => { fly(m.x, m.y); setSelection({ kind: 'marker', marker: m }); } }));
+    const keys = KEYS.filter(k => k.grid && (k.name.toLowerCase().includes(q) || k.room.includes(q)))
+      .map(k => ({ id: `k${k.id}`, label: k.name, sub: `钥匙 · ${k.grid}`, go: () => { const c = cellCenter(k.grid!); if (c) fly(c.x, c.y, 3); setSelection({ kind: 'key', key: k }); } }));
+    const grid = square && cellCenter(square) ? [{ id: 'grid', label: `网格 ${square}`, sub: '跳到这一格', go: () => { const c = cellCenter(square)!; fly(c.x, c.y, 3); } }] : [];
+    return [...grid, ...markers, ...keys].slice(0, 12);
+  }, [query]);
+
+  const groupsByLayer = (Object.keys(GROUP_LABELS) as LayerGroup[]).map(g => ({
+    group: g,
+    items: Object.entries(CATEGORIES).filter(([, meta]) => meta.group === g).map(([id, meta]) => ({
+      id, meta, count: OFFICIAL_MAP.markers.filter(m => layerKey(m) === id).length,
+    })),
+  }));
+
+  return (
+    <div className={`map-page${panelOpen ? '' : ' collapsed'}`}>
+      <aside className="map-panel" aria-label="图层与搜索">
+        <div className="map-panel-head">
+          <div>
+            <div className="eyebrow" style={{ marginBottom: 2 }}>Hajin · Tac-Map</div>
+            <h1 style={{ fontSize: 20 }}>交互地图</h1>
+          </div>
+          <button className="btn small icon" type="button" onClick={() => setPanelOpen(false)} aria-label="收起面板">‹</button>
+        </div>
+        <SearchBox value={query} onChange={setQuery} placeholder="搜索地点、钥匙或网格（如 G6）" />
+        {results.length > 0 && (
+          <ul className="map-results">
+            {results.map(r => <li key={r.id}><button type="button" onClick={() => { r.go(); setQuery(''); }}><span>{r.label}</span><small>{r.sub}</small></button></li>)}
+          </ul>
+        )}
+
+        {groupsByLayer.map(({ group, items }) => (
+          <section key={group} className="map-layers">
+            <h2>{GROUP_LABELS[group]}</h2>
+            {items.map(({ id, meta, count }) => (
+              <label key={id} className="map-layer">
+                <input type="checkbox" checked={layers[id] !== false} onChange={() => toggle(id)} />
+                <i style={{ color: meta.color }}>{meta.glyph || 'Aa'}</i>
+                <span>{meta.zh}</span>
+                <small>{count}</small>
+              </label>
+            ))}
+          </section>
+        ))}
+        <section className="map-layers">
+          <h2>本站图层</h2>
+          {(Object.keys(OVERLAYS) as OverlayId[]).map(id => (
+            <label key={id} className="map-layer">
+              <input type="checkbox" checked={layers[id] !== false} onChange={() => toggle(id)} />
+              <i style={{ color: OVERLAYS[id].color }}>{{ keys: '⚿', bosses: '☠', missions: 'T', notes: '✎', grid: '#' }[id]}</i>
+              <span>{OVERLAYS[id].zh}</span>
+              <small>{{ keys: KEYS.filter(k => k.grid).length, bosses: BOSSES.filter(b => b.grid).length, missions: STORY_MISSIONS.length, notes: dmz.notes.length, grid: '9×8' }[id]}</small>
+            </label>
+          ))}
+        </section>
+        <button className={`btn${adding ? ' primary' : ''}`} type="button" onClick={() => setAdding(a => !a)} style={{ width: '100%' }}>
+          {adding ? '点击地图放置标记…（再点取消）' : '＋ 添加我的标记'}
+        </button>
+        <p className="note">官方标点与底图来自 <a href={OFFICIAL_MAP.source} target="_blank" rel="noopener noreferrer">官方 Hajin 地图攻略</a>（{OFFICIAL_MAP.fetched} 同步）。钥匙门与军官只知道网格，按格子中心摆放；网格位置由社区报告反推，靠近格线时可能差一格。</p>
+      </aside>
+
+      <div className="map-stage">
+        {!panelOpen && <button className="btn map-open" type="button" onClick={() => setPanelOpen(true)}>☰ 图层</button>}
+        <div className="map-hud mono"><span>GRID</span><b>{cursor}</b></div>
+        {tilesFailed && <div className="map-warning">官方底图加载失败（可能是网络问题），标点仍可使用。</div>}
+        <div ref={host} className="map-canvas" />
+        {selection && renderInspector(selection, () => setSelection(null))}
+      </div>
+    </div>
+  );
+
+  // A plain render function (not a component) so the panel is not remounted on every render.
+  function renderInspector(selection: Selection, onClose: () => void) {
+    const body = (() => {
+      if (selection.kind === 'marker') {
+        const { marker } = selection;
+        const meta = categoryOf(marker);
+        const square = gridOf(marker.x, marker.y);
+        const detail = OFFICIAL_MAP.details[String(marker.id)];
+        const poi = MAJOR_POIS.find(p => p.marker === marker.name || p.name === marker.name);
+        const keys = KEYS.filter(k => (poi && k.poi === poi.slug) || (!poi && k.grid === square));
+        const bosses = BOSSES.filter(b => (poi && b.poi === poi.slug) || b.grid === square);
+        const missions = STORY_MISSIONS.filter(m => poi && m.poi === poi.slug);
+        return (
+          <>
+            <div className="note">{meta.zh} · <GridTag square={square} /></div>
+            <h2>{zhName(marker.name)}</h2>
+            <div className="dim">{marker.name}{PLACE_ZH[marker.name]?.own && <span className="note"> · 本站译名</span>}</div>
+            {detail?.images[0] && <img src={detail.images[0].src} alt={detail.images[0].alt} loading="lazy" />}
+            {poi && (
+              <>
+                <p className="dim">{poi.summary}</p>
+                <div className="inspector-threats">{poi.threats.map(t => <div key={t.name} className="spread"><span>{t.name}</span><ThreatTag level={t.level} /></div>)}</div>
+              </>
+            )}
+            {!poi && detail?.paragraphs.length ? <p className="dim">{detail.paragraphs.join(' ')}</p> : null}
+            {missions.length > 0 && <Related title="剧情任务">{missions.map(m => <li key={m.id}><Link to="/dmz/missions">{m.name}</Link>{dmz.missions[m.id]?.done && ' ✓'}</li>)}</Related>}
+            {bosses.length > 0 && <Related title="军官">{bosses.map(b => <li key={b.id}><Link to="/dmz/bosses">{b.name}</Link> <span className="note">{b.place}</span></li>)}</Related>}
+            {keys.length > 0 && <Related title={`钥匙门（${keys.length}）`}>{keys.map(k => <li key={k.id}><Link to="/dmz/keys">{k.name}</Link> <span className="note">{k.grid ?? ''} {dmz.keys[k.id] === 'have' ? '· 已获得' : dmz.keys[k.id] === 'used' ? '· 已开过' : ''}</span></li>)}</Related>}
+            <div className="row" style={{ marginTop: 6 }}><ConfidenceBadge level="official" /><span className="note">位置为官方标点</span></div>
+          </>
+        );
+      }
+      if (selection.kind === 'key') {
+        const { key } = selection;
+        const status = dmz.keys[key.id];
+        return (
+          <>
+            <div className="note">钥匙门 · <GridTag square={key.grid} /></div>
+            <h2>{key.name}</h2>
+            <div className="dim">{key.room}</div>
+            <p className="dim">{key.place}</p>
+            {key.obtain && <p className="note">获取：{key.obtain}</p>}
+            {key.contents && <p className="note">见过：{key.contents}</p>}
+            {key.note && <p className="note" style={{ color: 'var(--amber)' }}>{key.note}</p>}
+            <div className="row">
+              <ConfidenceBadge level={key.confidence} />
+              <button className="btn small" type="button" onClick={() => set(prev => {
+                const keys = { ...prev.keys };
+                const next = !keys[key.id] ? 'have' : keys[key.id] === 'have' ? 'used' : undefined;
+                if (next) keys[key.id] = next; else delete keys[key.id];
+                return { ...prev, keys };
+              })}>{!status ? '标记已获得' : status === 'have' ? '标记已开过' : '清除状态'}</button>
+            </div>
+            <p className="note">图钉放在网格中心，门的确切位置请看描述。</p>
+          </>
+        );
+      }
+      if (selection.kind === 'boss') {
+        const { boss } = selection;
+        return (
+          <>
+            <div className="note">军官 · <GridTag square={boss.grid} /></div>
+            <h2>{boss.name} {boss.zh && <span className="dim" style={{ fontSize: 14 }}>{boss.zh}</span>}</h2>
+            <p className="dim">{boss.place}</p>
+            {boss.desc && <p className="dim">{boss.desc}</p>}
+            {boss.key && <p className="note">专属钥匙：{boss.key}</p>}
+            {boss.note && <p className="note" style={{ color: 'var(--amber)' }}>{boss.note}</p>}
+            <div className="row"><ConfidenceBadge level={boss.confidence} /><Link className="btn small" to="/dmz/bosses">击杀记录</Link></div>
+          </>
+        );
+      }
+      if (selection.kind === 'mission') {
+        const { mission } = selection;
+        return (
+          <>
+            <div className="note">剧情任务 · 第 {mission.tier} 梯队 · <ThreatTag level={mission.threat} /></div>
+            <h2>{mission.name}</h2>
+            <p className="dim">{mission.place}</p>
+            <ul className="list">{mission.rewards.map(r => <li key={r}>{r}</li>)}</ul>
+            <div className="row">
+              <label className="check"><input type="checkbox" checked={Boolean(dmz.missions[mission.id]?.done)} onChange={() => set(prev => ({ ...prev, missions: { ...prev.missions, [mission.id]: { ...prev.missions[mission.id], done: !prev.missions[mission.id]?.done } } }))} />已完成</label>
+              <ConfidenceBadge level={mission.confidence} />
+            </div>
+          </>
+        );
+      }
+      const { note } = selection;
+      return (
+        <>
+          <div className="note">我的标记 · <GridTag square={gridOf(note.x, note.y)} /></div>
+          <textarea key={note.id} className="input" defaultValue={note.text} maxLength={200} onBlur={event => {
+            const text = event.target.value.trim();
+            set(prev => ({ ...prev, notes: prev.notes.map(n => (n.id === note.id ? { ...n, text } : n)) }));
+          }} />
+          <div className="row">
+            <button className="btn small danger" type="button" onClick={() => { set(prev => ({ ...prev, notes: prev.notes.filter(n => n.id !== note.id) })); onClose(); }}>删除标记</button>
+            <span className="note">只保存在本浏览器</span>
+          </div>
+        </>
+      );
+    })();
+    return (
+      <aside className="map-inspector">
+        <button className="btn small icon map-inspector-close" type="button" onClick={() => { onClose(); if (params.size) setParams({}, { replace: true }); }} aria-label="关闭">✕</button>
+        {body}
+      </aside>
+    );
+  }
+}
+
+function Related({ title, children }: { title: string; children: React.ReactNode }) {
+  return (
+    <div className="inspector-related">
+      <div className="note">{title}</div>
+      <ul className="list">{children}</ul>
+    </div>
+  );
+}

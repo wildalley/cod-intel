@@ -1,0 +1,99 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="760" viewBox="0 0 1200 760" role="img" aria-labelledby="title desc">
+  <title id="title">Totenreich 帝国亡陵 · 钓鱼位置</title>
+  <desc id="desc">原创重绘的帝国亡陵钓鱼点示意图，标出普通点、主线精英猴子刷新点和 40 回合后的特殊波钓鱼点。</desc>
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#071126"/><stop offset="1" stop-color="#182b3b"/></linearGradient>
+    <pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse"><path d="M40 0H0V40" fill="none" stroke="#a8c1d6" stroke-opacity=".08"/></pattern>
+    <style>
+      .title{font:700 28px system-ui,'Noto Sans SC',sans-serif;fill:#f8fafc}.sub{font:13px system-ui,'Noto Sans SC',sans-serif;fill:#94a3b8}
+      .mapLabel{font:700 12px system-ui,'Noto Sans SC',sans-serif;fill:#aebbd0;letter-spacing:.04em}.zone{font:700 14px system-ui,'Noto Sans SC',sans-serif;fill:#dbeafe}
+      .coord{font:800 14px ui-monospace,SFMono-Regular,Menlo,monospace;fill:#f8fafc}.legendTitle{font:700 16px system-ui,'Noto Sans SC',sans-serif;fill:#8ee8ff}
+      .legend{font:600 12px system-ui,'Noto Sans SC',sans-serif;fill:#e2e8f0}.stepTitle{font:700 13px system-ui,'Noto Sans SC',sans-serif;fill:#f8fafc}.stepText{font:12px system-ui,'Noto Sans SC',sans-serif;fill:#aebbd0}.tiny{font:11px system-ui,'Noto Sans SC',sans-serif;fill:#94a3b8}
+    </style>
+    <g id="fish" fill="none" stroke="#f8fafc" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M0 10c8-12 25-12 34 0-9 12-26 12-34 0Z"/><path d="M0 10-9 2v16Z"/><circle cx="25" cy="7" r="1.5" fill="#f8fafc" stroke="none"/><path d="M12 1c3-4 5-7 4-10M20 1c3-4 5-7 4-10"/>
+    </g>
+  </defs>
+
+  <rect x="16" y="16" width="1168" height="728" rx="24" fill="url(#bg)" stroke="#26385d" stroke-width="2"/>
+  <text class="title" x="50" y="56">Totenreich · 帝国亡陵钓鱼位置</text>
+  <text class="sub" x="50" y="82">图中坐标用于找红色竿架和鱼跃水面；钓鱼没有固定先后，先按本局主线条件选择对应颜色的点。</text>
+
+  <rect x="50" y="108" width="820" height="586" rx="18" fill="#0a1427" stroke="#26385d"/>
+  <rect x="64" y="122" width="792" height="558" rx="12" fill="#10263a"/>
+  <rect x="64" y="122" width="792" height="558" rx="12" fill="url(#grid)"/>
+  <text class="mapLabel" x="88" y="150">TOTENREICH · FISHING ROUTE SCHEMATIC</text>
+
+  <g fill="#1b3144" stroke="#59748b" stroke-width="2">
+    <path d="M118 180 176 148h126l58 43-20 78-72 34-120-12-55-48Z"/>
+    <path d="M398 160h144l70 48-14 100-76 42-126-26-32-78Z"/>
+    <path d="M644 150h116l66 58-12 114-80 28-62-54-42-88Z"/>
+    <path d="M154 352h158l57 50-12 126-87 44-122-42-34-90Z"/>
+    <path d="M386 340h162l54 68-32 127-104 42-112-65-18-106Z"/>
+    <path d="M598 342h132l92 55-28 122-105 51-92-65 16-94Z"/>
+    <path d="M300 548h174l57 49-18 72-124 35-130-47Z"/>
+    <path d="M564 552h148l88 44-20 63-126 22-93-45Z"/>
+  </g>
+  <g fill="none" stroke="#91b4c9" stroke-opacity=".45" stroke-width="3" stroke-dasharray="9 10">
+    <path d="M100 320c150-43 279-33 399 22 112 51 215 42 334-19"/>
+    <path d="M130 525c148-35 277-25 394 22 114 47 214 36 324-12"/>
+  </g>
+  <g class="zone">
+    <text x="190" y="225" text-anchor="middle">斯卡伦集市</text>
+    <text x="190" y="245" text-anchor="middle" class="tiny">Skallen Market</text>
+    <text x="490" y="235" text-anchor="middle">埃兹卡伦</text>
+    <text x="490" y="255" text-anchor="middle" class="tiny">Eidskallen</text>
+    <text x="710" y="222" text-anchor="middle">渔业岛</text>
+    <text x="710" y="242" text-anchor="middle" class="tiny">Fishery Island</text>
+    <text x="220" y="423" text-anchor="middle">干船坞</text>
+    <text x="220" y="443" text-anchor="middle" class="tiny">Dry Dock</text>
+    <text x="470" y="426" text-anchor="middle">中央水道</text>
+    <text x="470" y="446" text-anchor="middle" class="tiny">Landing</text>
+    <text x="690" y="425" text-anchor="middle">核心铸造厂</text>
+    <text x="690" y="445" text-anchor="middle" class="tiny">Core Foundry</text>
+    <text x="405" y="595" text-anchor="middle">墓葬区</text>
+    <text x="405" y="615" text-anchor="middle" class="tiny">Burial Grounds</text>
+    <text x="650" y="595" text-anchor="middle">风暴桥</text>
+    <text x="650" y="615" text-anchor="middle" class="tiny">Storm Bridge</text>
+  </g>
+
+  <g class="green">
+    <path d="M149 178l8 8-8 8-8-8Z" fill="#4ade80" stroke="#bbf7d0" stroke-width="2"/><text class="coord" x="166" y="192">C-3</text><use href="#fish" x="215" y="178"/>
+    <path d="M745 530l8 8-8 8-8-8Z" fill="#4ade80" stroke="#bbf7d0" stroke-width="2"/><text class="coord" x="762" y="544">I-6</text><use href="#fish" x="811" y="530"/>
+    <path d="M449 647l8 8-8 8-8-8Z" fill="#4ade80" stroke="#bbf7d0" stroke-width="2"/><text class="coord" x="414" y="661" text-anchor="end">F-8</text><use href="#fish" x="470" y="647"/>
+  </g>
+  <g class="orange">
+    <path d="M618 174l8 8-8 8-8-8Z" fill="#fb923c" stroke="#fed7aa" stroke-width="2"/><text class="coord" x="635" y="188">F-3</text><use href="#fish" x="685" y="174"/>
+    <path d="M470 255l8 8-8 8-8-8Z" fill="#fb923c" stroke="#fed7aa" stroke-width="2"/><text class="coord" x="487" y="269">E-3</text><use href="#fish" x="537" y="255"/>
+    <path d="M285 465l8 8-8 8-8-8Z" fill="#fb923c" stroke="#fed7aa" stroke-width="2"/><text class="coord" x="302" y="479">H-7</text><use href="#fish" x="352" y="465"/>
+    <path d="M540 465l8 8-8 8-8-8Z" fill="#fb923c" stroke="#fed7aa" stroke-width="2"/><text class="coord" x="557" y="479">F-5</text><use href="#fish" x="607" y="465"/>
+    <path d="M670 540l8 8-8 8-8-8Z" fill="#fb923c" stroke="#fed7aa" stroke-width="2"/><text class="coord" x="687" y="554">G-6</text><use href="#fish" x="737" y="540"/>
+    <path d="M550 630l8 8-8 8-8-8Z" fill="#fb923c" stroke="#fed7aa" stroke-width="2"/><text class="coord" x="567" y="644">G-7</text><use href="#fish" x="617" y="630"/>
+    <path d="M725 644l8 8-8 8-8-8Z" fill="#fb923c" stroke="#fed7aa" stroke-width="2"/><text class="coord" x="708" y="658" text-anchor="end">H-7</text><use href="#fish" x="745" y="644"/>
+  </g>
+  <g>
+    <path d="M538 305l8 8-8 8-8-8Z" fill="#38bdf8" stroke="#bae6fd" stroke-width="2"/><text class="coord" x="555" y="319">F-4</text><use href="#fish" x="605" y="305"/>
+  </g>
+
+  <g>
+    <circle cx="91" cy="650" r="14" fill="none" stroke="#8ee8ff" stroke-width="2"/><text class="mapLabel" x="91" y="655" text-anchor="middle">N</text>
+    <path d="M91 628v-20" stroke="#8ee8ff" stroke-width="2"/><path d="m91 606-6 9h12Z" fill="#8ee8ff"/>
+    <text class="tiny" x="112" y="654">坐标只用于定位，不代表交互顺序</text>
+  </g>
+
+  <rect x="900" y="108" width="250" height="586" rx="18" fill="#0b1730" stroke="#26385d"/>
+  <text class="legendTitle" x="926" y="145">颜色图例</text>
+  <g>
+    <path d="M928 177l9 9-9 9-9-9Z" fill="#4ade80" stroke="#bbf7d0" stroke-width="2"/><text class="legend" x="951" y="191">主线精英猴子刷新点</text>
+    <path d="M928 226l9 9-9 9-9-9Z" fill="#38bdf8" stroke="#bae6fd" stroke-width="2"/><text class="legend" x="951" y="233">跳舞阿尼 40 回合后</text><text class="legend" x="951" y="250">特殊波钓鱼点</text>
+    <path d="M928 285l9 9-9 9-9-9Z" fill="#fb923c" stroke="#fed7aa" stroke-width="2"/><text class="legend" x="951" y="299">普通钓鱼点</text>
+  </g>
+  <line x1="926" y1="333" x2="1124" y2="333" stroke="#26385d"/>
+  <text class="legendTitle" x="926" y="369">钓鱼操作</text>
+  <g>
+    <rect x="924" y="390" width="202" height="58" rx="11" fill="#111f40" stroke="#26385d"/><text class="stepTitle" x="940" y="414">① 找红色竿架</text><text class="stepText" x="940" y="434">附近有鱼跃水面</text>
+    <rect x="924" y="458" width="202" height="58" rx="11" fill="#111f40" stroke="#26385d"/><text class="stepTitle" x="940" y="482">② 互动一次</text><text class="stepText" x="940" y="502">竿子变蓝后再操作</text>
+    <rect x="924" y="526" width="202" height="58" rx="11" fill="#111f40" stroke="#26385d"/><text class="stepTitle" x="940" y="550">③ 再互动收竿</text><text class="stepText" x="940" y="570">错过会把竿弄丢</text>
+    <rect x="924" y="594" width="202" height="72" rx="11" fill="#2a1b2b" stroke="#fb7185"/><text class="stepTitle" x="940" y="618">④ 击杀辐射掠夺者</text><text class="stepText" x="940" y="638">认准持续喷绿气的那只，</text><text class="stepText" x="940" y="656">掉第一块铀。</text>
+  </g>
+</svg>

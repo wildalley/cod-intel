@@ -1,0 +1,542 @@
+<div class="guide-body">
+
+
+
+<div class="guide-hero">
+  <img class="guide-hero-art" src="/img/zombies/cod-kowakujo-hero.webp" alt="红灯笼映照下的日本城堡与龙形阴影" loading="eager" decoding="async" fetchpriority="high" width="1672" height="941">
+  <p class="guide-hero-kicker">原创氛围插画 · 外郭到天守破案路线</p>
+  <h1>荒城 Kowakujō — 僵尸模式全量攻略</h1>
+  <p class="sub">使命召唤：黑色行动7 · 回合制僵尸 · 截至 S4 Reloaded（2026-06-25）· 破案式主线</p>
+  <div class="tags">
+    <span class="gtag">僵尸模式</span>
+    <span class="gtag season">荒城 Kowakujō</span>
+    <span class="gtag diff">难度 ★★★★</span>
+  </div>
+</div>
+
+<div class="notice">
+  <strong>关于范围：</strong>荒城是 BO7 第 5 张回合制僵尸图，<strong>随 S4 Reloaded 才上线</strong>，没有更早赛季历史，故本文即为它「截至 S4 的完整状态」。特长饮料（Perk）/ 泡泡糖（GobbleGum） / 诅咒模式（Cursed Mode）+遗物 / 引导模式（Directed Mode） 是 BO7 全局系统，按当前完整状态覆盖；S4 Reloaded 本次新增点单列第 11 节。<br>
+  <strong>可信度：</strong>主线 14 步已由 <strong>Dexerto + GameRant 双源逐步交叉印证</strong>，并叠加 Game8 全流程与社区推理图三源比对；标注「待核实」处为单一来源或含推测，以游戏内任务标记为准。<strong>未编造任何步骤。</strong>
+  <br><strong>图示：</strong>页首为原创氛围插画；地图与解谜表均为本页重绘的导航/对照图，不依赖实拍截图。
+</div>
+
+<!-- 目录 -->
+
+<div class="guide-toc">
+  <h3><svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1-0.5-0.5z"/><path d="M6 2v20"/></svg>攻略目录</h3>
+  <ul class="toc-level1">
+    <li><a href="#overview"><span class="num">1</span>地图概况</a>
+      <ul class="toc-level2">
+        <li><a href="#overview-1"><span class="num2">i</span>背景设定</a></li>
+        <li><a href="#overview-2"><span class="num2">ii</span>三大核心机制</a></li>
+        <li><a href="#overview-3"><span class="num2">iii</span>主要区域</a></li>
+      </ul>
+    </li>
+    <li><a href="#quest"><span class="num">2</span>主线彩蛋完整流程（14 步）</a>
+      <ul class="toc-level2">
+        <li><a href="#quest-1"><span class="num2">1</span>解锁武器强化机（Pack-a-Punch）</a></li>
+        <li><a href="#quest-2"><span class="num2">2</span>制作奇迹武器 Nekomancer</a></li>
+        <li><a href="#quest-3"><span class="num2">3</span>点亮 11 盏灯笼</a></li>
+        <li><a href="#quest-4"><span class="num2">4</span>取狐狸面具</a></li>
+        <li><a href="#quest-5"><span class="num2">5</span>面具墙 + 记忆挑战</a></li>
+        <li><a href="#quest-6"><span class="num2">6</span>「嫌疑人」证据</a></li>
+        <li><a href="#quest-7"><span class="num2">7</span>「共犯」证据</a></li>
+        <li><a href="#quest-8"><span class="num2 puzzle">8</span>「毒物」证据</a></li>
+        <li><a href="#quest-9"><span class="num2">9</span>「地点」证据</a></li>
+        <li><a href="#quest-10"><span class="num2 puzzle">10</span>「动机」证据</a></li>
+        <li><a href="#quest-11"><span class="num2">11</span>「证人」证词</a></li>
+        <li><a href="#quest-12"><span class="num2 puzzle">12</span>案件板推理 —— 5 幅画归位</a></li>
+        <li><a href="#quest-13"><span class="num2">13</span>终战准备</a></li>
+        <li><a href="#quest-14"><span class="num2">14</span>终首领（Boss）：Nyxara 巨龙</a></li>
+      </ul>
+    </li>
+    <li><a href="#weapon"><span class="num">3</span>奇迹武器 Nekomancer</a>
+      <ul class="toc-level2">
+        <li><a href="#weapon-1"><span class="num2">1</span>前置：招财猫 Maneki-Neko 三部件</a></li>
+        <li><a href="#weapon-2"><span class="num2">2</span>获取 Nekomancer（6 步）</a></li>
+        <li><a href="#weapon-3"><span class="num2">3</span>升级</a></li>
+      </ul>
+    </li>
+    <li><a href="#perks"><span class="num">4</span>特长饮料（Perk）全 12 台 + 神奇汽水机（Der Wunderfizz）</a>
+    </li>
+    <li><a href="#gobblegum"><span class="num">5</span>泡泡糖（GobbleGum）</a>
+    </li>
+    <li><a href="#enemies"><span class="num">6</span>特殊敌人</a>
+    </li>
+    <li><a href="#weapons"><span class="num">7</span>武器 / 墙枪</a>
+    </li>
+    <li><a href="#relics"><span class="num">8</span>遗物 / 诅咒模式（Cursed Mode）</a>
+      <ul class="toc-level2">
+        <li><a href="#relics-1"><span class="num2">留</span>留声机（Gramophone）</a></li>
+        <li><a href="#relics-2"><span class="num2">石</span>德鲁伊石（Druid Stone）</a></li>
+        <li><a href="#relics-3"><span class="num2">盔</span>瓦尔基里头盔（Valkyrie Helmet）</a></li>
+        <li><a href="#relics-4"><span class="num2">胶</span>胶卷（Film Reel）</a></li>
+        <li><a href="#relics-5"><span class="num2">蛋</span>龙蛋（Dragon Egg）</a></li>
+        <li><a href="#relics-6"><span class="num2">偶</span>人偶炮塔（Mannequin Turret）</a></li>
+      </ul>
+    </li>
+    <li><a href="#side"><span class="num">9</span>支线彩蛋</a>
+      <ul class="toc-level2">
+        <li><a href="#side-1"><span class="num2">1</span>障碍赛 → 免费 Ray Gun</a></li>
+        <li><a href="#side-2"><span class="num2">2</span>Tom Kane 悼念彩蛋</a></li>
+        <li><a href="#side-3"><span class="num2">3</span>音乐彩蛋</a></li>
+      </ul>
+    </li>
+    <li><a href="#tips"><span class="num">10</span>实用技巧</a>
+    </li>
+    <li><a href="#s4"><span class="num">11</span>S4 Reloaded 新增点</a>
+    </li>
+  </ul>
+</div>
+
+
+<!-- ===== 1. 地图概况 ===== -->
+<div class="gsection" id="overview">
+  <div class="gsection-head">
+    <div class="gsection-icon"><svg viewBox="0 0 24 24"><polygon points="1 6 1 22 8 18 16 22 23 18 23 2 16 6 8 2 1 6"/><line x1="8" y1="2" x2="8" y2="18"/><line x1="16" y1="6" x2="16" y2="22"/></svg></div>
+    <div>
+      <div class="gsection-title">1 · 地图概况</div>
+      <div class="gsection-sub">黑暗以太中的日本封建城堡，被活火山与熔岩吞没</div>
+    </div>
+  </div>
+  <figure class="map-diagram"><img src="/img/zombies/cod-kowakujo-map.webp" alt="Kowakujō 小若城天守与郭区3D战术全景卫星图" loading="lazy" width="1280" height="720"><figcaption>▲ 小若城 3D 战术全景卫星图：鸟居参道、竹林小径、外郭护城河、场内训练所、本丸御殿、龙洞穴与顶上天守阁</figcaption></figure>
+  <div class="gsteps">
+    <div class="gstep" id="overview-1">
+      <div class="gstep-header"><span class="gstep-num">i</span><span class="gstep-title">背景设定</span></div>
+      <p>主角为初代小队的<strong>武尾正树（Takeo Masaki）</strong>，围绕其家族与灵魂诅咒展开；地图献给已故配音演员 <strong>Tom Kane</strong>。剧情：对抗反派 <strong>Nyxara</strong> 的亡灵大军、营救 <strong>Shadowsmith（暗影铸造者）</strong>、寻找 <strong>世界种子（World Seed）（世界种子）</strong>。</p>
+    </div>
+    <div class="gstep" id="overview-2">
+      <div class="gstep-header"><span class="gstep-num">ii</span><span class="gstep-title">三大核心机制</span></div>
+      <ul>
+        <li><strong>熔岩 Lava</strong>：踩上去减速；同时是推进彩蛋、制造「焦土僵尸」的必要元素，部分熔岩冷却硬化后露出隐藏物。</li>
+        <li><strong>忍者风筝 Ninja Kite</strong>：将军密室屋顶花 500 精华（Essence） 购买，像翼装一样滑翔；后期解锁通往首领（Boss）竞技场的单向快速移动。</li>
+        <li><strong>幽灵步枪兵陷阱</strong>：全图 4 处清线陷阱，也是主线「证人」步骤所需。</li>
+      </ul>
+    </div>
+    <div class="gstep" id="overview-3">
+      <div class="gstep-header"><span class="gstep-num">iii</span><span class="gstep-title">主要区域</span></div>
+      <p>外郭 Outer Ward（出生点）、集结区、马厩、训练场、厨房、中央庭院、军议室 War Room、将军密室 Shogun's Sanctum（含武器强化（PaP）与 世界种子（World Seed））、天守入口（大樱花树）、茶庭（含猫咖）、花园、温泉浴场、储藏室、工坊、坍塌书房、冥想室（案件板）、门楼。</p>
+    </div>
+  </div>
+</div>
+
+<!-- ===== 2. 主线彩蛋 ===== -->
+<div class="gsection" id="quest">
+  <div class="gsection-head">
+    <div class="gsection-icon"><svg viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg></div>
+    <div>
+      <div class="gsection-title">2 · 主线彩蛋完整流程（14 步）</div>
+      <div class="gsection-sub">一条「破解 Takeo 父亲被谋杀之谜」的谋杀谜案主线</div>
+    </div>
+  </div>
+  <details class="quest-flow"><summary>主线流程总览 <span>展开查看阶段与跳转</span></summary><figure class="quest-flow-figure"><picture><source media="(max-width: 600px)" srcset="/img/zombies/cod-kowakujo-flow-mobile.svg" width="360" height="1040"><img src="/img/zombies/cod-kowakujo-flow.svg" width="960" height="500" alt="主线分阶段阅读流程，阶段名称与步骤范围见下方链接" loading="lazy" decoding="async"></picture><figcaption>箭头表示正文的阅读顺序；部分任务可并行，具体条件以对应步骤为准。</figcaption></figure><ol class="quest-flow-links" aria-label="主线阶段跳转"><li><a href="#quest-1"><strong>强化与猫灵术士</strong><span>步骤 1–2</span></a></li><li><a href="#quest-3"><strong>灯笼与狐狸面具</strong><span>步骤 3–4</span></a></li><li><a href="#quest-5"><strong>面具记忆挑战</strong><span>步骤 5</span></a></li><li><a href="#quest-6"><strong>收集案件证据</strong><span>步骤 6–11</span></a></li><li><a href="#quest-12"><strong>案件板推理</strong><span>步骤 12</span></a></li><li><a href="#quest-13"><strong>准备与巨龙终战</strong><span>步骤 13–14</span></a></li></ol></details>
+  <div class="gsteps">
+    <div class="gstep" id="quest-1">
+      <div class="gstep-header"><span class="gstep-num red">1</span><span class="gstep-title">解锁武器强化机（Pack-a-Punch）</span><span class="gstep-loc">将军密室</span></div>
+      <p>夺回两处 Ward 圆圈（旗子，站圈占领）→ 到中央庭院破坏密室门符/封印 → 击杀出现的 <strong>Oni</strong> 拿「将军印 Shogun's Hanko」→ 进入将军密室 → 击杀 世界种子（World Seed） 旁被标记的<strong>紫眼僵尸</strong>，武器强化（PaP）机即在密室内生成。</p>
+      <div class="warn">这只 Oni 掉的<strong>将军印会一直留在物品栏</strong>，正是后面阶段（Step） 10「动机」证据的三件之一，别急着丢。</div>
+    </div>
+    <div class="gstep" id="quest-2">
+      <div class="gstep-header"><span class="gstep-num red">2</span><span class="gstep-title">制作奇迹武器 Nekomancer</span></div>
+      <p>详见第 3 节。建议先备 <strong>博士炸弹（PhD Flopper）</strong> 与 <strong>死亡感知（Death Perception）</strong>。</p>
+    </div>
+    <div class="gstep" id="quest-3">
+      <div class="gstep-header"><span class="gstep-num red">3</span><span class="gstep-title">点亮 11 盏灯笼</span><span class="gstep-loc">全图</span></div>
+      <p>用 Nekomancer 快速依次射击全图 <strong>11 盏灯笼</strong>（有计时：<strong>漏射或间隔太久即失败，需等下一回合重试</strong>）。建议从训练场起手（有一发远距离难点），全部点亮后 War Room 刷出亡灵、触发过场。</p>
+    </div>
+    <div class="gstep" id="quest-4">
+      <div class="gstep-header"><span class="gstep-num red">4</span><span class="gstep-title">取狐狸面具</span><span class="gstep-loc">大樱花树</span></div>
+      <p>密室屋顶买 <strong>Ninja Kite（500 Essence）</strong>，滑翔到大樱花树右侧、树枝下互动取面具。</p>
+    </div>
+    <div class="gstep" id="quest-5">
+      <div class="gstep-header"><span class="gstep-num red">5</span><span class="gstep-title">面具墙 + 记忆挑战</span><span class="gstep-loc">储藏室</span></div>
+      <p>把面具放到储藏室楼上面具墙，进行 <strong>3 轮 Simon Says</strong>（面具数递增 <strong>3 → 4 → 5</strong>）：按墙上面具发光顺序，击杀戴同款面具的僵尸，杀错重来。完成后一张面具发蓝光，互动后它会游走 → 进入阶段（Step） 6 打落三件「嫌疑人」遗物。</p>
+    </div>
+    <div class="gstep" id="quest-6">
+      <div class="gstep-header"><span class="gstep-num red">6</span><span class="gstep-title">「嫌疑人」证据</span></div>
+      <p>向 3 个隐藏点射击游走的狐狸面具，打落三件遗物：<strong>Takeshi's Pipe</strong>（工坊）、<strong>Takeo's Case</strong>（坍塌书房天花板）、<strong>Mitsuhime's Comb</strong>（温泉浴场窗外），放冥想室证据架。</p>
+    </div>
+    <div class="gstep" id="quest-7">
+      <div class="gstep-header"><span class="gstep-num red">7</span><span class="gstep-title">「共犯」证据</span></div>
+      <p>先转神秘箱到带「木牌」标记处 → 投 Maneki-Neko 猫雷 → 开箱互动拿 <strong>Coin Purse</strong>，到外郭 Rampage Inducer 旁互动触发过场。<strong>三名嫌疑共犯的支线要全部做完</strong>，拿齐三件标志物（真凶后面由步枪兵指认，此处不是三选一）：</p>
+      <ul>
+        <li><strong>园丁（Gardener） → 剪子 Shears</strong>：茶庭取水桶 → 到水池打水 → <strong>不冲刺、不受击</strong>走到花园，浇三处（断桥右侧石头 / 步枪兵陷阱对面桥左 / 弹药箱右侧石阶），射发光植株后击杀园丁僵尸。</li>
+        <li><strong>商人（Merchant） → 算盘 Abacus</strong>：厨房 Arsenal 对面货架近战桃子箱落桃 → 走开隔回合刷出「叼桃僵尸」→ 引到集结区、朝北，击杀它刷出商人，再击杀取物。</li>
+        <li><strong>贵族（Noble） → 帽子 Hat</strong>：到训练场东侧建筑的三扇上层窗，先向窗内扔诱饵雷吸引贵族 → 贵族会从窗内向外扔手雷；等手雷落地后<strong>捡起并扔回对应窗内</strong>击杀，取帽子。</li>
+      </ul>
+      <p>三件标志物 + 钱袋全部放冥想室。</p>
+    </div>
+    <div class="gstep puzzle" id="quest-8">
+      <div class="gstep-header"><span class="gstep-num red">8</span><span class="gstep-title">「毒物」证据</span><span class="puzzle-tag"><svg class="ui-icon" viewBox="0 0 24 24"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>解谜</span></div>
+      <ul>
+        <li><strong>乌头花（Monkshood）</strong>：集齐<strong>空袋（Empty Pouch）</strong>（用猫灵术士 Nekomancer 充能射击训练场天花板）、<strong>火山灰（Volcanic Ash）</strong>（火山灰回合在烟雾里停留约 60 秒）和<strong>乌头花苞（Monkshood Bud）</strong>（花园断桥或熔岩河旁）→ 在天守入口撤离电话亭（Exfil）旁的花盆依次放入 → <strong>近战樱花树直到发光并取得增益</strong> → 回到花盆旁<strong>顺时针绕圈，直到出现小龙卷</strong>，植株变紫后拾取乌头花。</li>
+        <li><strong>梅核（Plum Pit）</strong>：在厨房跳踩落下的梅子。</li>
+        <li><strong>河豚（Pufferfish）</strong>：解储藏室南墙的 <strong>3×3 卷轴谜题</strong>。每次近战推动一根卷轴时会联动其他卷轴，可直接<a class="embedded-tool-link" href="/puzzles/flip-solver" target="_top">打开博客内的九宫格翻转求解器</a>，按当前亮灭状态求出操作顺序。全部推进后取得<strong>研杵（Pestle）和死亡记录（Death Records）</strong> → 给武器安装<strong>腐脑（Brain Rot）弹药模组</strong> → 在厨房方桌的碗中放入研杵，用腐脑在旁边击杀僵尸，碗装满并触发过场后，从房间后侧新开的门内取得河豚。</li>
+      </ul>
+    </div>
+    <div class="gstep" id="quest-9">
+      <div class="gstep-header"><span class="gstep-num red">9</span><span class="gstep-title">「地点」证据</span></div>
+      <p>集 2 块 Ceramic Shards（第三幅画 + War Room）→ 茶庭金缮修复成 <strong>Sake Cup</strong> → 隔回合变蓝 → 三处防守：War Room→马摆件；坍塌书房→毛笔；茶庭（地狱犬会偷杯，击杀）→茶筅。</p>
+    </div>
+    <div class="gstep puzzle" id="quest-10">
+      <div class="gstep-header"><span class="gstep-num red">10</span><span class="gstep-title">「动机」证据</span><span class="puzzle-tag"><svg class="ui-icon" viewBox="0 0 24 24"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>解谜</span></div>
+      <p>三件：① Oni 掉的<strong>将军印</strong>（一直在包里）；② 马厩坍塌建筑旁硬化熔岩，扔雷炸出 <strong>Netsuke of Brothers</strong>；③ 家纹徽章——读储藏室 PhD 楼梯下瓦砾里的<strong>时钟</strong>（互动后近战，记住指针给的 4 个数字）→ 翻回合触发突袭波，击杀红光僵尸 → 集结区刷出<strong>带符号旗帜</strong>（数旗上符号个数＝该旗数字）→ 到四个「蓝色符号 1/2/3/4」处按时钟顺序插旗：<strong>马厩(1) → 中央庭院(2) → 花园(3) → 外郭(4)</strong>。</p>
+      <div class="puzzle-guide">
+        <div class="puzzle-guide-title">旗帜图形 → 数字：数符号，不数位置</div>
+        <div class="puzzle-code-grid" aria-label="旗帜上的符号数量对应数字">
+          <div class="puzzle-code-item"><span class="puzzle-flashes"><i></i></span><span class="puzzle-code-label">旗帜样例<small>1 个符号</small></span><strong>1</strong></div>
+          <div class="puzzle-code-item"><span class="puzzle-flashes"><i></i><i></i></span><span class="puzzle-code-label">旗帜样例<small>2 个符号</small></span><strong>2</strong></div>
+          <div class="puzzle-code-item"><span class="puzzle-flashes"><i></i><i></i><i></i></span><span class="puzzle-code-label">旗帜样例<small>3 个符号</small></span><strong>3</strong></div>
+          <div class="puzzle-code-item"><span class="puzzle-flashes"><i></i><i></i><i></i><i></i></span><span class="puzzle-code-label">旗帜样例<small>4 个符号</small></span><strong>4</strong></div>
+        </div>
+        <p class="puzzle-guide-note">时钟给出的 4 个数字对应四个蓝色点位 1→4；看到需要 6 时，就把 4 个符号的旗和 2 个符号的旗叠加。上图的圆点只是“数几个图形”的示意，不代表游戏中的固定图案。</p>
+      </div>
+      <div class="warn">旗帜可叠加：若某位需要「6」但只有「4」和「2」，把两面旗一起插上即可（4+2=6）。四旗就位后回储藏室时钟互动，钟面打开取出 <strong>Crest Medallion（家纹徽章）</strong>。</div>
+    </div>
+    <div class="gstep" id="quest-11">
+      <div class="gstep-header"><span class="gstep-num red">11</span><span class="gstep-title">「证人」证词</span><span class="gstep-loc">步枪兵陷阱</span></div>
+      <p>激活幽灵步枪兵陷阱（4 处之一），单次累计约 <strong>10–20 杀</strong>，让步枪兵现身，说出真正的共犯。<strong>记住这名共犯</strong>——它决定第二幅画的标志物，也决定毒物查表时要看的列。</p>
+    </div>
+    <div class="gstep puzzle" id="quest-12">
+      <div class="gstep-header"><span class="gstep-num red">12</span><span class="gstep-title">案件板推理 —— 5 幅画归位</span><span class="puzzle-tag"><svg class="ui-icon" viewBox="0 0 24 24"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>解谜</span><span class="gstep-loc">冥想室</span></div>
+      <p>集齐全部证据后回冥想室，案件板上有 <strong>5 幅画</strong>，每幅对应一条线索，把正确物品摆到画下即可。其中<strong>第一幅（嫌疑人）与第五幅（动机）是固定答案</strong>，真正要确认的是<strong>第二幅（共犯）、第三幅（毒物）、第四幅（地点）</strong>。毒物直接查下方对照图：死亡记录给行，步枪兵证词给列，交叉格就是答案。</p>
+      <table class="gtable">
+        <tr><th>画</th><th>线索</th><th>放什么</th><th>怎么确定</th></tr>
+        <tr><td>第一幅</td><td>嫌疑人</td><td><strong>木梳 Mitsuhime's Comb</strong></td><td>固定，直接放</td></tr>
+        <tr><td>第二幅</td><td>共犯者</td><td>共犯的标志物</td><td>由「证人」步枪兵指认 → 见 ①</td></tr>
+        <tr><td>第三幅</td><td>毒物</td><td>三选一毒物</td><td>症状 + 共犯查表直定 → 见 ②</td></tr>
+        <tr><td>第四幅</td><td>地点</td><td>对应地点物</td><td>看画的左侧背景 → 见 ③</td></tr>
+        <tr><td>第五幅</td><td>动机</td><td><strong>刻有家纹的金币 Crest Medallion</strong></td><td>固定，直接放</td></tr>
+      </table>
+
+      <p style="margin-top:14px"><strong>① 第二幅·共犯者 —— 步枪兵指认</strong><br>激活幽灵步枪兵陷阱（全图 4 处之一），单次累计约 10–20 杀让步枪兵现身，其中<strong>一处会念出真正的共犯</strong>。三名嫌疑共犯与其标志物、对应支线（见阶段（Step） 7）：</p>
+      <table class="gtable">
+        <tr><th>共犯</th><th>标志物</th><th>阶段（Step） 7 对应支线</th></tr>
+        <tr><td>贵族（Noble）</td><td>[帽子] 帽子</td><td>向训练场上层窗扔诱饵雷，再把贵族扔出的手雷捡起扔回对应窗内</td></tr>
+        <tr><td>商人（Merchant）</td><td>[算盘] 算盘</td><td>用厨房水果把僵尸诱到集结区</td></tr>
+        <tr><td>园丁（Gardener）</td><td>[剪子] 剪子</td><td>装水浇花园三株植物（勿冲刺/受击）</td></tr>
+      </table>
+      <p>把步枪兵指认的那名共犯的标志物放到第二幅画下。这一步同时是第三幅毒物推理的关键输入。</p>
+      <p style="margin-top:14px"><strong>② 第三幅·毒物 —— 直接查表</strong><br>毒物有三种：<strong>乌头花（Monkshood）</strong>（游戏内标为 Flower）、<strong>梅核（Plum Pit）</strong>、<strong>河豚（Pufferfish）</strong>。死亡记录上的症状对应表格行，步枪兵指认的共犯对应表格列，交叉格就是第三幅画下要放的毒物，照格子直接放置即可。</p>
+      <figure class="puzzle-ref"><a href="/img/zombies/cod-kowakujo-poison-proof.svg" target="_blank" rel="noopener"><img src="/img/zombies/cod-kowakujo-poison-proof.svg" alt="原创重绘的荒城毒物症状与共犯直接查表" loading="lazy" width="1200" height="680"></a><figcaption>原创重绘查表：先看症状行，再看共犯列；交叉格直接得到毒物答案。</figcaption></figure>
+
+      <p style="margin-top:14px"><strong>③ 第四幅·地点 —— 看画左侧背景</strong><br>放大观察这幅画<strong>左侧的背景图案</strong>，按图案对应地点物（三样均为阶段（Step） 9「地点」证据收集所得）：</p>
+      <table class="gtable">
+        <tr><th>画中背景</th><th>放的地点物</th><th>来源</th></tr>
+        <tr><td>[鱼] 鱼</td><td>茶筅</td><td>茶庭防守（地狱犬会偷杯）</td></tr>
+        <tr><td>[山] 山</td><td>马摆件</td><td>War Room 防守</td></tr>
+        <tr><td>[鸟] 鸟</td><td>毛笔</td><td>坍塌书房防守</td></tr>
+      </table>
+
+      <p style="margin-top:14px"><strong>④ 生肖盘 Zodiac Dial —— 提交结案</strong>（冥想室东墙）<br>需要两个数据：① 死亡记录写的死亡时辰「<strong>某某之时</strong>」；② 「已知毒物」表里该毒物的<strong>致死小时数</strong>（Symptoms take effect within N hours）。操作：把指针从死亡时辰的生肖，像倒转钟面一样<strong>往回拨 N 格</strong>。</p>
+      <p>生肖按钟面固定排布（往回＝逆时针数格）：</p>
+      <table class="gtable">
+        <tr><th>位置</th><th>生肖</th><th>位置</th><th>生肖</th></tr>
+        <tr><td>12</td><td>鼠 Rat</td><td>6</td><td>马 Horse</td></tr>
+        <tr><td>1</td><td>牛 Ox</td><td>7</td><td>羊 Goat</td></tr>
+        <tr><td>2</td><td>虎 Tiger</td><td>8</td><td>猴 Monkey</td></tr>
+        <tr><td>3</td><td>兔 Rabbit</td><td>9</td><td>鸡 Rooster</td></tr>
+        <tr><td>4</td><td>龙 Dragon</td><td>10</td><td>狗 Dog</td></tr>
+        <tr><td>5</td><td>蛇 Snake</td><td>11</td><td>猪 Pig</td></tr>
+      </table>
+      <p><em>例：</em>死于「虎之时」（位置 2）、致死「2 小时内」→ 从虎往回拨 2 格 = 位置 12 = <strong>鼠</strong>，指针停在鼠。拨好后互动两侧香炉提交。摆错或转错会刷精英怪，隔回合可重试。</p>
+      <div class="verify">共犯标志物、毒物「症状 + 共犯」查找表、地点背景对应、生肖盘逆拨规则与钟面排布，均由 <strong>Dexerto + GameRant + 社区推理图（B 站「阳炎好孩子」）三源交叉印证</strong>，属游戏内固定机制。具体死亡时辰与致死小时数为单局随机，以你本局死亡记录标注为准。</div>
+    </div>
+    <div class="gstep" id="quest-13">
+      <div class="gstep-header"><span class="gstep-num red">13</span><span class="gstep-title">终战准备</span></div>
+      <p>推理提交（点香炉）后，冥想室中央生成一颗<strong>法球</strong>：在法球附近击杀僵尸，把它一路「喂」到将军密室的 世界种子（World Seed） → 与世界种子互动 → 传送到中央庭院打 <strong>Onryo（怨灵，强化版 Oni）</strong>：它会周期免疫并向你扔面具，<strong>射落面具解除免疫</strong>再集火。倒下后即进入终首领（Boss）。<br>建议此前把 Maneki-Neko 猫雷升级为无敌护盾投掷物（中央庭院陷阱 + 战斗弓打靶点 + 部件），终战很关键。</p>
+    </div>
+    <div class="gstep" id="quest-14">
+      <div class="gstep-header"><span class="gstep-num red">14</span><span class="gstep-title">终首领（Boss）：Nyxara 巨龙</span></div>
+      <ul>
+        <li><strong>一阶段</strong>：占中央圈获无敌窗口，弱点在龙眼；Oni 掉旗刷新占领。</li>
+        <li><strong>二阶段</strong>：开第二占领点；新增电系龙卷、熔岩发射、火焰吐息封路；弱点遍布全身。</li>
+        <li><strong>三阶段</strong>：开第三点；有秒倒火球；弱点移到双翼。阶段间刷 Max Ammo 与护甲。</li>
+      </ul>
+      <p><strong>首通奖励</strong>：净化版 Takeo 干员皮肤、徽章卡、10,000 XP；引导模式（Directed Mode） 上线前完成者得额外徽章卡变体。</p>
+      <div class="verify">主线 14 步：Dexerto + GameRant 双源逐步印证。时钟/旗帜、生肖盘的具体数值为单局随机，以游戏内标记为准。</div>
+    </div>
+  </div>
+</div>
+
+<!-- ===== 3. 奇迹武器 ===== -->
+<div class="gsection" id="weapon">
+  <div class="gsection-head">
+    <div class="gsection-icon">[猫]</div>
+    <div>
+      <div class="gsection-title">3 · 奇迹武器 Nekomancer</div>
+      <div class="gsection-sub">可捧在手里的超自然猫咪 · 主线必需，也是打 Oni /首领（Boss）首选</div>
+    </div>
+  </div>
+  <div class="gsteps">
+    <div class="gstep" id="weapon-1">
+      <div class="gstep-header"><span class="gstep-num purple">1</span><span class="gstep-title">前置：招财猫 Maneki-Neko 三部件</span><span class="gstep-loc">工坊合成</span></div>
+      <p>先集齐战术投掷物「招财猫」三部件，在工坊靠近 秃鹫援助（Vulture Aid） 的工作台合成：</p>
+      <table class="gtable">
+        <tr><th>部件</th><th>位置</th></tr>
+        <tr><td>[风铃] Bell 铃铛</td><td>马厩</td></tr>
+        <tr><td>[猫] Cat Statue 招财猫像</td><td>厨房木桶上</td></tr>
+        <tr><td>[人偶] Long/Karakuri Statue</td><td>储藏室 ↔ 工坊之间</td></tr>
+      </table>
+    </div>
+    <div class="gstep" id="weapon-2">
+      <div class="gstep-header"><span class="gstep-num purple">2</span><span class="gstep-title">获取 Nekomancer（6 步）</span></div>
+      <ul>
+        <li>装 <strong>博士炸弹（PhD Flopper）</strong>，天守入口俯冲跳砸下笼子并拾取；</li>
+        <li>笼子扔进熔岩，猫逃走；</li>
+        <li>击杀刷发光猫爪印，跟到围成闭合形状；</li>
+        <li>向形状中心投招财猫，击杀吞猫的 <strong>Abomination</strong>；</li>
+        <li>装 <strong>死亡感知（Death Perception）</strong>，蹲行避开吱呀地板抓猫（勿冲刺/开枪）；</li>
+        <li>带猫到 世界种子（World Seed）（将军密室武器强化（PaP）处）互动，之后<strong>每 5 次红色脉冲近战击打种子一次</strong>，重复到猫掉落地上 → 拾取 Nekomancer。</li>
+      </ul>
+      <div class="warn">武器强化（PaP）升级名 <strong>Tsunderera-Hime（傲娇姬）</strong>已由 Game8 确认；技能名（Spirit Bolt / Hairball / Neko Punch）为单一来源，待核实。</div>
+    </div>
+    <div class="gstep" id="weapon-3">
+      <div class="gstep-header"><span class="gstep-num purple">3</span><span class="gstep-title">升级</span></div>
+      <p>武器强化（PaP）后强化；另可造升级版猫雷（生成保护气泡/无敌护盾，终战强力）。</p>
+    </div>
+  </div>
+</div>
+
+<!-- ===== 4.特长饮料（Perk）===== -->
+<div class="gsection" id="perks">
+  <div class="gsection-head">
+    <div class="gsection-icon"><svg viewBox="0 0 24 24"><path d="M17 8h1a4 4 0 1 1 0 8h-1"/><path d="M3 8h14v9a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4Z"/><line x1="6" y1="2" x2="6" y2="4"/><line x1="10" y1="2" x2="10" y2="4"/><line x1="14" y1="2" x2="14" y2="4"/></svg></div>
+    <div>
+      <div class="gsection-title">4  · 特长饮料（Perk）全 12 台 + 神奇汽水机（Der Wunderfizz）</div>
+      <div class="gsection-sub">单个起价约 2500，随购买升到约 3500</div>
+    </div>
+  </div>
+  <div class="gsteps">
+    <div class="gstep">
+      <table class="gtable">
+        <tr><th> 特长饮料（Perk）</th><th>位置</th></tr>
+        <tr><td>快速救援（Quick Revive）</td><td>Outer Ward（出生点东）</td></tr>
+        <tr><td>耐力提升（Stamin-Up）</td><td>Staging Area 集结区</td></tr>
+        <tr><td>快速可乐（Speed Cola）</td><td>Gatehouse 门楼</td></tr>
+        <tr><td>幽灵茶（Wisp Tea）</td><td>Flower Garden 花园</td></tr>
+        <tr><td>双倍射击（Double Tap）</td><td>Kitchens 厨房（上楼）</td></tr>
+        <tr><td>死亡感知（Death Perception）</td><td>Stables 马厩（小屋）</td></tr>
+        <tr><td>近战玛奇朵（Melee Macchiato）</td><td>Training Area 训练场（熔岩海边）</td></tr>
+        <tr><td>厚血酒（Jugger-Nog）</td><td>Central Courtyard 中央庭院</td></tr>
+        <tr><td>博士炸弹（PhD Flopper）</td><td>Storage Rooms 储藏室</td></tr>
+        <tr><td>元素汽水（Elemental Pop）</td><td>Onsen Baths 温泉浴场</td></tr>
+        <tr><td>骡子踢（Mule Kick）</td><td>Tenshu Entrance 天守入口（大樱花树旁）</td></tr>
+        <tr><td>秃鹫援助（Vulture Aid）</td><td>Workshop 工坊（穿过 War Room）</td></tr>
+      </table>
+      <div class="warn">神奇汽水机（Der Wunderfizz） 在坍塌书房；买满 4 个 perk 后从 秃鹫援助（Vulture Aid） 对面屋顶右墙跳到达。精准射击（Deadshot Daiquiri） 不在固定机上，只能靠 神奇汽水机（Der Wunderfizz） 抽。</div>
+    </div>
+  </div>
+</div>
+
+<!-- ===== 5. 泡泡糖（GobbleGum） ===== -->
+<div class="gsection" id="gobblegum">
+  <div class="gsection-head">
+    <div class="gsection-icon">[糖果]</div>
+    <div>
+      <div class="gsection-title">5 · 泡泡糖（GobbleGum）</div>
+      <div class="gsection-sub">全局约 47 款，随回合随机掉落或商店捆绑包获得</div>
+    </div>
+  </div>
+  <div class="gsteps">
+    <div class="gstep">
+      <ul>
+        <li><strong>Hellping Hound（传说级 · S4 Reloaded 新增）</strong>：召唤友方地狱犬协战，本图主打新款。</li>
+        <li><strong>Perkaholic</strong>：一次给满 perk。</li>
+        <li><strong>奇迹武器泡泡糖（Wonderbar）</strong>：提升盒子出奇迹武器几率——注意对 PPSh-41 这类终极品质（Ultra）稀有度武器无效。</li>
+        <li>群控/续命类：Near Death Experience 等。</li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<!-- ===== 6. 特殊敌人 ===== -->
+<div class="gsection" id="enemies">
+  <div class="gsection-head">
+    <div class="gsection-icon"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg></div>
+    <div>
+      <div class="gsection-title">6 · 特殊敌人</div>
+      <div class="gsection-sub">从精英到终首领（Boss）</div>
+    </div>
+  </div>
+  <div class="gsteps">
+    <div class="gstep">
+      <ul>
+        <li><strong>Oni（鬼）</strong>：重甲精英，持带刺金棒，电击近战 + 远程弹幕。应对：勿硬近战，拉距离风筝；留 Nekomancer /武器强化（PaP）后 PPSh-41 集火。</li>
+        <li><strong>Scorched Zombies（焦土僵尸）</strong>：与熔岩场地危害相关。</li>
+        <li><strong>Hellhounds（地狱犬）</strong>：火焰犬；主线中会偷「清酒杯」。</li>
+        <li><strong>Abomination</strong>：造奇迹武器阶段出现，射嘴巴击杀。</li>
+        <li><strong>Onryo（怨灵）</strong>：终战前及首领（Boss）战的持旗敌人。</li>
+        <li><strong>终首领（Boss）：Nyxara</strong>：三阶段巨龙（见主线阶段（Step） 14）。</li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<!-- ===== 7. 武器 ===== -->
+<div class="gsection" id="weapons">
+  <div class="gsection-head">
+    <div class="gsection-icon"><svg viewBox="0 0 24 24"><path d="m3 11 18-5v12L3 14v-3z"/><path d="M11.5 8.5v7"/></svg></div>
+    <div>
+      <div class="gsection-title">7 · 武器 / 墙枪</div>
+      <div class="gsection-sub">墙枪清单 + 特殊武器</div>
+    </div>
+  </div>
+  <div class="gsteps">
+    <div class="gstep" id="weapons-1">
+      <div class="gstep-header"><span class="gstep-num">A</span><span class="gstep-title">墙枪 Wall Buys</span></div>
+      <p>Jager 45（外郭）、Echo 12（集结区）、MPC-25（马厩 死亡感知（Death Perception） 旁）、Warden 308（训练场）、M10 Breacher（门楼）、Ryden 45K（花园）、M34 Novaline（厨房 双倍射击（Double Tap） 旁）、Peacekeeper MK1（中央庭院 厚血酒（Jugger-Nog）旁）、M15 MOD 0（天守入口）、MK.78（储藏室）、XR-3 ION（War Room，武器强化（PaP）任务中解锁）、XM325（温泉）；另有 Level II/III 护甲两处。</p>
+    </div>
+    <div class="gstep" id="weapons-2">
+      <div class="gstep-header"><span class="gstep-num">B</span><span class="gstep-title">PPSh-41（终极品质（Ultra），暂限本图）</span></div>
+      <p>从 BO6 移植的传承武器，<strong>仅神秘箱可抽</strong>（转箱 950 精华（Essence） / 神秘箱促销（Fire Sale） 10）。预锁终极品质（Ultra）稀有度、固定配件、可武器强化（PaP）；标准模式下少数能拿到的终极品质（Ultra）武器之一，射速极高，清潮/打 Oni/首领（Boss）都强。奇迹武器泡泡糖（Wonderbar） 不提升其出货率。</p>
+    </div>
+    <div class="gstep" id="weapons-3">
+      <div class="gstep-header"><span class="gstep-num">C</span><span class="gstep-title">Ray Gun / AN-94</span></div>
+      <ul>
+        <li><strong>Ray Gun 雷射枪</strong>：可通过障碍赛支线彩蛋免费获得（见第 9 节）。</li>
+        <li><strong>AN-94</strong>（S4 Reloaded 全模式武器，非本图专属）：Nick Cage 活动通行证免费轨道解锁，前两发射速更快。</li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<!-- ===== 8. 遗物 ===== -->
+<div class="gsection" id="relics">
+  <div class="gsection-head">
+    <div class="gsection-icon"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="m4.93 4.93 4.24 4.24"/><path d="m14.83 9.17 4.24-4.24"/><path d="m14.83 14.83 4.24 4.24"/><path d="m9.17 14.83-4.24 4.24"/></svg></div>
+    <div>
+      <div class="gsection-title">8 · 遗物 / 诅咒模式（Cursed Mode）</div>
+      <div class="gsection-sub">共 6 件 · 每个诅咒档位 2 件 · 均已解锁</div>
+    </div>
+  </div>
+  <div class="gsteps">
+    <div class="gstep">
+      <p><strong>区分清楚：</strong>BO7 的难度/奖励修正系统叫 <strong>诅咒模式与遗物（Cursed Mode + Relics）</strong>；<strong>引导模式（Directed Mode）</strong>是另一套（把步骤显示在屏幕上、限制回合数），荒城首发时 引导模式（Directed Mode） 尚未上线。</p>
+      <ul>
+        <li>需先完成本图主线，才能在诅咒模式（Cursed）中「发现遗物」。</li>
+        <li>遗物 = 可选修正器，开局选择、锁定整局，增难度也增奖励。</li>
+        <li>累积 诅咒档位（Cursed Tier） 解锁开局奖励：一级档位（Tier I）：金色护甲 → 二级档位（Tier II）终极品质（Ultra）武器稀有度 → 三级档位（Tier III）武器强化（PaP IV）。</li>
+      </ul>
+      <div class="warn">荒城 6 件遗物现已全部解明。触发条件和试炼可能随补丁调整；进入试炼后，当前装备的遗物会暂时失效。</div>
+    </div>
+    <div class="gstep" id="relics-1">
+      <div class="gstep-header"><span class="gstep-num green">留</span><span class="gstep-title">留声机（Gramophone）</span><span class="gstep-loc">阴森（Grim）</span></div>
+      <p><strong>效果：</strong>子弹伤害提升，但每发消耗 2 颗弹药。</p>
+      <p><strong>触发：</strong>在门楼（Gatehouse）西侧窗口和工坊（Workshop）军械库对面的窗间收集 2 根鼓槌 → 到厨房与花园之间的楼梯，互动闪红光的鼓并按展示顺序近战敲鼓；失败可重新互动。</p>
+      <p><strong>试炼：</strong>传送门就在左侧鼓旁。共 4 波，敌人只能被狙击步枪伤害；第 2、4 波包含高价值目标（HVT）鬼武者。</p>
+    </div>
+    <div class="gstep" id="relics-2">
+      <div class="gstep-header"><span class="gstep-num green">石</span><span class="gstep-title">德鲁伊石（Druid Stone）</span><span class="gstep-loc">阴森（Grim）</span></div>
+      <p><strong>效果：</strong>倒地后没有濒死等待时间；无自救时会立即死亡，携带自救时则会立即起身。</p>
+      <p><strong>触发：</strong>任意诅咒档位下，从开局坚持到第 20 回合且<strong>不能受到僵尸攻击伤害</strong>；熔岩、火焰和火山灰等环境伤害不影响判定。成功后，花园幽灵茶（Wisp Tea）左侧出现传送门。</p>
+      <p><strong>试炼：</strong>共 4 波，只有处于<strong>超量生命值</strong>状态时才能伤害敌人；可用兴奋剂、光明修复（Light Mend）或近战樱花树三次取得超量生命值。第 2、4 波包含高价值目标鬼武者。</p>
+    </div>
+    <div class="gstep" id="relics-3">
+      <div class="gstep-header"><span class="gstep-num yellow">盔</span><span class="gstep-title">瓦尔基里头盔（Valkyrie Helmet）</span><span class="gstep-loc">险恶（Sinister）</span></div>
+      <p><strong>效果：</strong>在同一区域停留过久时，附近会生成造成伤害的电场。</p>
+      <p><strong>触发：</strong>需完成猫咖支线并准备强化后的招财猫与猫灵术士：收集 5 个老鼠玩具，跨 2 回合吓走 5 只猫；在招财猫护盾内用猫灵术士蓄力击杀，取得 4 块陶片，在厨房火盆放入陶片并用燃烧瓶烧制成陶碗；把陶碗和猫薄荷放到茶庭通往中央庭院门旁的大树桩。随后让攻击波推进至中央庭院，在大樱花树附近用猫灵术士取得 50 次击杀。</p>
+      <p><strong>试炼：</strong>训练场弹药箱旁进入，共 5 波；每次换弹都会在自身位置爆炸并损失约 60–70 点生命值，第 2、5 波为高价值目标。</p>
+    </div>
+    <div class="gstep" id="relics-4">
+      <div class="gstep-header"><span class="gstep-num yellow">胶</span><span class="gstep-title">胶卷（Film Reel）</span><span class="gstep-loc">险恶（Sinister）</span></div>
+      <p><strong>效果：</strong>只能携带一把经过武器强化（Pack-a-Punch）的武器。</p>
+      <p><strong>触发：</strong>在至少一级诅咒档位下，使用 10 把不同武器各完成一次武器强化（PaP）。成功后，茶庭清酒碗制作台旁出现传送门。</p>
+      <p><strong>试炼：</strong>共 5 波，每波只能用指定的连杀奖励造成伤害，系统会免费提供一次；可能抽到 ARC-XD、LDBR、D.A.W.G.、HKD 或铁核（Ion Core）。建议提前储备至少 9,000 废料，失误后可在下一回合重试。</p>
+    </div>
+    <div class="gstep" id="relics-5">
+      <div class="gstep-header"><span class="gstep-num red">蛋</span><span class="gstep-title">龙蛋（Dragon Egg）</span><span class="gstep-loc">邪恶（Wicked）</span></div>
+      <p><strong>效果：</strong>普通回合出现的精英和特殊敌人类型改为随机。</p>
+      <p><strong>触发：</strong>至少二级诅咒档位下推进主线，并在第一次提交时正确完成案件板推理 → 击败怨灵（Onryo）后，到将军密室武器强化机旁取得终极品质近战武器<strong>悲伤之路（Path of Sorrows）</strong> → 依次在工坊、冥想室通往神奇汽水机的跳台后、储藏室、花园撤离点旁、外郭桥下、马厩坍塌建筑找到符号；格挡鬼武者的雷电攻击给刀充能，再按<strong>姿（Sugata）→ を（O）→ 现世（Utsushiyo）</strong>顺序斩击符号。温泉浴场二楼西墙会出现传送门。</p>
+      <p><strong>试炼：</strong>共 6 波：2 分钟区域防守 → 2 个高价值目标憎恶 → 护送 Mr. Peeks → 格挡雷电并击杀鬼武者 → 在火山灰中击杀分身怪 → 10 分钟内击败 Nyxara。该试炼难度最高，建议准备三级或四级强化的猫灵术士、战争机器和牵制类装备。</p>
+    </div>
+    <div class="gstep" id="relics-6">
+      <div class="gstep-header"><span class="gstep-num red">偶</span><span class="gstep-title">人偶炮塔（Mannequin Turret）</span><span class="gstep-loc">邪恶（Wicked）</span></div>
+      <p><strong>效果：</strong>无护甲，只能通过虚空墙购买金甲。</p>
+      <p><strong>触发：</strong>三级诅咒档位下到达第 60 回合，期间不能让任何攻击波的第二处防线失守；第一处防线可以被夺。成功时会听到 Mr. Peeks 的笑声，军议室白墙出现传送门。</p>
+      <p><strong>试炼：</strong>共 6 波且关闭生命值自动恢复；第 3、6 波为高价值目标鬼武者。进入后尽快购买金色护甲，兴奋剂、光明修复和战争机器可显著降低难度。</p>
+    </div>
+  </div>
+</div>
+
+<!-- ===== 9. 支线彩蛋 ===== -->
+<div class="gsection" id="side">
+  <div class="gsection-head">
+    <div class="gsection-icon">[鸟蛋]</div>
+    <div>
+      <div class="gsection-title">9 · 支线彩蛋</div>
+      <div class="gsection-sub">免费雷射枪 · 悼念 · 音乐</div>
+    </div>
+  </div>
+  <div class="gsteps">
+    <div class="gstep" id="side-1">
+      <div class="gstep-header"><span class="gstep-num green">1</span><span class="gstep-title">障碍赛 → 免费 Ray Gun</span><span class="gstep-loc">训练场</span></div>
+      <p>近战玛奇朵（Melee Macchiato） 附近面向熔岩海，跳上漂浮岩石到熔岩湖中废屋（此处僵尸不理你），在 40 秒计时内墙跳过升起的墙、快速通过下沉地板、跳木物点亮狮像；通关后 4 座狮像升起赠 Ray Gun + Par Course 徽章卡。</p>
+    </div>
+    <div class="gstep" id="side-2">
+      <div class="gstep-header"><span class="gstep-num green">2</span><span class="gstep-title">Tom Kane 悼念彩蛋</span></div>
+      <p>蹲在特定姓名缩写旁抬头看樱花树 15 秒触发，屏幕边缘发光。</p>
+    </div>
+    <div class="gstep" id="side-3">
+      <div class="gstep-header"><span class="gstep-num green">3</span><span class="gstep-title">音乐彩蛋</span></div>
+      <p>与全图 3 副耳机互动播放隐藏曲目。</p>
+    </div>
+  </div>
+</div>
+
+<!-- ===== 10. 技巧 ===== -->
+<div class="gsection" id="tips">
+  <div class="gsection-head">
+    <div class="gsection-icon"><svg viewBox="0 0 24 24"><path d="M15 14c.2-1 .7-1.7 1.5-2.5 1-.9 1.5-2.2 1.5-3.5A6 6 0 0 0 6 8c0 1 .2 2.2 1.5 3.5.7.7 1.3 1.5 1.5 2.5"/><path d="M9 18h6"/><path d="M10 22h4"/></svg></div>
+    <div>
+      <div class="gsection-title">10 · 实用技巧</div>
+      <div class="gsection-sub">早期路线 · 走位 · 配装</div>
+    </div>
+  </div>
+  <div class="gsteps">
+    <div class="gstep">
+      <ul>
+        <li><strong>早期路线</strong>：出生点先拿 快速救援（Quick Revive） → 开路解锁武器强化（PaP）与 Nekomancer（高回合与打 Oni 核心）。</li>
+        <li><strong>必备特长饮料（Perk）</strong>：厚血酒（Jugger-Nog）、快速可乐（Speed Cola）、耐力提升（Stamin-Up）、博士炸弹（PhD Flopper）（造武器俯冲跳）、死亡感知（Death Perception）（抓猫）。</li>
+        <li><strong>熔岩</strong>：走位避开边缘；但激活熔岩又是推进彩蛋所需，注意区分。</li>
+        <li><strong>Oni</strong>：拉距离风筝，Nekomancer /武器强化（PaP）后 PPSh-41 集火 + 步枪兵陷阱。</li>
+        <li><strong>训练走位</strong>：开阔的中央庭院、训练场适合绕圈（避开熔岩）；狭窄房可守点但留逃生路。</li>
+        <li><strong>PPSh-41</strong>：神秘箱促销（Fire Sale） 时（10/转）狂转箱博取，武器强化（PaP）后是性价比极高的清场武器。</li>
+      </ul>
+      <div class="warn">具体高回合守点/无限刷点位未从可靠来源核实，建议参考视频实测，勿照搬未验证点位。</div>
+    </div>
+  </div>
+</div>
+
+<!-- ===== 11. S4 新增 ===== -->
+<div class="gsection" id="s4">
+  <div class="gsection-head">
+    <div class="gsection-icon">[新]</div>
+    <div>
+      <div class="gsection-title">11 · S4 Reloaded 新增点</div>
+      <div class="gsection-sub">2026-06-25 本次更新单列</div>
+    </div>
+  </div>
+  <div class="gsteps">
+    <div class="gstep">
+      <ul>
+        <li>新回合制图 <strong>Kowakujō 荒城</strong>（即本图）。</li>
+        <li>新精英怪 <strong>Oni</strong> + Scorched Zombies、火焰 Hellhounds、终首领（Boss）龙 Nyxara。</li>
+        <li>新奇迹武器 <strong>Nekomancer</strong> + Maneki-Neko 猫雷。</li>
+        <li>新武器：AN-94（活动通行证免费）、Executioner's Duet 近战（免费）；PPSh-41 加入僵尸箱（终极品质（Ultra），暂限本图）。</li>
+        <li>新 泡泡糖（GobbleGum）：<strong>Hellping Hound</strong>（召唤友方地狱犬）。</li>
+        <li><strong>Nicolas Cage</strong> 联动 Event Pass（6/25–7/23），可用于多人/僵尸/Warzone/Endgame。</li>
+        <li>多人新图 Zenith + 重制 Launch。</li>
+        <li>引导模式（Directed Mode） 荒城首发时未上线（通常后续追加）。</li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<div class="guide-footer">
+  资料更新至 2026-07-24 · 荒城 6 件遗物均已解锁 · 主线已与 Game8 全流程交叉核对 · 攻略随版本更新可能变动，以游戏内为准<br>
+  <a href="/zombies/totenreich">← Totenreich</a> · <a href="/zombies">返回工具箱</a><br>
+  <span class="sources">参考来源：<a href="https://gamerant.com/kowakujo-easter-egg-walkthrough-black-ops-7-zombies/" target="_blank" rel="noopener">GameRant</a> · <a href="https://gamerant.com/black-ops-7-kowakujo-murder-mystery-puzzle-evidence-zodiac-dial/" target="_blank" rel="noopener">GameRant 推理专篇</a> · <a href="https://codcentral.net/blog/bo7-kowakujo-druid-stone-relic/" target="_blank" rel="noopener">COD Central 遗物总表</a> · <a href="https://www.reddit.com/r/CODZombies/comments/1utrnep/complete_bo7_cursed_relics_guide_w_kuwakujo/" target="_blank" rel="noopener">社区遗物实测汇总</a> · <a href="https://www.dexerto.com/wikis/black-ops-7-guides-walkthrough-tips/kowakujo-easter-egg-walkthrough/" target="_blank" rel="noopener">Dexerto</a> · <a href="https://game8.co/games/Call-of-Duty-Black-Ops-7/archives/606834" target="_blank" rel="noopener">Game8</a></span>
+</div>
+
+</div>

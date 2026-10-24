@@ -1,0 +1,53 @@
+# 战术情报站 · COD Intel
+
+现代战争4 DMZ 的 Hajin 交互地图与进度追踪、多人迷彩追踪，以及黑色行动7 僵尸攻略和谜题求解器。纯前端静态站（Vite + React + TypeScript），所有进度只保存在访问者自己的浏览器里。
+
+## 功能
+
+| 板块 | 页面 | 说明 |
+| --- | --- | --- |
+| DMZ | 总览 | DMZ 等级、兵牌、巅峰次数、任务 / 钥匙 / Boss 进度汇总，JSON 备份 |
+| | Hajin 交互地图 | 官方底图瓦片 + 138 个官方标点；叠加钥匙门、军官、剧情任务、自定义标记；图层开关、搜索、网格坐标、详情面板（官方航拍图与介绍） |
+| | 剧情任务 | 6 个任务三梯队解锁，完成状态与备注 |
+| | 钥匙与密室 | 40 多把钥匙，网格、获取方式、可信度，已获得 / 已开过 |
+| | 军官与指挥官 | 刷新点、专属钥匙、击杀与兵牌箱计数 |
+| | 地点 / 等级 / 3D 打印 / 特性 / 载具 | 官方资料整理；打印计算器按库存算可做数量与缺口，可添加游戏内配方 |
+| 多人 | 迷彩追踪 | 从博客迁移，存储键与格式不变，旧备份可直接导入；导出 PNG / Excel |
+| 僵尸 | 6 张地图攻略 | 从博客迁移的完整攻略（主线、奇迹武器、遗物） |
+| 求解器 | 石柱谜语 / 抓娃娃机 / 九宫格 | 迁移自博客工具箱 |
+
+每条非官方数据都标注可信度：官方、多源一致、社区报告、来源冲突、待确认。来源列表在 `/sources` 页面和 `src/data/sources.ts`。
+
+## 开发
+
+```bash
+npm install
+npm run dev        # http://localhost:5173
+npm test           # vitest：网格校准、数据交叉引用、迷彩模型、求解器
+npm run build      # 类型检查 + 构建到 dist/
+```
+
+## 数据维护
+
+- **官方地图标点**：`node scripts/sync-official-map.mjs` 从官方 Hajin 地图攻略接口拉取标点与地点介绍，写入 `src/data/dmz/official-map.json`。补丁新增标点后重跑一次。网站运行时不请求官方接口。
+- **网格**：官方没有公布网格位置，`src/data/dmz/map.ts` 的 `GRID` 按社区报告的格子反推（测试里有对照用例）。游戏内确认后如有偏差，改 `originX / originY` 即可，所有按网格放置的图钉会跟着移动。
+- **钥匙、Boss、任务**：`src/data/dmz/*.ts`，每条带 `confidence` 和 `sources`。
+- **僵尸攻略与求解器**：`node scripts/import-legacy.mjs ../blog` 从博客仓库的生成页面一次性导入（已完成）。之后直接编辑 `src/data/zombies/guides/*.html` 和 `src/pages/zombies/solvers/`。
+
+## 部署（1Panel 静态网站）
+
+1. `npm run build`
+2. 把 `dist/` 里的全部内容上传到站点根目录。
+3. 把 `deploy/rewrite.conf` 粘贴到站点的“伪静态”设置里。单页应用需要把未知路径回退到 `index.html`，否则直接打开 `/dmz/map` 会 404。
+
+### 地图底图
+
+默认直接加载官方攻略的瓦片（`imgs.callofduty.com`）。如需自托管，把瓦片放到 `public/tiles/{z}/{x}/{y}.png`，构建时设置：
+
+```bash
+VITE_MAP_TILES=/tiles/{z}/{x}/{y}.png npm run build
+```
+
+## 版权
+
+非官方玩家工具，与动视（Activision）无关。地图底图、标点与地点介绍 ©/TM/® 2026 Activision Publishing, Inc.，页面上已注明来源。

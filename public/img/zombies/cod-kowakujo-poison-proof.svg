@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="680" viewBox="0 0 1200 680" role="img" aria-labelledby="title desc">
+  <title id="title">荒城 · 毒物直接查表</title>
+  <desc id="desc">原创重绘的荒城毒物查表：死亡记录决定症状行，步枪兵证词决定共犯列，交叉格直接得到毒物。</desc>
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#071126"/><stop offset="1" stop-color="#281b31"/></linearGradient>
+    <style>
+      .title{font:700 28px system-ui,'Noto Sans SC',sans-serif;fill:#f8fafc}.sub{font:13px system-ui,'Noto Sans SC',sans-serif;fill:#94a3b8}
+      .stepTitle{font:700 14px system-ui,'Noto Sans SC',sans-serif;fill:#f8fafc}.stepText{font:12px system-ui,'Noto Sans SC',sans-serif;fill:#aebbd0}.panel{font:700 16px system-ui,'Noto Sans SC',sans-serif;fill:#8ee8ff}
+      .head{font:700 13px system-ui,'Noto Sans SC',sans-serif;fill:#f8fafc}.symptom{font:800 15px system-ui,'Noto Sans SC',sans-serif;fill:#f8fafc}.cell{font:700 14px system-ui,'Noto Sans SC',sans-serif;fill:#f8fafc}.subcell{font:11px system-ui,'Noto Sans SC',sans-serif;fill:#aebbd0}.invalid{font:800 20px system-ui,sans-serif;fill:#64748b}.note{font:12px system-ui,'Noto Sans SC',sans-serif;fill:#aebbd0}.toxin{font:800 15px system-ui,'Noto Sans SC',sans-serif;fill:#fb7185}
+    </style>
+  </defs>
+  <rect x="16" y="16" width="1168" height="648" rx="24" fill="url(#bg)" stroke="#26385d" stroke-width="2"/>
+  <text class="title" x="50" y="56">Kowakujō · 荒城毒物直接查表</text>
+  <text class="sub" x="50" y="82">不用再做额外排除：死亡记录给“症状行”，步枪兵给“共犯列”，交叉格就是第三幅画要放的毒物。</text>
+
+  <rect x="50" y="106" width="1100" height="64" rx="14" fill="#0b1730" stroke="#26385d"/>
+  <g>
+    <rect x="70" y="121" width="305" height="34" rx="9" fill="#111f40"/><text class="stepTitle" x="87" y="143">① 看医官死亡记录</text><text class="stepText" x="87" y="157">植物中毒 / 呕吐 / 麻痹</text>
+    <rect x="397" y="121" width="305" height="34" rx="9" fill="#111f40"/><text class="stepTitle" x="414" y="143">② 听步枪兵证词</text><text class="stepText" x="414" y="157">贵族 / 商人 / 园丁</text>
+    <rect x="724" y="121" width="406" height="34" rx="9" fill="#2a1b2b" stroke="#fb7185"/><text class="stepTitle" x="741" y="143">③ 查交叉格 → 直接放毒物</text><text class="stepText" x="741" y="157">一格对应一个答案</text>
+  </g>
+
+  <text class="panel" x="50" y="207">固定组合表 · 行 = 症状，列 = 共犯</text>
+  <rect x="50" y="224" width="790" height="316" rx="16" fill="#0b1730" stroke="#26385d"/>
+  <g>
+    <rect x="70" y="246" width="170" height="56" rx="10" fill="#182846"/><text class="head" x="155" y="270" text-anchor="middle">死亡记录</text><text class="subcell" x="155" y="288" text-anchor="middle">症状行</text>
+    <rect x="250" y="246" width="182" height="56" rx="10" fill="#2a2540" stroke="#a78bfa"/><text class="head" x="341" y="269" text-anchor="middle">贵族 Noble</text><text class="subcell" x="341" y="288" text-anchor="middle">帽子 Hat</text>
+    <rect x="442" y="246" width="182" height="56" rx="10" fill="#2a2540" stroke="#fbbf24"/><text class="head" x="533" y="269" text-anchor="middle">商人 Merchant</text><text class="subcell" x="533" y="288" text-anchor="middle">算盘 Abacus</text>
+    <rect x="634" y="246" width="182" height="56" rx="10" fill="#2a2540" stroke="#4ade80"/><text class="head" x="725" y="269" text-anchor="middle">园丁 Gardener</text><text class="subcell" x="725" y="288" text-anchor="middle">剪子 Shears</text>
+
+    <rect x="70" y="312" width="170" height="68" rx="10" fill="#23364e"/><text class="symptom" x="155" y="340" text-anchor="middle">植物中毒</text><text class="subcell" x="155" y="361" text-anchor="middle">Noxious Plant</text>
+    <rect x="250" y="312" width="182" height="68" rx="10" fill="#3a2438" stroke="#fb7185"/><text class="cell" x="341" y="340" text-anchor="middle">乌头花 Flower</text><text class="subcell" x="341" y="361" text-anchor="middle">直接放第三幅画</text>
+    <rect x="442" y="312" width="182" height="68" rx="10" fill="#3a2438" stroke="#fb7185"/><text class="cell" x="533" y="340" text-anchor="middle">梅核 Plum Pit</text><text class="subcell" x="533" y="361" text-anchor="middle">直接放第三幅画</text>
+    <rect x="634" y="312" width="182" height="68" rx="10" fill="#162338"/><text class="invalid" x="725" y="350" text-anchor="middle">—</text><text class="subcell" x="725" y="369" text-anchor="middle">不会出现此组合</text>
+
+    <rect x="70" y="390" width="170" height="68" rx="10" fill="#23364e"/><text class="symptom" x="155" y="418" text-anchor="middle">呕吐</text><text class="subcell" x="155" y="439" text-anchor="middle">Emesis</text>
+    <rect x="250" y="390" width="182" height="68" rx="10" fill="#3a2438" stroke="#fb7185"/><text class="cell" x="341" y="418" text-anchor="middle">河豚 Pufferfish</text><text class="subcell" x="341" y="439" text-anchor="middle">直接放第三幅画</text>
+    <rect x="442" y="390" width="182" height="68" rx="10" fill="#162338"/><text class="invalid" x="533" y="428" text-anchor="middle">—</text><text class="subcell" x="533" y="447" text-anchor="middle">不会出现此组合</text>
+    <rect x="634" y="390" width="182" height="68" rx="10" fill="#3a2438" stroke="#fb7185"/><text class="cell" x="725" y="418" text-anchor="middle">梅核 Plum Pit</text><text class="subcell" x="725" y="439" text-anchor="middle">直接放第三幅画</text>
+
+    <rect x="70" y="468" width="170" height="52" rx="10" fill="#23364e"/><text class="symptom" x="155" y="499" text-anchor="middle">麻痹 Paralysis</text>
+    <rect x="250" y="468" width="182" height="52" rx="10" fill="#162338"/><text class="invalid" x="341" y="501" text-anchor="middle">—</text>
+    <rect x="442" y="468" width="182" height="52" rx="10" fill="#3a2438" stroke="#fb7185"/><text class="cell" x="533" y="499" text-anchor="middle">河豚 Pufferfish</text>
+    <rect x="634" y="468" width="182" height="52" rx="10" fill="#3a2438" stroke="#fb7185"/><text class="cell" x="725" y="499" text-anchor="middle">乌头花 Flower</text>
+  </g>
+
+  <rect x="870" y="224" width="280" height="316" rx="16" fill="#0b1730" stroke="#26385d"/>
+  <text class="panel" x="898" y="261">读图方法</text>
+  <g>
+    <rect x="894" y="282" width="232" height="58" rx="11" fill="#111f40"/><text class="stepTitle" x="910" y="306">症状 = 横向找一行</text><text class="stepText" x="910" y="326">只看死亡记录写的词</text>
+    <rect x="894" y="352" width="232" height="58" rx="11" fill="#111f40"/><text class="stepTitle" x="910" y="376">共犯 = 纵向找一列</text><text class="stepText" x="910" y="396">只看步枪兵说的名字</text>
+    <rect x="894" y="422" width="232" height="92" rx="11" fill="#2a1b2b" stroke="#fb7185"/><text class="toxin" x="910" y="449">交叉格 = 毒物答案</text><text class="stepText" x="910" y="472">拿已经收集好的三种毒物，</text><text class="stepText" x="910" y="491">把对应那一个放到第三幅</text><text class="stepText" x="910" y="510">画下即可。</text>
+  </g>
+  <text class="note" x="50" y="579">三种毒物：乌头花 / 梅核 / 河豚。“—”只是帮助读表，带颜色的交叉格就是要放置的答案。</text>
+  <text class="note" x="50" y="610">例：死亡记录 = 麻痹 + 步枪兵 = 园丁 → 直接看表格交叉格：乌头花。</text>
+</svg>

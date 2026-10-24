@@ -1,0 +1,99 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="760" viewBox="0 0 1200 760" role="img" aria-labelledby="title desc">
+  <title id="title">Astra Malorum · 火星五根石柱位置与交互流程</title>
+  <desc id="desc">原创重绘的火星区域示意图，标出五根石柱的固定位置，并说明先用 LGM-1 点亮、再按 Harmonic Oculus 符号顺序交互。</desc>
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#071126"/><stop offset="1" stop-color="#25172b"/></linearGradient>
+    <pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse"><path d="M40 0H0V40" fill="none" stroke="#8b9bb7" stroke-opacity=".1"/></pattern>
+    <marker id="cyanArrow" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto"><path d="M0 0 10 5 0 10Z" fill="#67e8f9"/></marker>
+    <style>
+      .title{font:700 28px system-ui,'Noto Sans SC',sans-serif;fill:#f8fafc}.sub{font:13px system-ui,'Noto Sans SC',sans-serif;fill:#94a3b8}
+      .mapLabel{font:700 13px system-ui,'Noto Sans SC',sans-serif;fill:#94a3b8;letter-spacing:.04em}.area{font:700 15px system-ui,'Noto Sans SC',sans-serif;fill:#dbeafe}
+      .pill{font:800 14px ui-monospace,SFMono-Regular,Menlo,monospace;fill:#071126}.pillText{font:700 12px system-ui,'Noto Sans SC',sans-serif;fill:#e2e8f0}
+      .panelTitle{font:700 16px system-ui,'Noto Sans SC',sans-serif;fill:#8ee8ff}.stepNo{font:800 15px ui-monospace,SFMono-Regular,Menlo,monospace;fill:#071126}.stepTitle{font:700 14px system-ui,'Noto Sans SC',sans-serif;fill:#f8fafc}.stepText{font:12px system-ui,'Noto Sans SC',sans-serif;fill:#aebbd0}
+      .note{font:12px system-ui,'Noto Sans SC',sans-serif;fill:#aebbd0}.mono{font:800 14px ui-monospace,SFMono-Regular,Menlo,monospace;fill:#fbbf24}.tiny{font:11px system-ui,'Noto Sans SC',sans-serif;fill:#94a3b8}
+    </style>
+  </defs>
+
+  <rect x="16" y="16" width="1168" height="728" rx="24" fill="url(#bg)" stroke="#26385d" stroke-width="2"/>
+  <text class="title" x="50" y="56">Astra Malorum · Mars 火星五根石柱</text>
+  <text class="sub" x="50" y="82">P1–P5 只是固定位置编号；柱子上的符号每局可能不同，真正的输入顺序来自 Observatory 的 Harmonic Oculus。</text>
+
+  <rect x="50" y="108" width="760" height="586" rx="18" fill="#0a142b" stroke="#26385d"/>
+  <rect x="64" y="122" width="732" height="558" rx="12" fill="#0d1a31"/>
+  <rect x="64" y="122" width="732" height="558" rx="12" fill="url(#grid)"/>
+  <text class="mapLabel" x="88" y="150">MARS TEMPLE · TOP-DOWN SCHEMATIC</text>
+
+  <path d="M112 208h180l42 38v110l-42 34H112l-28-38V248z" fill="#1b2942" stroke="#405476" stroke-width="2"/>
+  <path d="M94 452h222l38 38v92l-46 54H106l-30-42v-96z" fill="#1a283e" stroke="#405476" stroke-width="2"/>
+  <path d="M354 190h238l66 56v116l-52 56H388l-68-64V238z" fill="#20283f" stroke="#4a5d7b" stroke-width="2"/>
+  <path d="M370 478h302l68 50v92H396l-58-46v-64z" fill="#1e293b" stroke="#4a5d7b" stroke-width="2"/>
+  <path d="M290 334h328" fill="none" stroke="#607697" stroke-opacity=".7" stroke-width="4" stroke-dasharray="12 12"/>
+  <path d="M450 244c92 0 166 72 166 160s-74 160-166 160-166-72-166-160 74-160 166-160Z" fill="#111b33" stroke="#6b7894" stroke-width="3"/>
+  <circle cx="450" cy="404" r="91" fill="none" stroke="#344866" stroke-width="2" stroke-dasharray="8 9"/>
+  <text class="area" x="450" y="399" text-anchor="middle">低重力中央区</text>
+  <text class="tiny" x="450" y="420" text-anchor="middle">不要把这里当作第 1 根柱子</text>
+  <rect x="536" y="356" width="86" height="96" rx="12" fill="#3a1f2d" stroke="#fb7185" stroke-width="2"/>
+  <path d="M579 375 599 395 579 415 559 395Z" fill="none" stroke="#fb7185" stroke-width="3"/>
+  <text class="tiny" x="579" y="438" text-anchor="middle">机器 / 眼睛台</text>
+
+  <g fill="none" stroke="#fbbf24" stroke-width="3" stroke-linecap="round">
+    <path d="M450 168v-22"/><path d="M450 146l-8 10m8-10 8 10"/>
+    <path d="M180 244v-22"/><path d="M180 222l-8 10m8-10 8 10"/>
+    <path d="M405 250v-22"/><path d="M405 228l-8 10m8-10 8 10"/>
+    <path d="M180 510v-22"/><path d="M180 488l-8 10m8-10 8 10"/>
+    <path d="M430 584v-22"/><path d="M430 562l-8 10m8-10 8 10"/>
+  </g>
+
+  <g>
+    <circle cx="450" cy="176" r="22" fill="#67e8f9"/><text class="pill" x="450" y="181" text-anchor="middle">P1</text>
+    <circle cx="180" cy="252" r="22" fill="#67e8f9"/><text class="pill" x="180" y="257" text-anchor="middle">P2</text>
+    <circle cx="405" cy="258" r="22" fill="#67e8f9"/><text class="pill" x="405" y="263" text-anchor="middle">P3</text>
+    <circle cx="180" cy="518" r="22" fill="#67e8f9"/><text class="pill" x="180" y="523" text-anchor="middle">P4</text>
+    <circle cx="430" cy="592" r="22" fill="#67e8f9"/><text class="pill" x="430" y="597" text-anchor="middle">P5</text>
+  </g>
+  <g class="pillText">
+    <text x="482" y="173">P1 · 北侧高台</text><text x="482" y="191" class="tiny">到场后先看顶部天线</text>
+    <text x="212" y="249">P2 · 西北侧</text>
+    <text x="437" y="254">P3 · 中央偏北</text>
+    <text x="212" y="515">P4 · 西南侧</text>
+    <text x="462" y="589">P5 · 南侧近机台</text>
+  </g>
+
+  <g>
+    <circle cx="94" cy="408" r="25" fill="#4ade80" stroke="#bbf7d0" stroke-width="3"/><text class="pill" x="94" y="414" text-anchor="middle">1</text>
+    <path d="M119 408h78" fill="none" stroke="#4ade80" stroke-width="3" marker-end="url(#cyanArrow)"/>
+    <text class="mapLabel" x="88" y="450">传送门 / 进入点</text>
+  </g>
+  <path d="M212 408h178" fill="none" stroke="#67e8f9" stroke-width="2" stroke-dasharray="7 8"/>
+  <text class="tiny" x="270" y="397">按位置找柱子</text>
+  <text class="mapLabel" x="88" y="656">黄色天线 = 用 LGM-1 射击 · 青色圆标 = 该根柱子的定位编号 · 红色菱形 = 互动机器</text>
+
+  <rect x="830" y="108" width="320" height="586" rx="18" fill="#0b1730" stroke="#26385d"/>
+  <text class="panelTitle" x="856" y="145">正确操作顺序</text>
+  <g>
+    <rect x="854" y="164" width="272" height="116" rx="13" fill="#111f40" stroke="#fbbf24"/>
+    <circle cx="881" cy="193" r="16" fill="#fbbf24"/><text class="stepNo" x="881" y="198" text-anchor="middle">1</text>
+    <text class="stepTitle" x="908" y="194">先点亮全部 5 根柱子</text>
+    <text class="stepText" x="876" y="222">用 LGM-1 射每根柱子顶端的</text>
+    <text class="stepText" x="876" y="241">黄色天线；底部发蓝才算激活。</text>
+    <text class="tiny" x="876" y="262">这一步可以按任意顺序完成。</text>
+
+    <rect x="854" y="294" width="272" height="132" rx="13" fill="#111f40" stroke="#67e8f9"/>
+    <circle cx="881" cy="323" r="16" fill="#67e8f9"/><text class="stepNo" x="881" y="328" text-anchor="middle">2</text>
+    <text class="stepTitle" x="908" y="324">回穹顶看 Harmonic Oculus</text>
+    <text class="stepText" x="876" y="352">记下 5 格：4 个真实符号 + 1 格</text>
+    <text class="stepText" x="876" y="371">静态/空白。按屏幕从左到右记录。</text>
+    <text class="tiny" x="876" y="402">静态不是跳过，而是“缺少的柱子”。</text>
+
+    <rect x="854" y="440" width="272" height="126" rx="13" fill="#111f40" stroke="#a78bfa"/>
+    <circle cx="881" cy="469" r="16" fill="#a78bfa"/><text class="stepNo" x="881" y="474" text-anchor="middle">3</text>
+    <text class="stepTitle" x="908" y="470">回火星按符号交互</text>
+    <text class="stepText" x="876" y="498">把屏幕符号对应到 P1–P5，</text>
+    <text class="stepText" x="876" y="517">按屏幕顺序快速互动全部石柱。</text>
+    <text class="tiny" x="876" y="542">P1–P5 不是输入顺序，只是地图定位。</text>
+  </g>
+  <rect x="854" y="588" width="272" height="78" rx="12" fill="#2a1b2b" stroke="#fb7185"/>
+  <text class="mono" x="876" y="616">易错点</text>
+  <text class="note" x="876" y="638">符号每局随机；一个静态格</text>
+  <text class="note" x="876" y="656">对应“没有出现的那根柱子”。</text>
+</svg>

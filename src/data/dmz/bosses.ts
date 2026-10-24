@@ -1,0 +1,42 @@
+import type { Confidence, SourceId } from '../sources';
+
+export interface Boss {
+  id: string;
+  name: string;
+  kind: 'lieutenant' | 'commander';
+  zh?: string;
+  place: string;
+  poi?: string;
+  grid?: string;
+  desc: string;
+  key?: string;
+  confidence: Confidence;
+  sources: SourceId[];
+  note?: string;
+}
+
+export const BOSSES: Boss[] = [
+  // Commanders: official FOB guide.
+  { id: 'colossus', name: 'Colossus', zh: '巨像', kind: 'commander', place: '全图游荡', desc: '七英尺高的重甲士兵，装备发射贫铀弹的机枪。', confidence: 'official', sources: ['codFob'] },
+  { id: 'deathstalker', name: 'Deathstalker', zh: '死亡潜行者', kind: 'commander', place: '全图游荡', desc: '直升机大小的自主无人机，双机枪炮塔。夺取防空导弹阵地可以自动攻击它。', confidence: 'official', sources: ['codFob', 'codHajin'], note: '有报告称会和军官 Roze 同时出现在 DBN 总部楼顶。' },
+  { id: 'tank', name: 'Tank', zh: '主战坦克', kind: 'commander', place: '全图巡逻', desc: '高度戒备的朝鲜主战坦克。', confidence: 'official', sources: ['codFob'] },
+
+  // Lieutenants: names and squares cross-checked across community boss guides.
+  { id: 'warden', name: 'The Warden', zh: '典狱长', kind: 'lieutenant', place: '第14号政治监狱食堂', poi: 'prison', grid: 'B3', desc: '官方故事里在北部山地被狙杀，身上的钥匙指向努里戈商场地下的密室。', confidence: 'conflict', sources: ['bosses', 'codHajin'], note: '多数来源写监狱食堂 B3，另有来源写城塞顶层。' },
+  { id: 'bale', name: 'Bale', zh: '贝尔', kind: 'lieutenant', place: '鬼村再教育中心', poi: 'deadtown', grid: 'B7', desc: '嵌入朝鲜部队的前特种部队老兵，负责训练与督战，带精锐护卫。', confidence: 'conflict', sources: ['bosses', 'codHajin'], note: '社区指南写再教育中心 B7；官方故事里他在长山空军基地等着小队。' },
+  { id: 'gorani', name: 'Gorani', zh: '獐子', kind: 'lieutenant', place: '翰林村上方林地 / 木槿山口', grid: 'C2', desc: '披吉利服、戴獐子头骨的林地狙击手，能躲避常规追踪，用 M4。', confidence: 'conflict', sources: ['bosses', 'codHajin'], note: '官方故事写在翰林村上方的高处林地；部分指南写木槿山口，另有指南写天线阵以南 F7。网格按翰林村标注。' },
+  { id: 'chemist', name: 'The Chemist', zh: '化学家', kind: 'lieutenant', place: '天空核反应堆辐射区', poi: 'reactor', grid: 'H4', desc: '辐射会持续掉血，带辐射阻断剂和防毒面具。', key: "The Chemist's Secure Armory", confidence: 'confirmed', sources: ['bosses'] },
+  { id: 'doctor', name: 'The Doctor', zh: '医生', kind: 'lieutenant', place: '未来综合医院停车场', poi: 'hospital', grid: 'F5', desc: '剧情任务 Critical Extraction 中也会出现。', key: "The Doctor's Command Office", confidence: 'confirmed', sources: ['bosses'] },
+  { id: 'iskra', name: 'Iskra', kind: 'lieutenant', place: '天王峰天线阵', poi: 'array', grid: 'F6', desc: '', key: "Iskra's Control Room", confidence: 'confirmed', sources: ['bosses'] },
+  { id: 'jang-ui', name: 'Jang-ui', kind: 'lieutenant', place: '网新科技园 15 层', poi: 'grid', grid: 'G6', desc: '', key: "Jang-ui's Converted Power Room", confidence: 'confirmed', sources: ['bosses'], note: '楼层可能随补丁变化。' },
+  { id: 'roze', name: 'Roze', kind: 'lieutenant', place: 'DBN 总部楼顶', poi: 'grid', grid: 'G6', desc: '可能和死亡潜行者同时出现在楼顶。', key: "Roze's High-Rise Armory", confidence: 'confirmed', sources: ['bosses'] },
+  { id: 'jin-tae', name: 'Jin-Tae', kind: 'lieutenant', place: '天运赌场', poi: 'cheongun', grid: 'F4', desc: '', key: "Jin-Tae's Private Lounge", confidence: 'reported', sources: ['bosses'] },
+  { id: 'scavenger', name: 'The Scavenger', zh: '拾荒者', kind: 'lieutenant', place: '无固定刷新点', desc: '只在已有其他军官被击杀的地点附近出现，用军官猎杀塔找最快。', confidence: 'reported', sources: ['bosses'] },
+];
+
+export const BOSS_RULES = [
+  '军官情报在强敌情报板（完成第二个无人区命令后解锁）用现金购买，只对一次部署有效；指挥官情报免费，但不能购买定位。',
+  '军官必掉兵牌箱。捡起会向全图广播位置，带着撤离才算推进强敌情报板（抢来的也算）。',
+  '军官的标志性武器有概率掉落；没掉时搜尸体找他专属房间的钥匙，武器通常在那里。',
+  '每个指挥官首次击杀给一笔现金，击杀并撤离给珍贵的 3D 打印材料。',
+];

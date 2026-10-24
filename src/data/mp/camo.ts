@@ -1,0 +1,241 @@
+// MW4 camo tracker model, ported from the blog tool. The storage key and the
+// state shape are unchanged so backups exported from the blog import as-is.
+
+export const CAMO_STORE = 'mw4-camo-tracker:v1';
+
+export type Mode = 'shared' | 'mp' | 'dmz' | 'wz';
+export type Src = 'sheet' | 'reported' | 'inferred' | 'rumor' | 'unknown' | 'custom' | 'official';
+
+export const MODES: Record<Mode, string> = { shared: '通用', mp: '多人', dmz: 'DMZ', wz: '战区' };
+export const SRC_LABEL: Record<Src, string> = { sheet: '玩家表格', reported: '早期录像', inferred: '同类推断', rumor: '传闻', unknown: '待确认', custom: '已自定义', official: '游戏内确认' };
+
+// Weapon roster from the early-build tracker; ids are the storage keys, so never rename them.
+export const CLASSES = [
+  { id: 'ar', name: '突击步枪', weapons: ['Han 86', 'M4', 'Hyeon Burst', 'Kastov 762', 'Patriot XMR', 'Oden', 'Axion', 'Cronen Squall'] },
+  { id: 'smg', name: '冲锋枪', weapons: ['ISO Nightshade', 'VEL 46', 'Wz. 55 Striga', 'PPSh-41', 'X-58 Nyx'] },
+  { id: 'sg', name: '霰弹枪', weapons: ['Rezi 12', 'Warlord'] },
+  { id: 'lmg', name: '轻机枪', weapons: ['FiNN LMG', 'Type 73', 'APOC-338'] },
+  { id: 'mr', name: '射手步枪', weapons: ['MAR-9', 'Oris 8.6', 'Mosin-Nagant'] },
+  { id: 'sr', name: '狙击步枪', weapons: ['KG-7 Vulcan', 'Astaroth .57', 'Signal .50'] },
+  { id: 'pistol', name: '手枪', weapons: ['Sang 9mm', 'Krait P68', '.50 GS', 'Mojave .357'] },
+  { id: 'launcher', name: '发射器', weapons: ['PILA', 'RPG-8', 'JOKR', 'PM-40 Anvil'] },
+  { id: 'melee', name: '近战', weapons: ['FSS Carbon Edge 1095'] },
+] as const;
+export type ClassId = (typeof CLASSES)[number]['id'];
+export const CLASS_NAMES = Object.fromEntries(CLASSES.map(cls => [cls.id, cls.name])) as Record<string, string>;
+
+export const GROUPS = [['base', '基础迷彩'], ['completionist', '完成者迷彩'], ['mastery', '大师迷彩'], ['extra', '自定义挑战']] as const;
+
+// "黄金 Gold" → "黄金"; "Night Ops" and "特殊 1" stay whole.
+const SHORT_NAME = /^([一-鿿]\S*) [A-Za-z].*$/;
+export const shortName = (name: string) => name.replace(SHORT_NAME, '$1');
+export const slug = (name: string) => name.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+
+// Per-weapon specials from the player-compiled sheet: [level, requirement, target].
+const SPECIALS: Record<string, [number | null, string, number][]> = {
+  'han-86': [[25, '架枪击杀 20 次', 20], [46, '使用消音器击杀 50 次', 50], [72, '不死亡连续击杀 3 人，共 15 次', 15]],
+  m4: [[26, '零距离击杀 20 次', 20], [51, '架枪击杀 20 次', 20], [72, '背后击杀 25 次', 25]],
+  'hyeon-burst': [[23, '不换弹连续击杀 2 人，共 10 次', 10], [46, '远距离击杀 20 次', 20], [68, '全自动模式击杀 100 次', 100]],
+  'kastov-762': [[24, '不死亡连续击杀 3 人，共 10 次', 10], [48, '远距离击杀 20 次', 20], [71, '腰射击杀 30 次', 30]],
+  'patriot-xmr': [[14, '腰射击杀 20 次', 20], [49, '使用消音器击杀 50 次', 50], [72, '远距离击杀 30 次', 30]],
+  oden: [[25, '40mm 榴弹击杀 25 次', 25], [44, '不换弹连续击杀 2 人，共 10 次', 10], [65, '开镜（举枪）击杀 100 次', 100]],
+  axion: [[23, '远距离击杀 20 次', 20], [45, '40mm 榴弹击杀 25 次', 25], [69, '不换弹连续击杀 2 人，共 10 次', 10]],
+  'cronen-squall': [[24, '零距离击杀 20 次', 20], [45, '架枪击杀 20 次', 20], [67, '不死亡连续击杀 3 人，共 15 次', 15]],
+  'iso-nightshade': [[22, '开镜（举枪）击杀 50 次', 50], [44, '双杀 10 次', 10], [64, '远距离击杀 15 次', 15]],
+  'vel-46': [[20, '卧姿击杀 20 次', 20], [40, '卧姿击杀 20 次（与特殊 1 相同，原表如此）', 20], [60, '爆头击杀 20 次', 20]],
+  'wz-55-striga': [[20, '使用消音器击杀 50 次', 50], [41, '跳跃中击杀 20 次', 20], [60, '零距离击杀 40 次', 40]],
+  'x-58-nyx': [[17, '移动中击杀 20 次', 20], [35, '远距离击杀 20 次', 20], [53, '爆头击杀 40 次', 40]],
+  'ppsh-41': [[20, '双杀 10 次', 10], [41, '远距离击杀 20 次', 20], [82, '开镜（举枪）击杀 100 次', 100]],
+  'rezi-12': [[22, '零距离击杀 20 次', 20], [42, '远距离击杀 10 次', 10], [60, '跳跃中击杀 40 次', 40]],
+  warlord: [[21, '移动中击杀 20 次', 20], [41, '双杀 10 次', 10], [60, '卧姿击杀 50 次', 50]],
+  'finn-lmg': [[18, '零距离击杀 20 次', 20], [39, '不换弹连续击杀 2 人，共 10 次', 10], [60, '远距离击杀 30 次', 30]],
+  'type-73': [[23, '架枪击杀 20 次', 20], [45, '双杀 10 次', 10], [65, '爆头击杀 40 次', 40]],
+  'apoc-338': [[15, '腰射击杀 20 次', 20], [36, '远距离击杀 20 次', 20], [56, '卧姿击杀 100 次', 100]],
+  'mar-9': [[26, '架枪击杀 20 次', 20], [49, '蹲姿击杀 25 次', 25], [73, '远距离击杀 30 次', 30]],
+  'oris-8-6': [[27, '瞬狙击杀 10 次', 10], [49, '双杀 20 次', 20], [70, '不死亡连续击杀 3 人，共 15 次', 15]],
+  'mosin-nagant': [[25, '爆头击杀 25 次', 25], [null, '远距离击杀 15 次（表格未写等级）', 15], [null, '爆头击杀 20 次（表格未写等级）', 20]],
+  'kg-7-vulcan': [[22, '腰射击杀 10 次', 10], [47, '爆头击杀 20 次', 20], [75, '不受伤连续击杀 2 人，共 20 次', 20]],
+  'astaroth-57': [[20, '不死亡连续击杀 3 人，共 10 次', 10], [37, '架枪击杀 20 次', 20], [54, '5 秒内双杀 20 次', 20]],
+  'signal-50': [[28, '5 秒内双杀 10 次', 10], [52, '瞬狙击杀 20 次', 20], [74, '远距离击杀 40 次', 40]],
+  'sang-9mm': [[13, '开镜（举枪）击杀 25 次', 25], [25, '不死亡连续击杀 3 人，共 5 次', 5], [38, '双持击杀 50 次', 50]],
+  'krait-p68': [[13, '悬挂状态击杀 15 次（表格原文“悬挂”）', 15], [25, '零距离击杀 15 次', 15], [38, '使用消音器击杀 50 次', 50]],
+  '50-gs': [[18, '爆头击杀 20 次', 20], [34, '双杀 7 次', 7], [50, '零距离击杀 30 次', 30]],
+  'mojave-357': [[16, '一枪击杀 15 次', 15], [30, '不换弹连续击杀 2 人，共 10 次', 10], [44, '零距离击杀 30 次', 30]],
+  pila: [[16, '直接命中击杀 10 次', 10], [31, '双杀 5 次', 5], [46, '摧毁连杀奖励或载具 30 次', 30]],
+  'rpg-8': [[16, '直接命中击杀 10 次', 10], [31, '远距离击杀 10 次', 10], [46, '摧毁连杀奖励或载具 30 次', 30]],
+  jokr: [[16, '双杀 5 次', 5], [31, '远距离击杀 10 次', 10], [46, '摧毁连杀奖励或载具 30 次', 30]],
+  'pm-40-anvil': [[16, '直接命中击杀 25 次', 25], [31, '不换弹连续击杀 2 人，共 5 次', 5], [46, '移动中击杀 40 次', 40]],
+  'fss-carbon-edge-1095': [[16, '跳跃中击杀 25 次', 25], [31, '强力近战处决 25 次', 25], [46, '5 秒内击杀 2 人，共 25 次', 25]],
+};
+const SPECIAL_NAMES: Record<string, string[]> = {
+  'han-86': ['Smoke', 'Stormwave', 'Red'], m4: ['Myriad', 'Night Ops', 'Green'],
+  'hyeon-burst': ['Ponderosa', 'Red Rain', 'Kitty Kaos'], 'kastov-762': ['Samnim', 'Raster Aux', 'Yellow'],
+  'patriot-xmr': ['Dune Sea', 'Scorch', 'Disperse'], 'kg-7-vulcan': ['Treeline', 'Spidersilk', 'Tension'],
+  'rezi-12': ['Struck Oil', 'Brushstroke', 'White Pine'],
+};
+// Platinum and Harmonic Break are shared per class in the sheet: [requirement, target].
+const PLATINUM: Record<string, [string, number]> = {
+  ar: ['爆头击杀 50 次', 50], smg: ['背后击杀 25 次', 25], sg: ['腰射击杀 125 次', 125],
+  lmg: ['不死亡连续击杀 3 人，共 15 次', 15], mr: ['卧姿击杀 75 次', 75], sr: ['卧姿击杀 75 次', 75],
+  pistol: ['背后击杀 20 次', 20], launcher: ['不受伤连续击杀 2 人，共 15 次', 15], melee: ['不死亡连续击杀 3 人，共 15 次', 15],
+};
+// Weapon-level overrides where one gun differs from its class.
+const PLATINUM_WEAPON: Record<string, [string, number]> = { warlord: ['腰射击杀 50 次', 50] };
+const HARMONIC: Record<string, [string, number]> = {
+  ar: ['双杀 25 次', 25], smg: ['腰射击杀 50 次', 50], sg: ['不换弹连续击杀 2 人，共 25 次', 25],
+  lmg: ['不松开扳机连续击杀 2 人，共 25 次', 25], mr: ['一枪击杀 75 次', 75], sr: ['一枪击杀 75 次', 75],
+  pistol: ['腰射击杀 40 次', 40], launcher: ['单场击杀 10 人，累计 7 次', 7], melee: ['背后击杀 25 次', 25],
+};
+// Official Chinese names from the in-game mastery screen; English kept for search and guides.
+const MASTERY: [string, string, Mode, string, Src][] = [
+  ['mp1', '霞流 Mercurial Drift', 'mp', '多人大师迷彩 1，条件发售后公布', 'unknown'],
+  ['mp2', '重铸原子 Polyatomic Reforged', 'mp', '传闻：同类别全部武器获得霞流后解锁（未证实）', 'rumor'],
+  ['mp3', '重铸猎户座 Orion Reforged', 'mp', '传闻：全部基础武器获得重铸原子后解锁（未证实）', 'rumor'],
+  ['dmz1', '赤流 Chiral', 'dmz', 'DMZ 大师迷彩 1，条件发售后公布', 'unknown'],
+  ['dmz2', '涟漪潮 Ripple Tide', 'dmz', '传闻：同类别全部武器获得赤流后解锁（未证实）', 'rumor'],
+  ['dmz3', '日曜 Helio', 'dmz', '传闻：全部 DMZ 武器获得涟漪潮后解锁（未证实）', 'rumor'],
+  ['wz1', '幻彩 Parallax', 'wz', '战区大师迷彩 1，条件预计第 1 赛季公布', 'unknown'],
+  ['wz2', '重铸大马士革 Damascus Reforged', 'wz', '战区大师迷彩 2，条件预计第 1 赛季公布', 'unknown'],
+  ['wz3', '炽焰 Empyros', 'wz', '传闻：全部战区武器获得重铸大马士革后解锁（未证实）', 'rumor'],
+];
+// Summary tiles count weapons that finished these challenge ids.
+export const TIERS: [string, string, Mode][] = [
+  ['gold', '黄金', 'shared'], ['plat', '白金', 'shared'], ['hb', '和谐破碎', 'shared'], ['div', '分歧', 'shared'],
+  ['mp1', '霞流', 'mp'], ['mp2', '重铸原子', 'mp'], ['mp3', '重铸猎户座', 'mp'],
+  ['dmz1', '赤流', 'dmz'], ['dmz2', '涟漪潮', 'dmz'], ['dmz3', '日曜', 'dmz'],
+  ['wz1', '幻彩', 'wz'], ['wz2', '重铸大马士革', 'wz'], ['wz3', '炽焰', 'wz'],
+];
+// Unlock chain: gold after the three specials comes from the sheet; the rest follows the
+// usual CoD ladder. Locked rows can still be ticked in case the game differs.
+const REQUIRES: Record<string, string[]> = { gold: ['s1', 's2', 's3'], plat: ['gold'], hb: ['plat'], div: ['hb'], mp1: ['div'], mp2: ['mp1'], mp3: ['mp2'], dmz1: ['div'], dmz2: ['dmz1'], dmz3: ['dmz2'], wz1: ['div'], wz2: ['wz1'], wz3: ['wz2'] };
+export const STAGES: [string, string[]][] = [['特殊迷彩', ['s1', 's2', 's3']], ['黄金', ['gold']], ['白金', ['plat']], ['和谐破碎', ['hb']], ['分歧', ['div']], ['大师迷彩', ['mp1', 'mp2', 'mp3', 'dmz1', 'dmz2', 'dmz3', 'wz1', 'wz2', 'wz3']]];
+
+export interface Challenge {
+  id: string;
+  name: string;
+  req: string;
+  target: number | 'class';
+  mode: Mode;
+  src: Src;
+  level?: number | null;
+  auto?: string;
+  extra?: boolean;
+}
+export interface LiveChallenge extends Challenge { key: string }
+export interface Weapon { id: string; name: string; cls: string; custom: boolean; challenges: LiveChallenge[] }
+export type Status = 'done' | 'active' | 'locked' | 'side';
+
+export interface CamoState {
+  v: 1;
+  prog: Record<string, { d?: boolean; n?: number }>;
+  edits: Record<string, Partial<Challenge>>;
+  removed: Record<string, 1>;
+  extraWeapons: { id: string; name: string; cls: string }[];
+  extraChallenges: Record<string, Challenge[]>;
+  focus: Record<string, 1>;
+  ui: { modes: Mode[]; cls: string; sel: string; hideDone: boolean };
+}
+
+export function ladder(id: string, cls: string): Challenge[] {
+  const specials = SPECIALS[id] ?? [];
+  const names = SPECIAL_NAMES[id] ?? [];
+  const list: Challenge[] = [{ id: 'mil', name: '军用迷彩 1–8', req: '武器升到满级即全部解锁', target: 8, mode: 'shared', src: 'sheet' }];
+  for (let index = 0; index < 3; index += 1) {
+    const special = specials[index];
+    const [level, req, target] = special ?? [null, '条件待游戏内确认', 0];
+    list.push({ id: `s${index + 1}`, name: names[index] ?? `特殊 ${index + 1}`, level, req, target, mode: 'shared', src: special ? 'sheet' : 'unknown' });
+  }
+  list.push({ id: 'gold', name: '黄金 Gold', req: '完成 3 个特殊迷彩后解锁：单场击杀 15 名玩家', target: 15, mode: 'shared', src: 'sheet' });
+  const plat = PLATINUM_WEAPON[id] ?? PLATINUM[cls];
+  list.push({ id: 'plat', name: '白金 Platinum', req: plat?.[0] ?? '条件待游戏内确认', target: plat?.[1] ?? 0, mode: 'shared', src: plat ? 'sheet' : 'unknown' });
+  const hb = HARMONIC[cls];
+  list.push({ id: 'hb', name: '和谐破碎 Harmonic Break', req: hb?.[0] ?? '条件待游戏内确认', target: hb?.[1] ?? 0, mode: 'shared', src: hb ? 'sheet' : 'unknown' });
+  list.push({ id: 'div', name: '分歧 Divergence', req: '完成本类别全部武器的和谐破碎（自动统计；早期录像原文为“完成 N 个 Harmonic Break 挑战”）', target: 'class', auto: 'hb', mode: 'shared', src: 'inferred' });
+  for (const [mid, name, mode, req, src] of MASTERY) list.push({ id: mid, name, req, target: 0, mode, src });
+  return list;
+}
+
+export const blankCamo = (): CamoState => ({ v: 1, prog: {}, edits: {}, removed: {}, extraWeapons: [], extraChallenges: {}, focus: {}, ui: { modes: ['mp'], cls: 'ar', sel: '', hideDone: false } });
+
+export function normalizeCamo(data: unknown): CamoState {
+  if (!data || typeof data !== 'object' || (data as { v?: unknown }).v !== 1) throw new Error('不支持的数据版本');
+  const input = data as Record<string, unknown>;
+  const base = blankCamo() as unknown as Record<string, unknown>;
+  for (const key of Object.keys(base)) {
+    if (input[key] !== undefined && typeof input[key] === typeof base[key]) base[key] = input[key];
+  }
+  const state = base as unknown as CamoState;
+  state.ui = { ...blankCamo().ui, ...(typeof input.ui === 'object' && input.ui ? (input.ui as object) : {}) };
+  if (state.ui.cls !== 'focus' && !CLASS_NAMES[state.ui.cls]) state.ui.cls = 'ar';
+  if (!Array.isArray(state.ui.modes)) state.ui.modes = ['mp'];
+  if (!Array.isArray(state.extraWeapons)) state.extraWeapons = [];
+  return state;
+}
+
+export const percent = (done: number, total: number) => (total ? Math.round((done / total) * 100) : 0);
+
+/** All derived queries over one state snapshot. */
+export function createModel(state: CamoState) {
+  const list: Weapon[] = [];
+  for (const cls of CLASSES) for (const name of cls.weapons) list.push({ id: slug(name), name, cls: cls.id, custom: false, challenges: [] });
+  for (const weapon of state.extraWeapons) list.push({ ...weapon, custom: true, challenges: [] });
+  const weapons = list.filter(weapon => !state.removed[weapon.id]);
+  for (const weapon of weapons) {
+    const items: Challenge[] = ladder(weapon.custom ? '' : weapon.id, weapon.cls)
+      .concat((state.extraChallenges[weapon.id] ?? []).map(item => ({ ...item, extra: true })));
+    weapon.challenges = items
+      .filter(item => !state.removed[`${weapon.id}:${item.id}`])
+      .map(item => ({ ...item, ...(state.edits[`${weapon.id}:${item.id}`] ?? {}), key: `${weapon.id}:${item.id}` }));
+  }
+
+  const weaponById = (id: string) => weapons.find(weapon => weapon.id === id);
+  const classSize = (cls: string) => weapons.filter(weapon => weapon.cls === cls).length;
+  const targetOf = (weapon: Weapon, item: Challenge) => (item.target === 'class' ? classSize(weapon.cls) : Math.max(0, Number(item.target) || 0));
+  const rawDone = (weapon: Weapon, item: LiveChallenge) => {
+    const prog = state.prog[item.key] ?? {};
+    if (prog.d) return true;
+    const target = targetOf(weapon, item);
+    return target > 0 && !item.auto && (Number(prog.n) || 0) >= target;
+  };
+  const countOf = (weapon: Weapon, item: LiveChallenge): number => {
+    if (item.auto) return weapons.filter(other => other.cls === weapon.cls && other.challenges.some(c => c.id === item.auto && rawDone(other, c))).length;
+    return Math.max(0, Number(state.prog[item.key]?.n) || 0);
+  };
+  const isDone = (weapon: Weapon, item: LiveChallenge) => {
+    if (rawDone(weapon, item)) return true;
+    const target = targetOf(weapon, item);
+    return Boolean(item.auto) && target > 0 && countOf(weapon, item) >= target;
+  };
+  const visible = (item: Challenge) => item.mode === 'shared' || state.ui.modes.includes(item.mode);
+  const blockers = (weapon: Weapon, item: Challenge) =>
+    (REQUIRES[item.id] ?? []).map(id => weapon.challenges.find(c => c.id === id)).filter((other): other is LiveChallenge => Boolean(other) && !isDone(weapon, other!));
+  const statusOf = (weapon: Weapon, item: LiveChallenge): Status => {
+    if (isDone(weapon, item)) return 'done';
+    if (item.id === 'mil') return 'side';
+    return blockers(weapon, item).length ? 'locked' : 'active';
+  };
+  const stats = (weapon: Weapon) => {
+    const items = weapon.challenges.filter(visible);
+    const by: Record<Status, LiveChallenge[]> = { done: [], active: [], locked: [], side: [] };
+    for (const item of items) by[statusOf(weapon, item)].push(item);
+    const stage = STAGES.find(([, ids]) => items.some(item => ids.includes(item.id) && !isDone(weapon, item)));
+    return {
+      items, done: by.done.length, total: items.length, complete: items.length > 0 && by.done.length === items.length,
+      active: by.active, locked: by.locked, side: by.side, doneItems: by.done, stage: stage ? stage[0] : '',
+    };
+  };
+  const classStats = (cls: string) => {
+    let done = 0;
+    let total = 0;
+    for (const weapon of weapons) if (weapon.cls === cls) { const s = stats(weapon); done += s.done; total += s.total; }
+    return { done, total };
+  };
+  const progressText = (weapon: Weapon, item: LiveChallenge) => {
+    const target = targetOf(weapon, item);
+    return item.auto && target ? `本类 ${Math.min(countOf(weapon, item), target)}/${target}` : '';
+  };
+  const groupOf = (item: Challenge) => (item.extra ? 'extra' : ['gold', 'plat', 'hb', 'div'].includes(item.id) ? 'completionist' : item.mode === 'shared' ? 'base' : 'mastery');
+  return { weapons, weaponById, classSize, targetOf, countOf, rawDone, isDone, visible, blockers, statusOf, stats, classStats, progressText, groupOf };
+}
+
+export type CamoModel = ReturnType<typeof createModel>;

@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="560" viewBox="0 0 1200 560" role="img" aria-labelledby="title desc">
+  <title id="title">Ashes 发射场 · 单词数字码查表</title>
+  <desc id="desc">发射场控制室四个固定单词与六位数字码的原创矢量对照表。</desc>
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#071126"/><stop offset="1" stop-color="#162442"/></linearGradient>
+    <style>.title{font:700 30px system-ui,'Noto Sans SC',sans-serif;fill:#f8fafc}.sub{font:14px system-ui,'Noto Sans SC',sans-serif;fill:#a9b8cb}.word{font:700 21px system-ui,'Noto Sans SC',sans-serif;fill:#f1f5f9}.code{font:700 21px ui-monospace,SFMono-Regular,Consolas,monospace;fill:#67e8f9}.label{font:700 13px system-ui,'Noto Sans SC',sans-serif;fill:#8ee8ff}.note{font:13px system-ui,'Noto Sans SC',sans-serif;fill:#cbd5e1}.small{font:12px system-ui,'Noto Sans SC',sans-serif;fill:#94a3b8}</style>
+  </defs>
+  <rect x="16" y="16" width="1168" height="528" rx="24" fill="url(#bg)" stroke="#26385d" stroke-width="2"/>
+  <text class="title" x="50" y="58">发射场 · 单词 → 数字码</text>
+  <text class="sub" x="50" y="87">先用 Pigpen 字母表拼出左屏单词，再在这里查六位码；按钮从左到右等数字匹配后射击。</text>
+  <rect x="50" y="114" width="1100" height="42" rx="10" fill="#0b1730" stroke="#26385d"/>
+  <text class="label" x="76" y="140">固定对照</text><text class="note" x="190" y="140">本局变化的是右屏符号与按钮滚动数字；下面四个单词和数字码不变。</text>
+
+  <g>
+    <rect x="50" y="178" width="1100" height="62" rx="12" fill="#0d1a38" stroke="#38bdf8"/><text class="word" x="86" y="218">ROCKET</text><text class="code" x="1114" y="218" text-anchor="end">17 · 14 · 02 · 10 · 04 · 19</text>
+    <rect x="50" y="250" width="1100" height="62" rx="12" fill="#0d1a38" stroke="#a78bfa"/><text class="word" x="86" y="290">ENGINE</text><text class="code" x="1114" y="290" text-anchor="end">04 · 13 · 06 · 08 · 13 · 04</text>
+    <rect x="50" y="322" width="1100" height="62" rx="12" fill="#0d1a38" stroke="#2dd4bf"/><text class="word" x="86" y="362">LAUNCH</text><text class="code" x="1114" y="362" text-anchor="end">11 · 00 · 20 · 13 · 02 · 07</text>
+    <rect x="50" y="394" width="1100" height="62" rx="12" fill="#0d1a38" stroke="#fb923c"/><text class="word" x="86" y="434">WEAPON</text><text class="code" x="1114" y="434" text-anchor="end">22 · 04 · 00 · 15 · 14 · 13</text>
+  </g>
+  <rect x="50" y="476" width="1100" height="48" rx="10" fill="#111f40"/>
+  <text class="small" x="76" y="505">例：ROCKET → 17 / 14 / 02 / 10 / 04 / 19；依次等六块红按钮显示这些数字并射击。</text>
+</svg>
