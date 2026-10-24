@@ -10,7 +10,8 @@
     "typecheck": "tsc -b --noEmit",
     "test": "vitest run",
     "map:download": "tsx scripts/download-map.ts",
-    "map:sync": "node scripts/sync-official-map.mjs"
+    "map:sync": "node scripts/sync-official-map.mjs",
+    "arsenal:sync": "node scripts/sync-official-arsenal.mjs"
   },
   "dependencies": {
     "leaflet": "^1.9.4",

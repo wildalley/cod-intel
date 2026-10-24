@@ -1,0 +1,1988 @@
+{
+ "source": "https://www.callofduty.com/blog/2026/10/call-of-duty-modern-warfare-4-launch-multiplayer-operators-weapons-equipment-create-a-class",
+ "progression": "https://www.callofduty.com/blog/2026/10/call-of-duty-modern-warfare-4-ready-for-launch-progression-prestige",
+ "fetched": "2026-10-24",
+ "weapons": [
+  {
+   "name": {
+    "en": "Han 86",
+    "hans": "汉86",
+    "hant": "Han 86"
+   },
+   "levels": 72,
+   "rounds": 30,
+   "reserve": 90,
+   "rpm": 740,
+   "unlock": 4,
+   "attachments": {
+    "en": [
+     "Optic",
+     "Muzzle",
+     "Barrel",
+     "Underbarrel",
+     "Magazine",
+     "Rear Grip",
+     "Stock",
+     "Laser",
+     "Ammunition"
+    ],
+    "hans": [
+     "瞄具",
+     "膛口装置",
+     "枪管",
+     "枪管下挂",
+     "弹匣",
+     "后握把",
+     "枪托",
+     "激光指示器",
+     "弹药"
+    ],
+    "hant": [
+     "瞄準鏡",
+     "槍口",
+     "槍管",
+     "下掛",
+     "彈匣",
+     "後握把",
+     "槍托",
+     "雷射",
+     "彈藥"
+    ]
+   },
+   "desc": {
+    "en": "Manufactured for the South Korean military, the Han 86 delivers reliable performance across a wide range of combat environments. Chambered in 5.56, the weapon’s high rate of fire and moderate damage make it a capable option for close-quarters engagements and longer-range fights.",
+    "hans": "汉86专为韩国军方打造，在多种战斗环境中均能保持稳定性能。该武器采用5.56毫米弹药，高射速与适中伤害使其能够胜任近距离交战和中远距离作战。",
+    "hant": "Han 86專為南韓軍隊製造，在各種戰鬥環境中都能提供可靠的性能表現。這把武器採用5.56口徑，高射速和中等傷害讓它能勝任近距離交戰和遠距離戰鬥。"
+   },
+   "apex": {
+    "name": {
+     "en": "Han X20 Skybreaker",
+     "hans": "汉X20破空者",
+     "hant": "Han X20破空者"
+    },
+    "desc": {
+     "en": "This advanced weapon system comes equipped with a specialized targeting optic and airburst launcher. The Han X20 Skybreaker dials into a precise area within range and fires a 20mm airburst shell, which detonates in the air on target with devastating results. Highly effective at flushing cover. Direct impacts will result in a dud. Blocks Optic, Stock, and Barrel Attachments.",
+     "hans": "这套先进武器系统配备专用瞄具与空爆弹发射器。“汉X20破空者”可锁定有效射程内的精确区域，发射一枚20毫米空爆弹，并在目标上空引爆，造成毁灭性破坏。可有效逼出掩体后的敌人。直接命中会导致空爆弹哑火。无法装备瞄具、枪托及枪管配件。",
+     "hant": "這套先進武器系統配備特殊瞄準鏡和空炸發射器。Han X20破空者能鎖定射程內的指定區域，並發射20mm空炸彈，在空中目標位置引爆，造成毀滅性傷害。能有效將敵人從掩體後逼出來。直接命中目標只會白忙一場。與瞄準鏡、槍托及槍管配件衝突。"
+    }
+   },
+   "image": "https://imgs.callofduty.com/content/dam/atvi/callofduty/cod-touchui/blog/body/mw4/rfl-ops-and-weapons/MW4-RFL-OPS-WEAPONS-009.webp"
+  },
+  {
+   "name": {
+    "en": "M4",
+    "hans": "M4",
+    "hant": "M4"
+   },
+   "levels": 72,
+   "rounds": 30,
+   "reserve": 90,
+   "rpm": 810,
+   "unlock": 14,
+   "attachments": {
+    "en": [
+     "Optic",
+     "Muzzle",
+     "Barrel",
+     "Underbarrel",
+     "Magazine",
+     "Rear Grip",
+     "Stock",
+     "Laser",
+     "Ammunition"
+    ],
+    "hans": [
+     "瞄具",
+     "膛口装置",
+     "枪管",
+     "枪管下挂",
+     "弹匣",
+     "后握把",
+     "枪托",
+     "激光指示器",
+     "弹药"
+    ],
+    "hant": [
+     "瞄準鏡",
+     "槍口",
+     "槍管",
+     "下掛",
+     "彈匣",
+     "後握把",
+     "槍托",
+     "雷射",
+     "彈藥"
+    ]
+   },
+   "desc": {
+    "en": "Fully automatic and highly adaptable, this iconic service rifle excels in most combat engagements.",
+    "hans": "这把经典制式步枪可全自动射击，适应性极强，能够胜任大多数战斗场景。",
+    "hant": "這把經典制式步槍採用全自動射擊模式，適應性極高，在大多數戰鬥中都能表現優異。"
+   },
+   "apex": {
+    "name": {
+     "en": "M4 Hurricane",
+     "hans": "M4飓风",
+     "hant": "M4颶風"
+    },
+    "desc": {
+     "en": "A top-loading, high-capacity M4 variant chambered in 5.7x28mm. Taking inspiration from other bullpup designs, this agile rifle is light, maneuverable, and boasts a higher rate of fire. Blocks Barrel and Magazine Attachments.",
+     "hans": "采用顶部供弹设计、配备大容量弹匣的5.7×28毫米M4变体。借鉴其他无托步枪的设计理念，这把步枪轻巧灵活、机动性出色，并拥有更高射速。无法装备枪管及弹匣配件。",
+     "hant": "M4的變體，採用頂部裝填設計，彈匣容量大，使用5.7x28mm口徑彈藥。這把靈活的步槍借鑑其他無托步槍的設計，重量輕、機動性高，且擁有極高的射速。與槍管及彈匣配件衝突。"
+    }
+   },
+   "image": "https://imgs.callofduty.com/content/dam/atvi/callofduty/cod-touchui/blog/body/mw4/rfl-ops-and-weapons/MW4-RFL-OPS-WEAPONS-010.webp"
+  },
+  {
+   "name": {
+    "en": "Hyeon Burst",
+    "hans": "玄铁（点射型）",
+    "hant": "Hyeon Burst"
+   },
+   "levels": 68,
+   "rounds": 30,
+   "reserve": 90,
+   "rpm": 375,
+   "unlock": 21,
+   "attachments": {
+    "en": [
+     "Optic",
+     "Muzzle",
+     "Barrel",
+     "Underbarrel",
+     "Magazine",
+     "Rear Grip",
+     "Stock",
+     "Laser",
+     "Ammunition"
+    ],
+    "hans": [
+     "瞄具",
+     "膛口装置",
+     "枪管",
+     "枪管下挂",
+     "弹匣",
+     "后握把",
+     "枪托",
+     "激光指示器",
+     "弹药"
+    ],
+    "hant": [
+     "瞄準鏡",
+     "槍口",
+     "槍管",
+     "下掛",
+     "彈匣",
+     "後握把",
+     "槍托",
+     "雷射",
+     "彈藥"
+    ]
+   },
+   "desc": {
+    "en": "A versatile North Korean prototype rifle running 6.8mm with a hard-hitting burst mode that puts fast, decisive rounds on target.",
+    "hans": "这把多用途朝鲜原型步枪采用6.8毫米弹药，其威力强劲的点射模式可快速、精准地命中目标。",
+    "hant": "一款多功能北韓原型步槍，使用6.8mm口徑彈藥，具備威力強大的點放模式，能快速精準地命中目標。"
+   },
+   "apex": {
+    "name": {
+     "en": "Hyeon Hyperburst",
+     "hans": "Hyeon Hyperburst",
+     "hant": "炫風超頻機匣"
+    },
+    "desc": {
+     "en": "The Hyeon Hyperburst features an overlocked receiver that delivers a blinding-fast, three-round burst followed by slow, controlled, fully automatic fire. Deliver a burst of precision followed by sustained fire to finish off anything still standing.",
+     "hans": "Hyeon Hyperburst配备超频机匣，可先进行快如闪电的三发点射，随后转为射速较慢、易于控制的全自动射击。以精准三发点射率先命中目标，随后以持续火力终结所有仍未倒下的敌人。",
+     "hant": "炫風超頻機匣配備超頻機匣，能以極快速度進行三發點放，接著轉為緩慢、好控制的全自動射擊。先以點放進行精準攻擊，再持續開火，擊殺還站著的敵人。"
+    }
+   },
+   "image": "https://imgs.callofduty.com/content/dam/atvi/callofduty/cod-touchui/blog/body/mw4/rfl-ops-and-weapons/MW4-RFL-OPS-WEAPONS-011.webp"
+  },
+  {
+   "name": {
+    "en": "Patriot XMR",
+    "hans": "爱国者XMR",
+    "hant": "Patriot XMR"
+   },
+   "levels": 72,
+   "rounds": 25,
+   "reserve": 100,
+   "rpm": 645,
+   "unlock": 27,
+   "attachments": {
+    "en": [
+     "Optic",
+     "Muzzle",
+     "Barrel",
+     "Underbarrel",
+     "Magazine",
+     "Rear Grip",
+     "Stock",
+     "Laser",
+     "Ammunition"
+    ],
+    "hans": [
+     "瞄具",
+     "膛口装置",
+     "枪管",
+     "枪管下挂",
+     "弹匣",
+     "后握把",
+     "枪托",
+     "激光指示器",
+     "弹药"
+    ],
+    "hant": [
+     "瞄準鏡",
+     "槍口",
+     "槍管",
+     "下掛",
+     "彈匣",
+     "後握把",
+     "槍托",
+     "雷射",
+     "彈藥"
+    ]
+   },
+   "desc": {
+    "en": "A full-auto rifle that delivers high-impact fire with substantial recoil, the Patriot XMR rewards controlled fire, hitting hard at mid to long ranges when properly braced.",
+    "hans": "爱国者XMR是一把全自动步枪，火力强劲，后坐力也相当明显。妥善架设并精确射击，它能在中长射程造成沉重打击。",
+    "hant": "這把全自動步槍能造成高傷害，但後座力相當大。妥善架穩並控制開火節奏後，Patriot XMR便能在中遠距離發揮強大威力。"
+   },
+   "apex": {
+    "name": {
+     "en": "Patriot XMR Volt",
+     "hans": "爱国者XMR伏特",
+     "hant": "Patriot XMR伏特"
+    },
+    "desc": {
+     "en": "Stun targets and clear tight quarters with shocking efficiency with the Patriot XMR Volt. This underbarrel launcher fires a wide dispersal of several 50,000V darts. Non-lethal, but powerful enough to override fine motor control and prime targets for elimination. Blocks Barrel Attachments.",
+     "hans": "爱国者XMR伏特可高效电击并击晕目标，快速清剿狭窄空间内的敌人。这款枪管下挂式发射器可发射数枚5万伏特飞镖，形成大范围散射。虽非致命，却足以令目标失去精细动作控制能力，为后续歼敌创造条件。无法装备枪管配件。",
+     "hant": "使用Patriot XMR伏特，以驚人的效率電擊目標並清理狹窄空間。這個下掛發射器能發射多枚50,000V電擊飛鏢。雖然不致命，但威力足以干擾精細動作控制，讓目標成為待宰羔羊。與槍管配件衝突。"
+    }
+   },
+   "image": "https://imgs.callofduty.com/content/dam/atvi/callofduty/cod-touchui/blog/body/mw4/rfl-ops-and-weapons/MW4-RFL-OPS-WEAPONS-012.webp"
+  },
+  {
+   "name": {
+    "en": "Kastov 762",
+    "hans": "卡斯托夫762",
+    "hant": "Kastov 762"
+   },
+   "levels": 68,
+   "rounds": 30,
+   "reserve": 90,
+   "rpm": 600,
+   "unlock": 34,
+   "attachments": {
+    "en": [
+     "Optic",
+     "Muzzle",
+     "Barrel",
+     "Underbarrel",
+     "Magazine",
+     "Rear Grip",
+     "Stock",
+     "Laser",
+     "Ammunition"
+    ],
+    "hans": [
+     "瞄具",
+     "膛口装置",
+     "枪管",
+     "枪管下挂",
+     "弹匣",
+     "后握把",
+     "枪托",
+     "激光指示器",
+     "弹药"
+    ],
+    "hant": [
+     "瞄準鏡",
+     "槍口",
+     "槍管",
+     "下掛",
+     "彈匣",
+     "後握把",
+     "槍托",
+     "雷射",
+     "彈藥"
+    ]
+   },
+   "desc": {
+    "en": "A full-auto 7.62x39mm rifle offering heavy per-shot impact with equally firm recoil. Reliable and forceful but requires control to keep on target.",
+    "hans": "全自动7.62x39毫米步枪，单发威力大，后坐力同样强劲。可靠而强力，但需要控制压枪才能持续命中目标。",
+    "hant": "這款全自動7.62x39mm步槍的每發子彈都能造成巨大傷害，但同時也有強烈的後座力。性能可靠且威力強大，但需要一番操控才能持續鎖定目標。"
+   },
+   "apex": {
+    "name": {
+     "en": "Kastov ARC",
+     "hans": "卡斯托夫ARC",
+     "hant": "Kastov ARC"
+    },
+    "desc": {
+     "en": "An experimental disruption barrel with an integrated optic. Emits a concentrated high-intensity RF pulse capable of incapacitating infantry, crippling electronics, and destabilizing vehicles caught in its crosshairs.Blocks Barrel Attachments.",
+     "hans": "配备集成瞄具的实验性干扰枪管。释放高强度聚焦射频脉冲，可使步兵丧失作战能力、瘫痪电子设备，并令瞄准范围内的载具失稳。无法装备枪管配件。",
+     "hant": "實驗性的干擾槍管，附帶整合式瞄準鏡。釋放集中的高強度射頻脈衝，能使步兵失去戰鬥能力、癱瘓電子設備，並使瞄準範圍內的載具失控。與槍管配件衝突。"
+    }
+   },
+   "image": "https://imgs.callofduty.com/content/dam/atvi/callofduty/cod-touchui/blog/body/mw4/rfl-ops-and-weapons/MW4-RFL-OPS-WEAPONS-013.webp"
+  },
+  {
+   "name": {
+    "en": "Oden",
+    "hans": "奥登",
+    "hant": "歐登"
+   },
+   "levels": 65,
+   "rounds": 20,
+   "reserve": 60,
+   "rpm": 413,
+   "unlock": 39,
+   "attachments": {
+    "en": [
+     "Optic",
+     "Muzzle",
+     "Barrel",
+     "Underbarrel",
+     "Magazine",
+     "Comb",
+     "Stock",
+     "Laser",
+     "Ammunition"
+    ],
+    "hans": [
+     "瞄具",
+     "膛口装置",
+     "枪管",
+     "枪管下挂",
+     "弹匣",
+     "腮托",
+     "枪托",
+     "激光指示器",
+     "弹药"
+    ],
+    "hant": [
+     "瞄準鏡",
+     "槍口",
+     "槍管",
+     "下掛",
+     "彈匣",
+     "腮托",
+     "槍托",
+     "雷射",
+     "彈藥"
+    ]
+   },
+   "desc": {
+    "en": "Chambered for hard-hitting 12.7x55mm ammunition, this bullpup platform balances brutal impact with a lower cyclic rate.",
+    "hans": "采用威力强劲的12.7x55毫米弹药，这款无托式武器平台兼具凶猛火力与较低的理论射速。",
+    "hant": "這款犢牛式武器使用威力強勁的12.7x55mm彈藥，在強大破壞力與較低的循環射速間取得完美平衡。"
+   },
+   "apex": {
+    "name": {
+     "en": "Oden Sentinel",
+     "hans": "欧登哨兵",
+     "hant": "Oden哨兵"
+    },
+    "desc": {
+     "en": "Turn devasting firepower into surgical precision. This conversion transforms the weapon into a semi-automatic sniper rifle, complete with a bipod, custom suppressor, and sniper scope to dominate distant targets with every shot. Blocks Barrel and Muzzle Attachments.",
+     "hans": "将毁灭性火力化为手术刀般精准的打击。这种改装可将武器改造成一把半自动狙击步枪，配备两脚架、自定义消音器和狙击瞄准镜，让你每一发子弹都能压制远距离目标。无法装备枪管和膛口装置配件。",
+     "hant": "將強大火力化為精準控制力。本改裝將武器變成了半自動狙擊步槍，還搭載腳架、特製消音器和狙擊鏡，每發子彈都能完美狙殺遠處目標。與槍管及槍口配件衝突。"
+    }
+   },
+   "image": "https://imgs.callofduty.com/content/dam/atvi/callofduty/cod-touchui/blog/body/mw4/rfl-ops-and-weapons/MW4-RFL-OPS-WEAPONS-014.webp"
+  },
+  {
+   "name": {
+    "en": "Axion",
+    "hans": "阿克西恩",
+    "hant": "Axion"
+   },
+   "levels": 69,
+   "rounds": 30,
+   "reserve": 90,
+   "rpm": 705,
+   "unlock": 52,
+   "attachments": {
+    "en": [
+     "Optic",
+     "Muzzle",
+     "Barrel",
+     "Underbarrel",
+     "Magazine",
+     "Rear Grip",
+     "Stock",
+     "Laser",
+     "Ammunition"
+    ],
+    "hans": [
+     "瞄具",
+     "膛口装置",
+     "枪管",
+     "枪管下挂",
+     "弹匣",
+     "后握把",
+     "枪托",
+     "激光指示器",
+     "弹药"
+    ],
+    "hant": [
+     "瞄準鏡",
+     "槍口",
+     "槍管",
+     "下掛",
+     "彈匣",
+     "後握把",
+     "槍托",
+     "雷射",
+     "彈藥"
+    ]
+   },
+   "desc": {
+    "en": "Built around subsonic .300 BLK rounds, the Axion is a hard-hitting rifle with a slower rate of fire that rewards accuracy with formidable stopping power at most ranges. Subsonic rounds hide enemy skulls on kills.",
+    "hans": "专为.300口径亚音速弹药打造阿克西恩是一把采用亚音速.300 BLK弹药、威力强劲的步枪。它的射速较慢，却能以大多数交战距离下的强大制止力，回报精准射击。使用亚音速弹药击杀敌人时，隐藏敌人的骷髅图标。",
+    "hant": "專為次音速.300BLK彈打造，Axion步槍的威力強大、射速較慢，但只要命中，無論遠近都能發揮強大的殺傷力。使用次音速彈擊殺敵人，地圖上看不到骷髏標記。"
+   },
+   "apex": {
+    "name": {
+     "en": "Axion Clearcut",
+     "hans": "阿克西恩掠夺者",
+     "hant": "Axion終結者"
+    },
+    "desc": {
+     "en": "Built for fast-paced assaults, this conversion replaces the stock and pistol grip with a specialized chainsaw rear grip configuration. A handlebar foregrip, hip laser, and canted aiming system improve responsiveness for highly mobile, hipfire-focused gameplay. Blocks Optic, Laser, Underbarrel, Stock, and Rear Grip Attachments.",
+     "hans": "这款改装专为快节奏突袭而设，以特制的电锯式后握把配置取代枪托和手枪握把。把手式前握把、腰射激光指示器和倾斜瞄准系统可提升操控响应，适用于以腰际射击为主的高机动性游戏风格。无法装备瞄具、激光指示器、枪管下挂、枪托及后握把配件。",
+     "hant": "拆除原本的槍托和手槍握把，改用特製的鏈鋸型後握把配置，藉此應對快速突擊。裝備垂直前握把、腰射雷射與側身瞄準系統，提升高機動性腰射戰的反應速度。與瞄準鏡、雷射、下掛、槍托及後握把配件衝突。"
+    }
+   },
+   "image": "https://imgs.callofduty.com/content/dam/atvi/callofduty/cod-touchui/blog/body/mw4/rfl-ops-and-weapons/MW4-RFL-OPS-WEAPONS-015.webp"
+  },
+  {
+   "name": {
+    "en": "Cronen Squall",
+    "hans": "克洛南烈风",
+    "hant": "Cronen Squall"
+   },
+   "levels": 67,
+   "rounds": 20,
+   "reserve": 80,
+   "rpm": 673,
+   "unlock": 55,
+   "attachments": {
+    "en": [
+     "Optic",
+     "Muzzle",
+     "Barrel",
+     "Underbarrel",
+     "Magazine",
+     "Rear Grip",
+     "Stock",
+     "Laser",
+     "Ammunition"
+    ],
+    "hans": [
+     "瞄具",
+     "膛口装置",
+     "枪管",
+     "枪管下挂",
+     "弹匣",
+     "后握把",
+     "枪托",
+     "激光指示器",
+     "弹药"
+    ],
+    "hant": [
+     "瞄準鏡",
+     "槍口",
+     "槍管",
+     "下掛",
+     "彈匣",
+     "後握把",
+     "槍托",
+     "雷射",
+     "彈藥"
+    ]
+   },
+   "desc": {
+    "en": "Chambered in 6.8 Wrath, this open-bolt, bullpup marksman rifle combines long-range accuracy and controllable recoil with punishing damage output.",
+    "hans": "这把采用6.8毫米怒火弹的开放式枪机无托精确射手步枪，兼具远距离精确性、可控后坐力与强悍的伤害输出。",
+    "hant": "採用6.8 Wrath口徑彈藥與開放犢牛式設計，這把射手步槍不僅遠距離準度與後座力控制極佳，殺傷力也十分驚人。"
+   },
+   "apex": {
+    "name": {
+     "en": "Cronen Maelstrom",
+     "hans": "克洛南大漩涡",
+     "hant": "Cronen Maelstrom"
+    },
+    "desc": {
+     "en": "Fire a precision-guided missile and direct its flight path while aiming down sights using an infrared targeting laser. The projectile can be fired without guidance, though effectiveness drops sharply at extended ranges. Blocks Laser and Underbarrel Attachments.",
+     "hans": "通过红外瞄准激光指示器进行瞄准时，可发射一枚精准型制导导弹，并控制其飞行轨迹。弹丸可在不经制导的情况下发射，但在扩展射程下，效能会大幅下降。无法装备激光指示器及枪管下挂配件。",
+     "hant": "發射精準導引飛彈，開啟瞄準鏡時，使用紅外線瞄準雷射控制飛行軌跡。也可以不用雷射控制飛行軌跡，但遠距離準度會大幅降低。與雷射及下掛配件衝突。"
+    }
+   },
+   "image": null
+  },
+  {
+   "name": {
+    "en": "ISO Nightshade",
+    "hans": "ISO夜影",
+    "hant": "ISO Nightshade"
+   },
+   "levels": 64,
+   "rounds": 30,
+   "reserve": 90,
+   "rpm": 923,
+   "unlock": 4,
+   "attachments": {
+    "en": [
+     "Optic",
+     "Muzzle",
+     "Barrel",
+     "Underbarrel",
+     "Magazine",
+     "Rear Grip",
+     "Stock",
+     "Laser",
+     "Ammunition"
+    ],
+    "hans": [
+     "瞄具",
+     "膛口装置",
+     "枪管",
+     "枪管下挂",
+     "弹匣",
+     "后握把",
+     "枪托",
+     "激光指示器",
+     "弹药"
+    ],
+    "hant": [
+     "瞄準鏡",
+     "槍口",
+     "槍管",
+     "下掛",
+     "彈匣",
+     "後握把",
+     "槍托",
+     "雷射",
+     "彈藥"
+    ]
+   },
+   "desc": {
+    "en": "A full-auto 9x19mm SMG with a fast rate of fire, the ISO Nightshade balances controllability, mobility, and close-quarters stopping power into a versatile platform suited for any operator.",
+    "hans": "ISO幽夜是一把全自动9x19毫米微冲，射速快的同时实现了可控性、机动性和近距离停止力的平衡，是适合任何特遣队员的多功能平台。",
+    "hant": "ISO Nightshade全自動9x19mm衝鋒槍射速快，在可控性、機動性和近距離制止力之間取得平衡，是任一名特戰兵都能上手的多功能平台。"
+   },
+   "apex": {
+    "name": {
+     "en": "ISO Trace",
+     "hans": "ISO追迹",
+     "hant": "ISO追蹤"
+    },
+    "desc": {
+     "en": "Specialized RFD ammunition tags targets on impact, feeding real-time tracking data to the optic’s integrated display, which shows a red dot of the target’s movement and direction. Blocks Optic and Ammunition Attachments.",
+     "hans": "专用RFD弹药会在命中时标记目标，并将实时追踪数据传输至瞄具集成的显示屏，后者会以红点标示目标的移动及方向。无法装备瞄具及弹药配件。",
+     "hant": "特殊RFID彈藥擊中目標後會留下標記，並將即時追蹤資料傳送至瞄準鏡的整合顯示器，以紅點顯示目標的移動方向。與瞄準鏡及彈藥配件衝突。"
+    }
+   },
+   "image": "https://imgs.callofduty.com/content/dam/atvi/callofduty/cod-touchui/blog/body/mw4/rfl-ops-and-weapons/MW4-RFL-OPS-WEAPONS-017.webp"
+  },
+  {
+   "name": {
+    "en": "VEL 46",
+    "hans": "威尔46",
+    "hant": "VEL 46"
+   },
+   "levels": 60,
+   "rounds": 40,
+   "reserve": 120,
+   "rpm": 952,
+   "unlock": 13,
+   "attachments": {
+    "en": [
+     "Optic",
+     "Muzzle",
+     "Barrel",
+     "Underbarrel",
+     "Magazine",
+     "Rear Grip",
+     "Stock",
+     "Laser",
+     "Ammunition"
+    ],
+    "hans": [
+     "瞄具",
+     "膛口装置",
+     "枪管",
+     "枪管下挂",
+     "弹匣",
+     "后握把",
+     "枪托",
+     "激光指示器",
+     "弹药"
+    ],
+    "hant": [
+     "瞄準鏡",
+     "槍口",
+     "槍管",
+     "下掛",
+     "彈匣",
+     "後握把",
+     "槍托",
+     "雷射",
+     "彈藥"
+    ]
+   },
+   "desc": {
+    "en": "Chambered in 4.6x30mm, the VEL 46 excels in fast-paced combat, pairing exceptional maneuverability with smooth, predictable recoil.",
+    "hans": "采用4.6x30毫米弹药的威尔46在快节奏战斗中表现出色，兼具卓越的机动性与平顺、易于预判的后坐力。",
+    "hant": "VEL 46使用4.6x30mm口徑彈藥，完美結合了高機動性與穩定後座力，極為適合節奏緊湊的戰鬥。"
+   },
+   "apex": {
+    "name": {
+     "en": "VEL 46 Snap",
+     "hans": "威尔46急射",
+     "hant": "VEL 46快照"
+    },
+    "desc": {
+     "en": "Built for lightning-fast weapon transitions, this tactical sling sacrifices the ability to equip stocks for unmatched reaction speed in close-quarters fights. Allows Quick Draw when used with Overkill. Blocks Stock Attachment.",
+     "hans": "这款战术枪带专为实现闪电般的武器切换而设计，代价是无法装备枪托，换来近距离交战中无与伦比的反应速度。与“双倍火力”搭配使用时，可获得“快速瞄准”效果。无法装备枪托配件。",
+     "hant": "這款戰術槍背帶雖無法加裝槍托，卻能讓玩家在近距離戰鬥中迅速迎敵，專為極致出槍速度而設。搭配「火力全開」使用，便能快速拔槍。與槍托配件衝突。"
+    }
+   },
+   "image": "https://imgs.callofduty.com/content/dam/atvi/callofduty/cod-touchui/blog/body/mw4/rfl-ops-and-weapons/MW4-RFL-OPS-WEAPONS-018.webp"
+  },
+  {
+   "name": {
+    "en": "Wz.55 Striga",
+    "hans": "Wz55斯崔加",
+    "hant": "Wz.55 STRIGA"
+   },
+   "levels": 60,
+   "rounds": 25,
+   "reserve": 75,
+   "rpm": 651,
+   "unlock": 21,
+   "attachments": {
+    "en": [
+     "Optic",
+     "Muzzle",
+     "Barrel",
+     "Underbarrel",
+     "Magazine",
+     "Rear Grip",
+     "Stock",
+     "Laser",
+     "Ammunition"
+    ],
+    "hans": [
+     "瞄具",
+     "膛口装置",
+     "枪管",
+     "枪管下挂",
+     "弹匣",
+     "后握把",
+     "枪托",
+     "激光指示器",
+     "弹药"
+    ],
+    "hant": [
+     "瞄準鏡",
+     "槍口",
+     "槍管",
+     "下掛",
+     "彈匣",
+     "後握把",
+     "槍托",
+     "雷射",
+     "彈藥"
+    ]
+   },
+   "desc": {
+    "en": "Fast, lethal, and easy to handle, this 9x18mm SMG delivers best-in-class mobility and recoil control with significant stopping power and a low rate of fire. Subsonic rounds hide enemy skulls on kills.",
+    "hans": "这把9x18毫米微冲迅捷、致命且易于操控，拥有同类顶尖的轻便性和后坐可控性，并以强大制止力与低射速见长。使用亚音速弹药击杀敌人时，隐藏敌人的骷髅图标。",
+    "hant": "這把9x18mm衝鋒槍速度快、威力致命且容易操控，擁有同級最佳的機動性和後座力控制，具備強大的制止力，但射速較慢。使用次音速彈擊殺敵人，地圖上看不到骷髏標記。"
+   },
+   "apex": {
+    "name": {
+     "en": "WZ.55 Striga Rampage",
+     "hans": "Wz55斯崔加暴怒",
+     "hant": "Wz.55 STRIGA暴走"
+    },
+    "desc": {
+     "en": "A paired-frame conversion that outfits the Wz.55 Striga for akimbo use, doubling its close-quarters output while keeping the platform’s natural agility. Control takes discipline, but its speed and volume are unmatched. Blocks Optic, Stock, and Underbarrel Attachments.",
+     "hans": "这项配对式机匣改装可让Wz55斯崔加双持使用，在保留该平台原有灵活性的同时，将其近距离火力输出翻倍。驾驭它需要过硬的操控功底，但其射速与火力投送量无可匹敌。无法装备瞄具、枪托及枪管下挂配件。",
+     "hant": "經過改裝後，便能雙持Wz.55 Striga，不僅保有原本的機動性，近距離火力直接增加一倍。雖然更講究控制力，但速度與火力不容小覷。與瞄準鏡、槍托及下掛配件衝突。"
+    }
+   },
+   "image": "https://imgs.callofduty.com/content/dam/atvi/callofduty/cod-touchui/blog/body/mw4/rfl-ops-and-weapons/MW4-RFL-OPS-WEAPONS-019.webp"
+  },
+  {
+   "name": {
+    "en": "PPSh-41",
+    "hans": "PPSh-41",
+    "hant": "PPSh-41"
+   },
+   "levels": 62,
+   "rounds": 71,
+   "reserve": 71,
+   "rpm": 1110,
+   "unlock": 27,
+   "attachments": {
+    "en": [
+     "Optic",
+     "Muzzle",
+     "Barrel",
+     "Underbarrel",
+     "Magazine",
+     "Stock",
+     "Laser",
+     "Fire Mods"
+    ],
+    "hans": [
+     "瞄具",
+     "膛口装置",
+     "枪管",
+     "枪管下挂",
+     "弹匣",
+     "枪托",
+     "激光指示器",
+     "射击模组"
+    ],
+    "hant": [
+     "瞄準鏡",
+     "槍口",
+     "槍管",
+     "下掛",
+     "彈匣",
+     "槍托",
+     "雷射",
+     "開火模組"
+    ]
+   },
+   "desc": {
+    "en": "A legendary submachine gun with over 80 years of combat service, the PPSh-41 overwhelms enemies at close range with its best-in-class rate of fire and generous ammo capacity.",
+    "hans": "PPSh-41是一把历经80余年实战服役的传奇微型冲锋枪，凭借同级别最佳的射速和充裕的容弹量，在近距离交战中令敌人难以招架。",
+    "hant": "PPSh-41是一把擁有超過80年戰鬥服役歷史的傳奇衝鋒槍，能以同級最佳的射速和充裕的彈藥容量在近距離壓制敵人。"
+   },
+   "apex": {
+    "name": {
+     "en": "PPSh-41 Ember",
+     "hans": "PPSh-41余烬",
+     "hant": "PPSh-41餘燼"
+    },
+    "desc": {
+     "en": "A unique underbarrel that launches a rapid burst of advanced pyrotechnic projectiles, laying down intense incendiary coverage that remains burning for a short time, offering area control. Blocks Barrel, Underbarrel, and Magazine Attachments.",
+     "hans": "这款独特的枪管下挂配件可快速连发先进烟火弹，在目标区域形成强烈的燃烧覆盖，火焰会短暂持续，从而实现区域控制。无法装备枪管、枪管下挂及弹匣配件。",
+     "hant": "獨特的下掛配件，能快速發射先進的燃燒投射物，形成短時間持續燃燒的強烈火力區域，達到區域控制效果。與槍管、下掛及彈匣配件衝突。"
+    }
+   },
+   "image": "https://imgs.callofduty.com/content/dam/atvi/callofduty/cod-touchui/blog/body/mw4/rfl-ops-and-weapons/MW4-RFL-OPS-WEAPONS-020.webp"
+  },
+  {
+   "name": {
+    "en": "X-58 Nyx",
+    "hans": "X-58夜神",
+    "hant": "X-58 Nyx"
+   },
+   "levels": 53,
+   "rounds": 40,
+   "reserve": 120,
+   "rpm": 800,
+   "unlock": 34,
+   "attachments": {
+    "en": [
+     "Optic",
+     "Muzzle",
+     "Barrel",
+     "Underbarrel",
+     "Magazine",
+     "Rear Grip",
+     "Stock",
+     "Laser",
+     "Ammunition"
+    ],
+    "hans": [
+     "瞄具",
+     "膛口装置",
+     "枪管",
+     "枪管下挂",
+     "弹匣",
+     "后握把",
+     "枪托",
+     "激光指示器",
+     "弹药"
+    ],
+    "hant": [
+     "瞄準鏡",
+     "槍口",
+     "槍管",
+     "下掛",
+     "彈匣",
+     "後握把",
+     "槍托",
+     "雷射",
+     "彈藥"
+    ]
+   },
+   "desc": {
+    "en": "Backed by illicit funding, the unique X-58 Nyx is an advanced 5.8x21mm SMG designed for covert operations. Featuring an integrated suppressor with a titanium-core battle system, it offers superior sound reduction and dependable close-to-mid-range performance.",
+    "hans": "独特的X-58夜神是一把在非法资金支持下开发的先进5.8x21毫米微冲，专为隐秘行动设计。它配备带有钛芯战斗系统的集成消音器，可提供出色的降噪性能，并在近距离至中距离保持可靠表现。",
+    "hant": "在非法資金的支持下，這款獨特的X-58 Nyx應運而生，這款衝鋒槍使用5.8x21mm口徑彈藥，專為隱匿行動打造。搭載內置消音器和鈦合金核心戰鬥系統，消音效果極佳，中近距離作戰表現十分穩定。"
+   },
+   "apex": {
+    "name": {
+     "en": "X-58 Void",
+     "hans": "X-58虚空",
+     "hant": "X-58虛空"
+    },
+    "desc": {
+     "en": "The pinnacle of stealth warfare, this subsonic modification produces an exceptionally quiet report, hides skills on enemy deaths, and minimizes direction hit indicators to keep your attacks concealed. Blocks Barrel and Ammunition Attachments.",
+     "hans": "作为隐秘作战的巅峰之作，这款亚音速改装件能发出近乎悄无声息的枪声，在敌人死亡时隐藏技能，并将受击方向指示器降至最低，让你的攻击保持隐秘。无法装备枪管及弹药配件。",
+     "hant": "堪稱匿蹤作戰的巔峰之作，這款次音速改裝能產生極為安靜的槍聲、隱藏敵人死亡時的骷髏標記，並將方向命中指示降到最低，讓其他人不易發現你的攻擊。與槍管及彈藥配件衝突。"
+    }
+   },
+   "image": "https://imgs.callofduty.com/content/dam/atvi/callofduty/cod-touchui/blog/body/mw4/rfl-ops-and-weapons/MW4-RFL-OPS-WEAPONS-021.webp"
+  },
+  {
+   "name": {
+    "en": "Rezi 12",
+    "hans": "雷兹12",
+    "hant": "Rezi 12"
+   },
+   "levels": 60,
+   "rounds": 6,
+   "reserve": 24,
+   "rpm": 150,
+   "unlock": 4,
+   "attachments": {
+    "en": [
+     "Optic",
+     "Bolt",
+     "Muzzle",
+     "Guard",
+     "Barrel",
+     "Underbarrel",
+     "Rear Grip",
+     "Comb",
+     "Stock",
+     "Laser",
+     "Ammunition"
+    ],
+    "hans": [
+     "瞄具",
+     "枪机",
+     "膛口装置",
+     "护木",
+     "枪管",
+     "枪管下挂",
+     "后握把",
+     "腮托",
+     "枪托",
+     "激光指示器",
+     "弹药"
+    ],
+    "hant": [
+     "瞄準鏡",
+     "槍栓",
+     "槍口",
+     "護木",
+     "槍管",
+     "下掛",
+     "後握把",
+     "腮托",
+     "槍托",
+     "雷射",
+     "彈藥"
+    ]
+   },
+   "desc": {
+    "en": "A fast-cycling semi-auto 12-guage, the modular Rezi 12 delivers powerful, controlled shots with smooth recovery. Built for decisive close-range work.",
+    "hans": "模块化雷兹12是一把循环速度快的半自动12号铅径霰弹枪，可打出威力强劲且易于控制的射击，回正平顺。专为决定性的近距离交战而打造。",
+    "hant": "Rezi 12是一把循環速度快的半自動12號口徑模組化霰彈槍，威力強大且收放自如，能快速恢復穩定。為近距離戰鬥而設。"
+   },
+   "apex": {
+    "name": {
+     "en": "Rezi 12 Enforcer",
+     "hans": "雷兹12惩戒者",
+     "hant": "Rezi 12劊子手"
+    },
+    "desc": {
+     "en": "Enables pump-action cycling and is outfitted with a side-saddle for hot-loaded explosive slugs. The added capability extends the platform’s engagement envelope well beyond tradition 12-gauge roles.",
+     "hans": "可启用泵动循环，并配备可装载高装药量高爆独头弹的侧鞍式备弹架。这一新增能力大幅拓展了该平台的交战包线，使其突破传统12号铅径霰弹枪的作战定位。",
+     "hant": "啟用泵動式循環，並配備裝載爆炸性彈丸的側鞍。這項額外功能讓這把霰彈槍的交戰範圍遠遠超出傳統12號口徑霰彈槍。"
+    }
+   },
+   "image": "https://imgs.callofduty.com/content/dam/atvi/callofduty/cod-touchui/blog/body/mw4/rfl-ops-and-weapons/MW4-RFL-OPS-WEAPONS-022.webp"
+  },
+  {
+   "name": {
+    "en": "Warlord",
+    "hans": "战将",
+    "hant": "Warlord"
+   },
+   "levels": 60,
+   "rounds": 14,
+   "reserve": 42,
+   "rpm": 105,
+   "unlock": 32,
+   "attachments": {
+    "en": [
+     "Optic",
+     "Bolt",
+     "Muzzle",
+     "Barrel",
+     "Underbarrel",
+     "Magazine",
+     "Rear Grip",
+     "Stock",
+     "Laser",
+     "Ammunition"
+    ],
+    "hans": [
+     "瞄具",
+     "枪机",
+     "膛口装置",
+     "枪管",
+     "枪管下挂",
+     "弹匣",
+     "后握把",
+     "枪托",
+     "激光指示器",
+     "弹药"
+    ],
+    "hant": [
+     "瞄準鏡",
+     "槍栓",
+     "槍口",
+     "槍管",
+     "下掛",
+     "彈匣",
+     "後握把",
+     "槍托",
+     "雷射",
+     "彈藥"
+    ]
+   },
+   "desc": {
+    "en": "A pump-action 12-gauge bruiser that feeds from dual tubes, delivering close-range firepower with every hit. The high ammo capacity makes it slow to reload.",
+    "hans": "这把泵动式12号铅径霰弹枪主打暴力威慑，采用双管弹仓供弹，每一击都能释放强大的近距离火力。较高的容弹量使其装弹速度较慢。",
+    "hant": "這把泵動式12號口徑猛獸採用雙管狀彈匣，每一發都能在近距離爆發出強大火力。彈藥容量大，裝填速度慢。"
+   },
+   "apex": {
+    "name": {
+     "en": "Warlord Lumen",
+     "hans": "战将流明",
+     "hant": "Warlord流明"
+    },
+    "desc": {
+     "en": "A blinding strobe pattern that triggers immediately upon aiming down sights and impairs hostile vision. The strobe must recharge between uses. Blocks Optic and Laser Attachments.",
+     "hans": "一种在开镜瞄准时即刻触发、可干扰敌人视野的致盲频闪模式。致盲频闪需在两次使用之间重新充能。无法装备瞄具及激光指示器配件。",
+     "hant": "瞄準時立即啟動致盲閃光燈模式，干擾敵人視野。使用後，必須為攔截燈重新充能。與瞄準鏡及雷射配件衝突。"
+    }
+   },
+   "image": "https://imgs.callofduty.com/content/dam/atvi/callofduty/cod-touchui/blog/body/mw4/rfl-ops-and-weapons/MW4-RFL-OPS-WEAPONS-023.webp"
+  },
+  {
+   "name": {
+    "en": "FiNN LMG",
+    "hans": "菲恩轻机枪",
+    "hant": "FiNN輕機槍"
+   },
+   "levels": 59,
+   "rounds": 100,
+   "reserve": 100,
+   "rpm": 587,
+   "unlock": 4,
+   "attachments": {
+    "en": [
+     "Optic",
+     "Muzzle",
+     "Barrel",
+     "Underbarrel",
+     "Magazine",
+     "Rear Grip",
+     "Stock",
+     "Laser",
+     "Ammunition"
+    ],
+    "hans": [
+     "瞄具",
+     "膛口装置",
+     "枪管",
+     "枪管下挂",
+     "弹匣",
+     "后握把",
+     "枪托",
+     "激光指示器",
+     "弹药"
+    ],
+    "hant": [
+     "瞄準鏡",
+     "槍口",
+     "槍管",
+     "下掛",
+     "彈匣",
+     "後握把",
+     "槍托",
+     "雷射",
+     "彈藥"
+    ]
+   },
+   "desc": {
+    "en": "An open-bolt, belt-fed LMG chambered in 5.56. Lightweight, mobile, and exceptionally stable, the FiNN pairs a high fire rate with advanced recoil control to provide outstanding accuracy in full-auto engagements.",
+    "hans": "一把采用开放式枪机及弹链供弹、使用5.56毫米弹药的轻机枪。菲恩轻便灵活、稳定性极佳，凭借高射速与先进的后坐可控性，在全自动射击时也能保持出色的精准度。",
+    "hant": "一款開放式彈鏈式輕機槍，使用5.56口徑彈藥。FiNN不僅輕巧、機動性高，還擁有絕佳的穩定性，兼具高射速與先進的後座力控制，全自動交火中也能維持準確度。"
+   },
+   "apex": {
+    "name": {
+     "en": "FiNN Adverse",
+     "hans": "菲恩逆境",
+     "hant": "FiNN逆境"
+    },
+    "desc": {
+     "en": "A Tempest Armament weapon modification that unthrottles the rate of fire beyond the weapon's operational abilities. Sustained fire can overheat the weapon requiring the weapon to cool down before returning to full auto fire.",
+     "hans": "暴风兵工厂的武器改装件，可解除射速限制，使其超出武器的常规运作能力。持续开火会令武器过热，必须待其冷却后才能恢复全自动射击。",
+     "hant": "由Tempest Armament打造的武器改裝，能解除射速限制，使射速超越武器原本的操作能力。持續射擊會使武器過熱，必須等武器冷卻後才能恢復全自動射擊。"
+    }
+   },
+   "image": "https://imgs.callofduty.com/content/dam/atvi/callofduty/cod-touchui/blog/body/mw4/rfl-ops-and-weapons/MW4-RFL-OPS-WEAPONS-024.webp"
+  },
+  {
+   "name": {
+    "en": "Type 73",
+    "hans": "73式",
+    "hant": "Type 73"
+   },
+   "levels": 65,
+   "rounds": 60,
+   "reserve": 60,
+   "rpm": 821,
+   "unlock": 9,
+   "attachments": {
+    "en": [
+     "Optic",
+     "Muzzle",
+     "Barrel",
+     "Underbarrel",
+     "Magazine",
+     "Rear Grip",
+     "Stock",
+     "Laser",
+     "Ammunition"
+    ],
+    "hans": [
+     "瞄具",
+     "膛口装置",
+     "枪管",
+     "枪管下挂",
+     "弹匣",
+     "后握把",
+     "枪托",
+     "激光指示器",
+     "弹药"
+    ],
+    "hant": [
+     "瞄準鏡",
+     "槍口",
+     "槍管",
+     "下掛",
+     "彈匣",
+     "後握把",
+     "槍托",
+     "雷射",
+     "彈藥"
+    ]
+   },
+   "desc": {
+    "en": "With a long service history, the Type 73 is a Korean-made LMG inspired by Soviet designs and chambered in 7.62x54r. While heavy and slower to handle, its hard-hitting rounds and sustained automatic fire make it a powerful weapon at medium and long range.",
+    "hans": "73式是一款服役历史悠久的朝鲜制轻机枪，设计灵感源自苏联武器，并采用7.62x54R弹药。尽管笨重且操控迟缓，其威力强劲的弹药与持续全自动火力仍使其成为中长射程交战中的强力武器。",
+    "hant": "Type 73韓式輕機槍服役生涯漫長，深受蘇聯設計影響，使用7.62x54r口徑彈藥。雖然槍身較重、機動性較低，但子彈殺傷力大又能自動持續開火，面對中遠距離的敵人時，能發揮出恐怖壓制力。"
+   },
+   "apex": {
+    "name": {
+     "en": "Type 73 Assault",
+     "hans": "73式突袭",
+     "hant": "Type 73突擊者"
+    },
+    "desc": {
+     "en": "A specialized weapon kit that adapts the Type 73 receiver to accept a top-mounted magazine loaded with Explosive Rounds. Limited ammo capacity is offset by the sheer, overwhelming stopping power. Blocks Magazine and Ammunition Attachments.",
+     "hans": "这套专用武器包可改造73式机匣，使其适配装填高爆弹的顶置弹匣。容弹量有限，但其压倒性的制止力足以弥补这一不足。无法装备弹匣及弹药配件。",
+     "hant": "一套特殊武器套件，能改裝Type 73機匣，容納裝填爆炸彈的頂部彈匣。雖然彈藥容量有限，但壓倒性的制止力足以彌補這項缺點。與彈匣及彈藥配件衝突。"
+    }
+   },
+   "image": "https://imgs.callofduty.com/content/dam/atvi/callofduty/cod-touchui/blog/body/mw4/rfl-ops-and-weapons/MW4-RFL-OPS-WEAPONS-025.webp"
+  },
+  {
+   "name": {
+    "en": "APOC-338",
+    "hans": "APOC 338",
+    "hant": "APOC-338"
+   },
+   "levels": 56,
+   "rounds": 50,
+   "reserve": 100,
+   "rpm": 554,
+   "unlock": 44,
+   "attachments": {
+    "en": [
+     "Optic",
+     "Muzzle",
+     "Barrel",
+     "Underbarrel",
+     "Magazine",
+     "Rear Grip",
+     "Stock",
+     "Laser",
+     "Ammunition"
+    ],
+    "hans": [
+     "瞄具",
+     "膛口装置",
+     "枪管",
+     "枪管下挂",
+     "弹匣",
+     "后握把",
+     "枪托",
+     "激光指示器",
+     "弹药"
+    ],
+    "hant": [
+     "瞄準鏡",
+     "槍口",
+     "槍管",
+     "下掛",
+     "彈匣",
+     "後握把",
+     "槍托",
+     "雷射",
+     "彈藥"
+    ]
+   },
+   "desc": {
+    "en": "Chambered in powerful .338 rounds, the belt-fed APOC-338 delivers devastating firepower at the cost of a slower cyclic rate and punishing recoil.",
+    "hans": "采用威力强劲的.338口径弹药的弹链供弹APOC 338拥有毁灭性火力，但代价是理论射速较低且后坐力凶猛。",
+    "hant": "使用威力強大的.338口徑彈藥的彈鏈式APOC-338火力十分強大，但射速較慢、後座力十分劇烈。"
+   },
+   "apex": {
+    "name": {
+     "en": "APOC-338 Praetor",
+     "hans": "APOC 338裁决官",
+     "hant": "APOC-338執政官"
+    },
+    "desc": {
+     "en": "A high-grain ten-round belt replaces the box feed and locks the APOC-338 to semi-auto, trading sustained volume for a lighter profile and heavier impact on every round. Blocks Magazine Attachment.",
+     "hans": "高弹重十发弹链取代弹箱供弹，并将APOC 338限定为半自动射击；以持续火力为代价，换取更轻巧的枪身和每发更强的冲击力。无法装备弹匣配件。",
+     "hant": "以十發裝高威力彈鏈取代彈匣，將APOC-338限制為半自動模式，雖然失去了持續開火的能力，但重量更輕、單發子彈殺傷力更強。與彈匣配件衝突。"
+    }
+   },
+   "image": "https://imgs.callofduty.com/content/dam/atvi/callofduty/cod-touchui/blog/body/mw4/rfl-ops-and-weapons/MW4-RFL-OPS-WEAPONS-026.webp"
+  },
+  {
+   "name": {
+    "en": "MAR-9",
+    "hans": "MAR-9",
+    "hant": "MAR-9"
+   },
+   "levels": 73,
+   "rounds": 20,
+   "reserve": 60,
+   "rpm": 315,
+   "unlock": 4,
+   "attachments": {
+    "en": [
+     "Optic",
+     "Muzzle",
+     "Barrel",
+     "Trigger Action",
+     "Underbarrel",
+     "Magazine",
+     "Rear Grip",
+     "Stock",
+     "Laser",
+     "Ammunition"
+    ],
+    "hans": [
+     "瞄具",
+     "膛口装置",
+     "枪管",
+     "扳机",
+     "枪管下挂",
+     "弹匣",
+     "后握把",
+     "枪托",
+     "激光指示器",
+     "弹药"
+    ],
+    "hant": [
+     "瞄準鏡",
+     "槍口",
+     "槍管",
+     "扳機",
+     "下掛",
+     "彈匣",
+     "後握把",
+     "槍托",
+     "雷射",
+     "彈藥"
+    ]
+   },
+   "desc": {
+    "en": "A well-rounded DMR chambered in 7.62, the semi-automatic MAR- 9 delivers high-power precision and moderate, controllable recoil. Effective at medium to long range, this tactical rifle is ideal for operators who take a methodical approach.",
+    "hans": "MAR-9是一把性能均衡的半自动精确射手步枪，采用7.62毫米弹药，可进行高威力精准射击，后坐力适中且易于控制。这把战术步枪在中距离至长射程的交战中表现出色，非常适合采取稳扎稳打战术的特遣队员。",
+    "hant": "使用7.62mm口徑彈藥的半自動MAR-9是把全方位射手步槍，不僅火力與精準度高，後座力還穩定。這把戰術步槍在中遠距離皆能發揮卓越效能，對於步步為營的特戰兵來說是不二之選。"
+   },
+   "apex": {
+    "name": {
+     "en": "MAR-9 Auto",
+     "hans": "MAR-9自动型",
+     "hant": "MAR-9 Auto"
+    },
+    "desc": {
+     "en": "Introducing the fully automatic MAR-9 Auto from Bruen. Boasting a high fire rate, this powerhouse provides a significant increase in stopping power over its semi-automatic counterpart. Blocks Trigger Action Attachment.",
+     "hans": "布鲁恩推出全自动MAR-9 Auto。这把火力猛兽具备高射速，制止力较其半自动版本显著提升。无法装备扳机配件。",
+     "hant": "布魯恩推出全自動MAR-9 Auto。這把強大的武器射速極快，制止力也比半自動版本高很多。與扳機配件衝突。"
+    }
+   },
+   "image": "https://imgs.callofduty.com/content/dam/atvi/callofduty/cod-touchui/blog/body/mw4/rfl-ops-and-weapons/MW4-RFL-OPS-WEAPONS-027.webp"
+  },
+  {
+   "name": {
+    "en": "Oris 8.6",
+    "hans": "奥里斯8.6",
+    "hant": "Oris 8.6"
+   },
+   "levels": 70,
+   "rounds": 10,
+   "reserve": 30,
+   "rpm": 89,
+   "unlock": 11,
+   "attachments": {
+    "en": [
+     "Optic",
+     "Muzzle",
+     "Barrel",
+     "Bolt",
+     "Underbarrel",
+     "Magazine",
+     "Rear Grip",
+     "Stock",
+     "Laser",
+     "Ammunition"
+    ],
+    "hans": [
+     "瞄具",
+     "膛口装置",
+     "枪管",
+     "枪机",
+     "枪管下挂",
+     "弹匣",
+     "后握把",
+     "枪托",
+     "激光指示器",
+     "弹药"
+    ],
+    "hant": [
+     "瞄準鏡",
+     "槍口",
+     "槍管",
+     "槍栓",
+     "下掛",
+     "彈匣",
+     "後握把",
+     "槍托",
+     "雷射",
+     "彈藥"
+    ]
+   },
+   "desc": {
+    "en": "A lightweight bolt-action rifle chambered in 8.6 Blackout, the Oris 8.6 delivers impressive energy from a compact, modular frame. Sleek monolithic design and smooth cycling make it effective for precision fire in tight or mobile engagements. Subsonic rounds hide enemy skulls on kills.",
+    "hans": "奥里斯8.6是一把采用8.6黑色冲突弹药的轻便栓动步枪，凭借紧凑的模块化枪身释放惊人能量。利落的一体式设计与流畅的枪机循环，使其能够在狭窄空间或机动交战中进行精准射击。使用亚音速弹药击杀敌人时，隐藏敌人的骷髅图标。",
+    "hant": "Oris 8.6是一款輕量化的栓動步槍，使用8.6 Blackout彈藥，擁有精巧模組化框架，能夠提供驚人的火力。流線型一體成形設計和順暢的槍機循環，讓它在狹窄或需要移動的戰鬥中也能有效進行精準射擊。使用次音速彈擊殺敵人，地圖上看不到骷髏標記。"
+   },
+   "apex": {
+    "name": {
+     "en": "Oris 8.6 Razor",
+     "hans": "奥里斯8.6剃刀",
+     "hant": "Oris 8.6剃刀"
+    },
+    "desc": {
+     "en": "A compact blade module mounted to the receiver, housing up to three quick access throwing knives for close-range, low-signature engagements. Designed as a reliable fall back when stealth or conservation of fire matters most. Blocks Underbarrel Attachments.",
+     "hans": "安装于机匣的紧凑型刀刃模块，最多可收纳三把可快速取用的飞刀，用于近距离隐蔽交战。作为可靠的备用手段，适用于隐秘行动或节约弹药至关重要的场合。。无法装备枪管下挂配件。",
+     "hant": "安裝在機匣上的小型刀片模組，最多可容納三把可快速取用的投擲小刀，用於近距離、低調的戰鬥。這是可靠的備用方案，在需要匿蹤或節省彈藥時尤其實用。與下掛配件衝突。"
+    }
+   },
+   "image": "https://imgs.callofduty.com/content/dam/atvi/callofduty/cod-touchui/blog/body/mw4/rfl-ops-and-weapons/MW4-RFL-OPS-WEAPONS-028.webp"
+  },
+  {
+   "name": {
+    "en": "Mosin-Nagant",
+    "hans": "莫辛-纳甘",
+    "hant": "Mosin-Nagant"
+   },
+   "levels": 69,
+   "rounds": 5,
+   "reserve": 15,
+   "rpm": 44,
+   "unlock": 36,
+   "attachments": {
+    "en": [
+     "Optic",
+     "Muzzle",
+     "Barrel",
+     "Bolt",
+     "Underbarrel",
+     "Magazine",
+     "Stock",
+     "Laser",
+     "Ammunition"
+    ],
+    "hans": [
+     "瞄具",
+     "膛口装置",
+     "枪管",
+     "枪机",
+     "枪管下挂",
+     "弹匣",
+     "枪托",
+     "激光指示器",
+     "弹药"
+    ],
+    "hant": [
+     "瞄準鏡",
+     "槍口",
+     "槍管",
+     "槍栓",
+     "下掛",
+     "彈匣",
+     "槍托",
+     "雷射",
+     "彈藥"
+    ]
+   },
+   "desc": {
+    "en": "A relic of a bygone era that remains deadly in modern combat. The Mosin-Nagant combines rugged reliability with hard-hitting long-range performance.",
+    "hans": "旧时代的遗物，却依然能在现代作战中致命。莫辛-纳甘兼具坚固可靠的特性与威力强劲的远距离打击表现。",
+    "hant": "舊時代的遺物，在現代戰鬥中依舊威力不減。Mosin-Nagant完美結合了堅固耐用的可靠性，以及強大的遠程殺傷力。"
+   },
+   "apex": {
+    "name": {
+     "en": "Mosin Harpoon",
+     "hans": "莫辛鱼叉",
+     "hant": "Mosin魚叉"
+    },
+    "desc": {
+     "en": "For a bladed advantage, outfit the Mosin-Nagant with an advanced ballistic bayonet. In addition to improving melee lunge range, the spring-loaded bayonet can be launched at enemies and retrieved for repeat use. Blocks Barrel and Muzzle Attachments.",
+     "hans": "为莫辛-纳甘装配先进的弹道刺刀，在近战中占据优势。除可提升近战突刺距离外，弹簧驱动刺刀还可发射向敌人，并可回收后再次使用。无法装备枪管和膛口装置配件。",
+     "hant": "裝備先進的彈道刺刀，讓Mosin-Nagant擁有近戰優勢。不僅刺得更遠，彈簧刺刀還能當作投擲小刀攻擊敵人，回收後即可反覆使用。與槍管及槍口配件衝突。"
+    }
+   },
+   "image": "https://imgs.callofduty.com/content/dam/atvi/callofduty/cod-touchui/blog/body/mw4/rfl-ops-and-weapons/MW4-RFL-OPS-WEAPONS-029.webp"
+  },
+  {
+   "name": {
+    "en": "KG-7 Vulcan",
+    "hans": "KG-7火神",
+    "hant": "KG-7火神"
+   },
+   "levels": 75,
+   "rounds": 10,
+   "reserve": 20,
+   "rpm": 41,
+   "unlock": 4,
+   "attachments": {
+    "en": [
+     "Optic",
+     "Muzzle",
+     "Barrel",
+     "Bolt",
+     "Underbarrel",
+     "Magazine",
+     "Comb",
+     "Stock",
+     "Laser",
+     "Ammunition"
+    ],
+    "hans": [
+     "瞄具",
+     "膛口装置",
+     "枪管",
+     "枪机",
+     "枪管下挂",
+     "弹匣",
+     "腮托",
+     "枪托",
+     "激光指示器",
+     "弹药"
+    ],
+    "hant": [
+     "瞄準鏡",
+     "槍口",
+     "槍管",
+     "槍栓",
+     "下掛",
+     "彈匣",
+     "腮托",
+     "槍托",
+     "雷射",
+     "彈藥"
+    ]
+   },
+   "desc": {
+    "en": "A high-capacity, bolt-action sniper rifle that has seen more combat than most. Its longstanding battlefield experience translates to a higher rate of fire for quickly sending shots downrange.",
+    "hans": "一把高容弹量、战斗经历远多于大多数同类武器的栓动狙击步枪。久经战场的积淀赋予其更高射速，可迅速向远距离目标倾泻火力。",
+    "hant": "一把大容量手動槍栓式狙擊步槍，戰鬥經歷比大部分武器還要多。長久累積的戰場經驗轉化為更高的射速，讓它能迅速向遠處目標連續射擊。"
+   },
+   "apex": {
+    "name": {
+     "en": "KG-7 Drillcharge",
+     "hans": "KG-7钻爆",
+     "hant": "KG-7鑽地炸彈"
+    },
+    "desc": {
+     "en": "Allows for KG-9 Drillcharge rounds to be side-mounted to the rifle. Each projectile drills into a surface before quickly detonating. Ideal for flushing out entrenched combatants.",
+     "hans": "可将KG-9钻地充能弹侧装于步枪上。每枚弹体会先钻入物体表面，随后迅速爆炸。非常适合迫使固守阵地的敌人现身。",
+     "hant": "可將KG-9鑽地炸彈側掛於步槍上。每發投射物都會鑽入表面，然後迅速引爆。最適合用來逼出固守陣地的戰鬥人員。"
+    }
+   },
+   "image": "https://imgs.callofduty.com/content/dam/atvi/callofduty/cod-touchui/blog/body/mw4/rfl-ops-and-weapons/MW4-RFL-OPS-WEAPONS-030.webp"
+  },
+  {
+   "name": {
+    "en": "Astaroth .57",
+    "hans": "点57阿塔罗斯",
+    "hant": "Astaroth .57"
+   },
+   "levels": 54,
+   "rounds": 3,
+   "reserve": 9,
+   "rpm": 34,
+   "unlock": 10,
+   "attachments": {
+    "en": [
+     "Optic",
+     "Muzzle",
+     "Barrel",
+     "Rear Grip",
+     "Stock",
+     "Laser",
+     "Ammunition"
+    ],
+    "hans": [
+     "瞄具",
+     "膛口装置",
+     "枪管",
+     "后握把",
+     "枪托",
+     "激光指示器",
+     "弹药"
+    ],
+    "hant": [
+     "瞄準鏡",
+     "槍口",
+     "槍管",
+     "後握把",
+     "槍托",
+     "雷射",
+     "彈藥"
+    ]
+   },
+   "desc": {
+    "en": "A weapon of immense destructive force, this single-shot behemoth launches devastating 14.5mm rounds at supersonic velocities. One clean hit is all it takes to end the fight.",
+    "hans": "这把单发巨兽破坏力惊人，能以超音速初速射出毁灭性的14.5毫米弹药。一次精准命中，便足以终结战斗。",
+    "hant": "這款單發怪物堪稱擁有恐怖的破壞力，能以超音速發射威力驚人的14.5mm彈藥。一擊必殺，戰局立判。"
+   },
+   "apex": {
+    "name": {
+     "en": "Astaroth .57 Infiltrator",
+     "hans": "点57阿塔罗斯渗透者",
+     "hant": "Astaroth .57滲透專家"
+    },
+    "desc": {
+     "en": "The Infiltrator combines sonar and radio wave pulses to detect enemies through cover and behind walls. The RF signal’s penetration is limited but offsets valuable recon in the right situation. Magazine capacity reduced to 1. Blocks Optic Attachments.",
+     "hans": "渗透者结合声呐与无线电波脉冲，可侦测掩体或墙壁后的敌人。射频信号的穿透力有限，但在适当情况下可提供宝贵的侦察情报，弥补这一不足。弹匣容量减至1。无法装备瞄具配件。",
+     "hant": "滲透專家透過聲納和無線電波脈衝，能穿透掩體和牆壁偵測敵蹤。雖然射頻訊號的穿透力有限，但只要運用得當，這項偵察手段會帶來巨大的優勢。彈匣容量降至1發。與瞄準鏡配件衝突。"
+    }
+   },
+   "image": "https://imgs.callofduty.com/content/dam/atvi/callofduty/cod-touchui/blog/body/mw4/rfl-ops-and-weapons/MW4-RFL-OPS-WEAPONS-031.webp"
+  },
+  {
+   "name": {
+    "en": "Signal 50",
+    "hans": "西格诺50",
+    "hant": "Signal .50"
+   },
+   "levels": 74,
+   "rounds": 7,
+   "reserve": 21,
+   "rpm": 111,
+   "unlock": 35,
+   "attachments": {
+    "en": [
+     "Optic",
+     "Muzzle",
+     "Barrel",
+     "Underbarrel",
+     "Magazine",
+     "Rear Grip",
+     "Stock",
+     "Laser",
+     "Ammunition"
+    ],
+    "hans": [
+     "瞄具",
+     "膛口装置",
+     "枪管",
+     "枪管下挂",
+     "弹匣",
+     "后握把",
+     "枪托",
+     "激光指示器",
+     "弹药"
+    ],
+    "hant": [
+     "瞄準鏡",
+     "槍口",
+     "槍管",
+     "下掛",
+     "彈匣",
+     "後握把",
+     "槍托",
+     "雷射",
+     "彈藥"
+    ]
+   },
+   "desc": {
+    "en": "Equipped with a recoil-reducing reciprocating barrel, this devastating .50 Cal anti-2material rifle offers enhanced shot stability and precision, helping operators stay on target when every round counts.",
+    "hans": "配备了可降低后坐力的往复式枪管，这把毁灭性的.50口径反器材步枪配备可降低后坐力的往复式枪管，可提升射击稳定性与精准度，帮助特遣队员在每一发都至关重要时保持准星对准目标。",
+    "hant": "配備能降低後座力的往復式槍管，這把破壞力驚人的.50口徑反器材步槍具有更高的射擊穩定度和精準度，能在每發子彈都至關重要時，協助特戰兵維持瞄準。"
+   },
+   "apex": {
+    "name": {
+     "en": "Signal Inferno",
+     "hans": "信号船炼狱城堡",
+     "hant": "Signal煉獄"
+    },
+    "desc": {
+     "en": "Give “weapons hot” a new meaning. This aftermarket modification from XRK loads the Signal 50 with .50 Cal Incendiary Rounds, providing a significant increase to vehicle and Killstreak damage. Blocks Ammunition Attachments.",
+     "hans": "赋予“武器准备就绪”全新含义。XRK推出的这款改装件可让“信号50”使用.50口径燃烧弹，大幅提升对载具和连杀奖励造成的伤害。无法装备弹药配件。",
+     "hant": "讓「準備開火」有了新的意義。XRK推出的這款後市場改裝能讓Signal 50裝填.50口徑燃燒彈，大幅提高對載具和連殺獎勵的傷害。與彈藥配件衝突。"
+    }
+   },
+   "image": "https://imgs.callofduty.com/content/dam/atvi/callofduty/cod-touchui/blog/body/mw4/rfl-ops-and-weapons/MW4-RFL-OPS-WEAPONS-032.webp"
+  },
+  {
+   "name": {
+    "en": "SANG 9mm",
+    "hans": "尚武9毫米机匣",
+    "hant": "SANG 9mm"
+   },
+   "levels": 38,
+   "rounds": 13,
+   "reserve": 39,
+   "rpm": 370,
+   "unlock": 4,
+   "attachments": {
+    "en": [
+     "Optic",
+     "Muzzle",
+     "Barrel",
+     "Magazine",
+     "Rear Grip",
+     "Trigger Action",
+     "Laser",
+     "Ammunition"
+    ],
+    "hans": [
+     "瞄具",
+     "膛口装置",
+     "枪管",
+     "弹匣",
+     "后握把",
+     "扳机",
+     "激光指示器",
+     "弹药"
+    ],
+    "hant": [
+     "瞄準鏡",
+     "槍口",
+     "槍管",
+     "彈匣",
+     "後握把",
+     "扳機",
+     "雷射",
+     "彈藥"
+    ]
+   },
+   "desc": {
+    "en": "Built for close-quarters engagements, the SANG 9mm delivers rapid follow-up shots, minimal recoil, and dependable 9mm stopping power.",
+    "hans": "专为近距离交战打造的尚武9毫米机匣可快速补射，后坐力极低，并具备可靠的9毫米制止力。",
+    "hant": "SANG 9mm可快速連續射擊、後座力極低，以及穩定的9mm殺傷力，專為近距離交戰而設。"
+   },
+   "apex": {
+    "name": {
+     "en": "SANG Breach",
+     "hans": "尚武破门",
+     "hant": "SANG突破"
+    },
+    "desc": {
+     "en": "An underbarrel shotgun attachment that loads one 12-gauge shell. Canted weapon stance braces against the 12-gauge recoil. Keep this handy for close encounters. Blocks Laser Attachments.",
+     "hans": "一款可装填一发12号霰弹的枪管下挂式霰弹枪配件。倾斜持枪姿势有助于缓冲12号霰弹的后坐力。应对近距离遭遇时，把它备在手边。无法装备激光指示器配件。",
+     "hant": "可裝填一組12號口徑彈藥的下掛霰彈槍配件。側身瞄準能抵銷12號口徑彈藥的後座力。隨身攜帶，以便隨時應對近身戰。與雷射配件衝突。"
+    }
+   },
+   "image": "https://imgs.callofduty.com/content/dam/atvi/callofduty/cod-touchui/blog/body/mw4/rfl-ops-and-weapons/MW4-RFL-OPS-WEAPONS-033.webp"
+  },
+  {
+   "name": {
+    "en": "Krait P68",
+    "hans": "环蛇P68",
+    "hant": "Krait P68"
+   },
+   "levels": 38,
+   "rounds": 10,
+   "reserve": 40,
+   "rpm": 260,
+   "unlock": 7,
+   "attachments": {
+    "en": [
+     "Optic",
+     "Muzzle",
+     "Barrel",
+     "Trigger Action",
+     "Magazine",
+     "Rear Grip",
+     "Laser",
+     "Ammunition"
+    ],
+    "hans": [
+     "瞄具",
+     "膛口装置",
+     "枪管",
+     "扳机",
+     "弹匣",
+     "后握把",
+     "激光指示器",
+     "弹药"
+    ],
+    "hant": [
+     "瞄準鏡",
+     "槍口",
+     "槍管",
+     "扳機",
+     "彈匣",
+     "後握把",
+     "雷射",
+     "彈藥"
+    ]
+   },
+   "desc": {
+    "en": "Designed for police and military use, the semi-automatic Krait P68 pairs .45-caliber rounds with controllable fire rate and recoil reliability in the field. Subsonic rounds hide enemy skulls on kills.",
+    "hans": "这款专为警用与军用打造的半自动环蛇P68采用.45口径弹药，射速与后坐力均易于掌控，并可在实战环境中稳定可靠地运作。使用亚音速弹药击杀敌人时，隐藏敌人的骷髅图标。",
+    "hant": "Krait P68半自動手槍專為警察與軍人所設計，使用.45口徑彈藥不僅射速好控制，後座力還十分穩定，是戰場上的可靠夥伴。使用次音速彈擊殺敵人，地圖上看不到骷髏標記。"
+   },
+   "apex": {
+    "name": {
+     "en": "Krait P68 Commando",
+     "hans": "环蛇P68突击队员",
+     "hant": "Krait P68突擊兵"
+    },
+    "desc": {
+     "en": "Held in an icepick grip, this CQB tactical knife is ready for action at a moment's notice. Improves melee damage and melee lunge range. Off-hand stabilizes the weapon for better recoil control.",
+     "hans": "这把采用冰锥式握法的CQB战术匕首随时待命。提升近战伤害和近战突刺距离。副手可稳定武器，以获得更出色的后坐可控性。",
+     "hant": "以冰錐握法持握，這把近距離戰鬥戰術小刀隨時都能投入戰鬥。提升近戰傷害和近戰突刺距離。副手握持能穩定武器，提升後座力控制。"
+    }
+   },
+   "image": "https://imgs.callofduty.com/content/dam/atvi/callofduty/cod-touchui/blog/body/mw4/rfl-ops-and-weapons/MW4-RFL-OPS-WEAPONS-034.webp"
+  },
+  {
+   "name": {
+    "en": ".50 GS",
+    "hans": "点50GS",
+    "hant": ".50 GS"
+   },
+   "levels": 37,
+   "rounds": 7,
+   "reserve": 21,
+   "rpm": 166,
+   "unlock": 41,
+   "attachments": {
+    "en": [
+     "Optic",
+     "Muzzle",
+     "Barrel",
+     "Trigger Action",
+     "Underbarrel",
+     "Magazine",
+     "Rear Grip",
+     "Laser",
+     "Ammunition"
+    ],
+    "hans": [
+     "瞄具",
+     "膛口装置",
+     "枪管",
+     "扳机",
+     "枪管下挂",
+     "弹匣",
+     "后握把",
+     "激光指示器",
+     "弹药"
+    ],
+    "hant": [
+     "瞄準鏡",
+     "槍口",
+     "槍管",
+     "扳機",
+     "下掛",
+     "彈匣",
+     "後握把",
+     "雷射",
+     "彈藥"
+    ]
+   },
+   "desc": {
+    "en": "A powerhouse in any operator's hands, this 50-caliber sidearm is a heavy-hitter when the recoil is controlled.",
+    "hans": "这把.50口径副武器无论由哪位特遣队员使用都威力强劲；只要驾驭住后坐力，便能打出强力一击。",
+    "hant": "這把50口徑手槍在任何特戰兵手中都能發揮強大威力，只要控制好後座力，就能造成沉重打擊。"
+   },
+   "apex": {
+    "name": {
+     "en": "GS Magna",
+     "hans": "GS马格纳",
+     "hant": "GS Magna"
+    },
+    "desc": {
+     "en": "Packaging devastating firepower and a thunderous rate of fire, this fully automatic .50 GS turns every trigger pull into a show of force. Warning: Not intended for accuracy. Blocks Trigger Action Attachments.",
+     "hans": "这把拥有毁灭性火力和雷霆般射速的全自动.50口径GS让每次扣动扳机都成为一场火力展示。警告：不适合精确射击。无法装备扳机配件。",
+     "hant": "具備毀滅性的火力與雷鳴般的射速，這把全自動.50GS每次扣下扳機，都會展現出驚人的威力。警告：不適合用於精準射擊。與扳機配件衝突。"
+    }
+   },
+   "image": "https://imgs.callofduty.com/content/dam/atvi/callofduty/cod-touchui/blog/body/mw4/rfl-ops-and-weapons/MW4-RFL-OPS-WEAPONS-035.webp"
+  },
+  {
+   "name": {
+    "en": "Mojave .357",
+    "hans": "莫哈韦点357",
+    "hant": "Mojave .357"
+   },
+   "levels": 44,
+   "rounds": 8,
+   "reserve": 32,
+   "rpm": 141,
+   "unlock": 48,
+   "attachments": {
+    "en": [
+     "Optic",
+     "Cylinder",
+     "Muzzle",
+     "Barrel",
+     "Trigger Action",
+     "Rear Grip",
+     "Laser",
+     "Ammunition"
+    ],
+    "hans": [
+     "瞄具",
+     "弹巢",
+     "膛口装置",
+     "枪管",
+     "扳机",
+     "后握把",
+     "激光指示器",
+     "弹药"
+    ],
+    "hant": [
+     "瞄準鏡",
+     "彈巢",
+     "槍口",
+     "槍管",
+     "扳機",
+     "後握把",
+     "雷射",
+     "彈藥"
+    ]
+   },
+   "desc": {
+    "en": "Chambered in .357, this timeless revolver delivers devastating stopping power at close range.",
+    "hans": "这把采用.357口径弹药、历久弥新的左轮手枪，在近距离交战中拥有毁灭性的制止力。",
+    "hant": "使用.357口徑彈藥，這把經久不衰的左輪手槍，近距離一槍就能要人命。"
+   },
+   "apex": {
+    "name": {
+     "en": "Mojave Lawless",
+     "hans": "莫哈维法外",
+     "hant": "Mojave混沌"
+    },
+    "desc": {
+     "en": "Fan the hammer to fire in quick succession from the hip, laying down rapid shots that favor speed over precision. Blocks Trigger Action Attachments.",
+     "hans": "通过快速拨动击锤进行腰射连发，以精度换取射速。无法装备扳机配件。",
+     "hant": "快速撥動撞針，從腰間連續射擊，用準確度換速度。與扳機配件衝突。"
+    }
+   },
+   "image": "https://imgs.callofduty.com/content/dam/atvi/callofduty/cod-touchui/blog/body/mw4/rfl-ops-and-weapons/MW4-RFL-OPS-WEAPONS-036.webp"
+  },
+  {
+   "name": {
+    "en": "PILA",
+    "hans": "针式导弹",
+    "hant": "PILA"
+   },
+   "levels": 46,
+   "rounds": 1,
+   "reserve": 1,
+   "rpm": 8,
+   "unlock": 4,
+   "attachments": {
+    "en": [],
+    "hans": [],
+    "hant": []
+   },
+   "desc": {
+    "en": "A lightweight, portable air-defense system, the PILA can deploy both guided and unguided missiles as needed. Missiles fired require an 11-meter activation distance but are tuned to detonate on contact with vehicles at any range.",
+    "hans": "针式导弹是一套轻量化便携式防空系统，可按需发射制导或非制导导弹。导弹发射后需达到11米的激活距离，但经调校后，无论距离远近，接触载具即会引爆。",
+    "hant": "PILA是一款輕盈、好攜帶的防空系統，能視需要發射導引或非導引飛彈。飛彈發射後，飛出11公尺後才能進入引爆狀態，但只要命中載具，無論多遠都會引爆。"
+   },
+   "apex": null,
+   "image": "https://imgs.callofduty.com/content/dam/atvi/callofduty/cod-touchui/blog/body/mw4/rfl-ops-and-weapons/MW4-RFL-OPS-WEAPONS-037.webp"
+  },
+  {
+   "name": {
+    "en": "RPG-8",
+    "hans": "RPG-8",
+    "hant": "RPG-8"
+   },
+   "levels": 46,
+   "rounds": 1,
+   "reserve": 1,
+   "rpm": 20,
+   "unlock": 23,
+   "attachments": {
+    "en": [],
+    "hans": [],
+    "hant": []
+   },
+   "desc": {
+    "en": "A man-portable, anti-vehicle launcher that fires unguided, rocket-propelled grenades. Missile activates at 9 meters but will detonate on contact with vehicles at any range.",
+    "hans": "一款单兵便携式反载具发射器，可发射非制导火箭推进榴弹。导弹飞行9米后激活，但在任意有效射程内接触载具即会引爆。",
+    "hant": "這是能發射非導引火箭榴彈的單兵可攜式反載具發射器。雖然飛彈飛出9公尺後才會進入引爆狀態，但只要命中載具，無論多遠都會引爆。"
+   },
+   "apex": null,
+   "image": "https://imgs.callofduty.com/content/dam/atvi/callofduty/cod-touchui/blog/body/mw4/rfl-ops-and-weapons/MW4-RFL-OPS-WEAPONS-038.webp"
+  },
+  {
+   "name": {
+    "en": "JOKR",
+    "hans": "JOKR",
+    "hant": "JOKR"
+   },
+   "levels": 46,
+   "rounds": 1,
+   "reserve": 1,
+   "rpm": 13,
+   "unlock": 43,
+   "attachments": {
+    "en": [],
+    "hans": [],
+    "hant": []
+   },
+   "desc": {
+    "en": "Lock on, fire, and relocate. The JOKR launches a high-explosive payload that strikes enemy vehicles from above where armor is weakest.",
+    "hans": "锁定目标，发射，随即转移阵地。标枪导弹发射高爆载荷，从上方打击敌方载具护甲最薄弱的部位。",
+    "hant": "鎖定、發射，然後轉移陣地。JOKR會發射高爆彈頭，從裝甲最薄弱的上方精準攻擊敵方載具。"
+   },
+   "apex": null,
+   "image": "https://imgs.callofduty.com/content/dam/atvi/callofduty/cod-touchui/blog/body/mw4/rfl-ops-and-weapons/MW4-RFL-OPS-WEAPONS-039.webp"
+  },
+  {
+   "name": {
+    "en": "PM-40 Anvil",
+    "hans": "PM-40铁砧",
+    "hant": "PM-40鐵砧"
+   },
+   "levels": 46,
+   "rounds": 3,
+   "reserve": 6,
+   "rpm": 38,
+   "unlock": 54,
+   "attachments": {
+    "en": [],
+    "hans": [],
+    "hant": []
+   },
+   "desc": {
+    "en": "Built for area denial and room-clearing, this pump-action 43mm grenade launcher hits hard at close and medium range.",
+    "hans": "这款43毫米泵动式榴弹发射器专为区域拒止和室内清剿打造，在近距离至中射程内拥有强劲火力。",
+    "hant": "這把泵動式43mm榴彈發射器的近距離和中距離壓制力極強，專為區域封鎖和掃蕩室內敵人而設。"
+   },
+   "apex": null,
+   "image": null
+  },
+  {
+   "name": {
+    "en": "FSS Carbon Edge 1095",
+    "hans": "FSS碳钢刀锋1095",
+    "hant": "FSS碳鋼刀刃1095"
+   },
+   "levels": 46,
+   "rounds": null,
+   "reserve": null,
+   "rpm": null,
+   "unlock": 4,
+   "attachments": {
+    "en": [],
+    "hans": [],
+    "hant": []
+   },
+   "desc": {
+    "en": "Made of 1095 carbon steel, this dagger-blade combat knife is a fast, quiet, and lethal CQB option.",
+    "hans": "这把匕首刃战斗刀采用1095碳钢制成，是近距离作战中出手迅捷、悄无声息且致命的选择。",
+    "hant": "這款匕首型戰鬥小刀採用1095碳鋼打造，是把快速、安靜的危險利器。"
+   },
+   "apex": null,
+   "image": "https://imgs.callofduty.com/content/dam/atvi/callofduty/cod-touchui/blog/body/mw4/rfl-ops-and-weapons/MW4-RFL-OPS-WEAPONS-041.webp"
+  }
+ ],
+ "camoImages": {
+  "Gold": "https://imgs.callofduty.com/content/dam/atvi/callofduty/cod-touchui/blog/body/mw4/rfl-progression/MW4-RFL-PROGRESSION-024.webp",
+  "Platinum": "https://imgs.callofduty.com/content/dam/atvi/callofduty/cod-touchui/blog/body/mw4/rfl-progression/MW4-RFL-PROGRESSION-025.webp",
+  "Harmonic Break": "https://imgs.callofduty.com/content/dam/atvi/callofduty/cod-touchui/blog/body/mw4/rfl-progression/MW4-RFL-PROGRESSION-026.webp",
+  "Divergence": "https://imgs.callofduty.com/content/dam/atvi/callofduty/cod-touchui/blog/body/mw4/rfl-progression/MW4-RFL-PROGRESSION-027.webp",
+  "Mercurial Drift": "https://imgs.callofduty.com/content/dam/atvi/callofduty/cod-touchui/blog/body/mw4/rfl-progression/MW4-RFL-PROGRESSION-029.webp",
+  "Polyatomic Reforged": "https://imgs.callofduty.com/content/dam/atvi/callofduty/cod-touchui/blog/body/mw4/rfl-progression/MW4-RFL-PROGRESSION-030.webp",
+  "Orion Reforged": "https://imgs.callofduty.com/content/dam/atvi/callofduty/cod-touchui/blog/body/mw4/rfl-progression/MW4-RFL-PROGRESSION-031.webp",
+  "Chiral": "https://imgs.callofduty.com/content/dam/atvi/callofduty/cod-touchui/blog/body/mw4/rfl-progression/MW4-RFL-PROGRESSION-033.webp",
+  "Ripple Tide": "https://imgs.callofduty.com/content/dam/atvi/callofduty/cod-touchui/blog/body/mw4/rfl-progression/MW4-RFL-PROGRESSION-034.webp",
+  "Helio": "https://imgs.callofduty.com/content/dam/atvi/callofduty/cod-touchui/blog/body/mw4/rfl-progression/MW4-RFL-PROGRESSION-035.webp",
+  "Parallax": "https://imgs.callofduty.com/content/dam/atvi/callofduty/cod-touchui/blog/body/mw4/rfl-progression/MW4-RFL-PROGRESSION-037.webp",
+  "Damascus Reforged": "https://imgs.callofduty.com/content/dam/atvi/callofduty/cod-touchui/blog/body/mw4/rfl-progression/MW4-RFL-PROGRESSION-038.webp",
+  "Empyros": "https://imgs.callofduty.com/content/dam/atvi/callofduty/cod-touchui/blog/body/mw4/rfl-progression/MW4-RFL-PROGRESSION-039.webp",
+  "Pyroclast": "https://imgs.callofduty.com/content/dam/atvi/callofduty/cod-touchui/blog/body/mw4/rfl-progression/MW4-RFL-PROGRESSION-044.webp",
+  "Pyroclast Terminus": "https://imgs.callofduty.com/content/dam/atvi/callofduty/cod-touchui/blog/body/mw4/rfl-progression/MW4-RFL-PROGRESSION-045.webp",
+  "Pyroclast Scatter": "https://imgs.callofduty.com/content/dam/atvi/callofduty/cod-touchui/blog/body/mw4/rfl-progression/MW4-RFL-PROGRESSION-046.webp",
+  "Pyroclast Cascade": "https://imgs.callofduty.com/content/dam/atvi/callofduty/cod-touchui/blog/body/mw4/rfl-progression/MW4-RFL-PROGRESSION-047.webp"
+ },
+ "galleries": [
+  {
+   "src": "https://imgs.callofduty.com/content/dam/atvi/callofduty/cod-touchui/blog/body/mw4/rfl-progression/MW4-RFL-PROGRESSION-018.webp",
+   "alt": "Eight special weapon camos for the HAN 86 AR include Deep Space, Sandwash, Fire Topo, Oni, Foxtrail, Hibiscus, Dread Plague, and Sunset Tropic."
+  },
+  {
+   "src": "https://imgs.callofduty.com/content/dam/atvi/callofduty/cod-touchui/blog/body/mw4/rfl-progression/MW4-RFL-PROGRESSION-019.webp",
+   "alt": "Eight military weapon camos for the HAN 86 AR feature camouflage patterns ranging from muted earth tones to bright green and red designs."
+  },
+  {
+   "src": "https://imgs.callofduty.com/content/dam/atvi/callofduty/cod-touchui/blog/body/mw4/rfl-progression/MW4-RFL-PROGRESSION-020.webp",
+   "alt": "Eight special weapon camos for the HAN 86 AR include Stellation, Hot Rod, Sticker Shock, Kitty Kaos, Deathbed, Sunburn, Urban Flamingo, and Yellow."
+  },
+  {
+   "src": "https://imgs.callofduty.com/content/dam/atvi/callofduty/cod-touchui/blog/body/mw4/rfl-progression/MW4-RFL-PROGRESSION-021.webp",
+   "alt": "Six special weapon camos shown on assault rifles and pistols: Smoke, Stormwave, Red, Autumn, Snakeskin, and Space Time."
+  },
+  {
+   "src": "https://imgs.callofduty.com/content/dam/atvi/callofduty/cod-touchui/blog/body/mw4/rfl-progression/MW4-RFL-PROGRESSION-022.webp",
+   "alt": "Four completionist weapon camos displayed on assault rifles: Gold, Platinum, Harmonic Break, and Divergence."
+  }
+ ]
+}

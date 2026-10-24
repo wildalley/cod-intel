@@ -14,12 +14,23 @@ describe('camo model', () => {
     expect(model.statusOf(model.weaponById('m4')!, gold())).toBe('active');
   });
 
-  it('completes Divergence automatically once the whole class has Harmonic Break', () => {
-    const shotguns = ['rezi-12', 'warlord'];
-    const state = done(blankCamo(), ...shotguns.map(id => `${id}:hb`));
-    const model = createModel(state);
+  it('awards Divergence only after Harmonic Break on all 33 weapons (official rule)', () => {
+    const all = createModel(blankCamo()).weapons.map(w => `${w.id}:hb`);
+    const partial = createModel(done(blankCamo(), 'rezi-12:hb', 'warlord:hb'));
+    const rezi = partial.weaponById('rezi-12')!;
+    expect(partial.isDone(rezi, rezi.challenges.find(c => c.id === 'div')!)).toBe(false);
+    const full = createModel(done(blankCamo(), ...all));
+    const m4 = full.weaponById('m4')!;
+    expect(full.isDone(m4, m4.challenges.find(c => c.id === 'div')!)).toBe(true);
+  });
+
+  it('locks Platinum until every weapon in the class has Gold', () => {
+    const model = createModel(done(blankCamo(), 'rezi-12:gold'));
     const rezi = model.weaponById('rezi-12')!;
-    expect(model.isDone(rezi, rezi.challenges.find(c => c.id === 'div')!)).toBe(true);
+    expect(model.statusOf(rezi, rezi.challenges.find(c => c.id === 'plat')!)).toBe('locked');
+    const both = createModel(done(blankCamo(), 'rezi-12:gold', 'warlord:gold'));
+    const rezi2 = both.weaponById('rezi-12')!;
+    expect(both.statusOf(rezi2, rezi2.challenges.find(c => c.id === 'plat')!)).toBe('active');
   });
 
   it('still honours kill counts from old blog saves', () => {

@@ -88,15 +88,15 @@ const HARMONIC: Record<string, [string, number]> = {
 };
 // Official Chinese names from the in-game mastery screen; English kept for search and guides.
 const MASTERY: [string, string, Mode, string, Src][] = [
-  ['mp1', '霞流 Mercurial Drift', 'mp', '多人大师迷彩 1，条件发售后公布', 'unknown'],
-  ['mp2', '重铸原子 Polyatomic Reforged', 'mp', '传闻：同类别全部武器获得霞流后解锁（未证实）', 'rumor'],
-  ['mp3', '重铸猎户座 Orion Reforged', 'mp', '传闻：全部基础武器获得重铸原子后解锁（未证实）', 'rumor'],
-  ['dmz1', '赤流 Chiral', 'dmz', 'DMZ 大师迷彩 1，条件发售后公布', 'unknown'],
-  ['dmz2', '涟漪潮 Ripple Tide', 'dmz', '传闻：同类别全部武器获得赤流后解锁（未证实）', 'rumor'],
-  ['dmz3', '日曜 Helio', 'dmz', '传闻：全部 DMZ 武器获得涟漪潮后解锁（未证实）', 'rumor'],
-  ['wz1', '幻彩 Parallax', 'wz', '战区大师迷彩 1，条件预计第 1 赛季公布', 'unknown'],
-  ['wz2', '重铸大马士革 Damascus Reforged', 'wz', '战区大师迷彩 2，条件预计第 1 赛季公布', 'unknown'],
-  ['wz3', '炽焰 Empyros', 'wz', '传闻：全部战区武器获得重铸大马士革后解锁（未证实）', 'rumor'],
+  ['mp1', '霞流 Mercurial Drift', 'mp', '获得分歧后开放：单场 10 杀，达成 250 次', 'official'],
+  ['mp2', '重铸原子 Polyatomic Reforged', 'mp', '完成霞流后开放：未受伤害连杀 3 人，达成 300 次', 'official'],
+  ['mp3', '重铸猎户座 Orion Reforged', 'mp', '完成重铸原子后开放：不死亡连杀 5 人，达成 500 次', 'official'],
+  ['dmz1', '赤流 Chiral', 'dmz', '获得分歧后开放：击杀 2,500 名三级及以上敌人', 'official'],
+  ['dmz2', '涟漪潮 Ripple Tide', 'dmz', '完成赤流后开放：单次部署带出 2 枚中尉兵牌，达成 50 次', 'official'],
+  ['dmz3', '日曜 Helio', 'dmz', '完成涟漪潮后开放：用满级特遣队员持传奇武器击杀 25,000 次', 'official'],
+  ['wz1', '幻彩 Parallax', 'wz', '战区大师迷彩 1，条件第 1 赛季公布', 'unknown'],
+  ['wz2', '重铸大马士革 Damascus Reforged', 'wz', '战区大师迷彩 2，条件第 1 赛季公布', 'unknown'],
+  ['wz3', '炽焰 Empyros', 'wz', '战区大师迷彩 3，条件第 1 赛季公布', 'unknown'],
 ];
 // Summary tiles count weapons that finished these challenge ids.
 export const TIERS: [string, string, Mode][] = [
@@ -114,7 +114,7 @@ export interface Challenge {
   id: string;
   name: string;
   req: string;
-  target: number | 'class';
+  target: number | 'class' | 'all';
   mode: Mode;
   src: Src;
   level?: number | null;
@@ -150,7 +150,7 @@ export function ladder(id: string, cls: string): Challenge[] {
   list.push({ id: 'plat', name: '白金 Platinum', req: plat?.[0] ?? '条件待游戏内确认', target: plat?.[1] ?? 0, mode: 'shared', src: plat ? 'sheet' : 'unknown' });
   const hb = HARMONIC[cls];
   list.push({ id: 'hb', name: '和谐破碎 Harmonic Break', req: hb?.[0] ?? '条件待游戏内确认', target: hb?.[1] ?? 0, mode: 'shared', src: hb ? 'sheet' : 'unknown' });
-  list.push({ id: 'div', name: '分歧 Divergence', req: '完成本类别全部武器的和谐破碎（自动统计；早期录像原文为“完成 N 个 Harmonic Break 挑战”）', target: 'class', auto: 'hb', mode: 'shared', src: 'inferred' });
+  list.push({ id: 'div', name: '分歧 Divergence', req: '完成全部 33 把武器的和谐破碎（赤律）后获得（自动统计）', target: 'all', auto: 'hb', mode: 'shared', src: 'official' });
   for (const [mid, name, mode, req, src] of MASTERY) list.push({ id: mid, name, req, target: 0, mode, src });
   return list;
 }
@@ -190,7 +190,8 @@ export function createModel(state: CamoState) {
 
   const weaponById = (id: string) => weapons.find(weapon => weapon.id === id);
   const classSize = (cls: string) => weapons.filter(weapon => weapon.cls === cls).length;
-  const targetOf = (weapon: Weapon, item: Challenge) => (item.target === 'class' ? classSize(weapon.cls) : Math.max(0, Number(item.target) || 0));
+  const targetOf = (weapon: Weapon, item: Challenge) =>
+    item.target === 'all' ? weapons.length : item.target === 'class' ? classSize(weapon.cls) : Math.max(0, Number(item.target) || 0);
   const rawDone = (weapon: Weapon, item: LiveChallenge) => {
     const prog = state.prog[item.key] ?? {};
     if (prog.d) return true;
@@ -198,7 +199,7 @@ export function createModel(state: CamoState) {
     return target > 0 && !item.auto && (Number(prog.n) || 0) >= target;
   };
   const countOf = (weapon: Weapon, item: LiveChallenge): number => {
-    if (item.auto) return weapons.filter(other => other.cls === weapon.cls && other.challenges.some(c => c.id === item.auto && rawDone(other, c))).length;
+    if (item.auto) return weapons.filter(other => (item.target === 'all' || other.cls === weapon.cls) && other.challenges.some(c => c.id === item.auto && rawDone(other, c))).length;
     return Math.max(0, Number(state.prog[item.key]?.n) || 0);
   };
   const isDone = (weapon: Weapon, item: LiveChallenge) => {
@@ -207,8 +208,21 @@ export function createModel(state: CamoState) {
     return Boolean(item.auto) && target > 0 && countOf(weapon, item) >= target;
   };
   const visible = (item: Challenge) => item.mode === 'shared' || state.ui.modes.includes(item.mode);
-  const blockers = (weapon: Weapon, item: Challenge) =>
-    (REQUIRES[item.id] ?? []).map(id => weapon.challenges.find(c => c.id === id)).filter((other): other is LiveChallenge => Boolean(other) && !isDone(weapon, other!));
+  const doneOn = (other: Weapon, id: string) => other.challenges.some(c => c.id === id && rawDone(other, c));
+  const blockers = (weapon: Weapon, item: Challenge): { name: string }[] => {
+    const own = (REQUIRES[item.id] ?? []).map(id => weapon.challenges.find(c => c.id === id)).filter((other): other is LiveChallenge => Boolean(other) && !isDone(weapon, other!));
+    // Official gates (Ready for Launch blog): Platinum opens once every weapon in the
+    // class has Gold; Harmonic Break once all weapons have Platinum.
+    if (item.id === 'plat') {
+      const missing = weapons.filter(other => other.cls === weapon.cls && !doneOn(other, 'gold')).length;
+      if (missing && !own.length) return [{ name: `本类别还有 ${missing} 把未拿黄金` }];
+    }
+    if (item.id === 'hb') {
+      const missing = weapons.filter(other => !doneOn(other, 'plat')).length;
+      if (missing && !own.length) return [{ name: `全部武器中还有 ${missing} 把未拿白金` }];
+    }
+    return own;
+  };
   const statusOf = (weapon: Weapon, item: LiveChallenge): Status => {
     if (isDone(weapon, item)) return 'done';
     if (item.id === 'mil') return 'side';
@@ -232,7 +246,7 @@ export function createModel(state: CamoState) {
   };
   const progressText = (weapon: Weapon, item: LiveChallenge) => {
     const target = targetOf(weapon, item);
-    return item.auto && target ? `本类 ${Math.min(countOf(weapon, item), target)}/${target}` : '';
+    return item.auto && target ? `${item.target === 'all' ? '全部' : '本类'} ${Math.min(countOf(weapon, item), target)}/${target}` : '';
   };
   const groupOf = (item: Challenge) => (item.extra ? 'extra' : ['gold', 'plat', 'hb', 'div'].includes(item.id) ? 'completionist' : item.mode === 'shared' ? 'base' : 'mastery');
   return { weapons, weaponById, classSize, targetOf, countOf, rawDone, isDone, visible, blockers, statusOf, stats, classStats, progressText, groupOf };
