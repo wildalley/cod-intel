@@ -1,9 +1,31 @@
 {
  "source": "https://www.callofduty.com/guides/modernwarfare4/dmz-maps/hajin",
- "fetched": "2026-10-24",
+ "fetched": "2026-10-26",
  "tiles": "https://imgs.callofduty.com/cdn/blog/guides/maps/mw4/dmz/hajin/baselayer/v1/tiles/{z}/{x}/{y}.png",
  "size": 4096,
  "maxZoom": 4,
+ "icons": {
+  "dmz_ammoCache": "https://imgs.callofduty.com/cdn/blog/guides/maps/assets/icons/dmz/DMZ_Ammo_Crate_Icon.png",
+  "dmz_uavTower": "https://imgs.callofduty.com/cdn/blog/guides/maps/assets/icons/dmz/DMZ_UAV_Tower_Icon.png",
+  "dmz_lieutenantHunt": "https://imgs.callofduty.com/cdn/blog/guides/maps/assets/icons/dmz/DMZ_LT_Hunt_Icon.png",
+  "dmz_fireStation": "https://imgs.callofduty.com/cdn/blog/guides/maps/assets/icons/dmz/DMZ_Fire_Station_Icon.png",
+  "dmz_clinic": "https://imgs.callofduty.com/cdn/blog/guides/maps/assets/icons/dmz/DMZ_Clinic_Icon.png",
+  "dmz_policeStation": "https://imgs.callofduty.com/cdn/blog/guides/maps/assets/icons/dmz/DMZ_Police_Station_Icon.png",
+  "dmz_gasStation": "https://imgs.callofduty.com/cdn/blog/guides/maps/assets/icons/dmz/DMZ_Gas_Station_Icon.png",
+  "dmz_marineGasStation": "https://imgs.callofduty.com/cdn/blog/guides/maps/assets/icons/dmz/DMZ_Marine_Gas_Station_Icon.png",
+  "dmz_samSite": "https://imgs.callofduty.com/cdn/blog/guides/maps/assets/icons/dmz/DMZ_SAM_Site_Icon.png",
+  "dmz_compound": "https://imgs.callofduty.com/cdn/blog/guides/maps/assets/icons/dmz/DMZ_Compound_Icon.png",
+  "dmz_exfil": "https://imgs.callofduty.com/cdn/blog/guides/maps/assets/icons/dmz/DMZ_Exfil_Icon.png",
+  "dmz_fortress": "https://imgs.callofduty.com/cdn/blog/guides/maps/assets/icons/dmz/DMZ_Generic_Fortress_Icon.png",
+  "dmz_fortress_adminComplexNo2": "https://imgs.callofduty.com/cdn/blog/guides/maps/assets/icons/dmz/DMZ_Air_Base_Admin_Icon.png",
+  "dmz_fortress_peakArray": "https://imgs.callofduty.com/cdn/blog/guides/maps/assets/icons/dmz/DMZ_Array_Peak_Array_Icon.png",
+  "dmz_fortress_heavenlyLuckCasino": "https://imgs.callofduty.com/cdn/blog/guides/maps/assets/icons/dmz/DMZ_Cheongun_Village_Heavenly_Luck_Casino_Icon.png",
+  "dmz_fortress_reEducationCenter": "https://imgs.callofduty.com/cdn/blog/guides/maps/assets/icons/dmz/DMZ_Deadtown_Re_Education_Center_Icon.png",
+  "dmz_fortress_riceMill": "https://imgs.callofduty.com/cdn/blog/guides/maps/assets/icons/dmz/DMZ_Farmland_Rice_Mill_Icon.png",
+  "dmz_fortress_miraeGeneralHospital": "https://imgs.callofduty.com/cdn/blog/guides/maps/assets/icons/dmz/DMZ_Hospital_Mirae_General_Hospital_Icon.png",
+  "dmz_fortress_nurigoMall": "https://imgs.callofduty.com/cdn/blog/guides/maps/assets/icons/dmz/DMZ_Mall_Nurigo_Mall_Icon.png",
+  "dmz_fortress_theCitadel": "https://imgs.callofduty.com/cdn/blog/guides/maps/assets/icons/dmz/DMZ_Prison_The_Citadel_Icon.png"
+ },
  "markers": [
   {
    "id": 6007,

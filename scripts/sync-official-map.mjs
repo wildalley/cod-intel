@@ -53,6 +53,33 @@ for (const marker of detailed) {
   await new Promise(resolve => setTimeout(resolve, 150));
 }
 
+// Category icons as drawn by the official map page (category → iconUrl in its
+// map-page clientlib). Same files on imgs.callofduty.com, which allows scripts.
+const ICON_BASE = `${IMG_ORIGIN}/cdn/blog/guides/maps/assets/icons/dmz/`;
+const ICONS = {
+  dmz_ammoCache: 'DMZ_Ammo_Crate_Icon',
+  dmz_uavTower: 'DMZ_UAV_Tower_Icon',
+  dmz_lieutenantHunt: 'DMZ_LT_Hunt_Icon',
+  dmz_fireStation: 'DMZ_Fire_Station_Icon',
+  dmz_clinic: 'DMZ_Clinic_Icon',
+  dmz_policeStation: 'DMZ_Police_Station_Icon',
+  dmz_gasStation: 'DMZ_Gas_Station_Icon',
+  dmz_marineGasStation: 'DMZ_Marine_Gas_Station_Icon',
+  dmz_samSite: 'DMZ_SAM_Site_Icon',
+  dmz_compound: 'DMZ_Compound_Icon',
+  dmz_exfil: 'DMZ_Exfil_Icon',
+  dmz_fortress: 'DMZ_Generic_Fortress_Icon',
+  dmz_fortress_adminComplexNo2: 'DMZ_Air_Base_Admin_Icon',
+  dmz_fortress_peakArray: 'DMZ_Array_Peak_Array_Icon',
+  dmz_fortress_heavenlyLuckCasino: 'DMZ_Cheongun_Village_Heavenly_Luck_Casino_Icon',
+  dmz_fortress_reEducationCenter: 'DMZ_Deadtown_Re_Education_Center_Icon',
+  dmz_fortress_riceMill: 'DMZ_Farmland_Rice_Mill_Icon',
+  dmz_fortress_miraeGeneralHospital: 'DMZ_Hospital_Mirae_General_Hospital_Icon',
+  dmz_fortress_nurigoMall: 'DMZ_Mall_Nurigo_Mall_Icon',
+  dmz_fortress_theCitadel: 'DMZ_Prison_The_Citadel_Icon',
+};
+const icons = Object.fromEntries(Object.entries(ICONS).map(([category, file]) => [category, `${ICON_BASE}${file}.png`]));
+
 const snapshot = {
   source: `https://www.callofduty.com/guides/modernwarfare4/dmz-maps/hajin`,
   fetched: new Date().toISOString().slice(0, 10),
@@ -61,6 +88,7 @@ const snapshot = {
   tiles: 'https://imgs.callofduty.com/cdn/blog/guides/maps/mw4/dmz/hajin/baselayer/v1/tiles/{z}/{x}/{y}.png',
   size: 4096,
   maxZoom: 4,
+  icons,
   markers,
   details,
 };

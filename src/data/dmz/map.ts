@@ -20,6 +20,8 @@ export const OFFICIAL_MAP = official as {
   tiles: string;
   size: number;
   maxZoom: number;
+  /** Category → official icon URL, as drawn by the official map page. */
+  icons: Record<string, string>;
   markers: OfficialMarker[];
   details: Record<string, OfficialDetail>;
 };
@@ -66,22 +68,31 @@ export interface CategoryMeta {
   group: LayerGroup;
   color: string;
   glyph: string;
+  /** Official map icon (self-hosted copy), when the official guide has one. */
+  icon?: string;
 }
 
-// Official marker categories → display. Glyphs are drawn in CSS, not Activision icons.
+/** Official icon for an official map category (dmz_gasStation, dmz_fortress_riceMill, dmz_exfil …). */
+export const officialIcon = (category: string): string | undefined => {
+  const url = OFFICIAL_MAP.icons[category];
+  return url ? localImage(url) : undefined;
+};
+
+// Official marker categories → display, with the official guide's icons; the
+// glyph is the fallback when an icon is missing.
 export const CATEGORIES: Record<string, CategoryMeta> = {
   poiLabel: { name: '主要地点', group: 'poi', color: '#edeae3', glyph: '' },
   poiLabelSecondary: { name: '次要地点', group: 'poi', color: '#a7ae98', glyph: '' },
-  fortress: { name: 'Fortress', group: 'fortress', color: '#e0564c', glyph: '◆' },
-  dmz_compound: { name: 'Compound', group: 'combat', color: '#e3a840', glyph: '■' },
-  dmz_lieutenantHunt: { name: 'Lieutenant Tower', group: 'combat', color: '#e0564c', glyph: '▲' },
-  dmz_uavTower: { name: 'UAV Tower', group: 'combat', color: '#d6cf6a', glyph: '◎' },
-  dmz_ammoCache: { name: 'Ammo Armor Cache', group: 'utility', color: '#d6cf6a', glyph: '+' },
-  dmz_gasStation: { name: 'Gas Station', group: 'utility', color: '#e3a840', glyph: 'G' },
-  dmz_marineGasStation: { name: 'Marine Gas Station', group: 'utility', color: '#6cc4c8', glyph: 'M' },
-  dmz_fireStation: { name: 'Fire Station', group: 'utility', color: '#ef7b5c', glyph: 'F' },
-  dmz_policeStation: { name: 'Police Station', group: 'utility', color: '#8a9ff0', glyph: 'P' },
-  dmz_clinic: { name: 'Clinic', group: 'utility', color: '#73c08f', glyph: 'C' },
+  fortress: { name: 'Fortress', group: 'fortress', color: '#e0564c', glyph: '◆', icon: officialIcon('dmz_fortress') },
+  dmz_compound: { name: 'Compound', group: 'combat', color: '#e3a840', glyph: '■', icon: officialIcon('dmz_compound') },
+  dmz_lieutenantHunt: { name: 'Lieutenant Tower', group: 'combat', color: '#e0564c', glyph: '▲', icon: officialIcon('dmz_lieutenantHunt') },
+  dmz_uavTower: { name: 'UAV Tower', group: 'combat', color: '#d6cf6a', glyph: '◎', icon: officialIcon('dmz_uavTower') },
+  dmz_ammoCache: { name: 'Ammo Armor Cache', group: 'utility', color: '#d6cf6a', glyph: '+', icon: officialIcon('dmz_ammoCache') },
+  dmz_gasStation: { name: 'Gas Station', group: 'utility', color: '#e3a840', glyph: 'G', icon: officialIcon('dmz_gasStation') },
+  dmz_marineGasStation: { name: 'Marine Gas Station', group: 'utility', color: '#6cc4c8', glyph: 'M', icon: officialIcon('dmz_marineGasStation') },
+  dmz_fireStation: { name: 'Fire Station', group: 'utility', color: '#ef7b5c', glyph: 'F', icon: officialIcon('dmz_fireStation') },
+  dmz_policeStation: { name: 'Police Station', group: 'utility', color: '#8a9ff0', glyph: 'P', icon: officialIcon('dmz_policeStation') },
+  dmz_clinic: { name: 'Clinic', group: 'utility', color: '#73c08f', glyph: 'C', icon: officialIcon('dmz_clinic') },
 };
 
 export function categoryOf(marker: OfficialMarker): CategoryMeta {

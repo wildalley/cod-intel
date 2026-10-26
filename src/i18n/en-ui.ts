@@ -460,6 +460,8 @@ export const EN_UI: Record<string, string> = {
   "钥匙": "Keys",
   "钥匙与密室": "Keys & locked rooms",
   "钥匙门 ·": "Key door ·",
+  "要塞 ·": "Fortress ·",
+  "地点 ·": "Place ·",
   "钥匙门（{n}）": "Key doors ({n})",
   "钥匙门（社区标注）": "Key doors (community-marked)",
   "门 / 位置": "Door / location",

@@ -8,7 +8,7 @@ import { SearchBox } from '../../components/Search';
 import { useDmz } from '../../data/dmz/useDmz';
 import {
   CATEGORIES, GRID, GRID_LETTERS, GROUP_LABELS, MAJOR_POIS, OFFICIAL_MAP,
-  categoryOf, cellCenter, gridOf, officialMarker, type LayerGroup, type OfficialMarker,
+  categoryOf, cellCenter, gridOf, officialIcon, officialMarker, type LayerGroup, type OfficialMarker,
 } from '../../data/dmz/map';
 import { TERMS } from '../../data/dmz/terms';
 import { EXFIL_RULES, EXFIL_SOURCES, EXFILS, exfilName, type Exfil } from '../../data/dmz/exfils';
@@ -19,7 +19,8 @@ import { KEYS, type DmzKey } from '../../data/dmz/keys';
 import { BOSSES, type Boss } from '../../data/dmz/bosses';
 import { STORY_MISSIONS, type StoryMission } from '../../data/dmz/missions';
 import type { MapNote, NoteKind } from '../../data/dmz/state';
-import { useT } from '../../lib/i18n';
+import { nameFor, translate, useT } from '../../lib/i18n';
+import { toHant } from '../../lib/hant';
 
 const SIZE = OFFICIAL_MAP.size;
 // Self-hosted tiles (npm run map:download -- --tiles); a missing tile falls back
@@ -86,6 +87,32 @@ function pinIcon(glyph: string, color: string, extra = '') {
     iconAnchor: [12, 12],
   });
 }
+
+// The official guide's marker: its icon in a black teardrop whose tip is the
+// coordinate (the official map anchors pins at the tip, not the centre).
+const TEARDROP = 'M17 1C25.85 1 33 8.15 33 17c0 2.32-1.03 5.1-2.45 7.87-1.44 2.79-3.35 5.7-5.24 8.33-1.89 2.63-3.78 5-5.2 6.7-.7.85-1.3 1.54-1.71 2.02L17 43.5l-1.4-1.58c-.41-.48-1-1.17-1.71-2.02-1.42-1.7-3.31-4.07-5.2-6.7-1.89-2.63-3.8-5.54-5.24-8.33C2.03 22.1 1 19.32 1 17 1 8.15 8.15 1 17 1Z';
+function officialPin(src: string, width: number, extra = '') {
+  const height = Math.round(width * 45 / 34);
+  // Icon fills the round head: 24/34 of the width, 5/34 in from the edge (as the official map).
+  const size = Math.round(width * 24 / 34);
+  const inset = Math.round(width * 5 / 34);
+  return L.divIcon({
+    className: `hud-icon ${extra}`,
+    html: `<svg viewBox="0 0 34 45" width="${width}" height="${height}" aria-hidden="true"><path d="${TEARDROP}" /></svg><img src="${src}" alt="" draggable="false" style="left:${inset}px;top:${inset}px;width:${size}px;height:${size}px">`,
+    iconSize: [width, height],
+    iconAnchor: [width / 2, height],
+  });
+}
+
+// Our own layers have no official icon: simple line icons (Lucide shapes).
+const svg = (body: string) => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${body}</svg>`;
+const OVERLAY_GLYPHS = {
+  keys: svg('<circle cx="7.5" cy="15.5" r="4.5"/><path d="M10.7 12.3 20 3m-3 3 3 3m-6 0 2 2"/>'),
+  bosses: svg('<path d="M16 20a2 2 0 0 0 1.56-3.25 8 8 0 1 0-11.12 0A2 2 0 0 0 8 20Z"/><path d="M8 20v2h8v-2"/><circle cx="9" cy="12" r="1.2" fill="currentColor"/><circle cx="15" cy="12" r="1.2" fill="currentColor"/>'),
+  missions: svg('<path d="M4 15s1-1 4-1 5 2 8 2 4-1 4-1V3s-1 1-4 1-5-2-8-2-4 1-4 1z"/><path d="M4 22v-7"/>'),
+  done: svg('<path d="M20 6 9 17l-5-5"/>'),
+} as const;
+const EXFIL_ICON = officialIcon('dmz_exfil');
 
 function labelIcon(text: string, sub: string, primary: boolean) {
   return L.divIcon({
@@ -203,9 +230,12 @@ export default function MapPage() {
       const meta = categoryOf(marker);
       const id = layerKey(marker);
       const name = t(marker.name);
+      const src = officialIcon(marker.category) ?? meta.icon;
       const icon = meta.group === 'poi'
         ? labelIcon(name, lang === 'en' ? '' : marker.name, marker.category === 'poiLabel')
-        : pinIcon(meta.glyph, meta.color, meta.group === 'fortress' ? 'fortress' : '');
+        : src
+          ? officialPin(src, meta.group === 'fortress' ? 34 : 28, meta.group === 'fortress' ? 'fortress' : '')
+          : pinIcon(meta.glyph, meta.color, meta.group === 'fortress' ? 'fortress' : '');
       L.marker(toLatLng(marker.x, marker.y), { icon, title: lang === 'en' ? name : `${name} ${marker.name}`, riseOnHover: true, keyboard: true })
         .on('click', () => setSelection({ kind: 'marker', marker }))
         .addTo(group(id));
@@ -230,12 +260,12 @@ export default function MapPage() {
       const status = dmz.keys[item.id];
       const fixed = dmz.fixes[pin];
       const { x, y } = fixed ?? { x: x0, y: y0 };
-      L.marker(toLatLng(x, y), { icon: pinIcon('⚿', status ? '#73c08f' : OVERLAYS.keys.color, `overlay${status === 'used' ? ' used' : ''}${approx && !fixed ? ' approx' : ''}${fixed ? ' fixed' : ''}`), title: item.name })
+      L.marker(toLatLng(x, y), { icon: pinIcon(OVERLAY_GLYPHS.keys, status ? '#73c08f' : OVERLAYS.keys.color, `overlay${status === 'used' ? ' used' : ''}${approx && !fixed ? ' approx' : ''}${fixed ? ' fixed' : ''}`), title: item.name })
         .on('click', () => setSelection({ kind: 'key', key: item, pin, approx: approx && !fixed }))
         .addTo(group('keys'));
     }
     for (const { item, x, y } of spread(BOSSES.filter(b => b.kind === 'lieutenant'), boss => boss.grid)) {
-      L.marker(toLatLng(x, y), { icon: pinIcon('☠', OVERLAYS.bosses.color, 'overlay approx'), title: item.name })
+      L.marker(toLatLng(x, y), { icon: pinIcon(OVERLAY_GLYPHS.bosses, OVERLAYS.bosses.color, 'overlay approx'), title: item.name })
         .on('click', () => setSelection({ kind: 'boss', boss: item }))
         .addTo(group('bosses'));
     }
@@ -244,14 +274,15 @@ export default function MapPage() {
       const marker = poi && OFFICIAL_MAP.markers.find(m => m.name === poi.marker);
       if (!marker) continue;
       const done = dmz.missions[mission.id]?.done;
-      L.marker(toLatLng(marker.x - 150, marker.y - 70), { icon: pinIcon(done ? '✓' : `T${mission.tier}`, OVERLAYS.missions.color, 'overlay mission'), title: mission.name })
+      L.marker(toLatLng(marker.x - 150, marker.y - 70), { icon: pinIcon(done ? OVERLAY_GLYPHS.done : `${OVERLAY_GLYPHS.missions}<b>${mission.tier}</b>`, OVERLAYS.missions.color, 'overlay mission'), title: mission.name })
         .on('click', () => setSelection({ kind: 'mission', mission }))
         .addTo(group('missions'));
     }
     for (const exfil of EXFILS) {
       const fixed = dmz.fixes[`exfil:${exfil.id}`];
       const { x, y } = fixed ?? exfil;
-      L.marker(toLatLng(x, y), { icon: pinIcon('↑', OVERLAYS.exfils.color, `overlay exfil${fixed ? ' fixed' : ''}`), title: `${exfilName(exfil, t, t('Exfil'), lang === 'en')} ${gridOf(x, y)}` })
+      const icon = EXFIL_ICON ? officialPin(EXFIL_ICON, 28, `exfil${fixed ? ' fixed' : ''}`) : pinIcon('↑', OVERLAYS.exfils.color, `overlay exfil${fixed ? ' fixed' : ''}`);
+      L.marker(toLatLng(x, y), { icon, title: `${exfilName(exfil, t, t('Exfil'), lang === 'en')} ${gridOf(x, y)}` })
         .on('click', () => setSelection({ kind: 'exfil', exfil }))
         .addTo(group('exfils'));
     }
@@ -278,14 +309,33 @@ export default function MapPage() {
     groups.current = next;
   }, [dmz.keys, dmz.missions, dmz.notes, dmz.fixes, layers, lang, t]);
 
-  // --- Deep links: ?focus=<poi slug>, ?marker=<id>, ?grid=G6 --------------
+  // --- Deep links: ?key=<id>, ?boss=<id>, ?focus=<poi slug>, ?marker=<id>, ?grid=G6
   useEffect(() => {
     const map = mapRef.current;
     if (!map) return;
+    const keyId = params.get('key');
+    const bossId = params.get('boss');
     const focus = params.get('focus');
     const markerId = params.get('marker');
     const square = params.get('grid');
-    if (focus) {
+    const key = keyId ? KEYS.find(k => k.id === keyId) : undefined;
+    const boss = bossId ? BOSSES.find(b => b.id === bossId) : undefined;
+    // Linked from the key or boss list: show that layer, then fly to the pin.
+    const reveal = (layer: OverlayId) => { if (layers[layer] === false) set(prev => ({ ...prev, layers: { ...prev.layers, [layer]: true } })); };
+    if (key) {
+      reveal('keys');
+      const fixed = dmz.fixes[`key:${key.id}`];
+      const poi = key.poi ? officialMarker(MAJOR_POIS.find(p => p.slug === key.poi)?.marker ?? '') : undefined;
+      const at = fixed ?? key.pos ?? poi ?? cellCenter(key.grid ?? '');
+      if (at) map.flyTo(toLatLng(at.x, at.y), 3.5, { duration: 0.6 });
+      setSelection({ kind: 'key', key, pin: `key:${key.id}`, approx: !key.pos && !fixed });
+    } else if (boss) {
+      reveal('bosses');
+      const poi = boss.poi ? officialMarker(MAJOR_POIS.find(p => p.slug === boss.poi)?.marker ?? '') : undefined;
+      const at = cellCenter(boss.grid ?? '') ?? poi;
+      if (at) map.flyTo(toLatLng(at.x, at.y), 3, { duration: 0.6 });
+      setSelection({ kind: 'boss', boss });
+    } else if (focus) {
       const poi = MAJOR_POIS.find(p => p.slug === focus);
       const marker = poi && OFFICIAL_MAP.markers.find(m => m.name === poi.marker);
       if (marker) { map.flyTo(toLatLng(marker.x, marker.y), 3, { duration: 0.6 }); setSelection({ kind: 'marker', marker }); }
@@ -296,6 +346,7 @@ export default function MapPage() {
       const center = cellCenter(square);
       if (center) map.flyTo(toLatLng(center.x, center.y), 3, { duration: 0.6 });
     }
+    // Only re-run for a new link, not for the layer change it causes.
   }, [params]);
 
   useEffect(() => { mapRef.current?.getContainer().classList.toggle('adding', adding || Boolean(fixing)); }, [adding, fixing]);
@@ -313,21 +364,26 @@ export default function MapPage() {
   const setLayers = (ids: string[], on: boolean) => set(prev => ({ ...prev, layers: { ...prev.layers, ...Object.fromEntries(ids.map(id => [id, on])) } }));
   // Every pin layer; grid lines stay as they are when clearing icons.
   const iconLayers = [...Object.keys(CATEGORIES), ...(Object.keys(OVERLAYS) as OverlayId[]).filter(id => id !== 'grid')];
-  const fly = (x: number, y: number, zoom = 3.5) => mapRef.current?.flyTo(toLatLng(x, y), zoom, { duration: 0.5 });
 
+  // Search matches every language (English, Simplified, Traditional) whichever is
+  // selected, and each result shows the matched text in the current language.
   const results = useMemo(() => {
     const q = query.trim().toLowerCase();
     if (!q) return [];
-    const square = /^[a-i]\d$/i.test(q) ? q.toUpperCase() : '';
+    const hit = (...texts: (string | undefined)[]) => texts.some(text => text && [text, translate(text, 'en'), toHant(text)].some(v => v.toLowerCase().includes(q)));
+    const go = (param: string, value: string) => setParams({ [param]: value }, { replace: true });
+    const square = /^[a-z]\d$/i.test(q) && cellCenter(q.toUpperCase()) ? q.toUpperCase() : '';
+    const grid = square ? [{ id: 'grid', label: `${tr('网格')} ${square}`, sub: tr('跳到这一格'), go: () => go('grid', square) }] : [];
     const markers = OFFICIAL_MAP.markers
       .filter(m => (m.category === 'poiLabel' || m.category === 'poiLabelSecondary' || m.category.startsWith('dmz_fortress'))
-        && [m.name.toLowerCase(), TERMS[m.name]?.hans, TERMS[m.name]?.hant].some(name => name?.includes(q)))
-      .map(m => ({ id: `m${m.id}`, label: t(m.name), sub: m.name, go: () => { fly(m.x, m.y); setSelection({ kind: 'marker', marker: m }); } }));
-    const keys = KEYS.filter(k => k.grid && (k.name.toLowerCase().includes(q) || k.room.includes(q)))
-      .map(k => ({ id: `k${k.id}`, label: k.name, sub: `${tr('钥匙')} · ${k.grid}`, go: () => { const c = k.pos ?? cellCenter(k.grid!); if (c) fly(c.x, c.y, 3); setSelection({ kind: 'key', key: k }); } }));
-    const grid = square && cellCenter(square) ? [{ id: 'grid', label: `${tr('网格')} ${square}`, sub: tr('跳到这一格'), go: () => { const c = cellCenter(square)!; fly(c.x, c.y, 3); } }] : [];
-    return [...grid, ...markers, ...keys].slice(0, 12);
-  }, [query, t]);
+        && hit(m.name, TERMS[m.name]?.hans, TERMS[m.name]?.hant))
+      .map(m => ({ id: `m${m.id}`, label: t(m.name), sub: lang === 'en' ? tr(m.category.startsWith('dmz_fortress') ? '要塞 ·' : '地点 ·').replace(/ ·$/, '') : `${tr(m.category.startsWith('dmz_fortress') ? '要塞 ·' : '地点 ·')} ${m.name}`, go: () => go('marker', String(m.id)) }));
+    const keys = KEYS.filter(k => (k.grid || k.poi) && hit(k.name, k.room, k.place))
+      .map(k => ({ id: `k${k.id}`, label: k.name, sub: `${tr('钥匙门 ·')} ${tr(k.room)}${k.grid ? ` · ${k.grid}` : ''}`, go: () => go('key', k.id) }));
+    const bosses = BOSSES.filter(b => b.kind === 'lieutenant' && b.grid && hit(b.name, b.zh, b.place))
+      .map(b => ({ id: `b${b.id}`, label: nameFor(lang, b.zh, b.name), sub: `${tr('军官 ·')} ${tr(b.place)} · ${b.grid}`, go: () => go('boss', b.id) }));
+    return [...grid, ...markers, ...keys, ...bosses].slice(0, 12);
+  }, [query, t, tr, lang, setParams]);
 
   const groupsByLayer = (Object.keys(GROUP_LABELS) as LayerGroup[]).map(g => ({
     group: g,
@@ -367,7 +423,7 @@ export default function MapPage() {
             {items.map(({ id, meta, count }) => (
               <label key={id} className="map-layer">
                 <input type="checkbox" checked={layers[id] !== false} onChange={() => toggle(id)} />
-                <i style={{ color: meta.color }}>{meta.glyph || 'Aa'}</i>
+                <i style={{ color: meta.color }}>{meta.icon ? <img src={meta.icon} alt="" /> : meta.glyph || 'Aa'}</i>
                 <span>{tr(t(meta.name))}</span>
                 <small>{count}</small>
               </label>
@@ -379,7 +435,11 @@ export default function MapPage() {
           {(Object.keys(OVERLAYS) as OverlayId[]).map(id => (
             <label key={id} className="map-layer">
               <input type="checkbox" checked={layers[id] !== false} onChange={() => toggle(id)} />
-              <i style={{ color: OVERLAYS[id].color }}>{{ keys: '⚿', bosses: '☠', missions: 'T', exfils: '↑', notes: '✎', grid: '#' }[id]}</i>
+              <i style={{ color: OVERLAYS[id].color }}>
+                {id === 'exfils' && EXFIL_ICON ? <img src={EXFIL_ICON} alt="" />
+                  : id === 'keys' || id === 'bosses' || id === 'missions' ? <span className="map-layer-svg" dangerouslySetInnerHTML={{ __html: OVERLAY_GLYPHS[id] }} />
+                  : { exfils: '↑', notes: '✎', grid: '#' }[id]}
+              </i>
               <span>{tr(OVERLAYS[id].zh)}</span>
               <small>{{ keys: KEYS.filter(k => k.grid).length, bosses: BOSSES.filter(b => b.grid).length, missions: STORY_MISSIONS.length, exfils: EXFILS.length, notes: dmz.notes.length, grid: `${GRID.cols}×${GRID.rows}` }[id]}</small>
             </label>
