@@ -61,6 +61,24 @@ export const SOURCES = {
     url: 'https://gamerant.com/modern-warfare-4-all-dmz-story-missions-rewards/',
     date: '2026-10-22',
   },
+  gamerantKeys: {
+    title: 'MW4 DMZ: All Keys & Locations',
+    publisher: 'Game Rant',
+    url: 'https://gamerant.com/mw4-dmz-all-keys-locations/',
+    date: '2026-10-25',
+  },
+  dexertoKeys: {
+    title: 'Modern Warfare 4 Keys（逐把钥匙的位置、网格与获取方式）',
+    publisher: 'Dexerto',
+    url: 'https://www.dexerto.com/wikis/modern-warfare-4/keys/',
+    date: '2026-10-25',
+  },
+  dmzmapKeys: {
+    title: 'MW4 DMZ Keys（钥匙位置与 Tac-Map 网格）',
+    publisher: 'DMZ Map',
+    url: 'https://dmzmap.com/keys',
+    date: '2026-10-24',
+  },
   codexMap: {
     title: 'MW4 DMZ Hajin Interactive Map（撤离点网格）',
     publisher: 'DMZ Codex',
@@ -71,7 +89,7 @@ export const SOURCES = {
     title: 'MW4 DMZ Map: Interactive Hajin Map（军官猎杀塔网格，用于校验网格位置）',
     publisher: 'codcentral',
     url: 'https://codcentral.net/blog/mw4-dmz-map/',
-    date: '2026-10-24',
+    date: '2026-10-25',
   },
   codTw: {
     title: 'DMZ 深度解析（繁體中文版，用於官方譯名）',
@@ -96,6 +114,12 @@ export const SOURCES = {
     publisher: 'Game Rant 等',
     url: 'https://gamerant.com/call-of-duty-cod-modern-warfare-4-mw4-dmz-boss-locations-lieutenants-commanders/',
     date: '2026-10-23',
+  },
+  bossesAlt: {
+    title: 'MW4 DMZ Boss Locations（军官刷新点，用于交叉核对）',
+    publisher: 'games.gg / DMZ Map',
+    url: 'https://games.gg/call-of-duty-modern-warfare-4/guides/dmz-boss-locations-commanders-lieutenants/',
+    date: '2026-10-25',
   },
   codmunity: {
     title: 'CODMunity MW4 Meta & Weapon Builds（各武器多人 / DMZ 配件、主流梯队、使用率）',
@@ -132,4 +156,4 @@ export const SOURCES = {
 export type SourceId = keyof typeof SOURCES;
 
 /** Data last cross-checked against the sources above. */
-export const DATA_CHECKED = '2026-10-24';
+export const DATA_CHECKED = '2026-10-26';
