@@ -77,7 +77,10 @@ export default function Keys() {
                     <strong>{key.name}</strong>
                     <div className="note">{tr(key.room)}</div>
                   </td>
-                  <td data-label={tr('网格')}><GridTag square={key.grid} /></td>
+                  <td data-label={tr('网格')}>
+                    <GridTag square={key.grid} />
+                    {(key.grid || key.poi) && <div><Link to={`/dmz/map?key=${key.id}`} className="note">{tr('在地图上看')}</Link></div>}
+                  </td>
                   <td data-label={tr('门 / 位置')} style={{ minWidth: 220 }}>
                     {place && <Link to={`/dmz/map?focus=${place.slug}`} className="mono" style={{ fontSize: 12 }}>{t(place.name)}</Link>}
                     <div className="dim">{tr(key.place)}</div>
