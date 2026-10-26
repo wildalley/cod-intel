@@ -46,6 +46,8 @@ npm run map:download -- --out ~/Pictures
 ## 数据维护
 
 - **官方地图标点**：`npm run map:sync` 从官方 Hajin 地图攻略接口拉取标点与地点介绍，写入 `src/data/dmz/official-map.json`（含官方地图页的分类图标），再把新引用的图片下载到本地。补丁新增标点后重跑一次。网站运行时不请求官方接口。
+- **一次同步全部**：`npm run data:sync` 依次执行 `map:sync`、`arsenal:sync` 和 `images:sync`。
+- **定时同步**：`.github/workflows/sync-data.yml` 每周一 03:00 UTC 在 GitHub Actions 上运行 `data:sync`；除了 `fetched` 日期外有变化时，跑完测试和构建后自动开一个 PR，合并后重新部署即可。也可以在 Actions 页面手动触发。需要在仓库 Settings → Actions → General 里勾选 “Allow GitHub Actions to create and approve pull requests”。
 - **网格**：官方地图攻略不画网格，`src/data/dmz/map.ts` 的 `GRID` 量自官方 Hajin 深度解析里的游戏内战术地图截图（MW4-DMZ-TOUR-OF-HAJIN-015：列标 C/D/E、行标 6/7 间距一致，同图 4 个官方标点定比例），格子 267.4px、10 列（A–J，J 列只有松岛最东的栈桥）× 9 行。官方“D7 = Imjin Farmland”示例、AllThingsHow 的 4 个钥匙门网格和 codcentral 的 5 座军官塔网格全部吻合（测试里有对照用例）。
 - **钥匙、Boss、任务**：`src/data/dmz/*.ts`，每条带 `confidence` 和 `sources`。
 - **撤离点 / 钥匙门坐标**：官方只说明撤离点每局从固定池中随机开放。`src/data/dmz/exfils.ts` 是 DMZ Codex 地图上 24 个撤离点的精确坐标（它与官方地图同一坐标系，据点和各类设施完全重合；官方截图里的两个撤离点也与之吻合）。`keys.ts` 末尾的 `KEY_POSITIONS` 同样来自 DMZ Codex，有坐标的钥匙门网格按坐标自动计算。

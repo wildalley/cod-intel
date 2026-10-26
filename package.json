@@ -12,7 +12,8 @@
     "map:download": "tsx scripts/download-map.ts",
     "map:sync": "node scripts/sync-official-map.mjs && npm run images:sync",
     "arsenal:sync": "node scripts/sync-official-arsenal.mjs && npm run images:sync",
-    "images:sync": "node scripts/localize-images.mjs"
+    "images:sync": "node scripts/localize-images.mjs",
+    "data:sync": "node scripts/sync-official-map.mjs && node scripts/sync-official-arsenal.mjs && npm run images:sync"
   },
   "dependencies": {
     "leaflet": "^1.9.4",

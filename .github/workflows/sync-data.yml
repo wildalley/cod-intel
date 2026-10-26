@@ -1,0 +1,66 @@
+# Weekly refresh of the official data snapshots (map markers, weapons, camos, images).
+# Opens a pull request when anything besides the "fetched" date changed; review and merge it, then deploy.
+name: Sync official data
+
+on:
+  schedule:
+    - cron: '0 3 * * 1' # Mondays 03:00 UTC (11:00 Beijing)
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pull-requests: write
+
+concurrency:
+  group: sync-data
+  cancel-in-progress: false
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - run: npm ci
+
+      - name: Sync snapshots
+        run: npm run data:sync
+
+      - name: Check for real changes
+        id: diff
+        run: |
+          git add -A src/data public/img
+          # Every run rewrites the "fetched" date; ignore runs where that is the only change.
+          if git diff --cached --quiet -I '"fetched"'; then
+            echo "changed=false" >> "$GITHUB_OUTPUT"
+          else
+            echo "changed=true" >> "$GITHUB_OUTPUT"
+            git diff --cached --stat
+          fi
+
+      - name: Test and build
+        if: steps.diff.outputs.changed == 'true'
+        run: |
+          npm test
+          npm run build
+
+      - name: Open pull request
+        if: steps.diff.outputs.changed == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          branch="data-sync/$(date -u +%Y-%m-%d)"
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git switch -c "$branch"
+          git commit -m "chore(data): sync official snapshots $(date -u +%Y-%m-%d)"
+          git push -u origin "$branch"
+          gh pr create --base main --head "$branch" \
+            --title "chore(data): sync official snapshots $(date -u +%Y-%m-%d)" \
+            --body "定时同步 \`npm run data:sync\` 的结果。测试和构建已通过，请检查差异后合并并重新部署。"
