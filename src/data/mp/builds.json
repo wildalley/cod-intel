@@ -1,43 +1,55 @@
 {
  "source": "https://codmunity.gg/mw4",
- "fetched": "2026-10-24",
+ "fetched": "2026-12-18",
+ "rankingUpdated": "2026-12-15",
+ "tiers": {
+  "S": [
+   "axion",
+   "vel-46",
+   "hyeon-burst",
+   "cronen-osprey",
+   "kg-7-vulcan"
+  ],
+  "A": [
+   "m4",
+   "iso-nightshade",
+   "kastov-762",
+   "patriot-xmr",
+   "type-73",
+   "cronen-squall",
+   "wz-55-striga"
+  ],
+  "B": [
+   "jak-12",
+   "signal-50",
+   "mosin-nagant",
+   "ppsh-41",
+   "oden",
+   "csg-35"
+  ],
+  "C": [
+   "oris-8-6",
+   "krait-p68",
+   "mar-9",
+   "han-86",
+   "finn-lmg",
+   "sang-9mm",
+   "warlord",
+   "x-58-nyx",
+   "rezi-12",
+   "astaroth-57",
+   "apoc-338",
+   "mojave-357",
+   "50-gs"
+  ],
+  "D": []
+ },
  "weapons": {
   "50-gs": {
-   "pick": "0.1%",
+   "pick": null,
    "mp": {
-    "style": "Versatile",
-    "updated": "2026-10-22",
-    "attachments": [
-     [
-      "Muzzle",
-      "TA SVG-50K",
-      2
-     ],
-     [
-      "Laser",
-      "GW 700-V",
-      36
-     ],
-     [
-      "Rear Grip",
-      "TT Bulkkot Grip",
-      39
-     ],
-     [
-      "Magazine",
-      "14 Round Mag",
-      9
-     ],
-     [
-      "Trigger Action",
-      "Schlager GS Match",
-      6
-     ]
-    ]
-   },
-   "dmz": {
     "style": "Close Range",
-    "updated": "2026-10-23",
+    "updated": "2026-12-11",
     "attachments": [
      [
       "Muzzle",
@@ -45,14 +57,19 @@
       33
      ],
      [
-      "Barrel",
-      "Matuzek Monarch",
-      29
+      "Laser",
+      "XT-100",
+      12
      ],
      [
-      "Optic",
-      "Bruen Field-Op",
-      18
+      "Rear Grip",
+      "TT Iron Guard Kit",
+      null
+     ],
+     [
+      "Ammunition",
+      ".50 Pistol Overpressured",
+      31
      ],
      [
       "Magazine",
@@ -60,18 +77,56 @@
       37
      ],
      [
-      "Rear Grip",
-      "Bruen Operator .50 Grip",
-      4
+      "Apex",
+      "GS Magna",
+      50
      ]
-    ]
+    ],
+    "code": "P02-32TKA-XXLQU-4D11"
+   },
+   "dmz": {
+    "style": "Close Range",
+    "updated": "2026-12-11",
+    "attachments": [
+     [
+      "Muzzle",
+      "FTAC HVY-S50",
+      33
+     ],
+     [
+      "Laser",
+      "XT-100",
+      12
+     ],
+     [
+      "Optic",
+      "Z-Dot 9",
+      14
+     ],
+     [
+      "Rear Grip",
+      "TT Iron Guard Kit",
+      null
+     ],
+     [
+      "Magazine",
+      "25 Round Drum Mag",
+      37
+     ],
+     [
+      "Apex",
+      "GS Magna",
+      50
+     ]
+    ],
+    "code": "P02-2LKA5-2MR5W-11"
    }
   },
   "apoc-338": {
-   "pick": "0.1%",
+   "pick": null,
    "mp": {
-    "style": "Long Range",
-    "updated": "2026-10-22",
+    "style": "Close Range",
+    "updated": "2026-12-11",
     "attachments": [
      [
       "Muzzle",
@@ -79,9 +134,41 @@
       2
      ],
      [
+      "Laser",
+      "SZ Gen.6 PEQ",
+      10
+     ],
+     [
+      "Optic",
+      "ZLR Type C",
+      20
+     ],
+     [
+      "Rear Grip",
+      "EXP Dyna-3 Grip",
+      26
+     ],
+     [
+      "Underbarrel",
+      "Bruen Renegade Grip",
+      8
+     ]
+    ],
+    "code": "L02-AXQUT-ZNJD1-1"
+   },
+   "dmz": {
+    "style": "Long Range",
+    "updated": "2026-12-11",
+    "attachments": [
+     [
+      "Muzzle",
+      "EXP 450 RTL",
+      19
+     ],
+     [
       "Barrel",
       "SA Trident 24.5\"",
-      null
+      4
      ],
      [
       "Optic",
@@ -90,22 +177,23 @@
      ],
      [
       "Rear Grip",
-      "FSS TCB-1 Grip",
-      7
+      "EXP Dyna-3 Grip",
+      26
      ],
      [
-      "Laser",
-      "SZ Gen.6 PEQ",
-      10
+      "Underbarrel",
+      "Bruen Renegade Grip",
+      8
      ]
-    ]
+    ],
+    "code": "L02-21HGT-F9YRN-11"
    }
   },
   "astaroth-57": {
-   "pick": "0.1%",
+   "pick": null,
    "mp": {
     "style": "Sniper",
-    "updated": "2026-10-22",
+    "updated": "2026-12-11",
     "attachments": [
      [
       "Muzzle",
@@ -115,38 +203,12 @@
      [
       "Barrel",
       "FTAC Crosswind 30\"",
-      null
+      4
      ],
      [
       "Optic",
       "Schlager 7x",
       9
-     ],
-     [
-      "Stock",
-      "Usenko V8-LKR",
-      3
-     ],
-     [
-      "Rear Grip",
-      "FJX S-TAC Grip",
-      44
-     ]
-    ]
-   },
-   "dmz": {
-    "style": "Sniper",
-    "updated": "2026-10-23",
-    "attachments": [
-     [
-      "Muzzle",
-      "Usenko 900 BL-X",
-      33
-     ],
-     [
-      "Barrel",
-      "FTAC Harbinger 45\"",
-      null
      ],
      [
       "Stock",
@@ -157,66 +219,95 @@
       "Rear Grip",
       "FJX S-TAC Grip",
       44
-     ],
-     [
-      "Ammunition",
-      ".57 Cal High Velocity",
-      50
      ]
-    ]
-   }
-  },
-  "axion": {
-   "pick": "0.5%",
-   "mp": {
-    "style": "Versatile",
-    "updated": "2026-10-23",
-    "attachments": [
-     [
-      "Muzzle",
-      "FSS IS40",
-      56
-     ],
-     [
-      "Laser",
-      "XRK Clutch-LS",
-      44
-     ],
-     [
-      "Optic",
-      "ZLR Type C",
-      51
-     ],
-     [
-      "Stock",
-      "Cronen Blackstone-6P",
-      15
-     ],
-     [
-      "Underbarrel",
-      "FSS Fireline Grip",
-      7
-     ]
-    ]
+    ],
+    "code": "R03-DBP8N-TUQQ1-1"
    },
    "dmz": {
-    "style": "Long Range",
-    "updated": "2026-10-23",
+    "style": "Sniper",
+    "updated": "2026-12-11",
     "attachments": [
      [
       "Muzzle",
-      "FSS IS300",
-      28
+      "Usenko 900 BL-X",
+      33
      ],
      [
       "Barrel",
-      "SA DMN-L 30\"",
-      null
+      "FTAC Harbinger 45\"",
+      22
+     ],
+     [
+      "Optic",
+      "Schlager 7x",
+      9
+     ],
+     [
+      "Stock",
+      "Cronen Strand-BG Stock",
+      28
+     ],
+     [
+      "Rear Grip",
+      "FJX S-TAC Grip",
+      44
+     ]
+    ],
+    "code": "R03-DBP8M-9HL91-1"
+   }
+  },
+  "axion": {
+   "pick": "10.7%",
+   "mp": {
+    "style": "Versatile",
+    "updated": "2026-12-11",
+    "attachments": [
+     [
+      "Barrel",
+      "Matuzek S5-Brace",
+      29
+     ],
+     [
+      "Rear Grip",
+      "Matuzek Lockgrip",
+      23
+     ],
+     [
+      "Ammunition",
+      ".300 BLK Overpressured",
+      19
+     ],
+     [
+      "Magazine",
+      "40 Round Mag",
+      65
+     ],
+     [
+      "Underbarrel",
+      "FSS Tac90 Grip",
+      31
+     ]
+    ],
+    "code": "A04-43QCD-D48EV-J911"
+   },
+   "dmz": {
+    "style": "Long Range",
+    "updated": "2026-11-24",
+    "attachments": [
+     [
+      "Barrel",
+      "Matuzek S5-Brace",
+      29
      ],
      [
       "Optic",
       "KV Corsac Holo",
       12
+     ],
+     [
+      "Rear Grip",
+      "Matuzek Lockgrip",
+      23
      ],
      [
       "Magazine",
@@ -225,22 +316,90 @@
      ],
      [
       "Underbarrel",
-      "FSS Fireline Grip",
-      7
+      "FSS Tac90 Grip",
+      31
      ]
-    ]
+    ],
+    "code": "A04-Y1N21-B8CN1-1"
    }
   },
-  "cronen-squall": {
-   "pick": "0.4%",
+  "cronen-osprey": {
+   "pick": "6.7%",
    "mp": {
     "style": "Versatile",
-    "updated": "2026-10-23",
+    "updated": "2026-12-11",
     "attachments": [
      [
       "Muzzle",
-      "EXP Undertow Gen. 2",
-      22
+      "XRK Mil-Tac Suppressor",
+      34
+     ],
+     [
+      "Rear Grip",
+      "Cronen 56",
+      67
+     ],
+     [
+      "Ammunition",
+      "5.56 NATO Overpressured",
+      63
+     ],
+     [
+      "Magazine",
+      "60 Round Mag",
+      42
+     ],
+     [
+      "Underbarrel",
+      "FSS Tac90 Grip",
+      6
+     ]
+    ],
+    "code": "A02-43QCD-CXJDX-MS11"
+   },
+   "dmz": {
+    "style": "Long Range",
+    "updated": "2026-12-11",
+    "attachments": [
+     [
+      "Muzzle",
+      "FSS IS300",
+      21
+     ],
+     [
+      "Optic",
+      "KV Corsac Holo",
+      8
+     ],
+     [
+      "Rear Grip",
+      "Cronen 56",
+      67
+     ],
+     [
+      "Magazine",
+      "100 Round Drum",
+      59
+     ],
+     [
+      "Underbarrel",
+      "FSS Tac90 Grip",
+      6
+     ]
+    ],
+    "code": "A02-Y1MVA-PVJ11-1"
+   }
+  },
+  "cronen-squall": {
+   "pick": null,
+   "mp": {
+    "style": "Versatile",
+    "updated": "2026-12-11",
+    "attachments": [
+     [
+      "Muzzle",
+      "ZLR Cold Echo",
+      32
      ],
      [
       "Optic",
@@ -248,14 +407,9 @@
       62
      ],
      [
-      "Rear Grip",
-      "Cronen SQL Grip",
-      4
-     ],
-     [
       "Comb",
-      "FJX C-Band",
-      65
+      "Bryson N40 Comb",
+      7
      ],
      [
       "Magazine",
@@ -263,25 +417,21 @@
       10
      ],
      [
-      "Apex",
-      "Cronen Maelstrom",
-      67
+      "Underbarrel",
+      "FSS Tac90 Grip",
+      53
      ]
-    ]
+    ],
+    "code": "B03-AV1RR-21Y91-1"
    },
    "dmz": {
     "style": "Long Range",
-    "updated": "2026-10-23",
+    "updated": "2026-12-11",
     "attachments": [
      [
       "Muzzle",
-      "EXP Undertow Gen. 2",
-      22
-     ],
-     [
-      "Barrel",
-      "FJX Sypher 27\"",
-      null
+      "Cronen Viel-68 Suppressor",
+      49
      ],
      [
       "Optic",
@@ -289,43 +439,116 @@
       64
      ],
      [
+      "Rear Grip",
+      "FSS SQ-XT2",
+      59
+     ],
+     [
       "Magazine",
       "60 Round Drum",
       39
      ],
      [
-      "Apex",
-      "Cronen Maelstrom",
-      67
-     ],
-     [
-      "Comb",
-      "FJX C-Band",
-      65
+      "Underbarrel",
+      "FSS Tac90 Grip",
+      53
      ]
-    ]
+    ],
+    "code": "B03-Y1N2A-QBFD1-1"
    }
   },
-  "finn-lmg": {
-   "pick": "0.3%",
+  "csg-35": {
+   "pick": null,
    "mp": {
-    "style": "Versatile",
-    "updated": "2026-10-22",
+    "style": "Close Range",
+    "updated": "2026-12-15",
     "attachments": [
      [
       "Muzzle",
-      "XRK Mil-Tac Suppressor",
-      40
+      "EXP Forage-Hvy",
+      35
+     ],
+     [
+      "Stock",
+      "XRK Slight Stock",
+      26
+     ],
+     [
+      "Rear Grip",
+      "Matuzek Fire-Pro",
+      39
+     ],
+     [
+      "Ammunition",
+      "9mm Parabellum Overpressured",
+      6
+     ],
+     [
+      "Magazine",
+      "40 Round Mag",
+      17
+     ],
+     [
+      "Apex",
+      "CSG Crossfire",
+      42
+     ]
+    ],
+    "code": "S01-3K9Y5-K6HJZ-P111"
+   },
+   "dmz": {
+    "style": "Close Range",
+    "updated": "2026-12-15",
+    "attachments": [
+     [
+      "Muzzle",
+      "EXP Forage-Hvy",
+      35
+     ],
+     [
+      "Stock",
+      "XRK Slight Stock",
+      26
+     ],
+     [
+      "Rear Grip",
+      "Matuzek Fire-Pro",
+      39
+     ],
+     [
+      "Ammunition",
+      "9mm Parabellum Overpressured",
+      6
+     ],
+     [
+      "Magazine",
+      "40 Round Mag",
+      17
+     ],
+     [
+      "Apex",
+      "CSG Crossfire",
+      42
+     ]
+    ],
+    "code": "S01-3K9Y5-K6HJZ-P111"
+   }
+  },
+  "finn-lmg": {
+   "pick": null,
+   "mp": {
+    "style": "Versatile",
+    "updated": "2026-12-11",
+    "attachments": [
+     [
+      "Muzzle",
+      "EXP V-TAC Suppressor",
+      0
      ],
      [
       "Laser",
       "SZ Gen.6 PEQ",
       50
-     ],
-     [
-      "Optic",
-      "ZLR Type C",
-      29
      ],
      [
       "Stock",
@@ -334,24 +557,25 @@
      ],
      [
       "Rear Grip",
-      "XRK Singularity-13",
-      8
+      "FTAC R7 Wrap",
+      44
+     ],
+     [
+      "Underbarrel",
+      "Bruen Renegade Grip",
+      51
      ]
-    ]
+    ],
+    "code": "L03-3RHVB-TA311"
    },
    "dmz": {
     "style": "Long Range",
-    "updated": "2026-10-23",
+    "updated": "2026-12-11",
     "attachments": [
      [
       "Muzzle",
-      "FSS IS300",
-      35
-     ],
-     [
-      "Barrel",
-      "TT Seongun 508mm",
-      14
+      "XRK Mil-Tac Suppressor",
+      40
      ],
      [
       "Optic",
@@ -359,23 +583,29 @@
       39
      ],
      [
-      "Stock",
-      "Hanbit Tech50 Gen.5",
-      5
+      "Rear Grip",
+      "FTAC R7 Wrap",
+      44
      ],
      [
       "Magazine",
       "150 Round Box Mag",
       10
+     ],
+     [
+      "Underbarrel",
+      "Bruen Renegade Grip",
+      51
      ]
-    ]
+    ],
+    "code": "L03-VJYFT-FR2S1-1"
    }
   },
   "han-86": {
-   "pick": "35.7%",
+   "pick": null,
    "mp": {
-    "style": "Versatile",
-    "updated": "2026-10-22",
+    "style": "Close Range",
+    "updated": "2026-12-11",
     "attachments": [
      [
       "Muzzle",
@@ -383,14 +613,9 @@
       44
      ],
      [
-      "Barrel",
-      "SA H86 465mm",
-      68
-     ],
-     [
       "Laser",
-      "XRK Clutch-LS",
-      3
+      "Schlager Visiv-5",
+      46
      ],
      [
       "Optic",
@@ -399,24 +624,25 @@
      ],
      [
       "Rear Grip",
-      "XRK Justice II Grip",
-      14
+      "FTAC Griplord 80",
+      2
+     ],
+     [
+      "Magazine",
+      "45 Round Mag",
+      51
      ]
-    ]
+    ],
+    "code": "A03-AXK52-FBT31-1"
    },
    "dmz": {
     "style": "Long Range",
-    "updated": "2026-10-23",
+    "updated": "2026-12-11",
     "attachments": [
      [
-      "Muzzle",
-      "FSS IS300",
-      6
-     ],
-     [
       "Barrel",
-      "SA H86 465mm",
-      68
+      "HAN 86 Silenced 413mm",
+      55
      ],
      [
       "Optic",
@@ -424,23 +650,29 @@
       47
      ],
      [
-      "Stock",
-      "FR4 Retractable Stock",
-      4
+      "Rear Grip",
+      "FTAC Griplord 80",
+      2
      ],
      [
       "Magazine",
       "60 Round Drum",
       10
+     ],
+     [
+      "Underbarrel",
+      "FSS Tac90 Grip",
+      54
      ]
-    ]
+    ],
+    "code": "A03-Y1MV4-FFYY1-1"
    }
   },
   "hyeon-burst": {
-   "pick": "2.9%",
+   "pick": "4.3%",
    "mp": {
     "style": "Versatile",
-    "updated": "2026-10-22",
+    "updated": "2026-12-11",
     "attachments": [
      [
       "Muzzle",
@@ -448,45 +680,51 @@
       20
      ],
      [
-      "Laser",
-      "SA Laz-500",
-      51
-     ],
-     [
-      "Stock",
-      "Hyeon Stockpad Tac",
-      57
+      "Barrel",
+      "Mugi Hwando-Z3 521mm",
+      3
      ],
      [
       "Rear Grip",
-      "Mugi UN-R5 Grip",
-      43
+      "HYN-Meipeul",
+      8
+     ],
+     [
+      "Ammunition",
+      "6.8x43mm Overpressured",
+      40
      ],
      [
       "Underbarrel",
-      "FSS Fireline Grip",
-      7
+      "FSS Tac90 Grip",
+      41
+     ],
+     [
+      "Apex",
+      "Hyeon Hyperburst",
+      68
      ]
-    ]
+    ],
+    "code": "A09-43QCD-D4HTW-VI11"
    },
    "dmz": {
     "style": "Long Range",
-    "updated": "2026-10-23",
+    "updated": "2026-12-11",
     "attachments": [
      [
       "Muzzle",
-      "FSS IS300",
-      67
-     ],
-     [
-      "Barrel",
-      "Mugi Seungri-0P 609mm",
-      36
+      "FSS IS40",
+      20
      ],
      [
       "Optic",
       "KV Corsac Holo",
       21
+     ],
+     [
+      "Rear Grip",
+      "HYN-Meipeul",
+      8
      ],
      [
       "Magazine",
@@ -495,22 +733,18 @@
      ],
      [
       "Underbarrel",
-      "FSS Fireline Grip",
-      7
-     ],
-     [
-      "Apex",
-      "Hyeon Hyperburst",
-      68
+      "FSS Tac90 Grip",
+      41
      ]
-    ]
+    ],
+    "code": "A09-Y1N2A-QBFD1-1"
    }
   },
   "iso-nightshade": {
-   "pick": "7.1%",
+   "pick": null,
    "mp": {
     "style": "Versatile",
-    "updated": "2026-10-22",
+    "updated": "2026-12-11",
     "attachments": [
      [
       "Muzzle",
@@ -519,13 +753,13 @@
      ],
      [
       "Stock",
-      "EXP G2-44 Stock",
-      5
+      "Demo Kilo90 Stock",
+      47
      ],
      [
       "Rear Grip",
-      "Demo STP-1",
-      6
+      "ZLR Veloci Gen.2",
+      60
      ],
      [
       "Magazine",
@@ -534,19 +768,20 @@
      ],
      [
       "Underbarrel",
-      "FSS Fireline Grip",
-      23
+      "FSS Tac90 Grip",
+      55
      ],
      [
       "Apex",
       "ISO Trace",
       64
      ]
-    ]
+    ],
+    "code": "S06-3YNQ7-YB11"
    },
    "dmz": {
     "style": "Close Range",
-    "updated": "2026-10-23",
+    "updated": "2026-12-11",
     "attachments": [
      [
       "Muzzle",
@@ -554,9 +789,14 @@
       4
      ],
      [
-      "Barrel",
-      "ZLR Carbon-900",
-      41
+      "Laser",
+      "Schlager Visiv-5",
+      43
+     ],
+     [
+      "Rear Grip",
+      "ZLR Veloci Gen.2",
+      60
      ],
      [
       "Magazine",
@@ -564,43 +804,96 @@
       53
      ],
      [
-      "Rear Grip",
-      "Demo STP-1",
-      6
+      "Underbarrel",
+      "FSS Tac90 Grip",
+      55
      ],
      [
       "Apex",
       "ISO Trace",
       64
-     ],
-     [
-      "Laser",
-      "Schlager Visiv-5",
-      43
      ]
-    ]
+    ],
+    "code": "S06-3PXJR-DEH11"
    }
   },
-  "kastov-762": {
-   "pick": "3.9%",
+  "jak-12": {
+   "pick": null,
    "mp": {
     "style": "Versatile",
-    "updated": "2026-10-22",
+    "updated": "2026-12-15",
     "attachments": [
      [
       "Muzzle",
-      "Ivanov QR600",
-      65
-     ],
-     [
-      "Laser",
-      "XRK Clutch-LS",
+      "EXP Firelite 12",
       53
      ],
      [
-      "Stock",
-      "Hanbit 655L-M Stock",
-      33
+      "Barrel",
+      "XRK Rev-1200",
+      14
+     ],
+     [
+      "Laser",
+      "QFL-S4.5",
+      18
+     ],
+     [
+      "Magazine",
+      "30 Round Drum",
+      35
+     ],
+     [
+      "Underbarrel",
+      "Mire-50 Tac Grip",
+      20
+     ]
+    ],
+    "code": "C02-8UWUE-12771"
+   },
+   "dmz": {
+    "style": "Close Range",
+    "updated": "2026-12-15",
+    "attachments": [
+     [
+      "Muzzle",
+      "EXP Firelite 12",
+      53
+     ],
+     [
+      "Barrel",
+      "XRK Rev-1200",
+      14
+     ],
+     [
+      "Laser",
+      "QFL-S4.5",
+      18
+     ],
+     [
+      "Magazine",
+      "30 Round Drum",
+      35
+     ],
+     [
+      "Underbarrel",
+      "Mire-50 Tac Grip",
+      20
+     ]
+    ],
+    "code": "C02-8UWUE-12771"
+   }
+  },
+  "kastov-762": {
+   "pick": null,
+   "mp": {
+    "style": "Versatile",
+    "updated": "2026-12-11",
+    "attachments": [
+     [
+      "Barrel",
+      "FJX Ghostfire 16.3\"",
+      61
      ],
      [
       "Rear Grip",
@@ -608,20 +901,26 @@
       4
      ],
      [
-      "Underbarrel",
-      "FSS Fireline Grip",
-      3
+      "Ammunition",
+      "7.62 Soviet Overpressured",
+      48
      ],
      [
-      "Apex",
-      "Kastov Arc",
-      71
+      "Magazine",
+      "45 Round Mag 7.62",
+      10
+     ],
+     [
+      "Underbarrel",
+      "FSS Tac90 Grip",
+      47
      ]
-    ]
+    ],
+    "code": "A01-43QCD-CXBJ5-XS11"
    },
    "dmz": {
     "style": "Long Range",
-    "updated": "2026-10-23",
+    "updated": "2026-12-11",
     "attachments": [
      [
       "Muzzle",
@@ -629,14 +928,14 @@
       34
      ],
      [
-      "Barrel",
-      "BCS-K 589mm Barrel",
-      24
+      "Laser",
+      "Schlager Visiv-5",
+      30
      ],
      [
-      "Optic",
-      "KV Corsac Holo",
-      63
+      "Rear Grip",
+      "Hanbit TechGrip",
+      4
      ],
      [
       "Magazine",
@@ -645,17 +944,23 @@
      ],
      [
       "Underbarrel",
-      "FSS Fireline Grip",
-      3
+      "FSS Tac90 Grip",
+      47
+     ],
+     [
+      "Apex",
+      "Kastov Arc",
+      71
      ]
-    ]
+    ],
+    "code": "A01-3PXJR-DEI11"
    }
   },
   "kg-7-vulcan": {
-   "pick": "5.1%",
+   "pick": null,
    "mp": {
     "style": "Sniper",
-    "updated": "2026-10-23",
+    "updated": "2026-12-11",
     "attachments": [
      [
       "Muzzle",
@@ -665,17 +970,17 @@
      [
       "Barrel",
       "TT Baem 12\"",
-      null
-     ],
-     [
-      "Bolt",
-      "KT76 Light Bolt",
-      63
+      5
      ],
      [
       "Optic",
       "Schlager 7x",
       19
+     ],
+     [
+      "Stock",
+      "Bruen KG-7 Mk. IV",
+      28
      ],
      [
       "Comb",
@@ -687,11 +992,12 @@
       "KG-7 Drillcharge",
       75
      ]
-    ]
+    ],
+    "code": "R04-2G9Q4-VHSZY-11"
    },
    "dmz": {
     "style": "Sniper",
-    "updated": "2026-10-23",
+    "updated": "2026-12-11",
     "attachments": [
      [
       "Muzzle",
@@ -701,7 +1007,12 @@
      [
       "Barrel",
       "Haebang RMT762 29\"",
-      null
+      43
+     ],
+     [
+      "Optic",
+      "Schlager 7x",
+      19
      ],
      [
       "Stock",
@@ -709,28 +1020,24 @@
       28
      ],
      [
-      "Ammunition",
-      "7.62x54mmR High Velocity",
-      71
+      "Comb",
+      "TT Type 40 Comb",
+      6
      ],
      [
       "Apex",
       "KG-7 Drillcharge",
       75
-     ],
-     [
-      "Comb",
-      "TT Type 40 Comb",
-      6
      ]
-    ]
+    ],
+    "code": "R04-2G9Q4-SD3QB-11"
    }
   },
   "krait-p68": {
-   "pick": "0.4%",
+   "pick": null,
    "mp": {
     "style": "Versatile",
-    "updated": "2026-10-22",
+    "updated": "2026-12-11",
     "attachments": [
      [
       "Muzzle",
@@ -740,7 +1047,7 @@
      [
       "Barrel",
       "SA Omni 5.5\"",
-      null
+      14
      ],
      [
       "Rear Grip",
@@ -762,11 +1069,12 @@
       "Krait P68 Commando",
       38
      ]
-    ]
+    ],
+    "code": "P03-2JD6P-8IXA9-F711"
    },
    "dmz": {
     "style": "Close Range",
-    "updated": "2026-10-23",
+    "updated": "2026-12-11",
     "attachments": [
      [
       "Muzzle",
@@ -776,7 +1084,7 @@
      [
       "Barrel",
       "SA Omni 5.5\"",
-      null
+      14
      ],
      [
       "Optic",
@@ -789,54 +1097,24 @@
       5
      ],
      [
-      "Apex",
-      "Krait P68 Commando",
-      38
-     ],
-     [
       "Trigger Action",
       "P68 Tapper 9",
       33
+     ],
+     [
+      "Apex",
+      "Krait P68 Commando",
+      38
      ]
-    ]
+    ],
+    "code": "P03-AV21G-J4ID1-1"
    }
   },
   "m4": {
-   "pick": "16.3%",
+   "pick": null,
    "mp": {
     "style": "Versatile",
-    "updated": "2026-10-22",
-    "attachments": [
-     [
-      "Muzzle",
-      "XRK Mil-Tac Suppressor",
-      65
-     ],
-     [
-      "Barrel",
-      "18\" LE Crosswind",
-      null
-     ],
-     [
-      "Laser",
-      "SA Laz-500",
-      24
-     ],
-     [
-      "Optic",
-      "ZLR Type C",
-      52
-     ],
-     [
-      "Stock",
-      "Demo Dozer Stock",
-      28
-     ]
-    ]
-   },
-   "dmz": {
-    "style": "Long Range",
-    "updated": "2026-10-23",
+    "updated": "2026-12-11",
     "attachments": [
      [
       "Muzzle",
@@ -845,13 +1123,45 @@
      ],
      [
       "Barrel",
-      "18\" LE Crosswind",
-      null
+      "FT Cannonade 7\"",
+      7
+     ],
+     [
+      "Rear Grip",
+      "Schlager STB Grip",
+      22
+     ],
+     [
+      "Ammunition",
+      "5.56 NATO Overpressured",
+      3
+     ],
+     [
+      "Underbarrel",
+      "FSS Tac90 Grip",
+      17
+     ]
+    ],
+    "code": "A05-43QCD-D1G9C-A311"
+   },
+   "dmz": {
+    "style": "Long Range",
+    "updated": "2026-12-11",
+    "attachments": [
+     [
+      "Muzzle",
+      "FSS IS300",
+      4
      ],
      [
       "Optic",
       "KV Corsac Holo",
       69
+     ],
+     [
+      "Rear Grip",
+      "Schlager STB Grip",
+      22
      ],
      [
       "Magazine",
@@ -860,31 +1170,27 @@
      ],
      [
       "Underbarrel",
-      "FSS Fireline Grip",
-      38
+      "FSS Tac90 Grip",
+      17
      ]
-    ]
+    ],
+    "code": "A05-Y1MY9-5QU91-1"
    }
   },
   "mar-9": {
-   "pick": "0.4%",
+   "pick": null,
    "mp": {
-    "style": "Long Range",
-    "updated": "2026-10-22",
+    "style": "Versatile",
+    "updated": "2026-12-11",
     "attachments": [
      [
-      "Muzzle",
-      "EXP Undertow Gen. 2",
+      "Barrel",
+      "Bruen Reaper-X",
       null
      ],
      [
-      "Optic",
-      "KV Corsac Holo",
-      null
-     ],
-     [
-      "Magazine",
-      "30 Round Mag",
+      "Laser",
+      "SZ Gen.6 PEQ",
       null
      ],
      [
@@ -893,98 +1199,180 @@
       null
      ],
      [
+      "Magazine",
+      "30 Round Mag",
+      null
+     ],
+     [
+      "Underbarrel",
+      "FSS Tac90 Grip",
+      null
+     ],
+     [
       "Apex",
       "MAR-9 Auto",
       null
-     ],
-     [
-      "Laser",
-      "SZ Gen.6 PEQ",
-      null
      ]
-    ]
-   }
-  },
-  "mojave-357": {
-   "pick": "0.1%",
-   "mp": {
-    "style": "Versatile",
-    "updated": "2026-10-22",
+    ],
+    "code": "M02-3M5Z9-XNB11"
+   },
+   "dmz": {
+    "style": "Long Range",
+    "updated": "2026-12-11",
     "attachments": [
      [
-      "Muzzle",
-      "Matuzek H357-M Comp",
-      2
+      "Barrel",
+      "Bruen Reaper-X",
+      null
      ],
      [
-      "Barrel",
-      "Bryson Snub 2\"",
+      "Optic",
+      "KV Corsac Holo",
       null
      ],
      [
       "Rear Grip",
-      "CP37 Grip",
-      35
+      "Schlager PLM-S9",
+      null
+     ],
+     [
+      "Magazine",
+      "30 Round Mag",
+      null
+     ],
+     [
+      "Underbarrel",
+      "FSS Tac90 Grip",
+      null
+     ],
+     [
+      "Apex",
+      "MAR-9 Auto",
+      null
+     ]
+    ],
+    "code": "M02-21HB3-BSNSN-11"
+   }
+  },
+  "mojave-357": {
+   "pick": null,
+   "mp": {
+    "style": "Close Range",
+    "updated": "2026-12-11",
+    "attachments": [
+     [
+      "Barrel",
+      "XRK Greywolf 7.5\"",
+      7
+     ],
+     [
+      "Laser",
+      "Corvus Aves-3",
+      41
+     ],
+     [
+      "Cylinder",
+      "Mojave Speed Cylinder",
+      9
+     ],
+     [
+      "Ammunition",
+      ".357 Magnum Snake Shot",
+      42
      ],
      [
       "Trigger Action",
-      "M357 Light",
-      23
+      "M357 Heavy",
+      8
      ]
-    ]
+    ],
+    "code": "P07-43QCG-82X8M-I311"
    },
    "dmz": {
     "style": "Close Range",
-    "updated": "2026-10-23",
+    "updated": "2026-12-11",
     "attachments": [
      [
       "Muzzle",
-      "Matuzek H357-M Comp",
-      2
+      "Mojave Flash",
+      17
      ],
      [
       "Barrel",
       "XRK Greywolf 7.5\"",
-      null
+      7
+     ],
+     [
+      "Cylinder",
+      "Mojave Speed Cylinder",
+      9
      ],
      [
       "Ammunition",
-      ".357 Magnum Overpressured",
-      19
+      ".357 Magnum Snake Shot",
+      42
      ],
      [
-      "Apex",
-      "Mojave .357 Lawless",
-      44
-     ],
-     [
-      "Laser",
-      "GW MDL-2",
-      5
+      "Trigger Action",
+      "M357 Heavy",
+      8
      ]
-    ]
+    ],
+    "code": "P07-43QCD-L46WK-TW11"
    }
   },
   "mosin-nagant": {
-   "pick": "0.4%",
+   "pick": null,
    "mp": {
-    "style": "Long Range",
-    "updated": "2026-10-22",
+    "style": "Versatile",
+    "updated": "2026-12-11",
     "attachments": [
      [
       "Muzzle",
-      "FTAC Silent Recon",
-      34
+      "330TC2 Gridlock",
+      37
      ],
      [
       "Barrel",
-      "Mosin K025 Barrel",
-      3
+      "Mosin S762 Barrel",
+      60
+     ],
+     [
+      "Bolt",
+      "TV-Light 7-Bolt",
+      57
      ],
      [
       "Optic",
-      "GL K230",
-      24
+      "Cronen R808",
+      9
+     ],
+     [
+      "Stock",
+      "Lockwood Eagle Stock",
+      27
+     ]
+    ],
+    "code": "M03-26ES6-3P15Q-11"
+   },
+   "dmz": {
+    "style": "Long Range",
+    "updated": "2026-12-11",
+    "attachments": [
+     [
+      "Muzzle",
+      "330TC2 Gridlock",
+      37
+     ],
+     [
+      "Bolt",
+      "TV-Light 7-Bolt",
+      57
+     ],
+     [
+      "Optic",
+      "Cronen R808",
+      9
      ],
      [
       "Stock",
@@ -996,45 +1384,15 @@
       "10 Round Mag",
       10
      ]
-    ]
+    ],
+    "code": "M03-26ES6-3P4NH-11"
    }
   },
   "oden": {
-   "pick": "1.1%",
+   "pick": null,
    "mp": {
     "style": "Versatile",
-    "updated": "2026-10-22",
-    "attachments": [
-     [
-      "Muzzle",
-      "VLK SH-S12",
-      17
-     ],
-     [
-      "Laser",
-      "XRK Clutch-LS",
-      47
-     ],
-     [
-      "Optic",
-      "ZLR Type C",
-      34
-     ],
-     [
-      "Magazine",
-      "30 Round Mag",
-      10
-     ],
-     [
-      "Underbarrel",
-      "FSS Fireline Grip",
-      22
-     ]
-    ]
-   },
-   "dmz": {
-    "style": "Long Range",
-    "updated": "2026-10-23",
+    "updated": "2026-12-11",
     "attachments": [
      [
       "Muzzle",
@@ -1042,14 +1400,14 @@
       4
      ],
      [
-      "Barrel",
-      "Rockfall-900 Barrel",
-      5
+      "Comb",
+      "NXK-9F Comb",
+      2
      ],
      [
-      "Optic",
-      "KV Corsac Holo",
-      63
+      "Ammunition",
+      "12.7x55mm Overpressured",
+      49
      ],
      [
       "Magazine",
@@ -1058,53 +1416,50 @@
      ],
      [
       "Underbarrel",
-      "FSS Fireline Grip",
-      22
+      "FSS Tac90 Grip",
+      38
      ]
-    ]
-   }
-  },
-  "oris-8-6": {
-   "pick": "0.7%",
-   "mp": {
-    "style": "Versatile",
-    "updated": "2026-10-22",
-    "attachments": [
-     [
-      "Muzzle",
-      "EXP Undertow Gen. 2",
-      56
-     ],
-     [
-      "Barrel",
-      "EXP Crosstac 22\"",
-      null
-     ],
-     [
-      "Laser",
-      "XRK Clutch-LS",
-      57
-     ],
-     [
-      "Optic",
-      "Cronen R808",
-      12
-     ],
-     [
-      "Rear Grip",
-      "Bruen R7-TC Grip",
-      30
-     ],
-     [
-      "Apex",
-      "Oris 8.6 Razor",
-      70
-     ]
-    ]
+    ],
+    "code": "B01-43QCD-D1G9H-KB11"
    },
    "dmz": {
     "style": "Long Range",
-    "updated": "2026-10-23",
+    "updated": "2026-12-11",
+    "attachments": [
+     [
+      "Muzzle",
+      "TV Multical-77",
+      4
+     ],
+     [
+      "Optic",
+      "KV Corsac Holo",
+      63
+     ],
+     [
+      "Comb",
+      "NXK-9F Comb",
+      2
+     ],
+     [
+      "Magazine",
+      "30 Round Mag",
+      10
+     ],
+     [
+      "Underbarrel",
+      "FSS Tac90 Grip",
+      38
+     ]
+    ],
+    "code": "B01-Y1MY9-5QU91-1"
+   }
+  },
+  "oris-8-6": {
+   "pick": null,
+   "mp": {
+    "style": "Versatile",
+    "updated": "2026-12-11",
     "attachments": [
      [
       "Muzzle",
@@ -1112,19 +1467,14 @@
       56
      ],
      [
-      "Barrel",
-      "EXP Crosstac 22\"",
-      null
-     ],
-     [
       "Optic",
       "Cronen R808",
       12
      ],
      [
-      "Magazine",
-      "20 Round Mag",
-      61
+      "Stock",
+      "SA Dynamo-90 Stock",
+      66
      ],
      [
       "Rear Grip",
@@ -1132,33 +1482,66 @@
       30
      ],
      [
-      "Apex",
-      "Oris 8.6 Razor",
-      70
+      "Underbarrel",
+      "FSS Tac90 Grip",
+      41
      ]
-    ]
-   }
-  },
-  "patriot-xmr": {
-   "pick": "1.6%",
-   "mp": {
-    "style": "Versatile",
-    "updated": "2026-10-22",
+    ],
+    "code": "M01-26EUU-DTKKN-11"
+   },
+   "dmz": {
+    "style": "Long Range",
+    "updated": "2026-12-11",
     "attachments": [
      [
-      "Muzzle",
-      "Meiko 30CAL-SP",
-      62
-     ],
-     [
-      "Laser",
-      "SA Laz-500",
-      12
+      "Barrel",
+      "EXP Shadow-70 14\"",
+      55
      ],
      [
       "Optic",
-      "ZLR Type C",
-      38
+      "Cronen R808",
+      12
+     ],
+     [
+      "Stock",
+      "SA Dynamo-90 Stock",
+      66
+     ],
+     [
+      "Rear Grip",
+      "Bruen R7-TC Grip",
+      30
+     ],
+     [
+      "Underbarrel",
+      "FSS Tac90 Grip",
+      41
+     ]
+    ],
+    "code": "M01-26EUU-C98GW-11"
+   }
+  },
+  "patriot-xmr": {
+   "pick": null,
+   "mp": {
+    "style": "Versatile",
+    "updated": "2026-12-11",
+    "attachments": [
+     [
+      "Muzzle",
+      "EXP Undertow Gen. 2",
+      25
+     ],
+     [
+      "Rear Grip",
+      "EXP TR-Wrap",
+      3
+     ],
+     [
+      "Ammunition",
+      "7.62 NATO Overpressured",
+      7
      ],
      [
       "Magazine",
@@ -1167,19 +1550,20 @@
      ],
      [
       "Underbarrel",
-      "FSS Fireline Grip",
-      33
+      "FSS Tac90 Grip",
+      8
      ],
      [
       "Apex",
       "Patriot XMR Volt",
       72
      ]
-    ]
+    ],
+    "code": "B04-43QCD-CXHTK-HW11"
    },
    "dmz": {
     "style": "Long Range",
-    "updated": "2026-10-23",
+    "updated": "2026-12-11",
     "attachments": [
      [
       "Muzzle",
@@ -1187,14 +1571,14 @@
       25
      ],
      [
-      "Barrel",
-      "EXP Raid Tac 18.5\"",
-      null
-     ],
-     [
       "Optic",
       "KV Corsac Holo",
       48
+     ],
+     [
+      "Rear Grip",
+      "EXP TR-Wrap",
+      3
      ],
      [
       "Magazine",
@@ -1203,22 +1587,28 @@
      ],
      [
       "Underbarrel",
-      "FSS Fireline Grip",
-      33
+      "FSS Tac90 Grip",
+      8
+     ],
+     [
+      "Apex",
+      "Patriot XMR Volt",
+      72
      ]
-    ]
+    ],
+    "code": "B04-Y1MVA-PVJ31-1"
    }
   },
   "ppsh-41": {
-   "pick": "0.9%",
+   "pick": null,
    "mp": {
-    "style": "Close Range",
-    "updated": "2026-10-22",
+    "style": "Versatile",
+    "updated": "2026-12-11",
     "attachments": [
      [
       "Muzzle",
-      "FTAC Silent Recon",
-      12
+      "Haebang BAM70",
+      37
      ],
      [
       "Barrel",
@@ -1227,27 +1617,60 @@
      ],
      [
       "Stock",
-      "MT-L5 Jinhwa",
-      41
+      "Hanbit Janggun-H9",
+      25
+     ],
+     [
+      "Ammunition",
+      "7.62 Tokarev Overpressured",
+      9
      ],
      [
       "Underbarrel",
-      "FSS Fireline Grip",
-      61
+      "FSS Tac90 Grip",
+      2
+     ]
+    ],
+    "code": "S05-43QCD-CRP3G-ZS11"
+   },
+   "dmz": {
+    "style": "Close Range",
+    "updated": "2026-12-15",
+    "attachments": [
+     [
+      "Barrel",
+      "Hanbit Chimmuk-INTR",
+      5
      ],
      [
       "Laser",
       "Schlager Visiv-5",
       4
+     ],
+     [
+      "Optic",
+      "ZLR Type C",
+      7
+     ],
+     [
+      "Stock",
+      "Hanbit Janggun-H9",
+      25
+     ],
+     [
+      "Underbarrel",
+      "FSS Tac90 Grip",
+      2
      ]
-    ]
+    ],
+    "code": "S05-AXMQF-PAXF1-1"
    }
   },
   "rezi-12": {
-   "pick": "0.7%",
+   "pick": null,
    "mp": {
     "style": "Versatile",
-    "updated": "2026-10-22",
+    "updated": "2026-12-11",
     "attachments": [
      [
       "Muzzle",
@@ -1279,11 +1702,12 @@
       "Rezi 12 Enforcer",
       60
      ]
-    ]
+    ],
+    "code": "C03-6ZYX8-GG11"
    },
    "dmz": {
     "style": "Close Range",
-    "updated": "2026-10-23",
+    "updated": "2026-12-11",
     "attachments": [
      [
       "Muzzle",
@@ -1293,7 +1717,12 @@
      [
       "Barrel",
       "ZLR Rogue 90 25\"",
-      null
+      6
+     ],
+     [
+      "Bolt",
+      "XRK Quad-80",
+      49
      ],
      [
       "Stock",
@@ -1301,23 +1730,24 @@
       18
      ],
      [
-      "Apex",
-      "Rezi 12 Enforcer",
+      "Guard",
+      "Demo Service-12G",
       60
      ],
      [
-      "Bolt",
-      "XRK Quad-80",
-      49
+      "Apex",
+      "Rezi 12 Enforcer",
+      60
      ]
-    ]
+    ],
+    "code": "C03-6K4L7-H211"
    }
   },
   "sang-9mm": {
-   "pick": "0.4%",
+   "pick": null,
    "mp": {
     "style": "Versatile",
-    "updated": "2026-10-22",
+    "updated": "2026-12-11",
     "attachments": [
      [
       "Muzzle",
@@ -1325,14 +1755,14 @@
       23
      ],
      [
-      "Barrel",
-      "TT CP-9mm Barrel",
-      6
-     ],
-     [
       "Optic",
       "Z-Dot 9",
       8
+     ],
+     [
+      "Rear Grip",
+      "SANG Wood Grip",
+      3
      ],
      [
       "Magazine",
@@ -1341,19 +1771,20 @@
      ],
      [
       "Trigger Action",
-      "SANG Highmatch",
-      9
+      "SANG Insta-F Trigger",
+      27
      ],
      [
       "Apex",
       "Sang Breach",
       38
      ]
-    ]
+    ],
+    "code": "P04-AV4T9-XXJB1-1"
    },
    "dmz": {
     "style": "Close Range",
-    "updated": "2026-10-23",
+    "updated": "2026-12-11",
     "attachments": [
      [
       "Muzzle",
@@ -1376,23 +1807,56 @@
       25
      ],
      [
-      "Apex",
-      "Sang Breach",
-      38
-     ],
-     [
       "Trigger Action",
       "SANG Highmatch",
       9
+     ],
+     [
+      "Apex",
+      "Sang Breach",
+      38
      ]
-    ]
+    ],
+    "code": "P04-AV364-39GU1-1"
    }
   },
   "signal-50": {
-   "pick": "0.3%",
+   "pick": null,
+   "mp": {
+    "style": "Sniper",
+    "updated": "2026-12-11",
+    "attachments": [
+     [
+      "Muzzle",
+      "FSS DES-Tac70",
+      13
+     ],
+     [
+      "Barrel",
+      "S50-SB Gen.2 22\"",
+      38
+     ],
+     [
+      "Optic",
+      "Schlager 7x",
+      28
+     ],
+     [
+      "Stock",
+      "EXP T50-S Heavy",
+      9
+     ],
+     [
+      "Rear Grip",
+      "GL Zero Drop 6",
+      63
+     ]
+    ],
+    "code": "R02-2G9Q7-TXNBD-11"
+   },
    "dmz": {
     "style": "Sniper",
-    "updated": "2026-10-23",
+    "updated": "2026-12-11",
     "attachments": [
      [
       "Muzzle",
@@ -1402,7 +1866,7 @@
      [
       "Barrel",
       "MR50 Tyrant 29\"",
-      null
+      14
      ],
      [
       "Optic",
@@ -1424,14 +1888,15 @@
       "Signal Inferno",
       74
      ]
-    ]
+    ],
+    "code": "R02-2G9Q7-QSY1B-11"
    }
   },
   "type-73": {
-   "pick": "0.3%",
-   "dmz": {
-    "style": "Long Range",
-    "updated": "2026-10-23",
+   "pick": null,
+   "mp": {
+    "style": "Versatile",
+    "updated": "2026-12-11",
     "attachments": [
      [
       "Muzzle",
@@ -1439,9 +1904,41 @@
       43
      ],
      [
-      "Barrel",
-      "Haebang ET-9D 772mm",
-      37
+      "Laser",
+      "Schlager Visiv-5",
+      27
+     ],
+     [
+      "Optic",
+      "SZ SRE-7",
+      23
+     ],
+     [
+      "Rear Grip",
+      "Assault-L9 Wood Grip",
+      51
+     ],
+     [
+      "Underbarrel",
+      "Bruen Renegade Grip",
+      50
+     ],
+     [
+      "Apex",
+      "Type 73 Assault",
+      64
+     ]
+    ],
+    "code": "L04-KSMFT-I99S1-1"
+   },
+   "dmz": {
+    "style": "Long Range",
+    "updated": "2026-12-11",
+    "attachments": [
+     [
+      "Muzzle",
+      "Ivanov QR600",
+      12
      ],
      [
       "Optic",
@@ -1449,59 +1946,29 @@
       59
      ],
      [
+      "Rear Grip",
+      "Assault-L9 Wood Grip",
+      51
+     ],
+     [
       "Magazine",
       "100 Round Box Mag",
       10
      ],
      [
-      "Laser",
-      "Schlager Visiv-5",
-      27
+      "Underbarrel",
+      "Bruen Renegade Grip",
+      50
      ]
-    ]
+    ],
+    "code": "L04-Y1PFI-5SVF1-1"
    }
   },
   "vel-46": {
-   "pick": "17.6%",
+   "pick": "7%",
    "mp": {
     "style": "Versatile",
-    "updated": "2026-10-22",
-    "attachments": [
-     [
-      "Muzzle",
-      "XRK Herder 40",
-      51
-     ],
-     [
-      "Barrel",
-      "VB-46 Series 11",
-      3
-     ],
-     [
-      "Laser",
-      "XRK Clutch-LS",
-      39
-     ],
-     [
-      "Rear Grip",
-      "V46 R-Skel Grip",
-      9
-     ],
-     [
-      "Underbarrel",
-      "FSS Fireline Grip",
-      10
-     ],
-     [
-      "Apex",
-      "VEL 46 Snap",
-      60
-     ]
-    ]
-   },
-   "dmz": {
-    "style": "Close Range",
-    "updated": "2026-10-23",
+    "updated": "2026-12-11",
     "attachments": [
      [
       "Muzzle",
@@ -1514,33 +1981,71 @@
       3
      ],
      [
+      "Rear Grip",
+      "Sakin Rubber Grip",
+      52
+     ],
+     [
+      "Ammunition",
+      "4.6x30mm Overpressured",
+      43
+     ],
+     [
+      "Underbarrel",
+      "FSS Tac90 Grip",
+      46
+     ],
+     [
+      "Apex",
+      "VEL 46 Snap",
+      60
+     ]
+    ],
+    "code": "S03-43QCD-D4EP7-KU11"
+   },
+   "dmz": {
+    "style": "Close Range",
+    "updated": "2026-12-11",
+    "attachments": [
+     [
+      "Muzzle",
+      "FSS Crackdown",
+      4
+     ],
+     [
+      "Barrel",
+      "XRK Tango 380 Barrel",
+      25
+     ],
+     [
+      "Rear Grip",
+      "Sakin Rubber Grip",
+      52
+     ],
+     [
       "Magazine",
       "60 Round Drum",
       33
      ],
      [
       "Underbarrel",
-      "FSS Fireline Grip",
-      10
+      "FSS Tac90 Grip",
+      46
      ],
      [
       "Apex",
       "VEL 46 Snap",
       60
-     ],
-     [
-      "Laser",
-      "Schlager Visiv-5",
-      23
      ]
-    ]
+    ],
+    "code": "S03-45J1L-RQ11"
    }
   },
   "warlord": {
-   "pick": "0.1%",
+   "pick": null,
    "mp": {
-    "style": "Versatile",
-    "updated": "2026-10-22",
+    "style": "Close Range",
+    "updated": "2026-12-11",
     "attachments": [
      [
       "Muzzle",
@@ -1572,11 +2077,12 @@
       "Warlord Lumen",
       59
      ]
-    ]
+    ],
+    "code": "C04-3YJ11-ZY11"
    },
    "dmz": {
     "style": "Close Range",
-    "updated": "2026-10-23",
+    "updated": "2026-12-11",
     "attachments": [
      [
       "Muzzle",
@@ -1589,9 +2095,14 @@
       40
      ],
      [
+      "Bolt",
+      "L-Strike Bolt",
+      31
+     ],
+     [
       "Stock",
-      "Mugi D40 Stock",
-      5
+      "Mugi Tac-717 Stock",
+      31
      ],
      [
       "Underbarrel",
@@ -1599,54 +2110,51 @@
       55
      ],
      [
-      "Rear Grip",
-      "DV3-Sinsok Grip",
-      8
-     ],
-     [
       "Apex",
       "Warlord Lumen",
       59
      ]
-    ]
+    ],
+    "code": "C04-3SKJY-9J71"
    }
   },
   "wz-55-striga": {
-   "pick": "1.2%",
+   "pick": null,
    "mp": {
     "style": "Versatile",
-    "updated": "2026-10-22",
+    "updated": "2026-12-11",
     "attachments": [
      [
       "Muzzle",
-      "330TC2 Gridlock",
-      28
+      "FTAC Silent Recon",
+      13
      ],
      [
-      "Barrel",
-      "GW Sender 500",
-      5
-     ],
-     [
-      "Laser",
-      "XRK Clutch-LS",
-      8
+      "Optic",
+      "ZLR Type C",
+      48
      ],
      [
       "Rear Grip",
-      "Matuzek 532-L Grip",
-      15
+      "Striga Wood Grip",
+      4
+     ],
+     [
+      "Ammunition",
+      "9mm Makarov Overpressured",
+      9
      ],
      [
       "Magazine",
       "35 Round Mag",
       10
      ]
-    ]
+    ],
+    "code": "S04-3KA8Z-I5DIH-LH11"
    },
    "dmz": {
     "style": "Close Range",
-    "updated": "2026-10-23",
+    "updated": "2026-12-11",
     "attachments": [
      [
       "Muzzle",
@@ -1659,43 +2167,39 @@
       44
      ],
      [
+      "Laser",
+      "QFL-S4.5",
+      45
+     ],
+     [
+      "Ammunition",
+      "9mm Makarov Overpressured",
+      9
+     ],
+     [
       "Magazine",
       "50 Round Drum Mag",
       49
      ],
      [
-      "Rear Grip",
-      "FTAC Guard5",
-      34
-     ],
-     [
       "Apex",
       "Wz.55 Striga Rampage",
       60
-     ],
-     [
-      "Laser",
-      "QFL-S4.5",
-      45
      ]
-    ]
+    ],
+    "code": "S04-3K9YD-EQDHB-BN11"
    }
   },
   "x-58-nyx": {
-   "pick": "1.1%",
+   "pick": null,
    "mp": {
     "style": "Versatile",
-    "updated": "2026-10-22",
+    "updated": "2026-12-11",
     "attachments": [
      [
       "Barrel",
-      "Doksa 4F 305mm",
-      37
-     ],
-     [
-      "Laser",
-      "XRK Clutch-LS",
-      38
+      "Mugi HYU-90 228mm",
+      5
      ],
      [
       "Stock",
@@ -1704,29 +2208,40 @@
      ],
      [
       "Rear Grip",
-      "Mugi 050-T Grip",
-      6
+      "Mugi-X Wrap",
+      40
+     ],
+     [
+      "Ammunition",
+      "5.8x21mm Overpressured",
+      8
      ],
      [
       "Underbarrel",
-      "FSS Fireline Grip",
-      19
+      "FSS Tac90 Grip",
+      39
      ]
-    ]
+    ],
+    "code": "S08-3K9Y5-MXR5C-1L11"
    },
    "dmz": {
     "style": "Close Range",
-    "updated": "2026-10-23",
+    "updated": "2026-12-11",
     "attachments": [
      [
-      "Barrel",
-      "LX3-V 409mm",
-      44
+      "Laser",
+      "Schlager Visiv-5",
+      12
      ],
      [
       "Stock",
       "No Stock",
       17
+     ],
+     [
+      "Rear Grip",
+      "Mugi-X Wrap",
+      40
      ],
      [
       "Magazine",
@@ -1735,15 +2250,16 @@
      ],
      [
       "Underbarrel",
-      "FSS Fireline Grip",
-      19
+      "FSS Tac90 Grip",
+      39
      ],
      [
-      "Laser",
-      "Schlager Visiv-5",
-      12
+      "Apex",
+      "X-58 Void",
+      53
      ]
-    ]
+    ],
+    "code": "S08-3Q4AC-M7S11"
    }
   }
  }

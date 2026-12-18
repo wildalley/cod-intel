@@ -1,3 +1,5 @@
+import type { Threat } from './threat';
+export { THREAT, type Threat } from './threat';
 import official from './official-map.json';
 import { localImage, smallImage } from '../../lib/images';
 
@@ -25,6 +27,9 @@ export const OFFICIAL_MAP = official as {
   markers: OfficialMarker[];
   details: Record<string, OfficialDetail>;
 };
+// Russian Border Zone additions in the official Season 1 marker feed.
+export const RUSSIAN_ZONE = OFFICIAL_MAP.markers.filter(marker => marker.id >= 7055 && marker.id <= 7082);
+
 for (const detail of Object.values(OFFICIAL_MAP.details)) {
   detail.images = detail.images.map(image => ({ ...image, src: localImage(image.src), thumb: smallImage(image.src) }));
 }
@@ -105,16 +110,6 @@ export const GROUP_LABELS: Record<LayerGroup, string> = {
   fortress: '要塞',
   combat: '战斗与侦察',
   utility: '补给与设施',
-};
-
-export type Threat = 'Low' | 'Medium' | 'High' | 'Critical' | 'Extreme';
-
-export const THREAT: Record<Threat, { rank: number }> = {
-  Low: { rank: 1 },
-  Medium: { rank: 2 },
-  High: { rank: 3 },
-  Critical: { rank: 4 },
-  Extreme: { rank: 5 },
 };
 
 export interface MajorPoi {

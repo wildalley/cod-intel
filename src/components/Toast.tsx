@@ -1,3 +1,4 @@
+import { Button } from './ui/button';
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { useT } from '../lib/i18n';
 
@@ -20,7 +21,7 @@ export function useToast(timeout = 5000) {
   const view = toast ? (
     <div className="toast" role="status">
       <span>{toast.message}</span>
-      {toast.undo && <button type="button" onClick={() => { toast.undo?.(); setToast(null); }}>{tr('撤销')}</button>}
+      {toast.undo && <Button variant="plain" onClick={() => { toast.undo?.(); setToast(null); }}>{tr('撤销')}</Button>}
     </div>
   ) : null;
   return { show, view };

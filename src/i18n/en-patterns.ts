@@ -58,7 +58,6 @@ export const EN_PATTERNS: Record<string, string> = {
   '获得分歧后开放：击杀 # 名三级及以上敌人': 'After Divergence: kill # Tier 3+ enemies',
   '完成赤流后开放：单次部署带出 # 枚中尉兵牌，达成 # 次': 'After Chiral: exfil # Lieutenant dog tags in one deployment, # times',
   '完成涟漪潮后开放：用满级特遣队员持传奇武器击杀 # 次': 'After Ripple Tide: # kills with Legendary weapons on a max-level Operator',
-  '战区大师迷彩 #，条件第 # 赛季公布': 'Warzone mastery camo #; requirements arrive in Season #',
   '进入武器巅峰 # 并达到 # 级': 'Enter Weapon Prestige # and reach level #',
   '武器巅峰 # 达到满级': 'Max out Weapon Prestige #',
   '武器巅峰大师等级 #': 'Weapon Prestige Master level #',

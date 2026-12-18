@@ -1,0 +1,105 @@
+[
+  {
+    "id": "x01-vest",
+    "name": "3.5-Plate Armor Vest",
+    "zh": "强化型三板防弹衣",
+    "category": "插板背心",
+    "desc": "",
+    "cost": {
+      "Specter Fabric Sample": 1,
+      "Power Regulator": 2,
+      "Structural Alloy": 5
+    }
+  },
+  {
+    "id": "x01-survivor-box",
+    "name": "Survivor Box",
+    "zh": "幸存者箱",
+    "category": "战场升级",
+    "desc": "",
+    "cost": {
+      "SR-16 Bio Agent Sample": 1,
+      "Ballistic Fabric": 2,
+      "High-Tenacity Fibers": 3
+    }
+  },
+  {
+    "id": "x01-argonaut",
+    "name": "Argonaut Armor",
+    "zh": "阿尔戈英雄护甲",
+    "category": "火力支援",
+    "desc": "",
+    "cost": {
+      "Specter Fabric Sample": 1,
+      "Alloyed Plating": 2,
+      "High-Tenacity Fibers": 5
+    }
+  },
+  {
+    "id": "x01-blank-keycard",
+    "name": "Encodable Blank Keycard",
+    "zh": "可编码空白钥匙卡",
+    "category": "钥匙卡",
+    "desc": "",
+    "cost": {
+      "Printed Circuit Board": 6,
+      "Control Units": 8
+    }
+  },
+  {
+    "id": "x01-exfil-keycard",
+    "name": "Staff Emergency Exfil Keycard",
+    "zh": "员工紧急撤离钥匙卡",
+    "category": "钥匙卡",
+    "desc": "",
+    "cost": {
+      "CPU": 2,
+      "Printed Circuit Board": 4,
+      "Control Units": 8
+    }
+  },
+  {
+    "id": "x01-compounds",
+    "name": "Experimental Compounds",
+    "zh": "实验化合物",
+    "category": "材料",
+    "desc": "",
+    "cost": {
+      "Volatile Explosives": 2,
+      "Binding Catalyst": 5
+    }
+  },
+  {
+    "id": "x01-composites",
+    "name": "Military Composites",
+    "zh": "军用复合材料",
+    "category": "材料",
+    "desc": "",
+    "cost": {
+      "Nylon Laminate": 2,
+      "Nylon Cloth": 5
+    }
+  },
+  {
+    "id": "x01-alloy",
+    "name": "Nano-Structured Alloy",
+    "zh": "纳米结构合金",
+    "category": "材料",
+    "desc": "",
+    "cost": {
+      "Turned Components": 2,
+      "Structural Alloy": 5
+    }
+  },
+  {
+    "id": "x01-rf-module",
+    "name": "Prototype RF Module",
+    "zh": "射频模块原型",
+    "category": "材料",
+    "desc": "",
+    "cost": {
+      "Power Regulator": 2,
+      "CPU": 5
+    }
+  }
+]

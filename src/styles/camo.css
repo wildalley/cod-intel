@@ -43,13 +43,8 @@
 .camo-seg { display: inline-flex; border: 1px solid var(--line-2); border-radius: var(--radius); overflow: hidden; }
 .camo-seg button { height: 34px; padding: 0 12px; border: 0; background: none; color: var(--text-2); font: 600 12.5px var(--font); cursor: pointer; }
 .camo-seg button + button { border-left: 1px solid var(--line); }
-.camo-seg button[aria-pressed="true"] { background: var(--panel-3); color: var(--text); }
+.camo-seg button[data-state=on] { background: var(--panel-3); color: var(--text); }
 .camo-chips { display: inline-flex; flex-wrap: wrap; align-items: center; gap: 6px; }
-.camo-chips label { cursor: pointer; }
-.camo-chips input { position: absolute; opacity: 0; pointer-events: none; }
-.camo-chips b { display: inline-block; padding: 3px 9px; border: 1px solid var(--line-2); border-radius: 999px; color: var(--muted); font: 600 12px var(--font); }
-.camo-chips input:checked + b { border-color: var(--text-2); color: var(--text); background: var(--panel-3); }
-.camo-chips input:focus-visible + b { outline: 2px solid var(--accent); outline-offset: 2px; }
 .camo-tabs { margin: 4px 0 12px; }
 .camo-tabs .tab { overflow: hidden; }
 .camo-tab-bar { position: absolute; left: 0; bottom: 0; height: 2px; background: var(--green); opacity: 0.7; }
@@ -108,11 +103,8 @@
 .camo-stages li.done { border-color: rgba(115, 185, 140, 0.45); color: var(--green); }
 .camo-stages li.current { border-color: var(--accent); color: var(--accent); }
 .camo-detail-progress { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 10px; }
-.camo-group, .camo-fold summary { display: flex; align-items: baseline; gap: 8px; margin: 6px 0 4px; color: var(--text-2); font: 700 13px var(--font); letter-spacing: 0.02em; }
-.camo-group small, .camo-fold summary small { color: var(--muted); }
-.camo-fold summary { cursor: pointer; list-style: none; }
-.camo-fold summary::before { content: "▸"; color: var(--muted); }
-.camo-fold[open] summary::before { content: "▾"; }
+.camo-group { display: flex; align-items: baseline; gap: 8px; margin: 6px 0 4px; color: var(--text-2); font: 700 13px var(--font); letter-spacing: 0.02em; }
+.camo-group small { color: var(--muted); }
 .camo-rows { display: grid; gap: 4px; margin: 0; padding: 0; list-style: none; }
 .camo-row { display: grid; grid-template-columns: 64px minmax(0, 1fr) auto; align-items: center; gap: 10px; padding: 6px 8px; border: 1px solid var(--line); border-radius: 4px; background: var(--panel); }
 .camo-row.active { border-left: 3px solid var(--accent); }
@@ -124,7 +116,6 @@
 .camo-swatch.glyph { color: var(--muted); font: 700 11px var(--font); cursor: default; }
 .camo-swatch.glyph.mastery { color: #ff8ad6; }
 .camo-row-label { display: grid; grid-template-columns: 20px minmax(0, 1fr); align-items: start; gap: 8px; cursor: pointer; }
-.camo-row-label input { width: 16px; height: 16px; margin-top: 3px; accent-color: var(--accent); }
 .camo-row-main { display: grid; gap: 2px; min-width: 0; }
 .camo-row-title { display: flex; flex-wrap: wrap; align-items: center; gap: 5px; }
 .camo-row-req { color: var(--text-2); font-size: 13px; }

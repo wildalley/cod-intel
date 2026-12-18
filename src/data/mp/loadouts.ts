@@ -2,28 +2,32 @@ import builds from './builds.json';
 import type { GearCat } from './gear';
 
 export type Attachment = [slot: string, name: string, level: number | null];
-export interface Build { style: string; updated: string; attachments: Attachment[] }
+export interface Build { style: string; updated: string; attachments: Attachment[]; code?: string }
 export interface WeaponBuilds { pick: string | null; mp?: Build; dmz?: Build }
 
-// Free builds from each CODMunity weapon page (MP "Versatile"/role build and the
-// DMZ build), snapshot of 2026-10-24. The game launched 2026-10-23, so these are
-// first-week picks built on beta data; levels are the weapon level that unlocks
-// each attachment.
-export const BUILDS = builds as unknown as { source: string; fetched: string; weapons: Record<string, WeaponBuilds> };
+// Public CODMunity weapon pages, with per-mode dates and a separate MP ranking.
+interface BuildSnapshot {
+  source: string;
+  fetched: string;
+  rankingUpdated: string;
+  tiers: Record<string, string[]>;
+  weapons: Record<string, WeaponBuilds>;
+}
+
+export const BUILDS = builds as unknown as BuildSnapshot;
+
 export const weaponBuilds = (id: string): WeaponBuilds | undefined => BUILDS.weapons[id];
 
 export const STYLE_NAMES: Record<string, string> = {
   Versatile: '全能', 'Close Range': '近距离', 'Long Range': '远距离', Sniper: '狙击',
 };
 
-// CODMunity's MP meta ranking, 2026-10-23.
-export const META_TIERS: { tier: string; label: string; weapons: string[] }[] = [
-  { tier: 'S', label: '绝对主流', weapons: ['han-86', 'vel-46', 'kg-7-vulcan', 'm4', 'iso-nightshade'] },
-  { tier: 'A', label: '主流', weapons: ['x-58-nyx', 'hyeon-burst', 'signal-50', 'kastov-762', 'type-73'] },
-  { tier: 'B', label: '有竞争力', weapons: ['cronen-squall', 'wz-55-striga', 'finn-lmg', 'oris-8-6', 'apoc-338'] },
-  { tier: 'C', label: '很好用', weapons: ['patriot-xmr', 'mar-9', 'mosin-nagant', 'axion', 'rezi-12', 'ppsh-41', 'warlord', 'astaroth-57', 'oden'] },
-  { tier: 'D', label: '可用', weapons: ['krait-p68', 'sang-9mm', 'mojave-357', '50-gs'] },
-];
+const TIER_LABELS: Record<string, string> = {
+  S: '绝对主流', A: '主流', B: '有竞争力', C: '很好用', D: '可用',
+};
+export const META_TIERS = Object.entries(BUILDS.tiers)
+  .filter(([, weapons]) => weapons.length > 0)
+  .map(([tier, weapons]) => ({ tier, label: TIER_LABELS[tier] ?? tier, weapons }));
 
 export interface Kit {
   id: string;

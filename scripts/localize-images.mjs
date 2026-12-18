@@ -31,7 +31,12 @@ for (const url of [...urls].sort()) {
   const small = path.replace(/\.webp$/, '.sm.webp');
   const exists = file => access(file).then(() => true, () => false);
   if (!(await exists(path))) {
-    const response = await fetch(url, { headers: { 'User-Agent': UA } });
+    const response = await fetch(url, { signal: AbortSignal.timeout(20000), headers: { 'User-Agent': UA } });
+    if (response.status === 404) {
+      delete map[url];
+      console.warn(`Official image unavailable: ${url}`);
+      continue;
+    }
     if (!response.ok) throw new Error(`${response.status} ${url}`);
     const input = Buffer.from(await response.arrayBuffer());
     await sharp(input).resize({ width: MAX_WIDTH, withoutEnlargement: true }).webp({ quality: 80 }).toFile(path);

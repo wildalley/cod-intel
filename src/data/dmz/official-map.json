@@ -1,7 +1,7 @@
 {
  "source": "https://www.callofduty.com/guides/modernwarfare4/dmz-maps/hajin",
- "fetched": "2026-10-26",
- "tiles": "https://imgs.callofduty.com/cdn/blog/guides/maps/mw4/dmz/hajin/baselayer/v1/tiles/{z}/{x}/{y}.png",
+ "fetched": "2026-12-18",
+ "tiles": "https://imgs.callofduty.com/cdn/blog/guides/maps/mw4/dmz/hajin/baselayer/v2/tiles/{z}/{x}/{y}.png",
  "size": 4096,
  "maxZoom": 4,
  "icons": {
@@ -28,974 +28,1170 @@
  },
  "markers": [
   {
-   "id": 6007,
+   "id": 6917,
    "name": "14th Political Prison",
    "category": "poiLabel",
    "x": 1248,
    "y": 1622
   },
   {
-   "id": 6008,
+   "id": 6918,
    "name": "Chang-san Air Base",
    "category": "poiLabel",
    "x": 1024,
    "y": 2316
   },
   {
-   "id": 6009,
+   "id": 6919,
    "name": "Deadtown",
    "category": "poiLabel",
    "x": 1240,
    "y": 2727
   },
   {
-   "id": 6010,
+   "id": 6920,
    "name": "Imjin Farmland",
    "category": "poiLabel",
    "x": 1595,
    "y": 2799
   },
   {
-   "id": 6011,
+   "id": 6921,
    "name": "Cheongun Village",
    "category": "poiLabel",
    "x": 2106,
    "y": 2015
   },
   {
-   "id": 6012,
+   "id": 6922,
    "name": "Haneul Nuclear Reactor",
    "category": "poiLabel",
    "x": 2878,
    "y": 1921
   },
   {
-   "id": 6013,
+   "id": 6923,
    "name": "Mirae General Hospital",
    "category": "poiLabel",
    "x": 2280,
    "y": 2184
   },
   {
-   "id": 6014,
+   "id": 6924,
    "name": "NuriGo Mall",
    "category": "poiLabel",
    "x": 2636,
    "y": 2380
   },
   {
-   "id": 6015,
+   "id": 6925,
    "name": "Cheonwang Peak Array",
    "category": "poiLabel",
    "x": 2039,
    "y": 2554
   },
   {
-   "id": 6016,
+   "id": 6926,
    "name": "The Grid",
    "category": "poiLabel",
    "x": 2473,
    "y": 2555
   },
   {
-   "id": 6017,
+   "id": 6927,
    "name": "Songdo Wharf",
    "category": "poiLabel",
    "x": 2868,
    "y": 2691
   },
   {
-   "id": 6018,
+   "id": 6928,
    "name": "Wolves Stadium",
    "category": "poiLabel",
    "x": 2352,
    "y": 2779
   },
   {
-   "id": 6019,
+   "id": 6929,
    "name": "Hajin River Heights",
    "category": "poiLabel",
    "x": 2539,
    "y": 2932
   },
   {
-   "id": 6020,
+   "id": 6930,
    "name": "Jayon Warehouses",
    "category": "poiLabelSecondary",
    "x": 1048,
    "y": 1171
   },
   {
-   "id": 6021,
+   "id": 6931,
    "name": "Russian Border Crossing (West)",
    "category": "poiLabelSecondary",
    "x": 1321,
    "y": 1242
   },
   {
-   "id": 6022,
+   "id": 6932,
    "name": "Russian Border Crossing",
    "category": "poiLabelSecondary",
    "x": 1945,
    "y": 1806
   },
   {
-   "id": 6023,
+   "id": 6933,
    "name": "Russian Border Crossing (East)",
    "category": "poiLabelSecondary",
    "x": 2584,
    "y": 1909
   },
   {
-   "id": 6024,
+   "id": 6934,
    "name": "Hanrim Village",
    "category": "poiLabelSecondary",
    "x": 1424,
    "y": 1386
   },
   {
-   "id": 6025,
+   "id": 6935,
    "name": "Revolution Dam",
    "category": "poiLabelSecondary",
    "x": 1667,
    "y": 1468
   },
   {
-   "id": 6026,
+   "id": 6936,
    "name": "Tong-il Village",
    "category": "poiLabelSecondary",
    "x": 1696,
    "y": 1779
   },
   {
-   "id": 6027,
+   "id": 6937,
    "name": "Pyonghwa Village",
    "category": "poiLabelSecondary",
    "x": 1515,
    "y": 2063
   },
   {
-   "id": 6028,
+   "id": 6938,
    "name": "Namjin Riverside",
    "category": "poiLabelSecondary",
    "x": 1805,
    "y": 3199
   },
   {
-   "id": 6029,
+   "id": 6939,
    "name": "South Island",
    "category": "poiLabelSecondary",
    "x": 2684,
    "y": 3075
   },
   {
-   "id": 6030,
+   "id": 6940,
    "name": "Cheongun Outskirts",
    "category": "poiLabelSecondary",
    "x": 1926,
    "y": 1909
   },
   {
-   "id": 6031,
+   "id": 6941,
    "name": "Imjin Suburb",
    "category": "poiLabelSecondary",
    "x": 1728,
    "y": 2383
   },
   {
-   "id": 6032,
+   "id": 6942,
    "name": "Mujin Pass",
    "category": "poiLabelSecondary",
    "x": 2024,
    "y": 2348
   },
   {
-   "id": 6033,
+   "id": 6943,
    "name": "Daesong Ridge",
    "category": "poiLabelSecondary",
    "x": 2019,
    "y": 2722
   },
   {
-   "id": 6034,
+   "id": 6944,
    "name": "Oamsik Turtle Islands",
    "category": "poiLabelSecondary",
    "x": 3004,
    "y": 2302
   },
   {
-   "id": 6035,
+   "id": 6945,
    "name": "NuriGO West",
    "category": "poiLabelSecondary",
    "x": 2476,
    "y": 2373
   },
   {
-   "id": 6036,
+   "id": 6946,
    "name": "Shoreline Station",
    "category": "poiLabelSecondary",
    "x": 2888,
    "y": 2390
   },
   {
-   "id": 6037,
+   "id": 6947,
    "name": "NuriGO East",
    "category": "poiLabelSecondary",
    "x": 2752,
    "y": 2441
   },
   {
-   "id": 6038,
+   "id": 6948,
    "name": "DBN Headquarters",
    "category": "poiLabelSecondary",
    "x": 2546,
    "y": 2489
   },
   {
-   "id": 6039,
+   "id": 6949,
    "name": "Hanex Bank",
    "category": "poiLabelSecondary",
    "x": 2578,
    "y": 2547
   },
   {
-   "id": 6040,
+   "id": 6950,
    "name": "Construction Zone",
    "category": "poiLabelSecondary",
    "x": 2731,
    "y": 2654
   },
   {
-   "id": 6041,
+   "id": 6951,
    "name": "Songdo Pier",
    "category": "poiLabelSecondary",
    "x": 3093,
    "y": 2753
   },
   {
-   "id": 6042,
+   "id": 6952,
    "name": "Compound Foxtrot",
    "category": "dmz_compound",
    "x": 1107,
    "y": 1999
   },
   {
-   "id": 6043,
+   "id": 6953,
    "name": "Compound Alpha",
    "category": "dmz_compound",
    "x": 1911,
    "y": 2865
   },
   {
-   "id": 6044,
+   "id": 6954,
    "name": "Compound Bravo",
    "category": "dmz_compound",
    "x": 2120,
    "y": 3022
   },
   {
-   "id": 6045,
+   "id": 6955,
    "name": "Compound Charlie",
    "category": "dmz_compound",
    "x": 1679,
    "y": 2106
   },
   {
-   "id": 6046,
+   "id": 6956,
    "name": "Compound Delta",
    "category": "dmz_compound",
    "x": 2786,
    "y": 2174
   },
   {
-   "id": 6047,
+   "id": 6957,
    "name": "Compound Echo",
    "category": "dmz_compound",
    "x": 2544,
    "y": 2855
   },
   {
-   "id": 6048,
+   "id": 6958,
    "name": "The Citadel",
    "category": "dmz_fortress_theCitadel",
    "x": 1200,
    "y": 1671
   },
   {
-   "id": 6049,
+   "id": 6959,
    "name": "Heavenly Luck Casino",
    "category": "dmz_fortress_heavenlyLuckCasino",
    "x": 2221,
    "y": 1924
   },
   {
-   "id": 6050,
+   "id": 6960,
    "name": "Mirae General Hospital",
    "category": "dmz_fortress_miraeGeneralHospital",
    "x": 2285,
    "y": 2253
   },
   {
-   "id": 6051,
+   "id": 6961,
    "name": "Admin Complex No. 2",
    "category": "dmz_fortress_adminComplexNo2",
    "x": 1044,
    "y": 2321
   },
   {
-   "id": 6052,
+   "id": 6962,
    "name": "Re-Education Center",
    "category": "dmz_fortress_reEducationCenter",
    "x": 1159,
    "y": 2699
   },
   {
-   "id": 6053,
+   "id": 6963,
    "name": "Rice Mill",
    "category": "dmz_fortress_riceMill",
    "x": 1680,
    "y": 2943
   },
   {
-   "id": 6054,
+   "id": 6964,
    "name": "NuriGO Mall",
    "category": "dmz_fortress_nurigoMall",
    "x": 2654,
    "y": 2412
   },
   {
-   "id": 6055,
+   "id": 6965,
    "name": "Gas Station",
    "category": "dmz_gasStation",
    "x": 1568,
    "y": 1479
   },
   {
-   "id": 6056,
+   "id": 6966,
    "name": "Gas Station",
    "category": "dmz_gasStation",
    "x": 1577,
    "y": 1953
   },
   {
-   "id": 6057,
+   "id": 6967,
    "name": "Gas Station",
    "category": "dmz_gasStation",
    "x": 1415,
    "y": 2135
   },
   {
-   "id": 6058,
+   "id": 6968,
    "name": "Gas Station",
    "category": "dmz_gasStation",
    "x": 1226,
    "y": 2539
   },
   {
-   "id": 6059,
+   "id": 6969,
    "name": "Gas Station",
    "category": "dmz_gasStation",
    "x": 1061,
    "y": 2786
   },
   {
-   "id": 6060,
+   "id": 6970,
    "name": "Gas Station",
    "category": "dmz_gasStation",
    "x": 1645,
    "y": 3099
   },
   {
-   "id": 6061,
+   "id": 6971,
    "name": "Gas Station",
    "category": "dmz_gasStation",
    "x": 1937,
    "y": 3246
   },
   {
-   "id": 6062,
+   "id": 6972,
    "name": "Gas Station",
    "category": "dmz_gasStation",
    "x": 1960,
    "y": 2028
   },
   {
-   "id": 6063,
+   "id": 6973,
    "name": "Gas Station",
    "category": "dmz_gasStation",
    "x": 2413,
    "y": 1988
   },
   {
-   "id": 6064,
+   "id": 6974,
    "name": "Gas Station",
    "category": "dmz_gasStation",
    "x": 2628,
    "y": 2094
   },
   {
-   "id": 6065,
+   "id": 6975,
    "name": "Gas Station",
    "category": "dmz_gasStation",
    "x": 1730,
    "y": 2403
   },
   {
-   "id": 6066,
+   "id": 6976,
    "name": "Gas Station",
    "category": "dmz_gasStation",
    "x": 2182,
    "y": 2442
   },
   {
-   "id": 6067,
+   "id": 6977,
    "name": "Gas Station",
    "category": "dmz_gasStation",
    "x": 2451,
    "y": 2366
   },
   {
-   "id": 6068,
+   "id": 6978,
    "name": "Gas Station",
    "category": "dmz_gasStation",
    "x": 2721,
    "y": 2319
   },
   {
-   "id": 6069,
+   "id": 6979,
    "name": "Gas Station",
    "category": "dmz_gasStation",
    "x": 2076,
    "y": 2827
   },
   {
-   "id": 6070,
+   "id": 6980,
    "name": "Gas Station",
    "category": "dmz_gasStation",
    "x": 2309,
    "y": 2874
   },
   {
-   "id": 6071,
+   "id": 6981,
    "name": "Gas Station",
    "category": "dmz_gasStation",
    "x": 2715,
    "y": 2710
   },
   {
-   "id": 6072,
+   "id": 6982,
    "name": "Gas Station",
    "category": "dmz_gasStation",
    "x": 2968,
    "y": 2568
   },
   {
-   "id": 6073,
+   "id": 6983,
    "name": "Marine Gas Station",
    "category": "dmz_marineGasStation",
    "x": 1348,
    "y": 1304
   },
   {
-   "id": 6074,
+   "id": 6984,
    "name": "Marine Gas Station",
    "category": "dmz_marineGasStation",
    "x": 2229,
    "y": 1779
   },
   {
-   "id": 6075,
+   "id": 6985,
    "name": "Marine Gas Station",
    "category": "dmz_marineGasStation",
    "x": 3079,
    "y": 1994
   },
   {
-   "id": 6076,
+   "id": 6986,
    "name": "Marine Gas Station",
    "category": "dmz_marineGasStation",
    "x": 3104,
    "y": 2701
   },
   {
-   "id": 6077,
+   "id": 6987,
    "name": "Marine Gas Station",
    "category": "dmz_marineGasStation",
    "x": 2423,
    "y": 3060
   },
   {
-   "id": 6078,
+   "id": 6988,
    "name": "Marine Gas Station",
    "category": "dmz_marineGasStation",
    "x": 2489,
    "y": 3306
   },
   {
-   "id": 6079,
+   "id": 6989,
    "name": "Fire Station",
    "category": "dmz_fireStation",
    "x": 1303,
    "y": 1350
   },
   {
-   "id": 6080,
+   "id": 6990,
    "name": "Fire Station",
    "category": "dmz_fireStation",
    "x": 1399,
    "y": 2097
   },
   {
-   "id": 6081,
+   "id": 6991,
    "name": "Fire Station",
    "category": "dmz_fireStation",
    "x": 1295,
    "y": 2466
   },
   {
-   "id": 6082,
+   "id": 6992,
    "name": "Fire Station",
    "category": "dmz_fireStation",
    "x": 2029,
    "y": 2035
   },
   {
-   "id": 6083,
+   "id": 6993,
    "name": "Fire Station",
    "category": "dmz_fireStation",
    "x": 2741,
    "y": 2449
   },
   {
-   "id": 6084,
+   "id": 6994,
    "name": "Fire Station",
    "category": "dmz_fireStation",
    "x": 1602,
    "y": 3090
   },
   {
-   "id": 6085,
+   "id": 6995,
    "name": "Police Station",
    "category": "dmz_policeStation",
    "x": 1643,
    "y": 1523
   },
   {
-   "id": 6086,
+   "id": 6996,
    "name": "Police Station",
    "category": "dmz_policeStation",
    "x": 1426,
    "y": 2058
   },
   {
-   "id": 6087,
+   "id": 6997,
    "name": "Police Station",
    "category": "dmz_policeStation",
    "x": 2086,
    "y": 1916
   },
   {
-   "id": 6088,
+   "id": 6998,
    "name": "Police Station",
    "category": "dmz_policeStation",
    "x": 2677,
    "y": 2322
   },
   {
-   "id": 6089,
+   "id": 6999,
    "name": "Police Station",
    "category": "dmz_policeStation",
    "x": 2444,
    "y": 2806
   },
   {
-   "id": 6090,
+   "id": 7000,
    "name": "Clinic",
    "category": "dmz_clinic",
    "x": 1650,
    "y": 1758
   },
   {
-   "id": 6091,
+   "id": 7001,
    "name": "Clinic",
    "category": "dmz_clinic",
    "x": 1480,
    "y": 1995
   },
   {
-   "id": 6092,
+   "id": 7002,
    "name": "Clinic",
    "category": "dmz_clinic",
    "x": 1075,
    "y": 2258
   },
   {
-   "id": 6093,
+   "id": 7003,
    "name": "Clinic",
    "category": "dmz_clinic",
    "x": 1075,
    "y": 2258
   },
   {
-   "id": 6094,
+   "id": 7004,
    "name": "Clinic",
    "category": "dmz_clinic",
    "x": 2087,
    "y": 2039
   },
   {
-   "id": 6095,
+   "id": 7005,
    "name": "Clinic",
    "category": "dmz_clinic",
    "x": 1766,
    "y": 2172
   },
   {
-   "id": 6096,
+   "id": 7006,
    "name": "Clinic",
    "category": "dmz_clinic",
    "x": 1861,
    "y": 2681
   },
   {
-   "id": 6097,
+   "id": 7007,
    "name": "Clinic",
    "category": "dmz_clinic",
    "x": 2258,
    "y": 2792
   },
   {
-   "id": 6098,
+   "id": 7008,
    "name": "Ammo Armor Cache",
    "category": "dmz_ammoCache",
    "x": 1208,
    "y": 1708
   },
   {
-   "id": 6099,
+   "id": 7009,
    "name": "Ammo Armor Cache",
    "category": "dmz_ammoCache",
    "x": 1095,
    "y": 2000
   },
   {
-   "id": 6100,
+   "id": 7010,
    "name": "Ammo Armor Cache",
    "category": "dmz_ammoCache",
    "x": 1111,
    "y": 2220
   },
   {
-   "id": 6101,
+   "id": 7011,
    "name": "Ammo Armor Cache",
    "category": "dmz_ammoCache",
    "x": 970,
    "y": 2404
   },
   {
-   "id": 6102,
+   "id": 7012,
    "name": "Ammo Armor Cache",
    "category": "dmz_ammoCache",
    "x": 1181,
    "y": 2701
   },
   {
-   "id": 6103,
+   "id": 7013,
    "name": "Ammo Armor Cache",
    "category": "dmz_ammoCache",
    "x": 1696,
    "y": 2092
   },
   {
-   "id": 6104,
+   "id": 7014,
    "name": "Ammo Armor Cache",
    "category": "dmz_ammoCache",
    "x": 1747,
    "y": 2266
   },
   {
-   "id": 6105,
+   "id": 7015,
    "name": "Ammo Armor Cache",
    "category": "dmz_ammoCache",
    "x": 2094,
    "y": 1974
   },
   {
-   "id": 6106,
+   "id": 7016,
    "name": "Ammo Armor Cache",
    "category": "dmz_ammoCache",
    "x": 2160,
    "y": 1936
   },
   {
-   "id": 6107,
+   "id": 7017,
    "name": "Ammo Armor Cache",
    "category": "dmz_ammoCache",
    "x": 2201,
    "y": 1923
   },
   {
-   "id": 6108,
+   "id": 7018,
    "name": "Ammo Armor Cache",
    "category": "dmz_ammoCache",
    "x": 2214,
    "y": 2046
   },
   {
-   "id": 6109,
+   "id": 7019,
    "name": "Ammo Armor Cache",
    "category": "dmz_ammoCache",
    "x": 2237,
    "y": 2228
   },
   {
-   "id": 6110,
+   "id": 7020,
    "name": "Ammo Armor Cache",
    "category": "dmz_ammoCache",
    "x": 2948,
    "y": 1849
   },
   {
-   "id": 6111,
+   "id": 7021,
    "name": "Ammo Armor Cache",
    "category": "dmz_ammoCache",
    "x": 2851,
    "y": 1887
   },
   {
-   "id": 6112,
+   "id": 7022,
    "name": "Ammo Armor Cache",
    "category": "dmz_ammoCache",
    "x": 2799,
    "y": 2162
   },
   {
-   "id": 6113,
+   "id": 7023,
    "name": "Ammo Armor Cache",
    "category": "dmz_ammoCache",
    "x": 2652,
    "y": 2365
   },
   {
-   "id": 6114,
+   "id": 7024,
    "name": "Ammo Armor Cache",
    "category": "dmz_ammoCache",
    "x": 2665,
    "y": 2546
   },
   {
-   "id": 6115,
+   "id": 7025,
    "name": "Ammo Armor Cache",
    "category": "dmz_ammoCache",
    "x": 2540,
    "y": 2608
   },
   {
-   "id": 6116,
+   "id": 7026,
    "name": "Ammo Armor Cache",
    "category": "dmz_ammoCache",
    "x": 2454,
    "y": 2667
   },
   {
-   "id": 6117,
+   "id": 7027,
    "name": "Ammo Armor Cache",
    "category": "dmz_ammoCache",
    "x": 2707,
    "y": 2757
   },
   {
-   "id": 6118,
+   "id": 7028,
    "name": "Ammo Armor Cache",
    "category": "dmz_ammoCache",
    "x": 2952,
    "y": 2720
   },
   {
-   "id": 6119,
+   "id": 7029,
    "name": "Ammo Armor Cache",
    "category": "dmz_ammoCache",
    "x": 2364,
    "y": 2824
   },
   {
-   "id": 6120,
+   "id": 7030,
    "name": "Ammo Armor Cache",
    "category": "dmz_ammoCache",
    "x": 2567,
    "y": 2990
   },
   {
-   "id": 6121,
+   "id": 7031,
    "name": "Ammo Armor Cache",
    "category": "dmz_ammoCache",
    "x": 1619,
    "y": 2651
   },
   {
-   "id": 6122,
+   "id": 7032,
    "name": "Ammo Armor Cache",
    "category": "dmz_ammoCache",
    "x": 1931,
    "y": 2841
   },
   {
-   "id": 6123,
+   "id": 7033,
    "name": "Ammo Armor Cache",
    "category": "dmz_ammoCache",
    "x": 2133,
    "y": 3006
   },
   {
-   "id": 6124,
+   "id": 7034,
    "name": "Ammo Armor Cache",
    "category": "dmz_ammoCache",
    "x": 1527,
    "y": 2914
   },
   {
-   "id": 6125,
+   "id": 7035,
    "name": "Ammo Armor Cache",
    "category": "dmz_ammoCache",
    "x": 1707,
    "y": 2923
   },
   {
-   "id": 6126,
+   "id": 7036,
    "name": "UAV Tower",
    "category": "dmz_uavTower",
    "x": 1151,
    "y": 1672
   },
   {
-   "id": 6127,
+   "id": 7037,
    "name": "UAV Tower",
    "category": "dmz_uavTower",
    "x": 968,
    "y": 2194
   },
   {
-   "id": 6128,
+   "id": 7038,
    "name": "UAV Tower",
    "category": "dmz_uavTower",
    "x": 1217,
    "y": 2609
   },
   {
-   "id": 6129,
+   "id": 7039,
    "name": "UAV Tower",
    "category": "dmz_uavTower",
    "x": 1647,
    "y": 2623
   },
   {
-   "id": 6130,
+   "id": 7040,
    "name": "UAV Tower",
    "category": "dmz_uavTower",
    "x": 1673,
    "y": 3039
   },
   {
-   "id": 6131,
+   "id": 7041,
    "name": "UAV Tower",
    "category": "dmz_uavTower",
    "x": 2038,
    "y": 1943
   },
   {
-   "id": 6132,
+   "id": 7042,
    "name": "UAV Tower",
    "category": "dmz_uavTower",
    "x": 2372,
    "y": 1940
   },
   {
-   "id": 6133,
+   "id": 7043,
    "name": "UAV Tower",
    "category": "dmz_uavTower",
    "x": 2701,
    "y": 1931
   },
   {
-   "id": 6134,
+   "id": 7044,
    "name": "UAV Tower",
    "category": "dmz_uavTower",
    "x": 2337,
    "y": 2274
   },
   {
-   "id": 6135,
+   "id": 7045,
    "name": "UAV Tower",
    "category": "dmz_uavTower",
    "x": 2686,
    "y": 2310
   },
   {
-   "id": 6136,
+   "id": 7046,
    "name": "UAV Tower",
    "category": "dmz_uavTower",
    "x": 2030,
    "y": 2547
   },
   {
-   "id": 6137,
+   "id": 7047,
    "name": "UAV Tower",
    "category": "dmz_uavTower",
    "x": 2307,
    "y": 2884
   },
   {
-   "id": 6138,
+   "id": 7048,
    "name": "UAV Tower",
    "category": "dmz_uavTower",
    "x": 2644,
    "y": 2928
   },
   {
-   "id": 6139,
+   "id": 7049,
    "name": "UAV Tower",
    "category": "dmz_uavTower",
    "x": 2919,
    "y": 2726
   },
   {
-   "id": 6140,
+   "id": 7050,
    "name": "Lieutenant Tower",
    "category": "dmz_lieutenantHunt",
    "x": 1705,
    "y": 1685
   },
   {
-   "id": 6141,
+   "id": 7051,
    "name": "Lieutenant Tower",
    "category": "dmz_lieutenantHunt",
    "x": 1117,
    "y": 2834
   },
   {
-   "id": 6142,
+   "id": 7052,
    "name": "Lieutenant Tower",
    "category": "dmz_lieutenantHunt",
    "x": 2548,
    "y": 2029
   },
   {
-   "id": 6143,
+   "id": 7053,
    "name": "Lieutenant Tower",
    "category": "dmz_lieutenantHunt",
    "x": 2258,
    "y": 2677
   },
   {
-   "id": 6144,
+   "id": 7054,
    "name": "Lieutenant Tower",
    "category": "dmz_lieutenantHunt",
    "x": 2782,
    "y": 2921
+  },
+  {
+   "id": 7055,
+   "name": "Zimo Radar",
+   "category": "poiLabelSecondary",
+   "x": 1837,
+   "y": 1133
+  },
+  {
+   "id": 7056,
+   "name": "Sever Stantsiya",
+   "category": "poiLabel",
+   "x": 2310,
+   "y": 1002
+  },
+  {
+   "id": 7057,
+   "name": "Rudinsk City",
+   "category": "poiLabel",
+   "x": 1947,
+   "y": 1510
+  },
+  {
+   "id": 7058,
+   "name": "Krasny Sawmill",
+   "category": "poiLabel",
+   "x": 2598,
+   "y": 1673
+  },
+  {
+   "id": 7059,
+   "name": "Gornyy Selo",
+   "category": "poiLabel",
+   "x": 1517,
+   "y": 1141
+  },
+  {
+   "id": 7060,
+   "name": "Ugolny Mine",
+   "category": "poiLabelSecondary",
+   "x": 1635,
+   "y": 950
+  },
+  {
+   "id": 7061,
+   "name": "Ammo Armor Cache",
+   "category": "dmz_ammoCache",
+   "x": 1476,
+   "y": 1063
+  },
+  {
+   "id": 7062,
+   "name": "Ammo Armor Cache",
+   "category": "dmz_ammoCache",
+   "x": 1829,
+   "y": 1109
+  },
+  {
+   "id": 7063,
+   "name": "Ammo Armor Cache",
+   "category": "dmz_ammoCache",
+   "x": 2455,
+   "y": 1083
+  },
+  {
+   "id": 7064,
+   "name": "Ammo Armor Cache",
+   "category": "dmz_ammoCache",
+   "x": 2638,
+   "y": 1375
+  },
+  {
+   "id": 7065,
+   "name": "Clinic",
+   "category": "dmz_clinic",
+   "x": 1988,
+   "y": 1352
+  },
+  {
+   "id": 7066,
+   "name": "Clinic",
+   "category": "dmz_clinic",
+   "x": 2168,
+   "y": 1429
+  },
+  {
+   "id": 7067,
+   "name": "Compound Golf",
+   "category": "dmz_compound",
+   "x": 2634,
+   "y": 1775
+  },
+  {
+   "id": 7068,
+   "name": "Fire Station",
+   "category": "dmz_fireStation",
+   "x": 1675,
+   "y": 1177
+  },
+  {
+   "id": 7069,
+   "name": "Fire Station",
+   "category": "dmz_fireStation",
+   "x": 2519,
+   "y": 1475
+  },
+  {
+   "id": 7070,
+   "name": "Fire Station",
+   "category": "dmz_fireStation",
+   "x": 2206,
+   "y": 1567
+  },
+  {
+   "id": 7071,
+   "name": "Gas Station",
+   "category": "dmz_gasStation",
+   "x": 1643,
+   "y": 1244
+  },
+  {
+   "id": 7072,
+   "name": "Gas Station",
+   "category": "dmz_gasStation",
+   "x": 2053,
+   "y": 1055
+  },
+  {
+   "id": 7073,
+   "name": "Gas Station",
+   "category": "dmz_gasStation",
+   "x": 2473,
+   "y": 1641
+  },
+  {
+   "id": 7074,
+   "name": "Gas Station",
+   "category": "dmz_gasStation",
+   "x": 2217,
+   "y": 1640
+  },
+  {
+   "id": 7075,
+   "name": "Gas Station",
+   "category": "dmz_gasStation",
+   "x": 1977,
+   "y": 1668
+  },
+  {
+   "id": 7076,
+   "name": "Police Station",
+   "category": "dmz_policeStation",
+   "x": 1537,
+   "y": 1216
+  },
+  {
+   "id": 7077,
+   "name": "Police Station",
+   "category": "dmz_policeStation",
+   "x": 1940,
+   "y": 991
+  },
+  {
+   "id": 7078,
+   "name": "Police Station",
+   "category": "dmz_policeStation",
+   "x": 2122,
+   "y": 1572
+  },
+  {
+   "id": 7079,
+   "name": "Opera House",
+   "category": "dmz_fortress_operaHouse",
+   "x": 1995,
+   "y": 1465
+  },
+  {
+   "id": 7080,
+   "name": "Sawmill",
+   "category": "dmz_fortress_sawmill",
+   "x": 2594,
+   "y": 1598
+  },
+  {
+   "id": 7081,
+   "name": "Selo",
+   "category": "dmz_fortress_selo",
+   "x": 1464,
+   "y": 1103
+  },
+  {
+   "id": 7082,
+   "name": "Stantsiya 12",
+   "category": "dmz_fortress_stantsiya12",
+   "x": 2440,
+   "y": 1094
   }
  ],
  "details": {
-  "6007": {
+  "6917": {
    "paragraphs": [
     "Hidden within the North Korean Wilderness of dotted shacks and farming hamlets within areas of coniferous woodland is an imposing concrete-walled edifice built atop a huge, deforested plateau. The defensive towers on the perimeter indicate the ruthlessness of those operating this detainment facility, while the size of this prison cannot be underestimated, and construction work was already under way on the eastern side of the base. Flanked by a polluted river to the west, there’s a main entrance and checkpoint to the south, barracks to the east, and the main prison within a tall and almost impenetrable concrete wall with watchtowers at every corner."
    ],
@@ -1006,7 +1202,7 @@
     }
    ]
   },
-  "6008": {
+  "6918": {
    "paragraphs": [
     "Operators are advised to move with extreme caution when reconnoitering this sprawling North Korean air base, not least because of the challenging topographical conditions as the base is built into a massive granite hillside that hides a vast underground bunker complex bigger than the footprint of the surface-level base.",
     "Flanked by inhospitable wilderness to the west, as well as hidden missile bunkers, a large toxic containment pool, and several rural hamlets and smaller NK supply depots, the Chang-san Air Base is an incredibly dangerous, well-fortified complex with a full complement of guards and higher value targets. Actual infiltration is tricky from any angle, given the cliffs along the eastern perimeter, though recon teams have managed to acquire access from the elevated woodland to the south.",
@@ -1019,7 +1215,7 @@
     }
    ]
   },
-  "6009": {
+  "6919": {
    "paragraphs": [
     "A bleak NK agricultural township, Deadtown is now deserted, having been commandeered by the military, and the population repatriated away from the conflict. This is a relatively sizeable settlement, flanked to the northwest and east by rivers of toxic-tainted water. Indeed, there’s a sewer system running under, and possibly connected to the more important, dilapidated buildings across the town, including the two main Re-Education Centers.",
     "Expect to initially encounter lightly armored foes and possible convoy activities, with combat focused on street-to-street fighting, and higher value targets likely found within the larger, more ornate structures."
@@ -1031,7 +1227,7 @@
     }
    ]
   },
-  "6010": {
+  "6920": {
    "paragraphs": [
     "A low-lying floodplain along the southwestern perimeter between North and South Korea, Imjin Farmland comprises exposed rice fields, winding waterways, scattered farms, narrow roads, and rail lines converging around a vast industrial mill. Relatively flat terrain, limited cover, and long sightlines favor disciplined movement, vehicle maneuvering, and coordinated assaults on key strongholds."
    ],
@@ -1042,7 +1238,7 @@
     }
    ]
   },
-  "6011": {
+  "6921": {
    "paragraphs": [
     "Bordering the Hajin River, this is the most northerly point in the current Hajin map previously controlled by South Korea, and comprises an urban village divided to the east and west by border control to and from Russia. Fewer buildings and denser woodland denote Cheongun Outskirts to the west, with the SK border control close to the river. Over on the opposite, eastern edge of Cheongun Village is the Russian border control.",
     "North across the Hajin River is the currently inaccessible, fog-filled Russian Border, and the southern perimeter of the Village, is bisected east to west by Expressway No. 1, the main freeway across Hajin. Within these boundaries is a mix of urban residential and industrial housing on low, flat land raised slightly above sea level. Before the conflict however, most of the locals came here to gamble."
@@ -1054,7 +1250,7 @@
     }
    ]
   },
-  "6012": {
+  "6922": {
    "paragraphs": [
     "Be advised: Operators deployed within and around the Hanuel Nuclear Reactor complex should expect severe radiation levels throughout the surrounding area, with heightened concentrations inside the reactor facility itself. Following recent events, a cloud of toxic, radioactive vapor has settled across the site. Current weather patterns indicate limited atmospheric movement, meaning the radiation field is expected to remain concentrated around the affected area.",
     "All personnel entering the complex must wear appropriate radiological protective apparel and a gas mask at all times. Exposure to the contaminated environment without adequate protection is likely to result in severe injury or death."
@@ -1066,7 +1262,7 @@
     }
    ]
   },
-  "6013": {
+  "6923": {
    "paragraphs": [
     "The main Hospital serving all of Hajin is located in a roughly central location. Find it adjacent to a train station, close to The Grid and Mall of Hajin City to the east, while the main Expressway No. 1 roadway runs along the north. Expect snipers within a wooded Array hidden along the elevated woodland to the south known as Mujin Pass, and the rural Choengun Outskirts to the west.",
     "The main hospital building comprises of large, stepped exterior grounds where triage tents have been erected, as well as temporary military barracks in front of and behind the hospital. Close to a memorial obelisk and gardens to the southeast is a parking structure and train station.",
@@ -1079,7 +1275,7 @@
     }
    ]
   },
-  "6014": {
+  "6924": {
    "paragraphs": [
     "NuriGO Mall",
     "Primarily a shopping district in the shadow of the Hajin skyscrapers to the south, this mixed-use urban development includes tenement blocks along the western edge close to the Hospital, a northern parkway, with the expressway bordering along the eastern flank, down to the Donpyeong Gate. Be aware of heightened awareness across a well-defended and fortified zone within Hajin City to the south, known as The Grid.",
@@ -1093,7 +1289,7 @@
     }
    ]
   },
-  "6015": {
+  "6925": {
    "paragraphs": [
     "The largest telecommunications array in Hajin sits atop a flat summit surrounded by the South Korean Wilderness. Gigantic granitic boulder outcrops to the west encourage the learning of trails that weave between them, and the rural Daesong Ridge. Head down the more forgiving woodlands to the north to reach Mujin Pass in the vicinity of the Hospital.",
     "Infiltrate the grounds of the DBN TV station array, and you’ll discover it’s been commandeered by the enemy, and the signs of recent conflict are everywhere. Interior buildings have been turned into barracks, and there’s a stifling, claustrophobic atmosphere to overcome. Reach the roof, and you’ll find a helipad and elevated, long-range views across the vicinity."
@@ -1105,7 +1301,7 @@
     }
    ]
   },
-  "6016": {
+  "6926": {
    "paragraphs": [
     "A toughened, steel-plated wall of razor wire running across multiple city blocks is your first indication of a fortified structure within the central business district of Hajin City. Expect heavy resistance as you navigate the worn-torn streets between The Grid and the NuriGO Mall area, with multiple roadways sealed with barricades, watchtowers, and roving NK soldiers ready to escalate the threat still further.",
     "The Grid stretches from the Donpyeong Gate (a historical fortification close to the City Hall and the Hanex Bank tower, the DBN TV tower (the tallest building in Hajin), as well as the Netshin Tech Complex, a red-roofed twin high-rise with an extremely volatile enemy presence. The Grid continues across a partly razed raised roadway and train tracks towards the Minsok Art School and sections of the attached structure currently under construction.",
@@ -1119,7 +1315,7 @@
     }
    ]
   },
-  "6017": {
+  "6927": {
    "paragraphs": [
     "Running from the edge of the Nuclear Power Station to the north, to the south fork of the Hajin River to the south, and the Expressway denoting the western edge of this area, Songdo Wharf was once a largely a quiet zone, and provided excellent train and monorail services across Hajin, both of which are still active. Recently, an amphibious landing at the southern tip of the area denotes the recent conflagration.",
     "To the north is a residential district and a luxury apartment tower called La Grande Vie, the tallest building in the vicinity. Overlooking the East Sea is a more modest traditional market of tents and a bridge to a pier and lighthouse, with a train station and traditional park, with small pagodas and a sea-shore rock outcrop with Oamsik Turtle Island to explore or hide within."
@@ -1131,7 +1327,7 @@
     }
    ]
   },
-  "6018": {
+  "6928": {
    "paragraphs": [
     "The district’s northeast corner is marked by the Baseball Stadium B Station, and the remains of a partly destroyed luxury apartment block with the top floors caved in. Follow the elevated monorail southwest to the Ginyeom-il Bridge, to the ruined park and nearby train station. North of the Stadium is a deserted open-air Theatre, a modern concert pavilion recently abandoned. The northern perimeter with The Grid is likely the most dangerous.",
     "The surrounding streets away from the stadium is mixed use, with a Police Station, bank building, open courtyards, and narrow streets between small shopping and pedestrian malls and apartments, with debris from the recent invasion strewn everywhere. The Netshin Park stadium was once home to the local baseball team, but the Wolves are no longer howling here, and the stadium grounds are in ruins."
@@ -1143,7 +1339,7 @@
     }
    ]
   },
-  "6019": {
+  "6929": {
    "paragraphs": [
     "South of Wolves Stadium lies Hajin River Heights, known as mainly residential apartments and narrow, store-lined streets that have taken the brunt of recent devastating attacks. The topography rises to the south, close to the South Fork of Hajin River and the long green metal bridge, the boundary of this district. Follow this northeast, staying close to the river, to reach more apartments, with one of these buildings being commandeered into a military base known as Compound Echo.",
     "Continue south to reach the concrete residential edifices of Jinseo Park Towers near a ceremonial park. Venture further away to disappear into the wooded rural climbs of the South Korean Wilderness, and a lone comms tower atop South Island."
@@ -1155,7 +1351,7 @@
     }
    ]
   },
-  "6048": {
+  "6958": {
    "paragraphs": [
     "Inside the prison yard is an ominous Y-shaped structure, a Fortress known as the Citadel. This maze of highly dangerous gantries, walkways, repatriation chambers, a huge furnace, a range of deadly high value targets and a rabbit warren of cell blocks can test even the most adept infiltrators. Without careful topographical reconnaissance, operators can quickly become isolated, surrounded, and overwhelmed."
    ],
@@ -1166,7 +1362,7 @@
     }
    ]
   },
-  "6049": {
+  "6959": {
    "paragraphs": [
     "Cheongun Village is dominated by the Heavenly Luck Casino, a large, and once-opulent, multi-floor complex with an underground parking lot, and multiple gambling halls across varying floors. This maze of gambling machines offers limited visibility due to the lack of mains electricity across multiple locations, and use of NVGs is encouraged."
    ],
@@ -1177,7 +1373,7 @@
     }
    ]
   },
-  "6050": {
+  "6960": {
    "paragraphs": [
     "The main hospital building comprises of large, stepped exterior grounds where triage tents have been erected, as well as temporary military barracks in front of and behind the hospital. Close to a memorial obelisk and gardens to the southeast is a parking structure and train station.",
     "Inside, the recent conflict has all but gutted the windowed, multi-level lobby. Push further into the Hospital and expect more close-quarter fighting across multiple wards, waiting, patient, and emergency room areas, all color-coded with floor and stairwell signage designed to lessen the sheer size of the structure."
@@ -1189,7 +1385,7 @@
     }
    ]
   },
-  "6051": {
+  "6961": {
    "paragraphs": [],
    "images": [
     {
@@ -1198,7 +1394,7 @@
     }
    ]
   },
-  "6052": {
+  "6962": {
    "paragraphs": [
     "The east side of town by the Hajin River is elevated, offering more modern structures: small tenement blocks and other block shells with military storage concealed to appear as residential buildings. The older town has a variety of older, single-family structures, and a main dirt thoroughfare with amenities such as a Clinic, a Gas Station at each end of town, and two central Re-Education buildings where the buildup of enemy troops becomes more problematic.",
     "Continue following the railroad to the northeast to encounter smaller, more impoverished small hamlets along the main river."
@@ -1210,7 +1406,7 @@
     }
    ]
   },
-  "6053": {
+  "6963": {
    "paragraphs": [
     "The Rice Mill dominates the landscape, providing an elevated view across the surrounding farmland and serving as a critical tactical position. Use cover when approaching from the outskirts, coordinate access through the cover the multiple warehouses provide, and transition to close-range weapons once inside. Squads must manage their exposure across the open ground, account for enemy vehicles, and reinforce secured positions before pushing deeper into Hajin."
    ],
@@ -1221,7 +1417,7 @@
     }
    ]
   },
-  "6054": {
+  "6964": {
    "paragraphs": [
     "Close to the old Train station is the main courtyard with three circular structures; a pavilion and two large light wells (one with an elevator), all leading to a substantial and sprawling subterranean shopping district. Due to the lack of electricity, Operators exploring this set of underground mall tunnels are advised to utilize NVGs."
    ],
@@ -1229,6 +1425,86 @@
     {
      "src": "https://imgs.callofduty.com/content/dam/atvi/callofduty/cod-touchui/guides/games/mw4/tac-map/hajin/DMZ_Hajin_Fort_NuriGO_Mall.webp",
      "alt": "Circular NuriGO Mall entrance with curved glass walls, colorful storefront advertisements, and a wide outdoor plaza."
+    }
+   ]
+  },
+  "7056": {
+   "paragraphs": [
+    "Deep within the northeastern forested foothills lies Sever Stantsiya 12, a massive Cold War-era research complex. Official records describe this as a Soviet-built energy research laboratory, with scientists studying advanced technologies. After the meltdown, the facility was sealed and placed under heavy CZ-R security. Whatever is inside this facility has been buried. Perhaps intentionally. Operatives should consider this sector as a primary danger area."
+   ],
+   "images": [
+    {
+     "src": "https://imgs.callofduty.com/content/dam/atvi/callofduty/cod-touchui/guides/games/mw4/tac-map/hajin/MW4_DMZ_Hajin_S2_Sever_Stantsiya.webp",
+     "alt": ""
+    }
+   ]
+  },
+  "7057": {
+   "paragraphs": [
+    "An old river settlement rebuilt as a cultural and residential hub, Rudinsk City was cleared quickly and cleanly after the reactor meltdown. Buildings were locked, utilities were left running, apartments are still furnished, and public spaces were abandoned mid-use. CZ-R units rotate through Rudinsk City to rest, resupply, and for psychological decompression, though a heavy military presence is still maintained through checkpoints and patrols."
+   ],
+   "images": [
+    {
+     "src": "https://imgs.callofduty.com/content/dam/atvi/callofduty/cod-touchui/guides/games/mw4/tac-map/hajin/MW4_DMZ_Hajin_S2_Rudinsk_City.webp",
+     "alt": ""
+    }
+   ]
+  },
+  "7058": {
+   "paragraphs": [
+    "Located in the Russian Border Zone across from the Haneul nuclear plant, after authorities initiated a rapid civilian evacuation, this sawmill complex was intentionally left intact. Originally designed for timber processing and export along the Hajin River, the mill now functions as a covert logistics port for CZ-R operations across the region, where military supplies are received, processed, and redistributed. Krasny Sawmill is a pressure point and whoever controls it, controls the flow of supplies through the region."
+   ],
+   "images": [
+    {
+     "src": "https://imgs.callofduty.com/content/dam/atvi/callofduty/cod-touchui/guides/games/mw4/tac-map/hajin/MW4_DMZ_Hajin_S2_Krasny_Sawmill.webp",
+     "alt": ""
+    }
+   ]
+  },
+  "7059": {
+   "paragraphs": [
+    "Partly buried under gigantic snow drifts, Gornyy Selo was constructed as a cold-weather coal extraction settlement, carved into the upper reaches of the Hajin River basin. The civilian population evacuated last after the meltdown, by which time winter conditions had deteriorated, leaving the entire town encased in ice and building-sized drifts of snow. CZ-R troops have been dispatched here to hold the site, not to restore it. The town isn’t dead – it’s entombed."
+   ],
+   "images": [
+    {
+     "src": "https://imgs.callofduty.com/content/dam/atvi/callofduty/cod-touchui/guides/games/mw4/tac-map/hajin/MW4_DMZ_Hajin_S2_Gornyy_Selo.webp",
+     "alt": ""
+    }
+   ]
+  },
+  "7079": {
+   "paragraphs": [],
+   "images": [
+    {
+     "src": "https://imgs.callofduty.com/content/dam/atvi/callofduty/cod-touchui/guides/games/mw4/tac-map/hajin/MW4_DMZ_Hajin_S2_Opera_House.webp",
+     "alt": ""
+    }
+   ]
+  },
+  "7080": {
+   "paragraphs": [],
+   "images": [
+    {
+     "src": "https://imgs.callofduty.com/content/dam/atvi/callofduty/cod-touchui/guides/games/mw4/tac-map/hajin/MW4_DMZ_Hajin_S2_Sawmill.webp",
+     "alt": ""
+    }
+   ]
+  },
+  "7081": {
+   "paragraphs": [],
+   "images": [
+    {
+     "src": "https://imgs.callofduty.com/content/dam/atvi/callofduty/cod-touchui/guides/games/mw4/tac-map/hajin/MW4_DMZ_Hajin_S2_Selo.webp",
+     "alt": ""
+    }
+   ]
+  },
+  "7082": {
+   "paragraphs": [],
+   "images": [
+    {
+     "src": "https://imgs.callofduty.com/content/dam/atvi/callofduty/cod-touchui/guides/games/mw4/tac-map/hajin/MW4_DMZ_Hajin_S2_Stantsiya_12.webp",
+     "alt": ""
     }
    ]
   }

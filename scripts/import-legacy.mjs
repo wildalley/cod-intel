@@ -51,25 +51,7 @@ for (const file of GUIDES) {
   console.log(`guide ${file}: ${body.length} chars`);
 }
 
-// Solvers: markup without the script, and the script wrapped as mount().
-const SOLVERS = { 'cod-rex-infernus-pillar-solver': 'pillar', 'totenreich-claw-solver': 'claw' };
-const solverDir = new URL('../src/pages/zombies/solvers/', import.meta.url);
-await mkdir(solverDir, { recursive: true });
-for (const [file, name] of Object.entries(SOLVERS)) {
-  const source = await readFile(join(blog, 'tools-src/content', `${file}.html`), 'utf8');
-  const script = /<script>([\s\S]*?)<\/script>/.exec(source)?.[1] ?? '';
-  const markup = source
-    .replace(/<script>[\s\S]*?<\/script>/, '')
-    .replace(/<a[^>]*class="back(?:-link)?"[^>]*>[\s\S]*?<\/a>/g, '')
-    .replace(/href="\/tools\/([\w-]+)"/g, (match, slug) => (ROUTES[slug] ? `href="${ROUTES[slug]}"` : match))
-    .trim();
-  await writeFile(new URL(`${name}.html`, solverDir), markup + '\n');
-  await writeFile(new URL(`${name}.js`, solverDir),
-    `// Migrated verbatim from blog/tools-src/content/${file}.html; runs after the markup mounts.\n` +
-    `export function mount() {\n${script.trim()}\n}\n`);
-  console.log(`solver ${name}: ${markup.length} chars markup, ${script.length} chars script`);
-}
-
+// Puzzle controls are maintained as React components in src/pages/zombies/solvers.
 for (const name of images) {
   await copyFile(join(blog, 'static/img/diagrams', name), new URL(basename(name), imgDir));
 }

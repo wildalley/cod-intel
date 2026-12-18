@@ -1,8 +1,11 @@
 import { describe, expect, it } from 'vitest';
-import { CATEGORIES, MAJOR_POIS, OFFICIAL_MAP, cellCenter, gridOf, officialMarker } from './dmz/map';
+import { CATEGORIES, MAJOR_POIS, OFFICIAL_MAP, RUSSIAN_ZONE, cellCenter, gridOf, officialMarker } from './dmz/map';
 import { TERMS } from './dmz/terms';
 import { EXFILS } from './dmz/exfils';
-import { KEYS } from './dmz/keys';
+import { KEYS, keyDoors, mapDoors } from './dmz/keys';
+import { X01_PINS } from './dmz/x01-map';
+import { INGREDIENTS, RECIPES, RESOURCES } from './dmz/crafting';
+import { existsSync } from 'node:fs';
 import { BOSSES } from './dmz/bosses';
 import { STORY_MISSIONS } from './dmz/missions';
 import { blankDmz, normalizeDmz } from './dmz/state';
@@ -79,8 +82,10 @@ describe('data integrity', () => {
     }
   });
 
-  it('places all 24 exfils inside the grid', () => {
-    expect(EXFILS).toHaveLength(24);
+  it('keeps unique, in-bounds exfil references and the corrected Songdo pin', () => {
+    expect(new Set(EXFILS.map(exfil => exfil.id)).size).toBe(EXFILS.length);
+    expect(EXFILS.some(exfil => exfil.approx)).toBe(true);
+    expect(EXFILS.find(exfil => exfil.id === 'e3070-2739')).toMatchObject({ x: 3132, y: 2713 });
     for (const exfil of EXFILS) expect(gridOf(exfil.x, exfil.y), `${exfil.x},${exfil.y}`).not.toBe('—');
   });
 
@@ -130,5 +135,65 @@ describe('DMZ progress store', () => {
     expect(state.dogTag).toBe(0);
     expect(state.keys).toEqual({ a: 'have' });
     expect(state.stash.Metals).toBe(12);
+  });
+});
+
+describe('Map and printer snapshots', () => {
+  const doors = KEYS.flatMap(key => keyDoors(key));
+
+  it('exposes the Russian update without mixing major and minor names', () => {
+    expect(RUSSIAN_ZONE).toHaveLength(28);
+    expect(RUSSIAN_ZONE.filter(m => m.category === 'poiLabel')).toHaveLength(4);
+    expect(RUSSIAN_ZONE.filter(m => m.category === 'poiLabelSecondary')).toHaveLength(2);
+  });
+
+  it('deduplicates only uncorrected depot aliases and distinguishes general videos', () => {
+    const visible = mapDoors({});
+    expect(visible.some(d => d.key.id === 'traindepot-storageroom')).toBe(false);
+    expect(visible.every(d => d.item.media?.video?.startsWith('https://'))).toBe(true);
+    expect(visible.find(d => d.pin === 'key:police-armory-pyonghwa:4')?.item.media?.general).toBe(true);
+    expect(mapDoors({ 'key:traindepot-storageroom': { x: 1991, y: 2050 } })
+      .find(d => d.key.id === 'traindepot-storageroom')?.x).toBe(1991);
+  });
+
+  it('keeps door IDs and media separate across entrances and local fixes', () => {
+    expect(new Set(doors.map(d => d.pin)).size).toBe(doors.length);
+    expect(KEYS.filter(key => !key.pos).map(key => key.id)).toEqual(['police-station-key']);
+    const airbase = doors.filter(d => ['air-base-card-multi', 'air-base-armory-card', 'supreme-leader-card'].includes(d.key.id));
+    expect(new Set(airbase.map(d => d.y)).size).toBe(3);
+    const gunStore = KEYS.find(key => key.id === 'gun-store-locker')!;
+    const [east, west] = keyDoors(gunStore, { 'key:gun-store-locker:1': { x: 2200, y: 1900 } });
+    expect(east?.item.grid).toBe('I6');
+    expect(west?.item.grid).toBe('F4');
+    expect(west?.item.media?.video).toContain('route-cheongun');
+    expect(keyDoors(gunStore)[1]?.item.grid).toBe('E4');
+    for (const { item } of doors) {
+      expect(item.grid).not.toBe('—');
+      if (item.media?.photo) expect(existsSync('public' + item.media.photo), item.id).toBe(true);
+    }
+  });
+
+  it('keeps the X01 door preview on the correct floor', () => {
+    const rooms = X01_PINS.filter(pin => pin.layer === 'rooms');
+    expect(rooms).toHaveLength(11);
+    expect(rooms.find(pin => pin.name === 'Archive Closet')?.floor).toBe(1);
+    expect(rooms.find(pin => pin.name === 'Audit Room')?.floor).toBe(2);
+    for (const room of rooms) {
+      expect(existsSync('public' + room.media?.photo), room.name).toBe(true);
+      expect(room.media?.video).toContain('route.mp4');
+    }
+  });
+
+  it('uses valid inventory materials for every FOB recipe', () => {
+    const stock = new Set<string>([...RESOURCES, ...INGREDIENTS.map(i => i.name)]);
+    expect(RECIPES.length).toBeGreaterThanOrEqual(99);
+    expect(new Set(RECIPES.map(r => r.id)).size).toBe(RECIPES.length);
+    for (const recipe of RECIPES) {
+      expect(Object.keys(recipe.cost).length).toBeGreaterThan(0);
+      for (const [name, amount] of Object.entries(recipe.cost)) {
+        expect(stock.has(name), name).toBe(true);
+        expect(amount).toBeGreaterThan(0);
+      }
+    }
   });
 });

@@ -1,15 +1,12 @@
-import { useEffect, useState } from 'react';
 import { Link, useParams } from 'react-router-dom';
 import { PageHead } from '../../components/PageHead';
-import { PUZZLES } from '../../data/zombies/catalog';
+import { PUZZLES, ZOMBIES_MAPS } from '../../data/zombies/catalog';
 import { NotFound } from '../NotFound';
 import { LegacyHtml } from './LegacyHtml';
 import { FlipSolver } from './FlipSolver';
-import { loadGuide } from './Guide';
-import pillarHtml from './solvers/pillar.html?raw';
-import clawHtml from './solvers/claw.html?raw';
-import { mount as mountPillar } from './solvers/pillar.js';
-import { mount as mountClaw } from './solvers/claw.js';
+import { useGuide } from './Guide';
+import PillarSolver from './solvers/PillarSolver';
+import ClawSolver from './solvers/ClawSolver';
 import { useT } from '../../lib/i18n';
 import { useLang } from '../../lib/lang';
 
@@ -18,20 +15,21 @@ export default function Puzzle() {
   const { lang } = useLang();
   const { slug } = useParams();
   const tool = PUZZLES.find(t => t.slug === slug);
-  const [flipGuide, setFlipGuide] = useState<string | null>(null);
-
-  useEffect(() => {
-    if (slug === 'flip-guide') loadGuide('flip-guide')?.then(setFlipGuide);
-  }, [slug]);
+  const flipGuide = useGuide(slug === 'flip-guide' ? slug : undefined);
 
   if (!tool) return <NotFound />;
-  const crumbs = <div className="row note" style={{ marginBottom: 14 }}><Link to="/zombies">{tr('僵尸')}</Link><span>/</span><span>{tr('求解器')}</span><span>/</span><span>{tr(tool.title)}</span></div>;
+  const map = ZOMBIES_MAPS.find(m=>m.title===tool.game);
+  const crumbs = <nav className="solver-links">
+    <Link to="/zombies?view=solvers">← {tr('求解器')}</Link>
+    <span>{tr(tool.title)}</span>
+    {map && <Link to={'/zombies/'+map.slug}>{tr('查看彩蛋攻略')} ↗</Link>}
+  </nav>;
 
   const zhOnly = tr('（这个工具目前只有中文界面）');
   const note = lang === 'en' ? <p className="callout info" style={{ marginBottom: 14 }}>{zhOnly}</p> : null;
-  if (slug === 'rex-infernus-pillar-solver') return <>{crumbs}{note}<LegacyHtml html={pillarHtml} mount={mountPillar} /></>;
-  if (slug === 'totenreich-claw-solver') return <>{crumbs}{note}<LegacyHtml html={clawHtml} mount={mountClaw} /></>;
-  if (slug === 'flip-guide') return <>{crumbs}{note}{flipGuide ? <LegacyHtml html={flipGuide} className="legacy-flip" /> : <div className="empty mono">LOADING…</div>}</>;
+  if (slug === 'rex-infernus-pillar-solver') return <>{crumbs}{note}<PillarSolver/></>;
+  if (slug === 'totenreich-claw-solver') return <>{crumbs}{note}<ClawSolver/></>;
+  if (slug === 'flip-guide') return <>{crumbs}{note}{flipGuide ? <LegacyHtml html={flipGuide} className="legacy-flip" /> : <div className="empty mono">{tr('LOADING…')}</div>}</>;
   return (
     <>
       {crumbs}

@@ -27,8 +27,8 @@ export const STORY_MISSIONS: StoryMission[] = [
 ];
 
 export const TIER_RULES: Record<1 | 2 | 3, string> = {
-  1: '一开始就能做，三个可以任意顺序',
-  2: '完成全部 3 个第一梯队任务后解锁',
+  1: '初始开放，完成顺序不限',
+  2: '完成第一梯队全部任务后解锁',
   3: '最终剧情任务',
 };
 
@@ -40,9 +40,9 @@ export const MISSION_NOTES = [
 
 // Activity types named in the official Hajin deep dive.
 export const ACTIVITIES: { name: string; zh: string; desc: string }[] = [
-  { name: 'Dynamic Operations', zh: '动态行动', desc: '部署前选择，或在河津找到动态行动电话开启。完成给 DMZ 经验和现金，并空投补给箱，同一局内连续完成品质会从普通升到稀有。接「Hunt Operators」会面对一整队敌方玩家。' },
-  { name: 'Side Ops', zh: '支线行动', desc: '强度较低：找失落的补给空投、修理卡车、爬受损电台塔定位附近军官、激活无人机塔、夺取防空导弹阵地。' },
-  { name: 'Lieutenant Hunts', zh: '猎杀军官', desc: '爬军官猎杀塔、用塔顶电脑显示附近军官大致位置。击杀给大量经验、现金和武器，可能掉落其专属房间钥匙；捡起兵牌箱会向全图暴露位置。' },
-  { name: 'Commander Encounters', zh: '指挥官遭遇', desc: '巨像、死亡潜行者、主战坦克在多处游荡，几乎免疫普通武器。击杀后撤离可得珍贵的 3D 打印材料、经验和现金，并推进强敌情报板。' },
+  { name: 'Dynamic Operations', zh: '动态行动', desc: '部署前选择，或在河津找到动态行动电话开启。完成给 DMZ 经验和现金，并空投补给箱，同一局内连续完成品质会从普通升到稀有。争夺部署中的猎杀特遣队员行动会让你面对一整队敌方玩家。' },
+  { name: 'Side Ops', zh: '支线行动', desc: '强度较低：找失落的补给空投、修理卡车、爬受损电台塔定位附近军官、激活无人机控制塔、夺取防空导弹阵地。' },
+  { name: 'Lieutenant Hunts', zh: '猎杀军官', desc: '爬猎杀军官塔、用塔顶电脑显示附近军官大致位置。击杀给大量经验、现金和武器，可能掉落其专属房间钥匙；捡起身份牌箱会向全图暴露位置。' },
+  { name: 'Commander Encounters', zh: '指挥官遭遇', desc: '铁卫、死神无人机、主战坦克在多处游荡，几乎免疫普通武器。击杀后撤离可得珍贵的 3D 打印材料、经验和现金，并推进强敌情报板。' },
   { name: 'DMZ Orders', zh: '无人区命令', desc: '按页组织的主线指引，教学、讲故事、推进前线基地。部署中可在战术地图右侧查看。' },
 ];

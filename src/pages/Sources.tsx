@@ -1,6 +1,10 @@
+import { Link } from 'react-router-dom';
+import dates from '../data/sync-dates.json';
 import { PageHead, SectionTitle } from '../components/PageHead';
 import { ConfidenceBadge } from '../components/Badges';
 import { CONFIDENCE, DATA_CHECKED, SOURCES, type Confidence } from '../data/sources';
+import { HAJIN_EXFILS_CHECKED } from '../data/dmz/exfils';
+import { HAJIN_KEYS_CHECKED } from '../data/dmz/keys';
 import { OFFICIAL_MAP } from '../data/dmz/map';
 import { useT } from '../lib/i18n';
 
@@ -9,8 +13,26 @@ export default function Sources() {
   return (
     <>
       <PageHead eyebrow="Verification" title={tr('资料来源与可信度')}>
-        {tr('数据最后核对：{date}。DMZ 在 2026-10-23 正式发售，社区资料变化很快，与游戏内不一致时以游戏为准。', { date: DATA_CHECKED })}
+        {tr('赛季资料于 {date} 核对。地图、配装和早期社区条目各有来源日期。', { date: DATA_CHECKED })}
       </PageHead>
+      <SectionTitle>{tr('自动同步数据')}</SectionTitle>
+      <section className="panel stack">
+        <p className="note">{tr('日期为站内数据最近一次更新。检查无变化时保留原日期，来源异常时沿用上次通过校验的版本。')}</p>
+        <div className="grid grid-3">
+          {([
+            ['events','DMZ 赛季活动','/dmz/deployments#events'],
+            ['builds','武器配装','/mp/loadouts?mode=dmz'],
+            ['recipes','3D 打印','/dmz/crafting'],
+            ['map','河津地图','/dmz/map'],
+            ['exfils','撤离点','/dmz/map?focus=exfils'],
+            ['arsenal','武器一览','/mp/weapons'],
+          ] as const).map(([key,label,path])=>
+            <Link className="spread" key={key} to={path}>
+              <strong>{tr(label)} ↗</strong><span className="mono dim">{dates[key]}</span>
+            </Link>
+          )}
+        </div>
+      </section>
       <SectionTitle>{tr('可信度标签')}</SectionTitle>
       <div className="grid grid-3">
         {(Object.keys(CONFIDENCE) as Confidence[]).map(level => (
@@ -31,10 +53,12 @@ export default function Sources() {
       <SectionTitle>{tr('说明')}</SectionTitle>
       <section className="panel">
         <ul className="list">
-          <li>{tr('Hajin 底图瓦片、官方图片和 {n} 个标点与地点介绍都已保存在本站（标点 {date} 从官方地图接口同步），访问时不请求官方服务器。', { n: OFFICIAL_MAP.markers.length, date: OFFICIAL_MAP.fetched })}</li>
-          <li>{tr('官方地图攻略没有画网格。本站的网格量自官方 Hajin 深度解析里的游戏内战术地图截图（列标 C/D/E、行标 6/7），格子 267.4 像素、A–J 列 × 1–9 行；官方“D7 = 临津农场”示例、AllThingsHow 的钥匙门网格和 codcentral 的 5 座军官猎杀塔网格都与之吻合。')}</li>
-          <li>{tr('撤离点：官方只说明撤离点从一组固定位置中每局随机开放。本站使用 DMZ Codex 地图上 24 个撤离点的精确坐标（与官方地图同一坐标系），松岛栈桥撤离点按玩家实地确认修正过。地图上可以修正任何撤离点和钥匙门的位置并导出。')}</li>
+          <li>{tr('Hajin 地图保存在本站。官方地图接口于 {date} 返回 {n} 个标点，部分新增点位的官方配图暂未开放。', { n: OFFICIAL_MAP.markers.length, date: OFFICIAL_MAP.fetched })}</li>
+          <li>{tr('官方地图攻略没有画网格。本站的网格量自官方 Hajin 深度解析里的游戏内战术地图截图（列标 C/D/E、行标 6/7），格子 267.4 像素、A–J 列 × 1–9 行；官方“D7 = 临津农场”示例、AllThingsHow 的钥匙门网格与社区地图的共用地标可用于交叉核对。')}</li>
+          <li>{tr('撤离点于 {date} 复核，坐标来自 DMZ Codex，点位名称和赛季规则参照 DMZ Map。常规点、最终撤离和大致区域均以局内战术地图确认。', { date: HAJIN_EXFILS_CHECKED })}</li>
           <li>{tr('简 / 繁 / EN 切换整个网站。官方名称（地名、武器、迷彩、特长、装备等）用官方博客的简体、繁体和英文版，简繁是独立翻译（例如 Deadtown：鬼村 / 死寂鎮）；其余界面和资料的繁体由简体自动转换（台湾用语），英文由本站翻译。官方没有的标“本站译名”。')}</li>
+          <li>{tr('河津钥匙于 {date} 复核。掉落、门的位置与卡面网格来自社区记录。门口实拍和路线视频由攻略作者提供。', { date: HAJIN_KEYS_CHECKED })}</li>
+          <li>{tr('X01 两层底图和基础点位来自 DMZ Codex。钥匙门位置、实拍与视频参考 COD Central。')}</li>
           <li>{tr('僵尸攻略与求解器迁移自原博客工具箱，攻略正文只有中文，攻略内的来源说明保留在各页面里。')}</li>
           <li>{tr('本站是非官方玩家工具，与动视无关。Call of Duty、Modern Warfare 及相关素材 ©/TM/® Activision Publishing, Inc.')}</li>
         </ul>

@@ -1,28 +1,8 @@
-export const RESOURCES = ['Synthetics', 'Electronics', 'Chemicals', 'Metals'] as const;
-export type Resource = (typeof RESOURCES)[number];
+import fieldRecipes from './x01-recipes.json';
+import dates from '../sync-dates.json';
+import fobRecipes from './fob-recipes.json';
 
-export const RESOURCE_ZH: Record<Resource, string> = {
-  Synthetics: '合成材料', Electronics: '电子元件', Chemicals: '化学品', Metals: '金属',
-};
-
-export interface Ingredient {
-  name: string;
-  zh: string;
-  /** Unset where the official guide does not state it. */
-  rarity?: 'Uncommon' | 'Rare' | 'Epic';
-}
-
-// Printer ingredients named in the official FOB guide. More exist in game; add
-// your own on the crafting page. Chinese names are our translations.
-export const INGREDIENTS: Ingredient[] = [
-  { name: 'Binding Catalyst', zh: '黏合催化剂', rarity: 'Rare' },
-  { name: 'Biomaterials', zh: '生物材料', rarity: 'Uncommon' },
-  { name: 'Reactive Metals', zh: '活性金属', rarity: 'Uncommon' },
-  { name: 'Rigid Synthetics', zh: '硬质合成材料', rarity: 'Uncommon' },
-  { name: 'Detonators', zh: '雷管' },
-  { name: 'Control Units', zh: '控制单元' },
-  { name: 'Alloyed Plating', zh: '合金镀层', rarity: 'Epic' },
-];
+export { RESOURCES, RESOURCE_ZH, INGREDIENTS, type Resource, type Ingredient } from './materials';
 
 export interface Recipe {
   id: string;
@@ -33,21 +13,34 @@ export interface Recipe {
   /** Resource or ingredient name → amount. */
   cost: Record<string, number>;
   custom?: boolean;
+  rarity?: string;
+  unlock?: string | number;
 }
 
-// The first recipes, unlocked at DMZ level 2 (official FOB guide, exact costs).
-export const RECIPES: Recipe[] = [
-  { id: 'bandage', name: 'Bandage', zh: '绷带', category: '消耗品', desc: '受伤时暂时恢复生命上限。', cost: { Synthetics: 15, Chemicals: 15 } },
-  { id: 'medkit', name: 'Medkit', zh: '医疗包', category: '消耗品', desc: '治疗伤口恢复满血，可在殊死抵抗时用止血带站起来。', cost: { Chemicals: 30, 'Binding Catalyst': 1, Biomaterials: 5 } },
-  { id: 'vest-1', name: '1-Plate Armor Vest', zh: '1 板护甲背心', category: '插板背心', desc: '可装 1 块护甲板。', cost: { Synthetics: 25, Metals: 25 } },
-  { id: 'vest-2', name: '2-Plate Armor Vest', zh: '2 板护甲背心', category: '插板背心', desc: '更耐用，可装 2 块护甲板。', cost: { Synthetics: 50, 'Reactive Metals': 5 } },
-  { id: 'backpack-small', name: 'Small Backpack', zh: '小型背包', category: '背包', desc: '额外物品格。', cost: { Synthetics: 25, Metals: 25 } },
-  { id: 'backpack-medium', name: 'Medium Backpack', zh: '中型背包', category: '背包', desc: '更多物品格，带安全格（撤离失败也不丢）。', cost: { Synthetics: 50, 'Rigid Synthetics': 5 } },
-];
+export const FOB_RECIPES_CHECKED = dates.recipes;
+function normalizeRecipe(recipe: Omit<Recipe, 'cost' | 'desc'> & {cost: Record<string,number|undefined>}): Recipe {
+  return {
+    ...recipe,
+    desc: '',
+    cost: Object.fromEntries(Object.entries(recipe.cost).filter((entry): entry is [string, number] => typeof entry[1] === 'number')),
+  };
+}
+export const RECIPES = fobRecipes.map(normalizeRecipe);
+
+export const RECIPE_UNLOCKS: Record<string, string> = {
+  start: '初始配方',
+  field: '搜集配方并撤离',
+  orders: '完成 DMZ 指令',
+  critical: '完成剧情任务 Critical Extraction',
+  uncommon: '解锁优良材料打印',
+  epic: '解锁史诗材料打印',
+};
+
+export const X01_RECIPES: Recipe[] = fieldRecipes.map(normalizeRecipe);
 
 export const CRAFT_CATEGORIES = ['升级', '消耗品', '插板背心', '背包', '战术装备', '杀伤装备', '战场升级', '火力支援', '头部装备', '材料'];
 
-export const FOB_UPGRADES = ['银行容量', '储物箱物品格', '找回 MIA 折扣', '储物箱武器格', '更高稀有度材料打印'];
+export const FOB_UPGRADES = ['银行容量', '储物箱物品格', '找回失踪特遣队员折扣', '储物箱武器格', '更高稀有度材料打印'];
 
 export const CRAFTING_NOTES = [
   '资源（合成材料、电子元件、化学品、金属）在搜刮时自动分解，不占背包格子。',

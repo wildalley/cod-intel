@@ -1,68 +1,58 @@
-import { StrictMode, Suspense, lazy } from 'react';
+import { StrictMode, type ComponentType } from 'react';
 import { createRoot } from 'react-dom/client';
 import { createBrowserRouter, RouterProvider } from 'react-router-dom';
 import './styles/global.css';
 import { Layout } from './components/Layout';
-import { Home } from './pages/Home';
 import { NotFound } from './pages/NotFound';
-import { RouteError, reloadForNewBuild } from './components/RouteError';
-import { useLang } from './lib/lang';
+import { RouteError } from './components/RouteError';
+import { initialLanguage, useLang } from './lib/lang';
 
-// Heavy pages load on demand so the dashboard stays light.
-const DmzOverview = lazy(() => import('./pages/dmz/Overview'));
-const MapPage = lazy(() => import('./pages/dmz/MapPage'));
-const Missions = lazy(() => import('./pages/dmz/Missions'));
-const Keys = lazy(() => import('./pages/dmz/Keys'));
-const Bosses = lazy(() => import('./pages/dmz/Bosses'));
-const Locations = lazy(() => import('./pages/dmz/Locations'));
-const Progression = lazy(() => import('./pages/dmz/Progression'));
-const Crafting = lazy(() => import('./pages/dmz/Crafting'));
-const Traits = lazy(() => import('./pages/dmz/Traits'));
-const World = lazy(() => import('./pages/dmz/World'));
-const CamoTracker = lazy(() => import('./pages/mp/CamoTracker'));
-const Weapons = lazy(() => import('./pages/mp/Weapons'));
-const Loadouts = lazy(() => import('./pages/mp/Loadouts'));
-const ZombiesHub = lazy(() => import('./pages/zombies/ZombiesHub'));
-const Guide = lazy(() => import('./pages/zombies/Guide'));
-const Puzzle = lazy(() => import('./pages/zombies/Puzzle'));
-const Sources = lazy(() => import('./pages/Sources'));
+// Let the router resolve the matched module before the first render.
+// This avoids mounting the shell and then waiting on a second Suspense boundary.
+function route(load: () => Promise<{default: ComponentType}>) {
+  return async () => ({ Component: (await load()).default });
+}
 
-const page = (node: React.ReactNode) => <Suspense fallback={<div className="empty mono">LOADING…</div>}>{node}</Suspense>;
+function Loading() {
+  const { lang } = useLang();
+  return <div className="empty mono">{lang === 'en' ? 'Loading…' : lang === 'hant' ? '載入中…' : '加载中…'}</div>;
+}
 
 const router = createBrowserRouter([
   {
     element: <Layout />,
+    hydrateFallbackElement: <Loading />,
     errorElement: <RouteError />,
     children: [{
       // Pathless wrapper so a failing page renders its error inside the layout.
       errorElement: <RouteError />,
       children: [
-        { path: '/', element: <Home /> },
-        { path: '/dmz', element: page(<DmzOverview />) },
-        { path: '/dmz/map', element: page(<MapPage />) },
-        { path: '/dmz/missions', element: page(<Missions />) },
-        { path: '/dmz/keys', element: page(<Keys />) },
-        { path: '/dmz/bosses', element: page(<Bosses />) },
-        { path: '/dmz/locations', element: page(<Locations />) },
-        { path: '/dmz/progression', element: page(<Progression />) },
-        { path: '/dmz/crafting', element: page(<Crafting />) },
-        { path: '/dmz/traits', element: page(<Traits />) },
-        { path: '/dmz/world', element: page(<World />) },
-        { path: '/mp/camo', element: page(<CamoTracker />) },
-        { path: '/mp/weapons', element: page(<Weapons />) },
-        { path: '/mp/loadouts', element: page(<Loadouts />) },
-        { path: '/zombies', element: page(<ZombiesHub />) },
-        { path: '/zombies/:slug', element: page(<Guide />) },
-        { path: '/puzzles/:slug', element: page(<Puzzle />) },
-        { path: '/sources', element: page(<Sources />) },
+        { path: '/', lazy: route(() => import('./pages/Home')) },
+        { path: '/dmz', lazy: route(() => import('./pages/dmz/Overview')) },
+        { path: '/dmz/deployments', lazy: route(() => import('./pages/dmz/Deployments')) },
+        { path: '/dmz/map', lazy: route(() => import('./pages/dmz/MapPage')) },
+        { path: '/dmz/x01', lazy: route(() => import('./pages/dmz/X01Map')) },
+        { path: '/dmz/missions', lazy: route(() => import('./pages/dmz/Missions')) },
+        { path: '/dmz/keys', lazy: route(() => import('./pages/dmz/Keys')) },
+        { path: '/dmz/bosses', lazy: route(() => import('./pages/dmz/Bosses')) },
+        { path: '/dmz/locations', lazy: route(() => import('./pages/dmz/Locations')) },
+        { path: '/dmz/progression', lazy: route(() => import('./pages/dmz/Progression')) },
+        { path: '/dmz/crafting', lazy: route(() => import('./pages/dmz/Crafting')) },
+        { path: '/dmz/traits', lazy: route(() => import('./pages/dmz/Traits')) },
+        { path: '/dmz/world', lazy: route(() => import('./pages/dmz/World')) },
+        { path: '/mp/camo', lazy: route(() => import('./pages/mp/CamoTracker')) },
+        { path: '/mp/weapons', lazy: route(() => import('./pages/mp/Weapons')) },
+        { path: '/mp/loadouts', lazy: route(() => import('./pages/mp/Loadouts')) },
+        { path: '/zombies', lazy: route(() => import('./pages/zombies/ZombiesHub')) },
+        { path: '/zombies/:slug', lazy: route(() => import('./pages/zombies/Guide')) },
+        { path: '/puzzles/:slug', lazy: route(() => import('./pages/zombies/Puzzle')) },
+        { path: '/components', lazy: route(() => import('./pages/Components')) },
+        { path: '/sources', lazy: route(() => import('./pages/Sources')) },
         { path: '*', element: <NotFound /> },
       ],
     }],
   },
 ]);
-
-// Vite reports failed chunk preloads here (e.g. CSS of a page from an old build).
-window.addEventListener('vite:preloadError', event => { if (reloadForNewBuild()) event.preventDefault(); });
 
 // Leaving Traditional remounts the tree: the OpenCC pass rewrote text nodes in
 // place, and React only restores the ones it re-renders.
@@ -70,6 +60,8 @@ function App() {
   const { lang } = useLang();
   return <RouterProvider key={lang === 'hant' ? 'hant' : 'zh'} router={router} />;
 }
+
+if (initialLanguage) await initialLanguage;
 
 createRoot(document.getElementById('root')!).render(
   <StrictMode>

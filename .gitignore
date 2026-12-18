@@ -3,3 +3,6 @@ dist
 .DS_Store
 *.local
 maps/
+
+*.tsbuildinfo
+__pycache__/

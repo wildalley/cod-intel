@@ -1,5 +1,5 @@
 import { CONFIDENCE, SOURCES, type Confidence, type SourceId } from '../data/sources';
-import { THREAT, type Threat } from '../data/dmz/map';
+import { THREAT, type Threat } from '../data/dmz/threat';
 import { useLang } from '../lib/lang';
 import { useT } from '../lib/i18n';
 

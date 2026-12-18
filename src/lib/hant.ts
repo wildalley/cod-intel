@@ -34,8 +34,8 @@ export function makeConverter(base: Convert): Convert {
 
 async function loadConverter(): Promise<Convert> {
   if (convert) return convert;
-  const { Converter } = await import('opencc-js/cn2t');
-  convert = makeConverter(Converter({ from: 'cn', to: 'twp' }));
+  const { convertTaiwan } = await import('./taiwan');
+  convert = makeConverter(convertTaiwan);
   return convert;
 }
 

@@ -5,7 +5,8 @@
 // The weapons post lists every launch weapon with stats, unlock level, Apex
 // attachment and a render; the progression post has a showcase image for each
 // Completionist, Mastery and Weapon Prestige camo.
-import { mkdir, writeFile } from 'node:fs/promises';
+import { existsSync } from 'node:fs';
+import { mkdir, writeFile, readFile } from 'node:fs/promises';
 import sharp from 'sharp';
 
 const BLOG = 'https://www.callofduty.com';
@@ -13,10 +14,15 @@ const WEAPONS = '/blog/2026/10/call-of-duty-modern-warfare-4-launch-multiplayer-
 const PROGRESSION = '/blog/2026/10/call-of-duty-modern-warfare-4-ready-for-launch-progression-prestige';
 const LOCALES = { en: '', hans: '/cn/zh', hant: '/tw/zh' };
 const OUT = new URL('../src/data/mp/official-arsenal.json', import.meta.url);
+const previous = JSON.parse(await readFile(OUT, 'utf8'));
+const cached = new Map([
+  ...previous.weapons.map(w => [w.image, w.thumb]),
+  ...Object.entries(previous.camoImages).map(([name, src]) => [src, previous.camoThumbs[name]]),
+]);
 const UA = 'Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/130 Safari/537.36';
 
 async function get(path) {
-  const response = await fetch(BLOG + path, { headers: { 'User-Agent': UA } });
+  const response = await fetch(BLOG + path, { signal: AbortSignal.timeout(20000), headers: { 'User-Agent': UA } });
   if (!response.ok) throw new Error(`${response.status} ${path}`);
   return response.text();
 }
@@ -138,7 +144,11 @@ const thumbDir = new URL('../public/img/arsenal/', import.meta.url);
 await mkdir(thumbDir, { recursive: true });
 const slug = name => name.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
 async function thumb(src, file, region, width) {
-  const response = await fetch(src, { headers: { 'User-Agent': UA } });
+  if (new URL(src).origin !== 'https://imgs.callofduty.com') throw new Error('Unexpected image host');
+  if (cached.get(src) === '/img/arsenal/' + file && existsSync(new URL(file, thumbDir))) {
+    return cached.get(src);
+  }
+  const response = await fetch(src, { signal: AbortSignal.timeout(20000), headers: { 'User-Agent': UA } });
   if (!response.ok) throw new Error(`${response.status} ${src}`);
   const input = Buffer.from(await response.arrayBuffer());
   await sharp(input).extract(region).resize(width).webp({ quality: 78 }).toFile(new URL(file, thumbDir).pathname);

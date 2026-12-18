@@ -56,6 +56,19 @@ export const SLOT_NAMES: Record<string, Tri> = {
   Guard: { en: 'Guard', hans: '护木', hant: '護木' },
   'Trigger Action': { en: 'Trigger Action', hans: '扳机', hant: '扳機' },
   Cylinder: { en: 'Cylinder', hans: '弹巢', hant: '彈巢' },
-  Apex: { en: 'Apex', hans: 'Apex', hant: 'Apex' },
+  Apex: { en: 'Apex', hans: '超限', hant: '超限' },
 };
 export const slotName = (slot: string, lang: Lang) => SLOT_NAMES[slot]?.[lang] ?? slot;
+
+// Keep the model designation intact when localizing standard attachment types.
+export function attachmentName(name: string, lang: Lang) {
+  if (lang === 'en') return name;
+  const traditional = lang === 'hant';
+  return name.replace(/(\d+) Round (Box Mag|Drum(?: Mag)?|Mag)\b/, (_, size, type) =>
+    size + (traditional ? ' 發' : ' 发') + (type === 'Mag' ? (traditional ? '彈匣' : '弹匣') :
+      type === 'Box Mag' ? (traditional ? '彈箱' : '弹箱') : (traditional ? '彈鼓' : '弹鼓')))
+    .replace(/ Overpressured$/, traditional ? ' 超壓彈' : ' 超压弹')
+    .replace(/ Suppressor$/, ' 消音器')
+    .replace(/ Grip$/, ' 握把')
+    .replace(/ Stock$/, traditional ? ' 槍托' : ' 枪托');
+}

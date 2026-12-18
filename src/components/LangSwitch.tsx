@@ -1,3 +1,4 @@
+import { Button } from './ui/button';
 import { useLang } from '../lib/lang';
 import { LANG_LABEL, LANG_NAME, type Lang } from '../data/dmz/terms';
 
@@ -7,9 +8,9 @@ export function LangSwitch() {
   return (
     <div className="lang-switch" role="group" translate="no" aria-label="语言 / Language">
       {(['hans', 'hant', 'en'] as Lang[]).map(option => (
-        <button key={option} type="button" aria-pressed={lang === option} title={LANG_NAME[option]} onClick={() => setLang(option)}>
+        <Button variant="plain" key={option} aria-pressed={lang === option} title={LANG_NAME[option]} onClick={() => setLang(option)}>
           {LANG_LABEL[option]}
-        </button>
+        </Button>
       ))}
     </div>
   );

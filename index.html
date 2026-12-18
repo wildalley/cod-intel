@@ -5,9 +5,17 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>COD 战术情报站</title>
 <meta name="description" content="现代战争4 DMZ 追踪器与 Hajin 地图、多人迷彩追踪、黑色行动7 僵尸攻略与求解器。">
-<meta name="theme-color" content="#0f0f10">
+<meta name="theme-color" content="#0a0d0f">
+<script>
+  try {
+    if (localStorage.getItem('cod-intel:theme') === 'light') {
+      document.documentElement.dataset.theme = 'light';
+      document.querySelector('meta[name="theme-color"]').content = '#edf1f2';
+    }
+  } catch {}
+</script>
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
-<link rel="preload" href="/fonts/jetbrains-mono-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" media="(min-width:861px)" href="/fonts/jetbrains-mono-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
 </head>
 <body>
 <div id="root"></div>

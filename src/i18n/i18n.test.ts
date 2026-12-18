@@ -1,5 +1,8 @@
+import { loadEnglish } from '../lib/english';
 import { describe, expect, it } from 'vitest';
 import { translate } from '../lib/i18n';
+
+await loadEnglish();
 
 describe('translate', () => {
   it('fills placeholders and leaves Chinese as written', () => {

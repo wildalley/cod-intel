@@ -1,4 +1,5 @@
 import { STORAGE_PREFIX } from '../../lib/storage';
+import { DMZ_MAX_LEVEL, DOG_TAG_LEVELS } from './limits';
 import type { Recipe } from './crafting';
 
 export const DMZ_STORE = `${STORAGE_PREFIX}dmz:v1`;
@@ -22,6 +23,9 @@ export interface DmzState {
   dogTag: number;
   prestige: number;
   missions: Record<string, { done: boolean; note?: string }>;
+  favorites: string[];
+  uses: Record<string, number>;
+  keyStock: Record<string, number>;
   keys: Record<string, KeyStatus>;
   bosses: Record<string, { kills: number; tags: number }>;
   stash: Record<string, number>;
@@ -38,6 +42,9 @@ export const blankDmz = (): DmzState => ({
   dogTag: 0,
   prestige: 0,
   missions: {},
+  favorites: [],
+  uses: {},
+  keyStock: {},
   keys: {},
   bosses: {},
   stash: {},
@@ -59,8 +66,8 @@ const clampInt = (value: unknown, min: number, max: number, fallback: number) =>
 export function normalizeDmz(raw: unknown): DmzState {
   if (!isRecord(raw) || raw.v !== 1) throw new Error('不是本站的 DMZ 进度文件');
   const base = blankDmz();
-  base.level = clampInt(raw.level, 1, 70, 1);
-  base.dogTag = clampInt(raw.dogTag, 0, 18, 0);
+  base.level = clampInt(raw.level, 1, DMZ_MAX_LEVEL, 1);
+  base.dogTag = clampInt(raw.dogTag, 0, DOG_TAG_LEVELS.length, 0);
   base.prestige = clampInt(raw.prestige, 0, 99, 0);
   if (isRecord(raw.missions)) {
     for (const [id, value] of Object.entries(raw.missions)) {
@@ -69,6 +76,17 @@ export function normalizeDmz(raw: unknown): DmzState {
   }
   if (isRecord(raw.keys)) {
     for (const [id, value] of Object.entries(raw.keys)) if (value === 'have' || value === 'used') base.keys[id] = value;
+  }
+  if (Array.isArray(raw.favorites)) base.favorites = raw.favorites.filter(id => typeof id === 'string');
+  if (isRecord(raw.uses)) {
+    for (const [id, n] of Object.entries(raw.uses)) {
+      if (base.keys[id] === 'have') base.uses[id] = clampInt(n, 0, 999, 0);
+    }
+  }
+  if (isRecord(raw.keyStock)) {
+    for (const [id, n] of Object.entries(raw.keyStock)) {
+      if (base.keys[id] === 'have') base.keyStock[id] = clampInt(n, 1, 999, 1);
+    }
   }
   if (isRecord(raw.bosses)) {
     for (const [id, value] of Object.entries(raw.bosses)) {
@@ -107,4 +125,13 @@ export function normalizeDmz(raw: unknown): DmzState {
     for (const [name, value] of Object.entries(raw.layers)) base.layers[name] = Boolean(value);
   }
   return base;
+}
+
+export function toggleFavorite(state: DmzState, id: string) {
+  const favorites = state.favorites.includes(id) ? state.favorites.filter(x => x !== id) : [...state.favorites, id];
+  return { ...state, favorites };
+}
+
+export function hasKey(state: DmzState, id: string) {
+  return state.keys[id] === 'have' && state.uses[id] !== 0;
 }

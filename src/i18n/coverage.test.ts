@@ -1,3 +1,4 @@
+import { loadEnglish } from '../lib/english';
 import { readFileSync, readdirSync, statSync } from 'node:fs';
 import { join } from 'node:path';
 import { describe, expect, it } from 'vitest';
@@ -10,12 +11,18 @@ import * as crafting from '../data/dmz/crafting';
 import * as traits from '../data/dmz/traits';
 import * as world from '../data/dmz/world';
 import * as map from '../data/dmz/map';
+import * as fieldPlans from '../data/dmz/field-plans';
+import * as x01Map from '../data/dmz/x01-map';
 import * as exfils from '../data/dmz/exfils';
 import * as camo from '../data/mp/camo';
 import * as loadouts from '../data/mp/loadouts';
 import * as gear from '../data/mp/gear';
+import * as season from '../data/dmz/season';
+import * as seasonalArsenal from '../data/mp/season-one';
 import * as sources from '../data/sources';
 import * as catalog from '../data/zombies/catalog';
+
+await loadEnglish();
 
 const CJK = /[一-鿿]/;
 // Translated when English differs from the source (some English deliberately quotes Chinese names).
@@ -37,7 +44,7 @@ function dataStrings(): string[] {
     seen.add(value);
     for (const [k, v] of Object.entries(value)) walk(v, k, value as Record<string, unknown>);
   };
-  for (const mod of [keys, bosses, missions, progression, crafting, traits, world, map, exfils, camo, loadouts, gear, sources, catalog]) {
+  for (const mod of [keys, bosses, missions, progression, crafting, traits, world, map, x01Map, fieldPlans, exfils, camo, loadouts, gear, season, seasonalArsenal, sources, catalog]) {
     for (const [name, value] of Object.entries(mod)) if (typeof value !== 'function') walk(value, name, null);
   }
   return [...out];
@@ -84,5 +91,36 @@ describe('English coverage', () => {
       }
     }
     expect([...missing]).toEqual([]);
+  });
+});
+
+describe('Chinese display names', () => {
+  it('localizes names used by route stops, key doors, orders and trait presets', () => {
+    const names = [
+      ...keys.KEYS.map(k => k.name),
+      ...fieldPlans.HAJIN_SAFES.map(s => s.name),
+      ...Object.values(fieldPlans.PRESTIGE_PICKS).flat(),
+      ...missions.STORY_MISSIONS.map(m => m.name),
+      ...season.X01_ORDER_PAGES.flat().map(order => order.name),
+      ...x01Map.X01_PINS.filter(pin => !x01Map.X01_PLACE_NAMES[pin.name]).map(pin => pin.name),
+    ];
+    for (const name of new Set(names)) {
+      expect(translate(name, 'hans'), name).toMatch(CJK);
+      expect(translate(name, 'en')).toBe(name);
+    }
+  });
+
+  it('keeps user-entered names and map codes intact', () => {
+    expect(translate('在 Hajin 地图定位', 'hans')).toBe('在河津地图定位');
+    expect(translate('点击地图上「{name}」的实际位置', 'hans', { name: 'Hajin D8' }))
+      .toBe('点击地图上「Hajin D8」的实际位置');
+  });
+
+  it('recognizes every imported attachment slot', () => {
+    for (const weapon of Object.values(loadouts.BUILDS.weapons)) {
+      for (const build of [weapon.mp, weapon.dmz]) {
+        for (const [slot] of build?.attachments ?? []) expect(gear.slotName(slot, 'hans'), slot).toMatch(CJK);
+      }
+    }
   });
 });

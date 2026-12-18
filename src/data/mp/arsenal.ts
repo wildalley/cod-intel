@@ -1,3 +1,4 @@
+import { M4_SEASON_APEX, SEASON_ONE_WEAPONS } from './season-one';
 import official from './official-arsenal.json';
 import type { Lang } from '../dmz/terms';
 import { localImage } from '../../lib/images';
@@ -11,6 +12,7 @@ export interface OfficialWeapon {
   reserve: number | null;
   rpm: number | null;
   unlock: number | null;
+  unlockText?: string;
   attachments: { en: string[]; hans: string[]; hant: string[] };
   desc: Tri;
   apex: { name: Tri; desc: Tri } | null;
@@ -27,13 +29,21 @@ export const ARSENAL = official as {
   camoThumbs: Record<string, string>;
   galleries: { src: string; alt: string }[];
 };
-// Serve the self-hosted copies; the snapshot keeps the official URLs.
-for (const weapon of ARSENAL.weapons) weapon.image = localImage(weapon.image);
+// Serve the self-hosted copies and preserve the source snapshots.
+const slug = (name: string) => name.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+const byId = new Map([...ARSENAL.weapons, ...SEASON_ONE_WEAPONS].map(weapon => [
+  slug(weapon.name.en),
+  { ...weapon, image: localImage(weapon.image) },
+]));
 for (const name of Object.keys(ARSENAL.camoImages)) ARSENAL.camoImages[name] = localImage(ARSENAL.camoImages[name]!);
 ARSENAL.galleries = ARSENAL.galleries.map(gallery => ({ ...gallery, src: localImage(gallery.src) }));
 
-const slug = (name: string) => name.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
-const byId = new Map(ARSENAL.weapons.map(w => [slug(w.name.en), w]));
+export function weaponApex(id: string) {
+  const base = byId.get(id)?.apex;
+  const attachments = base ? [base] : [];
+  if (id === 'm4') attachments.push(M4_SEASON_APEX);
+  return attachments;
+}
 
 /** Official data for a camo-tracker weapon id (ids are slugs of the English name). */
 export const officialWeapon = (id: string): OfficialWeapon | undefined => byId.get(id);

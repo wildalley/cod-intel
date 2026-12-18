@@ -9,6 +9,7 @@
 //
 // Tiles come from the official map guide's CDN; already-downloaded tiles are
 // reused from maps/.cache, so re-runs are fast.
+import { createHash } from 'node:crypto';
 import { mkdir, readFile, writeFile, access } from 'node:fs/promises';
 import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -34,7 +35,8 @@ if (!langs.every(l => ['hans', 'hant', 'en'].includes(l))) {
 }
 const MAX = OFFICIAL_MAP.maxZoom;
 const TILE = 256;
-const cacheDir = join(root, 'maps', '.cache');
+const tileVersion = createHash('sha256').update(OFFICIAL_MAP.tiles).digest('hex').slice(0, 12);
+const cacheDir = join(root, 'maps', '.cache', tileVersion);
 const UA = 'Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/130 Safari/537.36';
 
 const exists = (path: string) => access(path).then(() => true, () => false);

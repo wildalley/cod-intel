@@ -1,7 +1,10 @@
+import { SEASON_ONE_WEAPONS } from './season-one';
+
 // MW4 camo tracker model, ported from the blog tool. The storage key and the
 // state shape are unchanged so backups exported from the blog import as-is.
 
 export const CAMO_STORE = 'mw4-camo-tracker:v1';
+export const COMPLETIONIST_TARGET = 33;
 
 export type Mode = 'shared' | 'mp' | 'dmz' | 'wz' | 'pres';
 export type Src = 'sheet' | 'reported' | 'inferred' | 'rumor' | 'unknown' | 'custom' | 'official';
@@ -11,15 +14,15 @@ export const SRC_LABEL: Record<Src, string> = { sheet: '玩家表格', reported:
 
 // Weapon roster from the early-build tracker; ids are the storage keys, so never rename them.
 export const CLASSES = [
-  { id: 'ar', name: '突击步枪', weapons: ['Han 86', 'M4', 'Hyeon Burst', 'Kastov 762', 'Patriot XMR', 'Oden', 'Axion', 'Cronen Squall'] },
-  { id: 'smg', name: '冲锋枪', weapons: ['ISO Nightshade', 'VEL 46', 'Wz. 55 Striga', 'PPSh-41', 'X-58 Nyx'] },
-  { id: 'sg', name: '霰弹枪', weapons: ['Rezi 12', 'Warlord'] },
+  { id: 'ar', name: '突击步枪', weapons: ['Han 86', 'M4', 'Hyeon Burst', 'Kastov 762', 'Patriot XMR', 'Oden', 'Axion', 'Cronen Squall', 'Cronen Osprey'] },
+  { id: 'smg', name: '冲锋枪', weapons: ['ISO Nightshade', 'VEL 46', 'Wz. 55 Striga', 'PPSh-41', 'X-58 Nyx', 'CSG-35'] },
+  { id: 'sg', name: '霰弹枪', weapons: ['Rezi 12', 'Warlord', 'JAK 12'] },
   { id: 'lmg', name: '轻机枪', weapons: ['FiNN LMG', 'Type 73', 'APOC-338'] },
   { id: 'mr', name: '射手步枪', weapons: ['MAR-9', 'Oris 8.6', 'Mosin-Nagant'] },
   { id: 'sr', name: '狙击步枪', weapons: ['KG-7 Vulcan', 'Astaroth .57', 'Signal .50'] },
   { id: 'pistol', name: '手枪', weapons: ['Sang 9mm', 'Krait P68', '.50 GS', 'Mojave .357'] },
   { id: 'launcher', name: '发射器', weapons: ['PILA', 'RPG-8', 'JOKR', 'PM-40 Anvil'] },
-  { id: 'melee', name: '近战', weapons: ['FSS Carbon Edge 1095'] },
+  { id: 'melee', name: '近战', weapons: ['FSS Carbon Edge 1095', 'ZLR Talonhawk'] },
 ] as const;
 export type ClassId = (typeof CLASSES)[number]['id'];
 export const CLASS_NAMES = Object.fromEntries(CLASSES.map(cls => [cls.id, cls.name])) as Record<string, string>;
@@ -30,8 +33,34 @@ export const GROUPS = [['base', '基础迷彩'], ['completionist', '完成者迷
 const SHORT_NAME = /^([一-鿿]\S*) [A-Za-z].*$/;
 export const shortName = (name: string) => name.replace(SHORT_NAME, '$1');
 export const slug = (name: string) => name.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+const SEASONAL_IDS = new Set(SEASON_ONE_WEAPONS.map(w=>slug(w.name.en)));
 
 // Per-weapon specials from the player-compiled sheet: [level, requirement, target].
+// Season 1 data from CODMunity's weapon pages. Its missing levels and
+// inconsistent DMZ conditions are left unconfirmed.
+const SEASON_SPECIALS: Record<string, [name: string, level: number | null, mp: string, target: number, dmz: string][]> = {
+  'cronen-osprey': [
+    ['In the Weeds', null, '腰射击杀 20 次', 20, 'DMZ：腰射击杀敌人 75 次'],
+    ['Dark Ichor', null, '开镜（举枪）击杀 50 次', 50, 'DMZ：开镜击杀敌人 125 次'],
+    ['Chained', null, '不换弹连续击杀 2 人，共 25 次', 25, 'DMZ：条件待确认'],
+  ],
+  'csg-35': [
+    ['Polyhedron', null, '不死亡连续击杀 3 人，共 20 次', 20, 'DMZ：不受伤连续击杀 3 名敌人，共 30 次'],
+    ['Rind', null, '使用消音器击杀 50 次', 50, 'DMZ：使用消音器击杀敌人 125 次'],
+    ['Black Grip', null, '移动中击杀 50 次', 50, 'DMZ：移动中击杀敌人 100 次'],
+  ],
+  'jak-12': [
+    ['Landfall', null, '跳跃中击杀 20 次', 20, 'DMZ：跳跃中击杀敌人 75 次'],
+    ['High Woods', null, '静止时击杀 30 次', 30, 'DMZ：静止时击杀敌人 150 次'],
+    ['Lowtac', null, '滑铲中击杀 40 次', 40, 'DMZ：条件待确认'],
+  ],
+  'zlr-talonhawk': [
+    ['Chemical Remix', 16, '跳跃中击杀 25 次', 25, 'DMZ：跳跃中击杀敌人 100 次'],
+    ['Peat', 31, '重型近战终结击杀 25 次', 25, 'DMZ：重型近战终结击杀敌人 75 次'],
+    ['Reef Wash', 46, '5 秒内双杀 25 次', 25, 'DMZ：5 秒内双杀敌人 50 次'],
+  ],
+};
+
 const SPECIALS: Record<string, [number | null, string, number][]> = {
   'han-86': [[25, '架枪击杀 20 次', 20], [46, '使用消音器击杀 50 次', 50], [72, '不死亡连续击杀 3 人，共 15 次', 15]],
   m4: [[26, '零距离击杀 20 次', 20], [51, '架枪击杀 20 次', 20], [72, '背后击杀 25 次', 25]],
@@ -87,6 +116,10 @@ const OFFICIAL_SPECIALS: Record<string, [string, string][]> = {
 
 // Military Camo unlock levels. Han 86: official; the others: CODMunity.
 export const MILITARY_LEVELS: Record<string, { levels: number[]; src: Src }> = {
+  'cronen-osprey': { levels: [9, 13, 16, 20, 23, 26, 29, 33], src: 'reported' },
+  'csg-35': { levels: [8, 10, 14, 17, 19, 23, 27, 29], src: 'reported' },
+  'jak-12': { levels: [10, 17, 24, 31, 38, 44, 51, 57], src: 'reported' },
+  'zlr-talonhawk': { levels: [6, 11, 16, 21, 26, 31, 36, 41], src: 'reported' },
   'han-86': { levels: [10, 18, 25, 34, 42, 50, 57, 65], src: 'official' },
   'kg-7-vulcan': { levels: [13, 22, 31, 38, 47, 54, 61, 69], src: 'reported' },
   'rezi-12': { levels: [11, 18, 26, 30, 38, 42, 47, 54], src: 'reported' },
@@ -109,16 +142,16 @@ const HARMONIC: Record<string, [string, number]> = {
   pistol: ['腰射击杀 40 次', 40], launcher: ['单场击杀 10 人，累计 7 次', 7], melee: ['背后击杀 25 次', 25],
 };
 // Official Chinese names from the in-game mastery screen; English kept for search and guides.
-const MASTERY: [string, string, Mode, string, Src][] = [
+const MASTERY: [string, string, Mode, string, Src, number?][] = [
   ['mp1', 'Mercurial Drift', 'mp', '获得分歧后开放：单场 10 杀，达成 250 次', 'official'],
   ['mp2', 'Polyatomic Reforged', 'mp', '完成霞流后开放：未受伤害连杀 3 人，达成 300 次', 'official'],
   ['mp3', 'Orion Reforged', 'mp', '完成重铸原子后开放：不死亡连杀 5 人，达成 500 次', 'official'],
   ['dmz1', 'Chiral', 'dmz', '获得分歧后开放：击杀 2,500 名三级及以上敌人', 'official'],
   ['dmz2', 'Ripple Tide', 'dmz', '完成赤流后开放：单次部署带出 2 枚中尉兵牌，达成 50 次', 'official'],
   ['dmz3', 'Helio', 'dmz', '完成涟漪潮后开放：用满级特遣队员持传奇武器击杀 25,000 次', 'official'],
-  ['wz1', 'Parallax', 'wz', '战区大师迷彩 1，条件第 1 赛季公布', 'unknown'],
-  ['wz2', 'Damascus Reforged', 'wz', '战区大师迷彩 2，条件第 1 赛季公布', 'unknown'],
-  ['wz3', 'Empyros', 'wz', '战区大师迷彩 3，条件第 1 赛季公布', 'unknown'],
+  ['wz1', 'Parallax', 'wz', '单局击杀 5 人，累计 300 次', 'official', 300],
+  ['wz2', 'Damascus Reforged', 'wz', '不补充护甲连续击杀 2 人，累计 200 次', 'official', 200],
+  ['wz3', 'Empyros', 'wz', '单局至少击杀 6 人并进入前 5 名，累计 75 次', 'official', 75],
 ];
 // Summary tiles count weapons that finished these challenge ids.
 export const TIERS: [string, string, Mode][] = [
@@ -172,6 +205,7 @@ export interface CamoState {
 export function ladder(id: string, cls: string): Challenge[] {
   const specials = SPECIALS[id] ?? [];
   const names = SPECIAL_NAMES[id] ?? [];
+  const season = SEASON_SPECIALS[id];
   const official = OFFICIAL_SPECIALS[id];
   const military = MILITARY_LEVELS[id];
   const list: Challenge[] = [{
@@ -179,6 +213,12 @@ export function ladder(id: string, cls: string): Challenge[] {
     req: military ? `武器等级 ${military.levels.join(' / ')} 依次解锁` : '升级武器依次解锁 8 个军用迷彩（各武器等级不同）',
   }];
   for (let index = 0; index < 3; index += 1) {
+    const seasonal = season?.[index];
+    if (seasonal) {
+      const [name, level, req, target, dmz] = seasonal;
+      list.push({ id: `s${index + 1}`, name, level, req, target, dmz, mode: 'shared', src: 'reported' });
+      continue;
+    }
     const special = specials[index];
     const [level, req, target] = special ?? [null, '条件待游戏内确认', 0];
     const fromBlog = official?.[index];
@@ -198,8 +238,8 @@ export function ladder(id: string, cls: string): Challenge[] {
     id: 'hb', name: 'Harmonic Break', req: hb?.[0] ?? '条件待游戏内确认', target: hb?.[1] ?? 0, mode: 'shared',
     dmz: cls === 'ar' ? 'DMZ：双杀敌人 50 次' : undefined, src: cls === 'ar' ? 'official' : hb ? 'sheet' : 'unknown',
   });
-  list.push({ id: 'div', name: 'Divergence', req: '完成全部 33 把武器的赤律（和谐破碎）后获得（自动统计）', target: 'all', auto: 'hb', mode: 'shared', src: 'official' });
-  for (const [mid, name, mode, req, src] of MASTERY) list.push({ id: mid, name, req, target: 0, mode, src });
+  list.push({ id: 'div', name: 'Divergence', req: '完成所需数量的赤律挑战后自动获得', target: 'all', auto: 'hb', mode: 'shared', src: 'official' });
+  for (const [mid, name, mode, req, src, target = 0] of MASTERY) list.push({ id: mid, name, req, target, mode, src });
   for (const [pid, name, req] of PRESTIGE_CAMOS) list.push({ id: pid, name, req, target: 0, mode: 'pres', src: 'official' });
   return list;
 }
@@ -240,14 +280,16 @@ export function createModel(state: CamoState) {
   const weaponById = (id: string) => weapons.find(weapon => weapon.id === id);
   const classSize = (cls: string) => weapons.filter(weapon => weapon.cls === cls).length;
   const targetOf = (weapon: Weapon, item: Challenge) =>
-    item.target === 'all' ? weapons.length : item.target === 'class' ? classSize(weapon.cls) : Math.max(0, Number(item.target) || 0);
+    item.target === 'all' ? (item.id === 'div' ? COMPLETIONIST_TARGET : weapons.length) : item.target === 'class' ? classSize(weapon.cls) : Math.max(0, Number(item.target) || 0);
   const rawDone = (weapon: Weapon, item: LiveChallenge) => {
     const prog = state.prog[item.key] ?? {};
     if (prog.d) return true;
     const target = targetOf(weapon, item);
     return target > 0 && !item.auto && (Number(prog.n) || 0) >= target;
   };
+  const officialWeapons = weapons.filter(other => !other.custom);
   const countOf = (weapon: Weapon, item: LiveChallenge): number => {
+    if (item.id === 'div' && item.auto === 'hb') return officialWeapons.filter(other => other.challenges.some(c => c.id === 'hb' && rawDone(other, c))).length;
     if (item.auto) return weapons.filter(other => (item.target === 'all' || other.cls === weapon.cls) && other.challenges.some(c => c.id === item.auto && rawDone(other, c))).length;
     return Math.max(0, Number(state.prog[item.key]?.n) || 0);
   };
@@ -263,11 +305,14 @@ export function createModel(state: CamoState) {
     // Official gates (Ready for Launch blog): Platinum opens once every weapon in the
     // class has Gold; Harmonic Break once all weapons have Platinum.
     if (item.id === 'plat') {
-      const missing = weapons.filter(other => other.cls === weapon.cls && !doneOn(other, 'gold')).length;
+      const baseCount = (CLASSES.find(group => group.id === weapon.cls)?.weapons ?? [])
+        .filter(name => !SEASONAL_IDS.has(slug(name))).length;
+      const goldCount = officialWeapons.filter(other => other.cls === weapon.cls && doneOn(other, 'gold')).length;
+      const missing = Math.max(0, baseCount - goldCount);
       if (missing && !own.length) return [{ name: `本类别还有 ${missing} 把未拿黄金` }];
     }
     if (item.id === 'hb') {
-      const missing = weapons.filter(other => !doneOn(other, 'plat')).length;
+      const missing = Math.max(0, COMPLETIONIST_TARGET - officialWeapons.filter(other => doneOn(other, 'plat')).length);
       if (missing && !own.length) return [{ name: `全部武器中还有 ${missing} 把未拿白金` }];
     }
     return own;

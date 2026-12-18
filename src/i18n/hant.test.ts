@@ -1,8 +1,19 @@
+import phrases from 'opencc-js/dict/STPhrases';
+import { packPhrases, unpackPhrases } from '../lib/phraseCodec';
+import { convertTaiwan } from '../lib/taiwan';
 import { describe, expect, it } from 'vitest';
 import { Converter } from 'opencc-js/cn2t';
 import { makeConverter } from '../lib/hant';
 
-const convert = makeConverter(Converter({ from: 'cn', to: 'twp' }));
+const convert = makeConverter(convertTaiwan);
+
+it('preserves every OpenCC phrase and its segmentation order', () => {
+  const packed = packPhrases(phrases);
+  expect(packed.length).toBeLessThan(phrases.length);
+  expect(unpackPhrases(packed) === phrases).toBe(true);
+  const input = '冲击烟雾、搜索、刷新点、发型、干员与数据';
+  expect(convertTaiwan(input)).toBe(Converter({from:'cn',to:'twp'})(input));
+});
 
 describe('Traditional conversion', () => {
   it('uses Taiwan vocabulary', () => {

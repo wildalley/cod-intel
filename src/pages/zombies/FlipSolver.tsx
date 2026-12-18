@@ -1,3 +1,4 @@
+import { Button } from '../../components/ui/button';
 import { useState } from 'react';
 import { LAYOUT, applyPress, solveFlip } from '../../lib/flip';
 import { useT } from '../../lib/i18n';
@@ -23,14 +24,14 @@ export function FlipSolver() {
         <div className="panel-title"><span>{tr('初始状态（点格子切换 0 / 1）')}</span></div>
         <div className="flip-grid">
           {LAYOUT.map(cell => (
-            <button key={cell} type="button" className={`flip-cell${state[cell] ? ' on' : ''}`} onClick={() => toggle(cell)} aria-pressed={Boolean(state[cell])} aria-label={tr('{cell} 号格，当前 {value}', { cell, value: state[cell]! })}>
+            <Button variant="plain" key={cell} className={`flip-cell${state[cell] ? ' on' : ''}`} onClick={() => toggle(cell)} aria-pressed={Boolean(state[cell])} aria-label={tr('{cell} 号格，当前 {value}', { cell, value: state[cell]! })}>
               <small>{cell}</small><b>{state[cell]}</b>
-            </button>
+            </Button>
           ))}
         </div>
         <div className="row" style={{ marginTop: 14 }}>
-          <button className="btn primary" type="button" onClick={() => setResult(solveFlip(state))}>{tr('求解')}</button>
-          <button className="btn" type="button" onClick={() => { setState(new Array(10).fill(0)); setResult(undefined); }}>{tr('↺ 清零')}</button>
+          <Button variant="primary" onClick={() => setResult(solveFlip(state))}>{tr('求解')}</Button>
+          <Button onClick={() => { setState(new Array(10).fill(0)); setResult(undefined); }}>{tr('↺ 清零')}</Button>
         </div>
       </section>
       <section className="panel" aria-live="polite">

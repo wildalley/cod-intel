@@ -1,3 +1,4 @@
+import { loadEnglish } from './english';
 import { useCallback, useSyncExternalStore } from 'react';
 import { STORAGE_PREFIX } from './storage';
 import { term, type Lang } from '../data/dmz/terms';
@@ -18,8 +19,18 @@ function read(): Lang {
 }
 
 let current: Lang = read();
+let requested = current;
+export const initialLanguage = current === 'en' ? loadEnglish().catch(() => {
+  current = requested = 'hans';
+  applyDocument(current);
+}) : undefined;
 
-export function setLang(next: Lang) {
+export async function setLang(next: Lang) {
+  requested = next;
+  if (next === 'en') {
+    try { await loadEnglish(); } catch { return; }
+    if (requested !== next) return;
+  }
   current = next;
   try { localStorage.setItem(KEY, next); } catch { /* keep in memory only */ }
   applyDocument(next);
@@ -28,7 +39,15 @@ export function setLang(next: Lang) {
 
 function applyDocument(lang: Lang) {
   document.documentElement.lang = lang === 'hans' ? 'zh-CN' : lang === 'hant' ? 'zh-TW' : 'en';
-  if (lang === 'hant') void startHant(); else stopHant();
+  if (lang !== 'hant') { stopHant(); return; }
+  void startHant().catch(() => {
+    if (current === 'hant') {
+      stopHant();
+      current = 'hans';
+      document.documentElement.lang = 'zh-CN';
+      listeners.forEach(listener => listener());
+    }
+  });
 }
 if (typeof document !== 'undefined') applyDocument(current);
 

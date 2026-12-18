@@ -14,12 +14,15 @@ describe('camo model', () => {
     expect(model.statusOf(model.weaponById('m4')!, gold())).toBe('active');
   });
 
-  it('awards Divergence only after Harmonic Break on all 33 weapons (official rule)', () => {
+  it('awards Divergence when 33 weapons have Harmonic Break, with seasonal weapons available', () => {
     const all = createModel(blankCamo()).weapons.map(w => `${w.id}:hb`);
     const partial = createModel(done(blankCamo(), 'rezi-12:hb', 'warlord:hb'));
     const rezi = partial.weaponById('rezi-12')!;
     expect(partial.isDone(rezi, rezi.challenges.find(c => c.id === 'div')!)).toBe(false);
-    const full = createModel(done(blankCamo(), ...all));
+    const oneShort = createModel(done(blankCamo(), ...all.slice(0, 32)));
+    const m4Short = oneShort.weaponById('m4')!;
+    expect(oneShort.isDone(m4Short, m4Short.challenges.find(c => c.id === 'div')!)).toBe(false);
+    const full = createModel(done(blankCamo(), ...all.slice(-33)));
     const m4 = full.weaponById('m4')!;
     expect(full.isDone(m4, m4.challenges.find(c => c.id === 'div')!)).toBe(true);
   });

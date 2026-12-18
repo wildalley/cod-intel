@@ -10,7 +10,7 @@ const IMG_ORIGIN = 'https://imgs.callofduty.com';
 const OUT = new URL('../src/data/dmz/official-map.json', import.meta.url);
 
 async function json(url) {
-  const response = await fetch(url, { headers: { 'User-Agent': 'cod-intel map sync' } });
+  const response = await fetch(url, { signal: AbortSignal.timeout(20000), headers: { 'User-Agent': 'cod-intel map sync' } });
   if (!response.ok) throw new Error(`${response.status} ${url}`);
   return response.json();
 }
@@ -85,7 +85,7 @@ const snapshot = {
   fetched: new Date().toISOString().slice(0, 10),
   // imgs.callofduty.com serves the same tiles as the guide's www host but does not
   // challenge non-browser clients (www's Akamai bot rules block headless Chrome).
-  tiles: 'https://imgs.callofduty.com/cdn/blog/guides/maps/mw4/dmz/hajin/baselayer/v1/tiles/{z}/{x}/{y}.png',
+  tiles: 'https://imgs.callofduty.com/cdn/blog/guides/maps/mw4/dmz/hajin/baselayer/v2/tiles/{z}/{x}/{y}.png',
   size: 4096,
   maxZoom: 4,
   icons,
