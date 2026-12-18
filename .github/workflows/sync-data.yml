@@ -1,66 +1,125 @@
-# Weekly refresh of the official data snapshots (map markers, weapons, camos, images).
-# Opens a pull request when anything besides the "fetched" date changed; review and merge it, then deploy.
-name: Sync official data
+name: Sync game data
 
 on:
   schedule:
-    - cron: '0 3 * * 1' # Mondays 03:00 UTC (11:00 Beijing)
+    - cron: '17 3 * * *' # 11:17 Asia/Shanghai
   workflow_dispatch:
+  push:
+    branches: [main]
 
 permissions:
-  contents: write
-  pull-requests: write
+  contents: read
 
 concurrency:
   group: sync-data
   cancel-in-progress: false
 
 jobs:
-  sync:
+  validate:
     runs-on: ubuntu-latest
-    timeout-minutes: 20
+    timeout-minutes: 25
+    outputs:
+      changed: ${{ steps.snapshot.outputs.changed }}
     steps:
-      - uses: actions/checkout@v4
-
-      - uses: actions/setup-node@v4
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
           node-version: 22
           cache: npm
-
-      - run: npm ci
-
-      - name: Sync snapshots
-        run: npm run data:sync
-
-      - name: Check for real changes
-        id: diff
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: '3.12'
+      - name: Install dependencies and test collectors
         run: |
-          git add -A src/data public/img
-          # Every run rewrites the "fetched" date; ignore runs where that is the only change.
-          if git diff --cached --quiet -I '"fetched"'; then
-            echo "changed=false" >> "$GITHUB_OUTPUT"
-          else
-            echo "changed=true" >> "$GITHUB_OUTPUT"
-            git diff --cached --stat
-          fi
+          npm ci --replace-registry-host=always --registry=https://registry.npmjs.org
+          python3 -m pip install -r scripts/sync/requirements.txt
+          npm run data:test
 
-      - name: Test and build
-        if: steps.diff.outputs.changed == 'true'
+      - name: Refresh public data
+        shell: bash
+        run: |
+          result=0
+          python3 -Bu scripts/sync/run.py | tee "$RUNNER_TEMP/sync.log" || result=$?
+          if [ "$result" = 2 ]; then
+            grep -q '^Failed sources: ' "$RUNNER_TEMP/sync.log" || exit 1
+            echo "::warning::Some sources were unavailable. Their previous snapshots were retained."
+          elif [ "$result" != 0 ]; then
+            exit "$result"
+          fi
+          grep -E '^(exfils|events|recipes|builds|map|arsenal|Failed sources): ' "$RUNNER_TEMP/sync.log" >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Test and build the exact snapshot
         run: |
           npm test
           npm run build
+          test -s dist/index.html
+          test -s dist/dmz/map/index.html
+          test -s dist/dmz/deployments/index.html
 
-      - name: Open pull request
-        if: steps.diff.outputs.changed == 'true'
+      - name: Verify changed files
+        id: snapshot
+        run: |
+          git add -A src/data public/img/official public/img/arsenal
+          python3 scripts/sync/check-changes.py
+          if ! git diff --cached --quiet; then
+            git diff --cached --stat
+            git diff --cached --binary > "$RUNNER_TEMP/snapshots.patch"
+            echo "changed=true" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Save private dist archive
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: dist
+          path: dist/
+          if-no-files-found: error
+          retention-days: 7
+          overwrite: true
+
+      - name: Pass verified changes to merge job
+        if: github.ref == 'refs/heads/main' && steps.snapshot.outputs.changed == 'true'
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: snapshots
+          path: ${{ runner.temp }}/snapshots.patch
+          if-no-files-found: error
+          retention-days: 1
+          overwrite: true
+
+  merge:
+    needs: validate
+    if: github.ref == 'refs/heads/main' && needs.validate.outputs.changed == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: write
+      pull-requests: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: snapshots
+          path: ${{ runner.temp }}/verified
+      - name: Check allowed paths and merge only the tested revision
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          branch="data-sync/$(date -u +%Y-%m-%d)"
+          git apply --index "$RUNNER_TEMP/verified/snapshots.patch"
+          python3 scripts/sync/check-changes.py
+          repo="repos/$GITHUB_REPOSITORY"
+          test "$(gh api "$repo/commits/main" --jq .sha)" = "$GITHUB_SHA"
+          branch="data-sync/$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT"
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git switch -c "$branch"
-          git commit -m "chore(data): sync official snapshots $(date -u +%Y-%m-%d)"
-          git push -u origin "$branch"
-          gh pr create --base main --head "$branch" \
-            --title "chore(data): sync official snapshots $(date -u +%Y-%m-%d)" \
-            --body "定时同步 \`npm run data:sync\` 的结果。测试和构建已通过，请检查差异后合并并重新部署。"
+          git commit -m "chore(data): refresh validated game data $(date -u +%F)"
+          git push origin "HEAD:refs/heads/$branch"
+          head=$(git rev-parse HEAD)
+          pr=$(gh api "$repo/pulls" -f base=main -f head="$branch" \
+            -f title="同步游戏数据 $(date -u +%F)" \
+            -f body="测试和构建已通过。构建包保存在 $GITHUB_SERVER_URL/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID" --jq .number)
+          echo "PR #$pr" >> "$GITHUB_STEP_SUMMARY"
+          test "$(gh api "$repo/pulls/$pr" --jq .base.sha)" = "$GITHUB_SHA"
+          test "$(gh api -X PUT "$repo/pulls/$pr/merge" -f sha="$head" -f merge_method=squash --jq .merged)" = true
+          git push origin --delete "$branch" || echo "::warning::Temporary branch already removed or unavailable"

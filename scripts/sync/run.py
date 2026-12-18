@@ -142,7 +142,10 @@ def main():
         else:
             print('No data changes')
     if failures:
-        raise SystemExit('Failed sources: '+', '.join(failures))
+        print('Failed sources: '+', '.join(failures))
+        # Code 2 signals a completed run with some sources kept at their last snapshot.
+        # A failed test/build or a total outage must never be treated as partial success.
+        raise SystemExit(1 if args.only or len(failures) == len(FILES) else 2)
 
 
 if __name__ == '__main__':
