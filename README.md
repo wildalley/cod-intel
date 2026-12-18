@@ -50,7 +50,7 @@ npm run map:download -- --out ~/Pictures
 - **同步环境**需要 Node 22、Python 3.11 以上、curl 和 lxml。运行 `npm ci`，Python 环境中运行 `python3 -m pip install -r scripts/sync/requirements.txt`。仅开发和定时任务需要 Python。
 - **一次同步全部**用 `npm run data:sync`，只预览差异用 `npm run data:check`。运行 `npm run data:test` 测试解析器。每个来源独立校验，失败时保留原数据、继续检查其余来源并以非零状态退出。有变更时在临时目录运行全站测试和构建，通过后才替换源文件。全站验证失败则本次不写入。数据日期仅在内容变化时更新。网站使用构建时快照，生产站点仍需重新部署。
 - **本机定时**在可信工作目录执行 `bash scripts/sync/install-timer.sh`，启用用户级 systemd 定时器。使用系统 Python 和安装时的 Node 路径，每天北京时间 11:17 运行，错过后在用户服务恢复时补跑。查看 `systemctl --user list-timers cod-intel-sync.timer` 和 `journalctl --user -u cod-intel-sync.service`。用 `systemctl --user disable --now cod-intel-sync.timer` 停用。只更新工作区，不提交代码。
-- **GitHub Actions** 是默认任务。每天北京时间 11:17、推送到 main 和手动触发时运行。打开 [Sync game data](https://github.com/wildalley/cod-intel/actions/workflows/sync-data.yml) 的成功运行，下载 Artifacts 中的 `dist` 压缩包，保留 7 天。当前没有公网部署步骤。无需同时开启本机定时器。
+- **GitHub Actions** 是默认任务。每天北京时间 11:17、推送到 main 和手动触发时运行。打开 [Sync game data](https://github.com/wildalley/cod-intel/actions/workflows/sync-data.yml) 的成功运行，下载 Artifacts 中的 `dist` 压缩包，保留 7 天。主分支验证通过并完成必要的数据合并后，自动把同一构建包发布到[私有 Releases](https://github.com/wildalley/cod-intel/releases/latest)。下载 `dist.zip` 和 `dist.zip.sha256` 可用 `sha256sum -c dist.zip.sha256` 校验。每个提交只发布一次，不受 Actions 的 7 天保留期限制。当前没有公网部署步骤。无需同时开启本机定时器。
 - **合并条件** 只在 main 执行。只读任务检查采集器、全站测试、生产构建和允许更新的 JSON / WebP 文件。存在差异时独立任务核对 main 和已测试提交，创建数据 PR 并自动合并。无变化只保留构建包。部分来源不可用时使用旧快照并显示警告。全部不可用、验证失败或主分支已变化时停止自动合并。仓库必须允许 Actions 创建 PR 及合并，临时分支手动运行只验证和打包。
 - **赛季活动**用 `npm run events:sync` 读取 COD Central 的 DMZ 活动日期。仅有预告的活动不参与首页进行中推荐。翻译和奖励说明维护在 `season.ts`，赛季标题与平衡补丁仍需人工核对。
 - **打印配方**用 `npm run recipes:sync` 合并 DMZ Map 基地与 X01 目录、补给箱指南、DMZTracker 场内材料表。保留配方编号和译名，材料缺失、配方消失或打印位置改变时需要复核。

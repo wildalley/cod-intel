@@ -20,6 +20,7 @@ jobs:
     timeout-minutes: 25
     outputs:
       changed: ${{ steps.snapshot.outputs.changed }}
+      archive: ${{ steps.dist.outputs.artifact-id }}
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
@@ -70,6 +71,7 @@ jobs:
           fi
 
       - name: Save private dist archive
+        id: dist
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: dist
@@ -93,6 +95,8 @@ jobs:
     if: github.ref == 'refs/heads/main' && needs.validate.outputs.changed == 'true'
     runs-on: ubuntu-latest
     timeout-minutes: 5
+    outputs:
+      revision: ${{ steps.integrate.outputs.revision }}
     permissions:
       contents: write
       pull-requests: write
@@ -103,6 +107,7 @@ jobs:
           name: snapshots
           path: ${{ runner.temp }}/verified
       - name: Check allowed paths and merge only the tested revision
+        id: integrate
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
@@ -121,5 +126,46 @@ jobs:
             -f body="测试和构建已通过。构建包保存在 $GITHUB_SERVER_URL/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID" --jq .number)
           echo "PR #$pr" >> "$GITHUB_STEP_SUMMARY"
           test "$(gh api "$repo/pulls/$pr" --jq .base.sha)" = "$GITHUB_SHA"
-          test "$(gh api -X PUT "$repo/pulls/$pr/merge" -f sha="$head" -f merge_method=squash --jq .merged)" = true
+          revision=$(gh api -X PUT "$repo/pulls/$pr/merge" -f sha="$head" -f merge_method=squash --jq 'select(.merged) | .sha')
+          test -n "$revision"
+          test "$(gh api "$repo/git/commits/$revision" --jq .tree.sha)" = "$(git rev-parse HEAD^{tree})"
+          echo "revision=$revision" >> "$GITHUB_OUTPUT"
           git push origin --delete "$branch" || echo "::warning::Temporary branch already removed or unavailable"
+
+  release:
+    needs: [validate, merge]
+    if: >-
+      !cancelled() && github.ref == 'refs/heads/main' &&
+      needs.validate.result == 'success' &&
+      (needs.merge.result == 'success' ||
+       (needs.merge.result == 'skipped' && needs.validate.outputs.changed != 'true'))
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      actions: read
+      contents: write
+    steps:
+      - name: Publish the tested dist archive once per main revision
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          REVISION: ${{ needs.merge.outputs.revision || github.sha }}
+          ARCHIVE: ${{ needs.validate.outputs.archive }}
+        run: |
+          repo="repos/$GITHUB_REPOSITORY"
+          test "$(gh api "$repo" --jq .private)" = true
+          test "$(gh api "$repo/commits/main" --jq .sha)" = "$REVISION"
+          tag="dist-${REVISION:0:12}"
+          if gh release view "$tag" --json isDraft,assets --jq '(.isDraft == false) and any(.assets[]; .name == "dist.zip" and .size > 0)' | grep -qx true; then
+            echo "Already published: $tag" >> "$GITHUB_STEP_SUMMARY"
+            exit 0
+          fi
+          gh api "$repo/actions/artifacts/$ARCHIVE/zip" > dist.zip
+          unzip -tq dist.zip
+          unzip -p dist.zip index.html > /dev/null
+          unzip -p dist.zip dmz/map/index.html > /dev/null
+          sha256sum dist.zip > dist.zip.sha256
+          gh release create "$tag" dist.zip dist.zip.sha256 --target "$REVISION" --latest \
+            --title "COD Intel · ${REVISION:0:12}" \
+            --notes "下载 dist.zip，解压后即可使用站点文件。构建记录 $GITHUB_SERVER_URL/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID"
+          gh release view "$tag" --json url --jq .url >> "$GITHUB_STEP_SUMMARY"
