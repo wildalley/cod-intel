@@ -20,9 +20,18 @@ export default function Locations() {
   ];
   return (
     <>
-      <PageHead cover="/img/official/DMZ_Hajin_POI_Songdo_Wharf.sm.webp" eyebrow="DMZ · Hajin" title={tr('地点与威胁等级')}>
-        {tr('下列 {n} 个主要地点的方位、原属阵营和战前威胁等级来自官方河津攻略，网格按官方地图坐标换算。威胁等级从低到高：低、中、高、重大、极高；交战会让当前区域威胁上升。',{n:MAJOR_POIS.length})}
-        <Button asChild size="sm"><Link to="/dmz/map?region=ru">{tr('查看俄区地图')} ↗</Link></Button> <a href="#russia">{tr('俄区地点与设施')} ↓</a>
+      <PageHead
+        cover="/img/official/DMZ_Hajin_POI_Songdo_Wharf.sm.webp"
+        eyebrow="DMZ · Hajin"
+        title={tr('地点与威胁等级')}
+        actions={
+          <>
+            <Button asChild size="sm"><Link to="/dmz/map?region=ru">{tr('查看俄区地图')} ↗</Link></Button>
+            <Button asChild variant="outline" size="sm"><a href="#russia">{tr('俄区地点与设施')} ↓</a></Button>
+          </>
+        }
+      >
+        {tr('下列 {n} 个主要地点的方位、原属阵营和战前威胁等级来自官方河津攻略，网格按官方地图坐标换算。威胁等级从低到高：低、中、高、重大、极高；交战会让当前区域威胁上升。', { n: MAJOR_POIS.length })}
       </PageHead>
       <SectionTitle meta={tr('{n} 处 · 官方地图', { n: MAJOR_POIS.length })}>{tr('河津 · 原有主要地点')}</SectionTitle>
       <div className="grid grid-2">
@@ -33,7 +42,7 @@ export default function Locations() {
           const image = detail?.images[0];
           return (
             <article key={poi.slug} id={poi.slug} className="panel" style={{ display: 'grid', gap: 10 }}>
-              {image && <img src={image.thumb ?? image.src} alt={image.alt} loading="lazy" style={{ width: '100%', aspectRatio: '16 / 7', objectFit: 'cover', borderRadius: 2, border: '1px solid var(--line)' }} />}
+              {image && <img src={image.thumb ?? image.src} alt={image.alt} loading="lazy" style={{ width: '100%', aspectRatio: '16 / 7', objectFit: 'cover', borderRadius: 'var(--radius-sm)', border: '1px solid var(--line)' }} />}
               <div className="spread">
                 <div>
                   <h3 title={poi.name} style={{ fontSize: 18 }}>{t(poi.name)}</h3>

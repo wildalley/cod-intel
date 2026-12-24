@@ -59,7 +59,8 @@ export default function Sources() {
           <li>{tr('简 / 繁 / EN 切换整个网站。官方名称（地名、武器、迷彩、特长、装备等）用官方博客的简体、繁体和英文版，简繁是独立翻译（例如 Deadtown：鬼村 / 死寂鎮）；其余界面和资料的繁体由简体自动转换（台湾用语），英文由本站翻译。官方没有的标“本站译名”。')}</li>
           <li>{tr('河津钥匙于 {date} 复核。掉落、门的位置与卡面网格来自社区记录。门口实拍和路线视频由攻略作者提供。', { date: HAJIN_KEYS_CHECKED })}</li>
           <li>{tr('X01 两层底图和基础点位来自 DMZ Codex。钥匙门位置、实拍与视频参考 COD Central。')}</li>
-          <li>{tr('僵尸攻略与求解器迁移自原博客工具箱，攻略正文只有中文，攻略内的来源说明保留在各页面里。')}</li>
+          <li>MWZ · <a target="_blank" rel="noreferrer" href="https://margwa.net/mwz.html">MargwaNetwork ↗</a>　BO6 / BO7 · <a target="_blank" rel="noreferrer" href="https://www.codzombiesguides.com/">COD Zombies Guides ↗</a></li>
+          <li>{tr('BO7 攻略和求解器来自原博客工具箱。BO6、MW3 攻略根据官方指南和社区流程整理，文末附参考链接。攻略正文为中文。')}</li>
           <li>{tr('本站是非官方玩家工具，与动视无关。Call of Duty、Modern Warfare 及相关素材 ©/TM/® Activision Publishing, Inc.')}</li>
         </ul>
       </section>

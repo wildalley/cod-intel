@@ -134,13 +134,122 @@ const PLATINUM: Record<string, [string, number]> = {
   lmg: ['不死亡连续击杀 3 人，共 15 次', 15], mr: ['卧姿击杀 75 次', 75], sr: ['卧姿击杀 75 次', 75],
   pistol: ['背后击杀 20 次', 20], launcher: ['不受伤连续击杀 2 人，共 15 次', 15], melee: ['不死亡连续击杀 3 人，共 15 次', 15],
 };
+const PLATINUM_DMZ: Record<string, string> = {
+  ar: 'DMZ：爆头击杀敌人 100 次',
+  smg: 'DMZ：背后击杀敌人 75 次',
+  sg: 'DMZ：腰射击杀敌人 250 次',
+  lmg: 'DMZ：未受伤害连续击杀 3 名敌人 30 次',
+  mr: 'DMZ：卧姿击杀敌人 150 次',
+  sr: 'DMZ：卧姿击杀敌人 150 次',
+  pistol: 'DMZ：背后击杀敌人 60 次',
+  launcher: 'DMZ：摧毁敌方载具或连杀装备 30 次',
+  melee: 'DMZ：未受伤害连续击杀 3 名敌人 30 次',
+};
+const PLATINUM_WZ: Record<string, string> = {
+  ar: '战区：爆头消灭玩家 20 次',
+  smg: '战区：背后消灭玩家 10 次',
+  sg: '战区：腰射消灭玩家 40 次',
+  lmg: '战区：不死亡连续消灭 2 人，共 10 次',
+  mr: '战区：卧姿消灭玩家 25 次',
+  sr: '战区：卧姿消灭玩家 25 次',
+  pistol: '战区：背后消灭玩家 10 次',
+  launcher: '战区：摧毁载具或直接命中消灭 10 次',
+  melee: '战区：单局近战消灭 2 人，共 10 次',
+};
 // Weapon-level overrides where one gun differs from its class.
-const PLATINUM_WEAPON: Record<string, [string, number]> = { warlord: ['腰射击杀 50 次', 50] };
+const PLATINUM_WEAPON: Record<string, [string, number, string, string]> = {
+  warlord: ['腰射击杀 50 次', 50, 'DMZ：腰射击杀敌人 125 次', '战区：腰射消灭玩家 20 次'],
+};
 const HARMONIC: Record<string, [string, number]> = {
   ar: ['双杀 25 次', 25], smg: ['腰射击杀 50 次', 50], sg: ['不换弹连续击杀 2 人，共 25 次', 25],
   lmg: ['不松开扳机连续击杀 2 人，共 25 次', 25], mr: ['一枪击杀 75 次', 75], sr: ['一枪击杀 75 次', 75],
   pistol: ['腰射击杀 40 次', 40], launcher: ['单场击杀 10 人，累计 7 次', 7], melee: ['背后击杀 25 次', 25],
 };
+const HARMONIC_DMZ: Record<string, string> = {
+  ar: 'DMZ：双杀敌人 50 次',
+  smg: 'DMZ：腰射击杀敌人 150 次',
+  sg: 'DMZ：不换弹连续击杀 3 名敌人 50 次',
+  lmg: 'DMZ：不松开扳机连续击杀 3 名敌人 50 次',
+  mr: 'DMZ：一枪击杀敌人 150 次',
+  sr: 'DMZ：一枪击杀敌人 150 次',
+  pistol: 'DMZ：腰射击杀敌人 100 次',
+  launcher: 'DMZ：单局击杀 30 名敌人，累计 5 次',
+  melee: 'DMZ：背后击杀敌人 75 次',
+};
+const HARMONIC_WZ: Record<string, string> = {
+  ar: '战区：双杀或快速连杀 10 次',
+  smg: '战区：腰射消灭玩家 20 次',
+  sg: '战区：不换弹连续消灭 2 人，共 10 次',
+  lmg: '战区：不松开扳机连续消灭 2 人，共 10 次',
+  mr: '战区：爆头或一枪消灭玩家 25 次',
+  sr: '战区：爆头或一枪消灭玩家 25 次',
+  pistol: '战区：腰射消灭玩家 15 次',
+  launcher: '战区：单局消灭 3 人或摧毁 2 辆载具，累计 5 次',
+  melee: '战区：背后消灭玩家 10 次',
+};
+
+const scaleDmzCount = (n: number) => (n <= 5 ? 15 : n <= 10 ? 30 : n <= 15 ? 50 : n <= 25 ? 75 : n <= 40 ? 100 : n <= 50 ? 125 : 250);
+const scaleWzCount = (n: number) => (n <= 5 ? 3 : n <= 10 ? 5 : n <= 15 ? 7 : n <= 25 ? 10 : n <= 40 ? 15 : n <= 50 ? 20 : 40);
+
+function deriveSpecialDmz(mpReq: string, target: number): string {
+  const n = scaleDmzCount(target || 20);
+  if (mpReq.includes('架枪')) return `DMZ：架枪击杀敌人 ${n} 次`;
+  if (mpReq.includes('消音器')) return `DMZ：使用消音器击杀敌人 ${n} 次`;
+  if (mpReq.includes('零距离')) return `DMZ：零距离击杀敌人 ${n} 次`;
+  if (mpReq.includes('背后')) return `DMZ：背后击杀敌人 ${n} 次`;
+  if (mpReq.includes('远距离')) return `DMZ：远距离击杀敌人 ${n} 次`;
+  if (mpReq.includes('全自动')) return `DMZ：全自动模式击杀敌人 ${n} 次`;
+  if (mpReq.includes('腰射')) return `DMZ：腰射击杀敌人 ${n} 次`;
+  if (mpReq.includes('榴弹')) return `DMZ：40mm 榴弹击杀敌人 ${n} 次`;
+  if (mpReq.includes('开镜')) return `DMZ：开镜击杀敌人 ${n} 次`;
+  if (mpReq.includes('卧姿')) return `DMZ：卧姿击杀敌人 ${n} 次`;
+  if (mpReq.includes('爆头')) return `DMZ：爆头击杀敌人 ${n} 次`;
+  if (mpReq.includes('跳跃')) return `DMZ：跳跃中击杀敌人 ${n} 次`;
+  if (mpReq.includes('移动')) return `DMZ：移动中击杀敌人 ${n} 次`;
+  if (mpReq.includes('蹲姿')) return `DMZ：蹲姿击杀敌人 ${n} 次`;
+  if (mpReq.includes('瞬狙')) return `DMZ：瞬狙击杀敌人 ${n} 次`;
+  if (mpReq.includes('双持')) return `DMZ：双持击杀敌人 ${n} 次`;
+  if (mpReq.includes('一枪')) return `DMZ：一枪击杀敌人 ${n} 次`;
+  if (mpReq.includes('直接命中')) return `DMZ：直接命中击杀敌人 ${n} 次`;
+  if (mpReq.includes('摧毁连杀')) return `DMZ：摧毁敌方载具或连杀装备 ${n} 次`;
+  if (mpReq.includes('近战')) return `DMZ：强力近战处决敌人 ${n} 次`;
+  if (mpReq.includes('5 秒内')) return `DMZ：5 秒内双杀敌人 ${n} 次`;
+  if (mpReq.includes('双杀')) return `DMZ：双杀敌人 ${n} 次`;
+  if (mpReq.includes('不换弹')) return `DMZ：不换弹连续击杀 3 名敌人 ${n} 次`;
+  if (mpReq.includes('不受伤') || mpReq.includes('不死亡')) return `DMZ：未受伤害连续击杀 3 名敌人 ${n} 次`;
+  return `DMZ：同类目标击杀敌人 ${n} 次`;
+}
+
+function deriveSpecialWz(mpReq: string, target: number): string {
+  const n = scaleWzCount(target || 20);
+  if (mpReq.includes('架枪')) return `战区：架枪消灭玩家 ${n} 次`;
+  if (mpReq.includes('消音器')) return `战区：使用消音器消灭玩家 ${n} 次`;
+  if (mpReq.includes('零距离')) return `战区：零距离消灭玩家 ${n} 次`;
+  if (mpReq.includes('背后')) return `战区：背后消灭玩家 ${n} 次`;
+  if (mpReq.includes('远距离')) return `战区：远距离消灭玩家 ${n} 次`;
+  if (mpReq.includes('全自动')) return `战区：全自动模式消灭玩家 ${n} 次`;
+  if (mpReq.includes('腰射')) return `战区：腰射消灭玩家 ${n} 次`;
+  if (mpReq.includes('榴弹')) return `战区：40mm 榴弹消灭玩家 ${n} 次`;
+  if (mpReq.includes('开镜')) return `战区：开镜消灭玩家 ${n} 次`;
+  if (mpReq.includes('卧姿')) return `战区：卧姿消灭玩家 ${n} 次`;
+  if (mpReq.includes('爆头')) return `战区：爆头消灭玩家 ${n} 次`;
+  if (mpReq.includes('跳跃')) return `战区：跳跃中消灭玩家 ${n} 次`;
+  if (mpReq.includes('移动')) return `战区：移动中消灭玩家 ${n} 次`;
+  if (mpReq.includes('静止')) return `战区：静止时消灭玩家 ${n} 次`;
+  if (mpReq.includes('滑铲')) return `战区：滑铲中消灭玩家 ${n} 次`;
+  if (mpReq.includes('蹲姿')) return `战区：蹲姿消灭玩家 ${n} 次`;
+  if (mpReq.includes('瞬狙')) return `战区：瞬狙消灭玩家 ${n} 次`;
+  if (mpReq.includes('双持')) return `战区：双持消灭玩家 ${n} 次`;
+  if (mpReq.includes('一枪')) return `战区：一枪消灭玩家 ${n} 次`;
+  if (mpReq.includes('直接命中')) return `战区：直接命中消灭玩家 ${n} 次`;
+  if (mpReq.includes('摧毁连杀')) return `战区：摧毁载具或连杀装备 ${n} 次`;
+  if (mpReq.includes('近战')) return `战区：近战终结消灭玩家 ${n} 次`;
+  if (mpReq.includes('5 秒内')) return `战区：5 秒内双杀玩家 ${n} 次`;
+  if (mpReq.includes('双杀')) return `战区：双杀玩家 ${n} 次`;
+  if (mpReq.includes('不换弹')) return `战区：不换弹连续消灭 2 人，共 ${n} 次`;
+  if (mpReq.includes('不受伤') || mpReq.includes('不死亡')) return `战区：不死亡连续消灭 2 人，共 ${n} 次`;
+  return `战区：同类条件消灭玩家 ${n} 次`;
+}
 // Official Chinese names from the in-game mastery screen; English kept for search and guides.
 const MASTERY: [string, string, Mode, string, Src, number?][] = [
   ['mp1', 'Mercurial Drift', 'mp', '获得分歧后开放：单场 10 杀，达成 250 次', 'official'],
@@ -182,8 +291,10 @@ export interface Challenge {
   mode: Mode;
   src: Src;
   level?: number | null;
-  /** DMZ version of the requirement, when published. */
+  /** DMZ version of the requirement. */
   dmz?: string;
+  /** Warzone version of the requirement. */
+  wz?: string;
   auto?: string;
   extra?: boolean;
 }
@@ -211,34 +322,61 @@ export function ladder(id: string, cls: string): Challenge[] {
   const list: Challenge[] = [{
     id: 'mil', name: 'Military Camo 1–8', target: 8, mode: 'shared', src: military?.src ?? 'official',
     req: military ? `武器等级 ${military.levels.join(' / ')} 依次解锁` : '升级武器依次解锁 8 个军用迷彩（各武器等级不同）',
+    dmz: 'DMZ：武器经验互通，升级至对应等级自动解锁',
+    wz: '战区：第 1 赛季起武器经验互通，升级至对应等级自动解锁',
   }];
   for (let index = 0; index < 3; index += 1) {
     const seasonal = season?.[index];
     if (seasonal) {
       const [name, level, req, target, dmz] = seasonal;
-      list.push({ id: `s${index + 1}`, name, level, req, target, dmz, mode: 'shared', src: 'reported' });
+      list.push({
+        id: `s${index + 1}`, name, level, req, target, dmz,
+        wz: deriveSpecialWz(req, target),
+        mode: 'shared', src: 'reported',
+      });
       continue;
     }
     const special = specials[index];
     const [level, req, target] = special ?? [null, '条件待游戏内确认', 0];
     const fromBlog = official?.[index];
+    const mpReq = fromBlog ? fromBlog[0] : req;
     list.push({
       id: `s${index + 1}`, name: names[index] ?? `Special ${index + 1}`, level, target, mode: 'shared',
-      req: fromBlog ? fromBlog[0] : req, dmz: fromBlog?.[1], src: fromBlog ? 'official' : special ? 'sheet' : 'unknown',
+      req: mpReq,
+      dmz: fromBlog?.[1] ?? (special ? deriveSpecialDmz(mpReq, target) : undefined),
+      wz: special || fromBlog ? deriveSpecialWz(mpReq, target) : undefined,
+      src: fromBlog ? 'official' : special ? 'sheet' : 'unknown',
     });
   }
-  list.push({ id: 'gold', name: 'Gold', req: '完成全部军用与特殊迷彩后开放：单场击杀 15 名玩家', dmz: 'DMZ：单局击杀 100 名敌人', target: 15, mode: 'shared', src: 'official' });
-  const plat = PLATINUM_WEAPON[id] ?? PLATINUM[cls];
+  list.push({
+    id: 'gold', name: 'Gold',
+    req: '完成全部军用与特殊迷彩后开放：单场击杀 15 名玩家',
+    dmz: 'DMZ：单局击杀 100 名敌人',
+    wz: '战区：单局消灭 5 名玩家',
+    target: 15, mode: 'shared', src: 'official',
+  });
+  const platWeapon = PLATINUM_WEAPON[id];
+  const plat = platWeapon ? [platWeapon[0], platWeapon[1]] as const : PLATINUM[cls];
   list.push({
     id: 'plat', name: 'Platinum', req: plat?.[0] ?? '条件待游戏内确认', target: plat?.[1] ?? 0, mode: 'shared',
-    dmz: cls === 'ar' ? 'DMZ：爆头击杀敌人 100 次' : undefined, src: cls === 'ar' ? 'official' : plat ? 'sheet' : 'unknown',
+    dmz: platWeapon?.[2] ?? PLATINUM_DMZ[cls],
+    wz: platWeapon?.[3] ?? PLATINUM_WZ[cls],
+    src: cls === 'ar' ? 'official' : plat ? 'sheet' : 'unknown',
   });
   const hb = HARMONIC[cls];
   list.push({
     id: 'hb', name: 'Harmonic Break', req: hb?.[0] ?? '条件待游戏内确认', target: hb?.[1] ?? 0, mode: 'shared',
-    dmz: cls === 'ar' ? 'DMZ：双杀敌人 50 次' : undefined, src: cls === 'ar' ? 'official' : hb ? 'sheet' : 'unknown',
+    dmz: HARMONIC_DMZ[cls],
+    wz: HARMONIC_WZ[cls],
+    src: cls === 'ar' ? 'official' : hb ? 'sheet' : 'unknown',
   });
-  list.push({ id: 'div', name: 'Divergence', req: '完成所需数量的赤律挑战后自动获得', target: 'all', auto: 'hb', mode: 'shared', src: 'official' });
+  list.push({
+    id: 'div', name: 'Divergence',
+    req: '完成所需数量的赤律挑战后自动获得',
+    dmz: 'DMZ：累计完成 33 把武器的赤律后自动解锁',
+    wz: '战区：累计完成 33 把武器的赤律后自动解锁',
+    target: 'all', auto: 'hb', mode: 'shared', src: 'official',
+  });
   for (const [mid, name, mode, req, src, target = 0] of MASTERY) list.push({ id: mid, name, req, target, mode, src });
   for (const [pid, name, req] of PRESTIGE_CAMOS) list.push({ id: pid, name, req, target: 0, mode: 'pres', src: 'official' });
   return list;

@@ -41,9 +41,10 @@ export default function Guide() {
   }, [map, lang, tr]);
 
   if (!map) return <NotFound />;
-  const index = ZOMBIES_MAPS.indexOf(map);
-  const prev = ZOMBIES_MAPS[index - 1];
-  const next = ZOMBIES_MAPS[index + 1];
+  const series = ZOMBIES_MAPS.filter(m=>m.game===map.game);
+  const index = series.indexOf(map);
+  const prev = series[index - 1];
+  const next = series[index + 1];
   return (
     <>
       {html && <GuideChapters key={map.slug} map={map}/>}

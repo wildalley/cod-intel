@@ -3,6 +3,7 @@ import { QuickFacts } from './QuickFacts';
 import { Meter } from '../../components/ui/progress';
 import { Input } from '../../components/ui/fields';
 import { Button } from '../../components/ui/button';
+import { Card } from '../../components/ui/card';
 import { Link } from 'react-router-dom';
 import { PageHead, SectionTitle } from '../../components/PageHead';
 import { BackupControls } from '../../components/Backup';
@@ -45,50 +46,66 @@ export default function Overview() {
       </PageHead>
 
       <div className="grid grid-3">
-        <section className="panel">
+        <Card>
           <div className="panel-title"><span>{tr('DMZ 等级')}</span><b className="mono">{dmz.level}/{DMZ_MAX_LEVEL}</b></div>
-          <Input className="level-slider" type="range" min={1} max={DMZ_MAX_LEVEL} value={dmz.level} aria-label={tr('DMZ 等级')}
-            onChange={event => set(prev => ({ ...prev, level: Number(event.target.value) }))} />
+          <Input
+            className="level-slider"
+            type="range"
+            min={1}
+            max={DMZ_MAX_LEVEL}
+            value={dmz.level}
+            aria-label={tr('DMZ 等级')}
+            onChange={event => set(prev => ({ ...prev, level: Number(event.target.value) }))}
+          />
           <p className="note" style={{ marginTop: 8 }}>
-            {nextStation ? <>{tr('下一个设施：')}<b className="dim">{lang === 'en' ? nextStation.name : nextStation.zh}</b>（{tr('DMZ 等级 {n} 解锁',{n:nextStation.level!})}）</> : tr('所有按等级解锁的设施都已开放。')}
+            {nextStation ? <>{tr('下一个设施：')}<b className="dim">{lang === 'en' ? nextStation.name : nextStation.zh}</b>（{tr('DMZ 等级 {n} 解锁', { n: nextStation.level! })}）</> : tr('所有按等级解锁的设施都已开放。')}
           </p>
-        </section>
-        <section className="panel">
+        </Card>
+        <Card>
           <div className="panel-title"><span>{tr('当前特遣队员兵牌')}</span><b className="mono">{dmz.dogTag}/{DOG_TAG_LEVELS.length}</b></div>
-          <Input className="level-slider" type="range" min={0} max={DOG_TAG_LEVELS.length} value={dmz.dogTag} aria-label={tr('兵牌等级')}
-            onChange={event => set(prev => ({ ...prev, dogTag: Number(event.target.value) }))} />
+          <Input
+            className="level-slider"
+            type="range"
+            min={0}
+            max={DOG_TAG_LEVELS.length}
+            value={dmz.dogTag}
+            aria-label={tr('兵牌等级')}
+            onChange={event => set(prev => ({ ...prev, dogTag: Number(event.target.value) }))}
+          />
           <p className="note" style={{ marginTop: 8 }}>
             {tag ? <>{tr(DOG_TAG_ZH[tag.tier])} {tag.step} · {tr('已获得 {n} 点特性点数', { n: dmz.dogTag })}</> : tr('新兵：还没有兵牌等级')}
             {dmz.dogTag === DOG_TAG_LEVELS.length && ` · ${tr('兵牌已满级')}`}
           </p>
-        </section>
-        <section className="panel">
+        </Card>
+        <Card>
           <div className="panel-title"><span>{tr('巅峰次数')}</span><b className="mono">{dmz.prestige}</b></div>
           <div className="row">
             <Button size="sm" onClick={() => set(prev => ({ ...prev, prestige: Math.max(0, prev.prestige - 1) }))}>−</Button>
             <Button size="sm" onClick={() => set(prev => ({ ...prev, prestige: prev.prestige + 1 }))}>＋</Button>
             <Button asChild variant="ghost" size="sm"><Link to="/dmz/progression#prestige">{tr('巅峰要求 ›')}</Link></Button>
           </div>
-          <p className="note" style={{ marginTop: 8 }}>{tr('永久巅峰特性 {n}/{max}', { n: Math.min(PRESTIGE_SLOTS, dmz.prestige), max:PRESTIGE_SLOTS })}</p>
-        </section>
+          <p className="note" style={{ marginTop: 8 }}>{tr('永久巅峰特性 {n}/{max}', { n: Math.min(PRESTIGE_SLOTS, dmz.prestige), max: PRESTIGE_SLOTS })}</p>
+        </Card>
       </div>
 
-      <div className="grid grid-4" style={{ marginTop: 14 }}>
+      <div className="grid grid-4" style={{ marginTop: 16 }}>
         {tiles.map(tile => (
-          <Link key={tile.label} className="panel" to={tile.to}>
-            <div className="stat"><span>{tr(tile.label)}</span><strong>{tile.value}</strong></div>
-            {tile.sub && <p className="note" style={{ marginTop: 4 }}>{tile.sub}</p>}
-            <Meter label={tr(tile.label)} value={tile.pct}/>
-          </Link>
+          <Card key={tile.label} asChild variant="interactive">
+            <Link to={tile.to}>
+              <div className="stat"><span>{tr(tile.label)}</span><strong>{tile.value}</strong></div>
+              {tile.sub && <p className="note" style={{ marginTop: 4 }}>{tile.sub}</p>}
+              <Meter label={tr(tile.label)} value={tile.pct} />
+            </Link>
+          </Card>
         ))}
       </div>
 
-      <QuickFacts/>
+      <QuickFacts />
 
       <SectionTitle>{tr('备份')}</SectionTitle>
-      <section className="panel">
+      <Card>
         <BackupControls name="dmz-progress" value={dmz} saved={saved} normalize={normalizeDmz} onImport={next => set(next)} onReset={() => set(blankDmz())} />
-      </section>
+      </Card>
     </>
   );
 }

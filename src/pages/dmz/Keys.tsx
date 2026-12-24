@@ -95,7 +95,7 @@ export default function Keys() {
             .filter(c => c !== 'official').map(c => [c,tr(CONFIDENCE[c].label)] as const)]}/>
         <FilterSwitch checked={stars} onChange={value=>change('stars',value?'1':'')} label={tr('收藏')}/>
         <FilterSwitch checked={mine} onChange={value=>change('mine',value?'1':'')} label={tr('只看我有的')}/>
-        <Button asChild size="sm"><Link to="/dmz/map?routes=held">{tr('按持有钥匙找线路')} ›</Link></Button>
+        <Button asChild><Link to="/dmz/map?routes=held">{tr('按持有钥匙找线路')} ›</Link></Button>
       </div>
 
       <div className={'key-browser'+(selected?' inspecting':'')}>

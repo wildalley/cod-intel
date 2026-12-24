@@ -1,17 +1,24 @@
-import { Button } from './ui/button';
+import { SegmentedControl } from './ui/segmented-control';
 import { useLang } from '../lib/lang';
 import { LANG_LABEL, LANG_NAME, type Lang } from '../data/dmz/terms';
+
+const OPTIONS = (['hans', 'hant', 'en'] as Lang[]).map(option => ({
+  value: option,
+  label: LANG_LABEL[option],
+  title: LANG_NAME[option],
+}));
 
 /** Switches the whole site between Simplified, Traditional and English. */
 export function LangSwitch() {
   const { lang, setLang } = useLang();
   return (
-    <div className="lang-switch" role="group" translate="no" aria-label="语言 / Language">
-      {(['hans', 'hant', 'en'] as Lang[]).map(option => (
-        <Button variant="plain" key={option} aria-pressed={lang === option} title={LANG_NAME[option]} onClick={() => setLang(option)}>
-          {LANG_LABEL[option]}
-        </Button>
-      ))}
-    </div>
+    <SegmentedControl
+      label="Language"
+      translate="no"
+      className="lang-switch"
+      value={lang}
+      options={OPTIONS}
+      onChange={setLang}
+    />
   );
 }

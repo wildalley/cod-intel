@@ -2,13 +2,16 @@ import { FilterMenu } from '../../components/ui/filter-menu';
 import { Button } from '../../components/ui/button';
 import { STORAGE_PREFIX, writeStored } from '../../lib/storage';
 import { useEffect, useState } from 'react';
-import { Link } from 'react-router-dom';
+import { Link, useSearchParams } from 'react-router-dom';
 import { useT } from '../../lib/i18n';
 import { PUZZLES, type ZombiesMap } from '../../data/zombies/catalog';
 
 // Read the rendered guide so chapter names and anchors stay in sync with the source.
 export function GuideChapters({map}: {map: ZombiesMap}) {
   const tr = useT();
+  const [params]=useSearchParams();
+  const floor=params.get('floor');
+  const layer=floor && /^\d+-\d+$/.test(floor)?'?floor='+floor:'';
   const [chapters, setChapters] = useState<{id: string; title: string}[]>([]);
   const [active, setActive] = useState('');
   const solver = PUZZLES.find(p => p.game === map.title);
@@ -52,11 +55,12 @@ export function GuideChapters({map}: {map: ZombiesMap}) {
   }
   return <nav className="guide-jump" aria-label={tr('章节导航')}>
     <span className="chapter-progress" aria-hidden style={{width: ((index+1) / Math.max(1,chapters.length))*100+'%'}}/>
-    <Link to="/zombies">← {tr('全部地图')}</Link>
+    <Link to={'/zombies?game='+map.game}>← {map.game}</Link>
     <Button size="sm" aria-label={tr('上一章')} disabled={index<=0} onClick={()=>jump(chapters[index-1]!.id)}>‹</Button>
     <FilterMenu label={tr('章节导航')} value={active} onChange={jump}
       options={[[ '',tr('章节导航') ],...chapters.map((c,i)=>[c.id,(i+1)+' / '+chapters.length+'　'+c.title] as const)]}/>
     <Button size="sm" aria-label={tr('下一章')} disabled={index+1>=chapters.length} onClick={()=>jump(chapters[index+1]!.id)}>›</Button>
+    <Link className="jump-map" to={map.game==='MW3'?'/zombies/mwz-map':'/zombies/'+map.slug+'/map'+layer}>{tr('查看地图')} ↗</Link>
     {solver && <Link to={'/puzzles/'+solver.slug}>{tr('求解器')} ↗</Link>}
     <Button size="sm" aria-label={tr('回到顶部')} onClick={()=>window.scrollTo(0,0)}>↑</Button>
   </nav>;

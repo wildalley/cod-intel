@@ -2,11 +2,13 @@ import { CONFIDENCE, SOURCES, type Confidence, type SourceId } from '../data/sou
 import { THREAT, type Threat } from '../data/dmz/threat';
 import { useLang } from '../lib/lang';
 import { useT } from '../lib/i18n';
+import { Badge } from './ui/badge';
+import { Kbd } from './ui/kbd';
 
 export function ConfidenceBadge({ level }: { level: Confidence }) {
   const meta = CONFIDENCE[level];
   const tr = useT();
-  return <span className={`badge ${level}`} title={tr(meta.hint)}>{tr(meta.label)}</span>;
+  return <Badge variant={level} title={tr(meta.hint)}>{tr(meta.label)}</Badge>;
 }
 
 export function ThreatTag({ level }: { level: Threat }) {
@@ -17,7 +19,7 @@ export function ThreatTag({ level }: { level: Threat }) {
 export function GridTag({ square }: { square?: string }) {
   const tr = useT();
   if (!square) return <span className="muted">—</span>;
-  return <span className="kbd-grid" title={tr('战术地图网格')}>{square}</span>;
+  return <Kbd grid title={tr('战术地图网格')}>{square}</Kbd>;
 }
 
 export function SourceLinks({ ids }: { ids: SourceId[] }) {

@@ -35,6 +35,7 @@ function routePages(): Plugin {
       const [maps, puzzles] = catalog.split('export const PUZZLES');
       const routes = [
         ...[...src('main.tsx').matchAll(/path: '(\/[^':*]+)'/g)].map(m => m[1]!).filter(path => path !== '/'),
+        ...slugs(maps!).filter(s=>!s.startsWith('mwz-')).map(slug => `/zombies/${slug}/map`),
         ...slugs(maps!).map(slug => `/zombies/${slug}`),
         ...slugs(puzzles!).map(slug => `/puzzles/${slug}`),
       ];

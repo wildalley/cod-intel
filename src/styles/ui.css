@@ -1,0 +1,813 @@
+/* ==========================================================================
+   COD INTEL UI Component Library Styles
+   Radix UI + CVA primitives with unified radii, surfaces, and motion.
+   ========================================================================== */
+
+@keyframes ui-fade-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes ui-pop-in {
+  from { opacity: 0; transform: translateY(6px) scale(0.97); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+@keyframes ui-menu-in {
+  from { opacity: 0; transform: translateY(-4px) scale(0.98); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+@keyframes ui-toast-in {
+  from { opacity: 0; transform: translate(-50%, 12px) scale(0.97); }
+  to { opacity: 1; transform: translate(-50%, 0) scale(1); }
+}
+
+/* ---------- Button ---------- */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 36px;
+  padding: 0 14px;
+  border: 1px solid var(--line-2);
+  border-radius: var(--radius-sm);
+  background: var(--panel-2);
+  color: var(--text);
+  font: 600 13.5px/1 var(--font);
+  cursor: pointer;
+  white-space: nowrap;
+  user-select: none;
+  box-shadow: var(--shadow-inset);
+  transition:
+    background var(--dur-fast) var(--ease-out),
+    border-color var(--dur-fast) var(--ease-out),
+    color var(--dur-fast) var(--ease-out),
+    transform var(--dur-fast) var(--ease-spring),
+    box-shadow var(--dur-fast) var(--ease-out);
+}
+.btn:hover:not(:disabled) {
+  border-color: var(--line-strong);
+  background: var(--panel-3);
+  text-decoration: none;
+}
+.btn:active:not(:disabled) {
+  transform: scale(0.98);
+}
+.btn:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+.btn:focus-visible {
+  outline: none;
+  box-shadow: var(--ring);
+}
+.btn.primary {
+  border-color: var(--signal);
+  background: var(--signal);
+  color: var(--accent-ink);
+  font-weight: 700;
+  box-shadow: 0 2px 10px rgba(var(--accent-rgb), 0.24);
+}
+.btn.primary:hover:not(:disabled) {
+  border-color: var(--accent-hover);
+  background: var(--accent-hover);
+  color: var(--accent-ink);
+  box-shadow: 0 6px 20px rgba(var(--accent-rgb), 0.34);
+}
+.btn.secondary {
+  border-color: var(--line-2);
+  background: var(--panel);
+  color: var(--text);
+}
+.btn.secondary:hover:not(:disabled) {
+  border-color: var(--accent-border);
+  background: var(--panel-2);
+}
+.btn.outline {
+  border-color: var(--line-2);
+  background: transparent;
+  color: var(--text);
+  box-shadow: none;
+}
+.btn.outline:hover:not(:disabled) {
+  border-color: var(--accent-border);
+  background: var(--accent-soft);
+  color: var(--text);
+}
+.btn.ghost {
+  border-color: transparent;
+  background: transparent;
+  color: var(--text-2);
+  box-shadow: none;
+}
+.btn.ghost:hover:not(:disabled) {
+  border-color: transparent;
+  background: var(--panel-2);
+  color: var(--text);
+}
+.btn.danger {
+  border-color: color-mix(in srgb, var(--red) 42%, transparent);
+  background: color-mix(in srgb, var(--red) 12%, transparent);
+  color: var(--red);
+  box-shadow: none;
+}
+.btn.danger:hover:not(:disabled) {
+  border-color: var(--red);
+  background: var(--red);
+  color: #ffffff;
+}
+.btn.small {
+  min-height: 30px;
+  padding: 0 11px;
+  font-size: 12.5px;
+  border-radius: var(--radius-xs);
+}
+.btn.large {
+  min-height: 44px;
+  padding: 0 20px;
+  font-size: 14.5px;
+  border-radius: var(--radius-sm);
+}
+.btn.icon {
+  width: 36px;
+  min-height: 36px;
+  padding: 0;
+}
+.btn[aria-pressed="true"]:not(.primary) {
+  border-color: var(--accent-border);
+  background: var(--accent-soft);
+  color: var(--accent);
+}
+.btn.primary[aria-pressed="true"] {
+  color: var(--accent-ink);
+}
+
+/* ---------- Card ---------- */
+.ui-card,
+.panel {
+  position: relative;
+  padding: 20px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-md);
+  background: var(--panel);
+  box-shadow: var(--shadow-inset), var(--shadow-sm);
+  transition:
+    border-color var(--dur-base) var(--ease-out),
+    background var(--dur-base) var(--ease-out),
+    transform var(--dur-base) var(--ease-out),
+    box-shadow var(--dur-base) var(--ease-out);
+}
+.ui-card-interactive,
+a.panel {
+  display: block;
+  color: inherit;
+}
+.ui-card-interactive:hover,
+a.panel:hover {
+  border-color: var(--accent-border);
+  background: var(--panel-2);
+  text-decoration: none;
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-md);
+}
+.ui-card-elevated {
+  background: var(--bg-2);
+  border-color: var(--line-2);
+  box-shadow: var(--shadow-md);
+}
+.ui-card-accent {
+  border-color: var(--accent-border);
+  background: linear-gradient(155deg, rgba(var(--accent-rgb), 0.1), var(--panel) 55%);
+}
+.ui-card-subtle {
+  background: var(--bg-2);
+  box-shadow: none;
+}
+.ui-card-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 12px;
+}
+.ui-card-title {
+  font-size: 16px;
+  font-weight: 700;
+  color: var(--text);
+  letter-spacing: -0.015em;
+}
+.ui-card-desc {
+  color: var(--text-2);
+  font-size: 13.5px;
+  line-height: 1.6;
+}
+.ui-card-content {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+.ui-card-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-top: 14px;
+  padding-top: 12px;
+  border-top: 1px solid var(--line);
+}
+
+/* ---------- Badge ---------- */
+.ui-badge,
+.badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  min-height: 22px;
+  padding: 2px 8px;
+  border: 1px solid color-mix(in srgb, currentColor 34%, transparent);
+  border-radius: var(--radius-xs);
+  background: color-mix(in srgb, currentColor 11%, transparent);
+  font: 600 11.5px/1.2 var(--font);
+  white-space: nowrap;
+  vertical-align: middle;
+}
+.badge.official, .ui-badge-official { color: var(--cyan); }
+.badge.confirmed, .ui-badge-confirmed { color: var(--green); }
+.badge.reported, .ui-badge-reported { color: var(--amber); }
+.badge.conflict, .ui-badge-conflict { color: var(--red); }
+.badge.unknown, .ui-badge-unknown { color: var(--muted); }
+.badge.plain, .ui-badge-default {
+  color: var(--text-2);
+  border-color: var(--line-2);
+  background: var(--panel-2);
+}
+.ui-badge-accent {
+  color: var(--accent);
+  border-color: var(--accent-border);
+  background: var(--accent-soft);
+}
+.ui-badge-outline {
+  color: var(--text-2);
+  border-color: var(--line-2);
+  background: transparent;
+}
+.badge.tier, .ui-badge-tierS, .ui-badge-tierA, .ui-badge-tierB { border: 0; font-weight: 700; }
+.badge.tier-S, .ui-badge-tierS { background: var(--accent-soft); color: var(--accent); }
+.badge.tier-A, .ui-badge-tierA { background: color-mix(in srgb, var(--amber) 16%, transparent); color: var(--amber); }
+.badge.tier-B, .ui-badge-tierB { background: color-mix(in srgb, var(--green) 16%, transparent); color: var(--green); }
+.badge.tier-C, .badge.tier-D { background: var(--panel-3); color: var(--text-2); }
+
+/* ---------- Kbd ---------- */
+.ui-kbd {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 22px;
+  padding: 1px 6px;
+  border: 1px solid var(--line-2);
+  border-radius: var(--radius-xs);
+  background: var(--bg-2);
+  color: var(--text-2);
+  font: 600 11px/1.2 var(--mono);
+  box-shadow: inset 0 -1px 0 var(--line);
+}
+.ui-kbd-grid,
+.kbd-grid {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 34px;
+  height: 28px;
+  padding: 0 8px;
+  border: 1px solid var(--line-2);
+  border-radius: var(--radius-xs);
+  background: var(--bg-2);
+  color: var(--text);
+  font: 700 12px var(--mono);
+}
+
+/* ---------- Callout ---------- */
+.ui-callout,
+.callout {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  padding: 14px 16px;
+  border: 1px solid var(--line-2);
+  border-left: 3px solid var(--amber);
+  border-radius: var(--radius-md);
+  background: color-mix(in srgb, var(--amber) 7%, var(--panel));
+  color: var(--text-2);
+  font-size: 13.5px;
+  line-height: 1.65;
+}
+.ui-callout-info,
+.callout.info {
+  border-left-color: var(--cyan);
+  background: color-mix(in srgb, var(--cyan) 7%, var(--panel));
+}
+.ui-callout-accent {
+  border-left-color: var(--signal);
+  background: color-mix(in srgb, var(--signal) 8%, var(--panel));
+}
+.ui-callout-success {
+  border-left-color: var(--green);
+  background: color-mix(in srgb, var(--green) 8%, var(--panel));
+}
+.ui-callout-body { flex: 1; min-width: 0; }
+.ui-callout strong,
+.callout strong { color: var(--text); }
+
+/* ---------- Inputs & Form Fields ---------- */
+.input {
+  width: 100%;
+  height: 36px;
+  min-height: 36px;
+  padding: 0 12px;
+  border: 1px solid var(--line-2);
+  border-radius: var(--radius-sm);
+  background: var(--bg-2);
+  color: var(--text);
+  font-size: 13.5px;
+  transition:
+    border-color var(--dur-fast) var(--ease-out),
+    box-shadow var(--dur-fast) var(--ease-out),
+    background var(--dur-fast) var(--ease-out);
+}
+.input:hover:not(:focus):not(:disabled) {
+  border-color: var(--line-strong);
+}
+.input:focus {
+  outline: none;
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px var(--accent-soft);
+}
+.input::placeholder { color: var(--muted); }
+textarea.input { height: auto; min-height: 80px; padding: 8px 12px; resize: vertical; }
+select.input { padding-right: 30px; }
+
+.search { position: relative; flex: 1 1 240px; }
+.search svg {
+  position: absolute;
+  top: 50%;
+  left: 11px;
+  width: 15px;
+  height: 15px;
+  transform: translateY(-50%);
+  color: var(--muted);
+  pointer-events: none;
+}
+.search .input { padding-left: 35px; padding-right: 38px; }
+.search .input::-webkit-search-cancel-button { display: none; }
+.search-clear {
+  position: absolute;
+  top: 50%;
+  right: 4px;
+  transform: translateY(-50%);
+  width: 30px;
+  height: 30px;
+  display: grid;
+  place-items: center;
+  border: 0;
+  border-radius: var(--radius-xs);
+  background: transparent;
+  color: var(--muted);
+  cursor: pointer;
+  transition: background var(--dur-fast) var(--ease-out), color var(--dur-fast) var(--ease-out);
+}
+.search-clear:hover { background: var(--panel-3); color: var(--text); }
+.search .search-clear svg { position: static; transform: none; width: 16px; height: 16px; }
+
+/* ---------- Switch (Radix Switch) ---------- */
+.filter-switch {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  min-height: 36px;
+  padding: 0 4px;
+  border: 0;
+  border-radius: var(--radius-sm);
+  background: transparent;
+  color: var(--text-2);
+  font: 600 13px var(--font);
+  cursor: pointer;
+  transition: color var(--dur-fast) var(--ease-out);
+}
+.filter-switch:is(:hover, [data-state="checked"]) { color: var(--text); }
+.switch-track {
+  display: flex;
+  align-items: center;
+  width: 38px;
+  height: 22px;
+  flex: none;
+  padding: 2px;
+  border: 1px solid var(--line-2);
+  border-radius: var(--radius-pill);
+  background: var(--panel-3);
+  transition: background var(--dur-base) var(--ease-out), border-color var(--dur-base) var(--ease-out);
+}
+.switch-thumb {
+  width: 16px;
+  height: 16px;
+  border-radius: var(--radius-pill);
+  background: var(--text-2);
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.35);
+  transition: transform var(--dur-base) var(--ease-spring), background var(--dur-fast) var(--ease-out);
+}
+.filter-switch[data-state="checked"] .switch-track {
+  background: var(--signal);
+  border-color: var(--signal);
+}
+.switch-thumb[data-state="checked"] {
+  transform: translateX(16px);
+  background: var(--accent-ink);
+}
+
+/* ---------- Checkbox (Radix Checkbox) ---------- */
+.intel-check {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  min-width: 0;
+  max-width: 100%;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--text-2);
+  text-align: left;
+  font: inherit;
+  font-size: 13.5px;
+  cursor: pointer;
+  overflow-wrap: anywhere;
+  transition: color var(--dur-fast) var(--ease-out);
+}
+.intel-check:hover { color: var(--text); }
+.check-square {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 18px;
+  height: 18px;
+  border: 1.5px solid var(--line-strong);
+  border-radius: 5px;
+  background: var(--bg-2);
+  transition:
+    background var(--dur-fast) var(--ease-out),
+    border-color var(--dur-fast) var(--ease-out),
+    transform var(--dur-fast) var(--ease-spring);
+}
+.check-square svg { display: block; }
+.intel-check:hover .check-square { border-color: var(--accent); }
+.intel-check[data-state="checked"] .check-square {
+  background: var(--signal);
+  border-color: var(--signal);
+  color: var(--accent-ink);
+}
+
+/* ---------- Progress / Meter (Radix Progress) ---------- */
+.bar,
+.bar.intel-meter {
+  position: relative;
+  height: 6px;
+  overflow: hidden;
+  border-radius: var(--radius-pill);
+  background: var(--panel-3);
+}
+.bar.thin { height: 4px; }
+.bar i,
+.meter-fill {
+  position: absolute;
+  inset: 0;
+  height: 100%;
+  border-radius: var(--radius-pill);
+  background: var(--signal);
+  transition: transform var(--dur-slow) var(--ease-out), width var(--dur-slow) var(--ease-out);
+}
+.intel-meter[data-state="complete"] .meter-fill { background: var(--green); }
+
+/* ---------- Segmented Control (Radix ToggleGroup) ---------- */
+.ui-segmented {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  padding: 3px;
+  border: 1px solid var(--line-2);
+  border-radius: var(--radius-sm);
+  background: var(--panel);
+}
+.ui-segmented-item {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  min-width: 32px;
+  height: 28px;
+  padding: 0 9px;
+  border: 0;
+  border-radius: var(--radius-xs);
+  background: transparent;
+  color: var(--muted);
+  font: 600 12px/1 var(--font);
+  cursor: pointer;
+  transition:
+    background var(--dur-fast) var(--ease-out),
+    color var(--dur-fast) var(--ease-out),
+    box-shadow var(--dur-fast) var(--ease-out);
+}
+.ui-segmented-item:hover { color: var(--text); }
+.ui-segmented-item[data-state="on"] {
+  background: var(--panel-3);
+  color: var(--text);
+  box-shadow: var(--shadow-sm);
+}
+
+/* ---------- Tabs (Radix ToggleGroup / IntelTabs) ---------- */
+.tabs { display: flex; flex-wrap: wrap; gap: 6px; }
+.tab {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 36px;
+  padding: 0 13px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-sm);
+  background: var(--panel);
+  color: var(--text-2);
+  font: 600 13px var(--font);
+  cursor: pointer;
+  transition:
+    border-color var(--dur-fast) var(--ease-out),
+    background var(--dur-fast) var(--ease-out),
+    color var(--dur-fast) var(--ease-out);
+}
+.tab small { color: var(--muted); font: 600 11px var(--mono); }
+.tab:hover { color: var(--text); border-color: var(--line-2); background: var(--panel-2); text-decoration: none; }
+.tab[aria-selected="true"],
+.tab.active,
+.tab[data-state="on"] {
+  border-color: var(--accent-border);
+  background: var(--accent-soft);
+  color: var(--accent);
+}
+.tab[aria-selected="true"] small,
+.tab.active small,
+.tab[data-state="on"] small { color: var(--text-2); }
+
+/* ---------- Dropdown Menu (Radix DropdownMenu) ---------- */
+.filter-trigger {
+  justify-content: space-between;
+  min-height: 36px;
+  background: var(--panel);
+  gap: 12px;
+}
+.filter-trigger[data-state="open"] {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px var(--accent-soft);
+}
+.filter-trigger svg {
+  flex: none;
+  color: var(--muted);
+  transition: transform var(--dur-base) var(--ease-out);
+}
+.filter-trigger[data-state="open"] svg { transform: rotate(180deg); color: var(--accent); }
+
+.ui-dropdown-content,
+.filter-menu {
+  z-index: 3300;
+  padding: 6px;
+  min-width: max(200px, var(--radix-dropdown-menu-trigger-width));
+  max-width: calc(100vw - 24px);
+  max-height: min(440px, var(--radix-dropdown-menu-content-available-height));
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  border: 1px solid var(--line-2);
+  border-radius: var(--radius-md);
+  background: var(--panel);
+  color: var(--text);
+  box-shadow: var(--shadow-lg);
+  font-size: 13.5px;
+  animation: ui-menu-in var(--dur-fast) var(--ease-out);
+}
+.filter-menu > div:first-child,
+.ui-dropdown-label {
+  color: var(--muted);
+  padding: 6px 10px;
+  font: 600 11.5px var(--font);
+  letter-spacing: 0.03em;
+}
+.filter-menu [role="menuitemradio"],
+.ui-dropdown-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 9px 10px;
+  border-radius: var(--radius-xs);
+  color: var(--text-2);
+  text-decoration: none;
+  cursor: pointer;
+  outline: none;
+  transition: background var(--dur-fast) var(--ease-out), color var(--dur-fast) var(--ease-out);
+}
+.ui-dropdown-item { justify-content: flex-start; font-weight: 500; }
+.ui-dropdown-item svg { width: 16px; height: 16px; color: var(--muted); flex: none; }
+.filter-menu [data-highlighted],
+.ui-dropdown-item[data-highlighted],
+.ui-dropdown-item:hover {
+  background: var(--panel-2);
+  color: var(--text);
+  text-decoration: none;
+}
+.ui-dropdown-item[data-highlighted] svg,
+.ui-dropdown-item:hover svg { color: var(--accent); }
+.filter-menu [data-state="checked"],
+.ui-dropdown-item[aria-current="page"] {
+  background: var(--accent-soft);
+  color: var(--accent);
+  font-weight: 600;
+}
+.ui-dropdown-item[aria-current="page"] svg { color: var(--accent); }
+
+/* ---------- Tooltip (Radix Tooltip) ---------- */
+.intel-tip {
+  z-index: 3400;
+  max-width: min(320px, calc(100vw - 28px));
+  padding: 10px 14px;
+  border: 1px solid var(--line-2);
+  border-radius: var(--radius-sm);
+  background: var(--panel);
+  color: var(--text);
+  box-shadow: var(--shadow-md);
+  font-size: 13px;
+  line-height: 1.6;
+  pointer-events: none;
+  animation: ui-fade-in var(--dur-fast) var(--ease-out);
+}
+.intel-tip svg { fill: var(--panel); }
+
+/* ---------- Disclosure (Radix Collapsible) ---------- */
+.disclosure-trigger {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  width: 100%;
+  min-height: 40px;
+  padding: 8px 14px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-sm);
+  background: var(--panel);
+  color: var(--text);
+  text-align: left;
+  font: 600 13.5px var(--font);
+  cursor: pointer;
+  transition:
+    background var(--dur-fast) var(--ease-out),
+    border-color var(--dur-fast) var(--ease-out);
+}
+.disclosure-trigger:hover { background: var(--panel-2); border-color: var(--line-2); }
+.disclosure-trigger[data-state="open"] {
+  border-color: var(--accent-border);
+  margin-bottom: 10px;
+}
+.disclosure-trigger svg {
+  color: var(--accent);
+  flex: none;
+  transition: transform var(--dur-base) var(--ease-out);
+}
+.disclosure-trigger[data-state="open"] svg { transform: rotate(180deg); }
+
+/* ---------- Dialog / Modal (Radix Dialog) ---------- */
+.intel-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 3200;
+  display: grid;
+  place-items: center;
+  padding: 16px;
+  background: var(--surface-overlay);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  overscroll-behavior: contain;
+  animation: ui-fade-in var(--dur-fast) var(--ease-out);
+}
+.intel-window {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  width: min(620px, 100%);
+  min-width: 0;
+  max-height: min(82dvh, 740px);
+  padding: 24px;
+  border: 1px solid var(--line-2);
+  border-radius: var(--radius-lg);
+  background: var(--bg-2);
+  color: var(--text);
+  box-shadow: var(--shadow-lg);
+  animation: ui-pop-in var(--dur-base) var(--ease-out);
+}
+.intel-window h2 { font-size: 20px; font-weight: 750; letter-spacing: -0.025em; }
+.intel-window h2 small { font-size: 13px; margin-left: 8px; color: var(--muted); font-weight: 500; }
+
+/* ---------- Quantity Stepper ---------- */
+.plan-stepper {
+  display: inline-flex;
+  align-items: center;
+  height: 36px;
+  overflow: hidden;
+  border: 1px solid var(--line-2);
+  border-radius: var(--radius-sm);
+  background: var(--bg-2);
+  flex: none;
+  width: fit-content;
+  vertical-align: middle;
+}
+.plan-stepper button {
+  display: grid;
+  place-items: center;
+  min-width: 32px;
+  height: 34px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--text);
+  cursor: pointer;
+  transition: background var(--dur-fast) var(--ease-out), color var(--dur-fast) var(--ease-out);
+}
+.plan-stepper button:disabled { opacity: 0.4; cursor: not-allowed; }
+.plan-stepper button:not(:disabled):hover { background: var(--panel-2); color: var(--accent); }
+.plan-stepper input.input {
+  width: 48px;
+  height: 34px;
+  min-height: 34px;
+  padding: 3px;
+  border: 0;
+  border-radius: 0;
+  background: var(--panel);
+  text-align: center;
+  box-shadow: none;
+  appearance: textfield;
+}
+.plan-stepper:focus-within {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px var(--accent-soft);
+}
+
+/* ---------- Toast ---------- */
+.toast {
+  position: fixed;
+  bottom: 24px;
+  left: 50%;
+  z-index: 3100;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  max-width: calc(100vw - 32px);
+  padding: 11px 16px;
+  border: 1px solid var(--line-2);
+  border-left: 3px solid var(--signal);
+  border-radius: var(--radius-md);
+  background: var(--panel);
+  color: var(--text);
+  box-shadow: var(--shadow-lg);
+  transform: translate(-50%, 0);
+  font-size: 13.5px;
+  animation: ui-toast-in var(--dur-base) var(--ease-out);
+}
+.toast button {
+  border: 0;
+  padding: 4px 8px;
+  border-radius: var(--radius-xs);
+  background: var(--accent-soft);
+  color: var(--accent);
+  font-weight: 700;
+  cursor: pointer;
+}
+.toast button:hover { background: var(--signal); color: var(--accent-ink); }
+
+/* ---------- Leaflet Zoom Controls (Theme-Unified) ---------- */
+.leaflet-bar {
+  border: 1px solid var(--line-2) !important;
+  border-radius: var(--radius-sm) !important;
+  overflow: hidden;
+  box-shadow: var(--shadow-md) !important;
+}
+.leaflet-bar a,
+.leaflet-bar a:hover {
+  background-color: var(--panel) !important;
+  color: var(--text) !important;
+  border-bottom-color: var(--line) !important;
+  transition: background var(--dur-fast) var(--ease-out), color var(--dur-fast) var(--ease-out);
+}
+.leaflet-bar a:hover {
+  background-color: var(--panel-2) !important;
+  color: var(--accent) !important;
+}
+.leaflet-bar a.leaflet-disabled {
+  background-color: var(--bg-2) !important;
+  color: var(--muted) !important;
+}

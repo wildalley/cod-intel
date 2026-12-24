@@ -3,7 +3,11 @@
 [![同步与构建](https://github.com/wildalley/cod-intel/actions/workflows/sync-data.yml/badge.svg?branch=main)](https://github.com/wildalley/cod-intel/actions/workflows/sync-data.yml)
 [![最新版本](https://img.shields.io/github/v/release/wildalley/cod-intel?sort=date&label=Release)](https://github.com/wildalley/cod-intel/releases/latest)
 
-《使命召唤》非官方玩家工具。出发前在河津地图上找钥匙门、规划撤离路线，出局后记录任务进度、核对打印材料。另有《现代战争 4》武器配装与迷彩追踪、《黑色行动 7》僵尸攻略和谜题求解器。
+《使命召唤》非官方玩家工具。首页可切换僵尸、DMZ 和多人模式。僵尸攻略覆盖 MW3 开放世界、BO6 与 BO7 各六张回合制地图。回合制地图可从攻略页进入，路径为 `/zombies/:slug/map`。
+
+交互地图数据维护在 `src/data/zombies/atlas.json`，底图保存在 `public/img/zombies/atlas/`。坐标为从左上角起的宽高百分比，`area` 表示仅定位到区域，`anchor` 指向攻略中的步骤。地图与设施参考 [COD Zombies Guides](https://www.codzombiesguides.com/maps)，彩蛋参考 [Margwa](https://margwa.net/)。
+
+DMZ 支持在河津地图上找钥匙门、规划撤离路线、记录任务进度和核对打印材料。多人模式提供《现代战争 4》武器配装与迷彩追踪。
 
 **[下载最新版 dist.zip](https://github.com/wildalley/cod-intel/releases/latest/download/dist.zip)** · [查看全部版本](https://github.com/wildalley/cod-intel/releases) · [报告数据错误](https://github.com/wildalley/cod-intel/issues)
 

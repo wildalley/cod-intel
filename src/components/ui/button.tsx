@@ -4,18 +4,37 @@ import { Slot } from '@radix-ui/react-slot';
 import { cva, type VariantProps } from 'class-variance-authority';
 import { clsx } from 'clsx';
 
-const buttonVariants = cva('btn', {
+export const buttonVariants = cva('btn', {
   variants: {
-    variant: { default: '', plain: '', primary: 'primary', ghost: 'ghost', danger: 'danger' },
-    size: { default: '', sm: 'small', icon: 'icon' },
+    variant: {
+      default: '',
+      plain: '',
+      primary: 'primary',
+      secondary: 'secondary',
+      outline: 'outline',
+      ghost: 'ghost',
+      danger: 'danger',
+    },
+    size: {
+      default: '',
+      sm: 'small',
+      lg: 'large',
+      icon: 'icon',
+    },
   },
   defaultVariants: { variant: 'default', size: 'default' },
 });
 
-type ButtonProps = ComponentProps<'button'> & VariantProps<typeof buttonVariants> & { asChild?: boolean };
+export type ButtonProps = ComponentProps<'button'> & VariantProps<typeof buttonVariants> & { asChild?: boolean };
 
 export function Button({ asChild, variant, size, className, ...props }: ButtonProps) {
   const Comp = asChild ? Slot : 'button';
-  return <Comp data-slot="button" type={asChild ? undefined : 'button'}
-    className={clsx(variant !== 'plain' && buttonVariants({ variant, size }), className)} {...props}/>;
+  return (
+    <Comp
+      data-slot="button"
+      type={asChild ? undefined : 'button'}
+      className={clsx(variant !== 'plain' && buttonVariants({ variant, size }), className)}
+      {...props}
+    />
+  );
 }

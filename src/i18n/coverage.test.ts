@@ -86,7 +86,7 @@ describe('English coverage', () => {
     for (const cls of camo.CLASSES) {
       for (const name of cls.weapons) {
         for (const item of camo.ladder(camo.slug(name), cls.id)) {
-          for (const text of [item.req, item.dmz]) if (text && !english(text)) missing.add(text);
+          for (const text of [item.req, item.dmz, item.wz]) if (text && !english(text)) missing.add(text);
         }
       }
     }
