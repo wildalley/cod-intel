@@ -1,6 +1,6 @@
 import * as L from 'leaflet';
 
-import {groupPins, overlap, type Rect} from './markerLayout';
+import {overlap, type Rect} from './markerLayout';
 
 const offsets = [
   [0,0],[0,-22],[0,22],[-24,0],[24,0],[-22,-23],[22,-23],[-22,23],[22,23],
@@ -11,8 +11,8 @@ const offsets = [
 type Pin = Rect & {node:HTMLElement; marker:L.Marker; priority:number};
 type Label = Rect & {root:HTMLElement; node:HTMLElement; priority:number; preferred:number};
 
-// A stack stays on a real pin. Never average coordinates or move a door to
-// make room for a different floor. Recompute only after zoom/layer changes.
+// Keep every map marker visible with its authentic icon (no opaque numeric
+// stack badges) while placing place-name labels cleanly around occupied pins.
 export function placeLabels(map:L.Map, selected:number | undefined) {
   const pins: Pin[] = [];
   const labels: Label[] = [];
@@ -22,6 +22,7 @@ export function placeLabels(map:L.Map, selected:number | undefined) {
     const node = marker.getElement();
     if (!node) return;
     const {x,y} = map.latLngToLayerPoint(marker.getLatLng());
+    if (node.classList.contains('key-chain-pin')) return;
     if (node.classList.contains('hud-grid-label')) {
       labels.push({x,y,w:6,h:9,root:node,node,priority:0,preferred:0});
     } else if (node.classList.contains('hud-label')) {
@@ -32,29 +33,17 @@ export function placeLabels(map:L.Map, selected:number | undefined) {
         priority: Number(text.dataset.id)===selected ? 3 : primary ? 2 : 1,
         preferred:primary ? (map.getZoom()<2.5 ? -20 : -30) : 0});
     } else {
-      // Leave space for badges and the hover treatment.
+      node.style.visibility = '';
+      if (node.dataset.stack) {
+        delete node.dataset.stack;
+        node.setAttribute('aria-label',marker.options.title ?? '');
+      }
       const radius = Math.ceil(node.offsetWidth/2)+4;
       pins.push({node,marker,x,y,w:radius,h:radius,priority:marker.options.zIndexOffset ?? 0});
     }
   });
 
-  const groups = groupPins(pins);
-  for (const pin of pins) {
-    const {node,marker} = pin;
-    const members = groups.get(pin);
-    node.style.visibility = members ? '' : 'hidden';
-    if (members && members.length>1) {
-      const group = members.map(m=>m.marker);
-      stacks.set(node,group);
-      node.dataset.stack = String(group.length);
-      node.setAttribute('aria-label',group.map(m=>m.options.title).join(' · '));
-    } else if (node.dataset.stack) {
-      delete node.dataset.stack;
-      node.setAttribute('aria-label',marker.options.title ?? '');
-    }
-  }
-
-  const occupied: Rect[] = [...groups.keys()];
+  const occupied: Rect[] = [...pins];
   for (const label of labels.sort((a,b)=>b.priority-a.priority)) {
     const {node,x,y,w,h,preferred,priority} = label;
     let found = false;

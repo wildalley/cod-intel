@@ -15,6 +15,8 @@
     "images:sync": "node scripts/localize-images.mjs && node scripts/preview-images.mjs",
     "media:upload": "node scripts/r2-upload.mjs",
     "data:sync": "python3 -B scripts/sync/run.py",
+    "keys:sync": "node scripts/sync-dmz-keys.mjs --check",
+    "keys:sync:write": "node scripts/sync-dmz-keys.mjs --write",
     "exfils:sync": "python3 -B scripts/sync/run.py --only exfils",
     "events:sync": "python3 -B scripts/sync/run.py --only events",
     "recipes:sync": "python3 -B scripts/sync/run.py --only recipes",

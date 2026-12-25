@@ -100,7 +100,9 @@
   padding: clamp(16px, 2.2vw, 28px);
 }
 .key-file p { color: var(--text-2); line-height: 1.75; }
-.key-file img {
+.key-file > a > img,
+.key-file > .key-photo-btn > img,
+.key-file > img {
   display: block;
   width: 100%;
   height: clamp(165px, 30vh, 330px);

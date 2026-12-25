@@ -13,6 +13,7 @@ import { ChoiceGroup } from '../../components/ui/choice-group';
 import { Button } from '../../components/ui/button';
 import { useEnglishSearch } from '../../lib/english';
 import { Modal } from '../../components/ui/dialog';
+import { Lightbox, type LightboxState } from '../../components/Lightbox';
 import { placeLabels } from './placeLabels';
 import { lazy, startTransition, useEffect, useMemo, useRef, useState } from 'react';
 import { Link, useSearchParams } from 'react-router-dom';
@@ -34,7 +35,7 @@ import { TERMS } from '../../data/dmz/terms';
 import { EXFIL_RULES, EXFIL_SOURCES, EXFILS, HAJIN_EXFILS_CHECKED, exfilName, type Exfil } from '../../data/dmz/exfils';
 import { downloadBlob, today, STORAGE_PREFIX, usePersistentState, readStored, writeStored } from '../../lib/storage';
 import { useLang } from '../../lib/lang';
-import { KEYS, keyDoors, doorArea, mapDoors, type DmzKey } from '../../data/dmz/keys';
+import { KEYS, KEY_RARITY_LABELS, keyDoors, doorArea, mapDoors, type DmzKey } from '../../data/dmz/keys';
 import {
   HAJIN_SAFES, FIELD_PLANS, SAFE_GUIDE, TANK_GUIDE, TANK_REGIONS,
   missionPosition, nearestRegularExfils, officerPosition, resolvePlanStep, safePosition,
@@ -129,14 +130,9 @@ const OFFICER_POINTS = HAJIN_OFFICERS.flatMap(item => {
 
 const EXFIL_ICON = officialIcon('dmz_exfil');
 
-// Leave the target above the mobile sheet or left of the desktop inspector.
-function inspectorCenter(map:L.Map, p:MapPoint, zoom:number) {
-  const mobile = window.matchMedia('(max-width: 860px)').matches;
-  const scale = 2 ** (MAX_ZOOM - zoom);
-  const size = map.getSize();
-  const dx = mobile ? 0 : Math.min(178,size.x * .23);
-  const dy = mobile ? size.y * .25 : 0;
-  return toLatLng(p.x + dx * scale,p.y + dy * scale);
+// Center clicked targets cleanly on the map stage.
+function inspectorCenter(_map:L.Map, p:MapPoint, _zoom:number) {
+  return toLatLng(p.x, p.y);
 }
 
 function labelIcon(text: string, primary: boolean, id:number) {
@@ -179,6 +175,10 @@ export default function MapPage() {
   const [mode, setMode] = useState('');
   const [labelZoom, setLabelZoom] = useState<number | null>(null);
   const [stack, setStack] = useState<L.Marker[]>([]);
+  const [photoBox, setPhotoBox] = useState<LightboxState>(null);
+  const [keyTab, setKeyTab] = useState<'info' | 'steps'>('info');
+  const [keyStep, setKeyStep] = useState(0);
+  const [chainMapOnly, setChainMapOnly] = useState(false);
   const selectedPlace = selection?.kind === 'marker' ? selection.marker.id : undefined;
   const doorsOnMap = useMemo(()=>mapDoors(dmz.fixes),[dmz.fixes]);
   const [focusLayer, setFocusLayer] = useState<'stars' | 'held' | 'exfils' | null>(null);
@@ -288,6 +288,56 @@ export default function MapPage() {
   const [tilesFailed, setTilesFailed] = useState(false);
 
   const selectedDoor = selection?.kind === 'key' ? selection.pin : undefined;
+  useEffect(() => {
+    setKeyTab('info');
+    setKeyStep(0);
+    setChainMapOnly(false);
+  }, [selectedDoor]);
+
+  useEffect(() => {
+    if (!selection || chainMapOnly || photoBox) return;
+    const onKey = (event: KeyboardEvent) => {
+      if (!event.defaultPrevented && event.key === 'Escape') {
+        setSelection(null);
+        setChainMapOnly(false);
+        if (params.size) setParams(activePlan ? { route: activePlan.id } : {}, { replace: true });
+      }
+    };
+    window.addEventListener('keydown', onKey);
+    return () => window.removeEventListener('keydown', onKey);
+  }, [selection, chainMapOnly, photoBox, params, activePlan, setParams]);
+
+  // Resolve map points for the selected key's puzzle/pickup steps so we can draw
+  // a live numbered route overlay right on the map canvas.
+  const keyChainSteps = useMemo(() => {
+    if (selection?.kind !== 'key') return [];
+    const doors = keyDoors(selection.key, dmz.fixes);
+    const currentDoor = doors.find(d => d.pin === selection.pin);
+    const list = selection.key.pickups ?? [];
+    return list.map((spot, index) => {
+      let point: MapPoint | undefined;
+      if (spot.keyId) {
+        const targetKey = KEYS.find(k => k.id === spot.keyId);
+        const targetDoor = targetKey && keyDoors(targetKey, dmz.fixes)[0];
+        if (targetDoor) point = { x: targetDoor.x, y: targetDoor.y };
+      } else if (spot.markerId !== undefined) {
+        const m = markerById(spot.markerId);
+        if (m) point = { x: m.x, y: m.y };
+      } else if (currentDoor && (!spot.grid || spot.grid === currentDoor.item.grid)) {
+        point = { x: currentDoor.x, y: currentDoor.y };
+      }
+      return { spot, index, point };
+    });
+  }, [selection, dmz.fixes]);
+
+  const focusKeyStep = (idx: number) => {
+    setKeyStep(idx);
+    const target = keyChainSteps[idx]?.point;
+    const map = mapRef.current;
+    if (!map || !target) return;
+    const z = Math.max(map.getZoom(), 3.25);
+    map.flyTo(inspectorCenter(map, target, z), z, { duration: 0.35 });
+  };
   const layers = useMemo(() => ({ ...DEFAULT_ON, ...dmz.layers }), [dmz.layers]);
   const addingRef = useRef(adding);
   addingRef.current = adding;
@@ -635,6 +685,48 @@ export default function MapPage() {
     map.fitBounds(L.latLngBounds(points), { padding: [48, 48], maxZoom: MAX_ZOOM + 1 });
     return () => { graphic.remove(); };
   }, [activePlan, activePlanPoints, lang]);
+
+  // --- Key puzzle chain numbered overlay ----------------------------------
+  useEffect(() => {
+    const map = mapRef.current;
+    if (!map || selection?.kind !== 'key' || (keyTab !== 'steps' && !chainMapOnly) || !keyChainSteps.length) return;
+    const located = keyChainSteps.filter((s): s is typeof s & { point: MapPoint } => Boolean(s.point));
+    if (!located.length) return;
+    const graphic = L.layerGroup().addTo(map);
+    const linePts: L.LatLng[] = [];
+    for (const step of located) {
+      const ll = toLatLng(step.point.x, step.point.y);
+      const prev = linePts[linePts.length - 1];
+      if (!prev || Math.hypot(prev.lng - ll.lng, prev.lat - ll.lat) > 6) linePts.push(ll);
+    }
+    if (linePts.length > 1) {
+      L.polyline(linePts, { color: '#ff8e3c', weight: 3, opacity: 0.92, dashArray: '6 7', interactive: false }).addTo(graphic);
+    }
+    // Offset overlapping step badges slightly so every step number remains clickable.
+    const seen = new Map<string, number>();
+    for (const step of located) {
+      const bucket = `${Math.round(step.point.x / 18)}:${Math.round(step.point.y / 18)}`;
+      const dup = seen.get(bucket) ?? 0;
+      seen.set(bucket, dup + 1);
+      const dx = dup ? ((dup % 2 ? 1 : -1) * Math.ceil(dup / 2) * 20) : 0;
+      const active = step.index === keyStep;
+      L.marker(toLatLng(step.point.x + dx, step.point.y), {
+        icon: pinIcon(String(step.index + 1), active ? '#ff8e3c' : '#f5cd23', active ? 'key-chain-pin active' : 'key-chain-pin'),
+        title: `${step.index + 1}. ${tr(step.spot.title)}`,
+        zIndexOffset: active ? 1400 : 1200,
+      }).on('click', () => focusKeyStep(step.index)).addTo(graphic);
+    }
+    return () => { graphic.remove(); };
+  }, [selection, keyTab, chainMapOnly, keyStep, keyChainSteps, tr]);
+
+  useEffect(() => {
+    const map = mapRef.current;
+    if (!map || selection?.kind !== 'key' || !chainMapOnly) return;
+    const pts = keyChainSteps.filter(s => s.point).map(s => toLatLng(s.point!.x, s.point!.y));
+    if (pts.length > 1) {
+      map.fitBounds(L.latLngBounds(pts), { padding: [70, 90], maxZoom: 3.5 });
+    }
+  }, [selection, chainMapOnly, keyChainSteps]);
 
   // --- Deep links ---------------------------------------------------------
   useEffect(() => {
@@ -1240,7 +1332,28 @@ export default function MapPage() {
             }}><GridTag square={gridOf(lng,lat)} />{marker.options.title}</Button>;
           })}
         </Modal>}
-        {selection && renderInspector(selection, () => setSelection(null))}
+        {selection && chainMapOnly && selection.kind === 'key' && (() => {
+          const steps = selection.key.pickups ?? [];
+          const step = steps[Math.min(keyStep, Math.max(0, steps.length - 1))];
+          if (!step) return null;
+          return (
+            <div className="map-chain-hud" role="region" aria-label={tr('解谜步骤')}>
+              <div className="map-chain-hud-text">
+                <strong>{tr(selection.key.name)}</strong>
+                <span className="mono">{tr('步骤 {cur}/{total}', { cur: keyStep + 1, total: steps.length })}</span>
+                <span>{tr(step.title)}</span>
+              </div>
+              <div className="row" style={{ gap: 4, flexWrap: 'nowrap' }}>
+                <Button size="sm" variant="ghost" disabled={keyStep <= 0} onClick={() => focusKeyStep(keyStep - 1)}>‹</Button>
+                <Button size="sm" variant="ghost" disabled={keyStep >= steps.length - 1} onClick={() => focusKeyStep(keyStep + 1)}>›</Button>
+                <Button size="sm" variant="primary" onClick={() => { setKeyTab('steps'); setChainMapOnly(false); }}>{tr('展开详情')}</Button>
+                <Button size="sm" variant="ghost" onClick={() => { setChainMapOnly(false); setSelection(null); if (params.size) setParams(activePlan ? { route: activePlan.id } : {}, { replace: true }); }} aria-label={tr('退出连线')}>✕</Button>
+              </div>
+            </div>
+          );
+        })()}
+        {selection && !chainMapOnly && renderInspector(selection, () => { setChainMapOnly(false); setSelection(null); })}
+        {photoBox && <Lightbox box={photoBox} onClose={() => setPhotoBox(null)} />}
       </div>
     </div>
   );
@@ -1338,54 +1451,179 @@ export default function MapPage() {
         if (!door) return null;
         const key = door.item;
         const status = dmz.keys[key.id];
+        const steps = key.pickups ?? [];
+        const activeStep = steps[Math.min(keyStep, Math.max(0, steps.length - 1))];
+        const stepKeyIds = new Set(steps.map(s => s.keyId).filter(Boolean));
+        const extraRelated = (key.related ?? []).filter(rel => !rel.id || !stepKeyIds.has(rel.id));
+        const cycleKeyStatus = () => set(prev => {
+          const keys = { ...prev.keys };
+          const next = !keys[key.id] ? 'have' : keys[key.id] === 'have' ? 'used' : undefined;
+          if (next) keys[key.id] = next; else delete keys[key.id];
+          const keyStock = { ...prev.keyStock }; delete keyStock[key.id];
+          const uses = { ...prev.uses }; delete uses[key.id];
+          return { ...prev, keys, keyStock, uses };
+        });
         return (
           <>
-            <div className="note">{tr('钥匙门 ·')} <GridTag square={key.grid} /></div>
+            <div className="note row">
+              <GridTag square={key.grid} />
+              {key.rarity && <span className="key-rarity" data-rarity={key.rarity}>{tr(KEY_RARITY_LABELS[key.rarity])}</span>}
+              {key.verified && <span className="key-verified">{tr('实测核实')}</span>}
+              <ConfidenceBadge level={key.confidence} />
+            </div>
             <h2 title={key.name}>{tr(key.name)}</h2>
             <div className="row">
-              <Button size="sm" onClick={() => set(prev => toggleFavorite(prev,key.id))}>{dmz.favorites.includes(key.id) ? '★' : '☆'} {tr('收藏')}</Button>
-              <Button size="sm" disabled={stops.length >= 26} onClick={() => appendStop(door)}>{tr('加入本局规划')}</Button>
-            </div>
-            {(() => {
-              const nearby = doorsOnMap.filter(d => d.key.id !== key.id && gridDistance(door,d) < .22);
-              return nearby.length > 0 && <Disclosure title={<>{tr('附近钥匙门')} · {nearby.length}</>}>
-                {nearby.map(d => <Button variant="ghost" size="sm" key={d.pin} onClick={() => locate({key:d.key.id,door:String(d.index)})}>{tr(d.item.room)} · {d.item.grid}</Button>)}
-              </Disclosure>;
-            })()}
-            {status === 'have' && <p className="note">{tr('持有数量')} · {dmz.keyStock[key.id] ?? 1}
-              {dmz.uses[key.id] !== undefined && <> · {tr('剩余次数')} {dmz.uses[key.id]}</>}</p>}
-            {doors.length > 1 && <div className="row">{doors.map(d => (
-              <Button key={d.pin} size="sm" variant={d === door ? 'default' : 'ghost'} aria-pressed={d === door} onClick={() => locate({ key:key.id, door:String(d.index) })}>
-                {d.item.grid} · {d.index + 1}
+              <Button size="sm" variant={status === 'have' ? 'primary' : 'default'} onClick={cycleKeyStatus}>
+                {tr(!status ? '标记已获得' : status === 'have' ? '标记已开过' : '清除状态')}
               </Button>
-            ))}</div>}
-            {key.cardGrid && key.cardGrid !== key.grid && doors.length === 1 &&
-              <p className="note">{tr('攻略网格 {grid}，地图按实际标点分格。', { grid: key.cardGrid })}</p>}
-            <div className="dim">{tr(key.room)}</div>
-            <p className="dim">{tr(key.place)}</p>
-            {key.obtain && <p className="note">{tr('获取：{text}', { text: tr(key.obtain) })}</p>}
-            {key.contents && <p className="note">{tr('见过：{items}', { items: tr(key.contents) })}</p>}
-            {key.alternateGrid && <p className="note">{tr('另有攻略标注 {grid}，请以游戏卡面为准。', { grid: key.alternateGrid })}</p>}
-            {key.media?.photo && <img key={key.media.photo} className="key-inspector-image" src={key.media.photo} alt={tr(key.media.caption ?? '钥匙门实拍')} onError={event => { event.currentTarget.hidden = true; }} />}
-            <div className="row">
-              {key.media?.caption && <small className="note">{tr(key.media.caption)}</small>}
-              <Button asChild size="sm"><a href={keyVideo(key)} target="_blank" rel="noopener noreferrer">{keyVideoLabel(key, tr)} ↗</a></Button>
-              <Button asChild variant="ghost" size="sm"><a href={biliDoor(key)} target="_blank" rel="noopener noreferrer">{biliLabel(key, tr)} ↗</a></Button>
-              {(key.media?.guide || key.catalog) && <Button asChild variant="ghost" size="sm"><a href={key.media?.guide ?? key.catalog} target="_blank" rel="noopener noreferrer">{tr('钥匙攻略来源')} ↗</a></Button>}
+              <Button size="sm" variant="ghost" onClick={() => set(prev => toggleFavorite(prev,key.id))}>{dmz.favorites.includes(key.id) ? '★' : '☆'} {tr('收藏')}</Button>
+              <Button size="sm" variant="ghost" disabled={stops.length >= 26} onClick={() => appendStop(door)}>{tr('加入规划')}</Button>
             </div>
-            {key.note && <p className="note" style={{ color: 'var(--amber)' }}>{tr(key.note)}</p>}
-            <div className="row">
-              <ConfidenceBadge level={key.confidence} />
-              <Button size="sm" onClick={() => set(prev => {
-                const keys = { ...prev.keys };
-                const next = !keys[key.id] ? 'have' : keys[key.id] === 'have' ? 'used' : undefined;
-                if (next) keys[key.id] = next; else delete keys[key.id];
-                const keyStock = { ...prev.keyStock }; delete keyStock[key.id];
-                const uses = { ...prev.uses }; delete uses[key.id];
-                return { ...prev, keys, keyStock, uses };
-              })}>{tr(!status ? '标记已获得' : status === 'have' ? '标记已开过' : '清除状态')}</Button>
-            </div>
-            {selection.pin && fixRow(selection.pin, tr(key.name), dmz.fixes[door.pin] ? '' : door.approx ? '大致位置，请结合门口描述确认。' : '社区门位，楼层和门牌请对照攻略。')}
+            {steps.length > 0 && (
+              <div className="key-tabs" role="tablist" aria-label={tr('钥匙详情视图')}>
+                <button type="button" role="tab" aria-selected={keyTab === 'info'} onClick={() => setKeyTab('info')}>
+                  {tr('门位信息')}
+                </button>
+                <button type="button" role="tab" aria-selected={keyTab === 'steps'} onClick={() => setKeyTab('steps')}>
+                  {tr('解谜步骤')} · {steps.length}
+                </button>
+              </div>
+            )}
+            {keyTab === 'steps' && activeStep ? (
+              <div className="key-walkthrough">
+                <div className="key-modal-steps-side">
+                  <div className="key-step-list">
+                    {steps.map((s, i) => (
+                      <button
+                        key={s.photo + i}
+                        type="button"
+                        className="key-step-row"
+                        aria-current={i === keyStep ? 'step' : undefined}
+                        onClick={() => focusKeyStep(i)}
+                      >
+                        <span className="key-step-num">{i + 1}</span>
+                        <span className="key-step-label">{tr(s.title)}</span>
+                        {s.grid && <GridTag square={s.grid} />}
+                      </button>
+                    ))}
+                  </div>
+                  {keyChainSteps.some(s => s.point) && (
+                    <Button size="sm" variant="default" onClick={() => setChainMapOnly(true)}>
+                      {tr('在地图上查看连线')} →
+                    </Button>
+                  )}
+                </div>
+                <article className="key-pickup-card">
+                  <button
+                    type="button"
+                    className="key-pickup-img-btn"
+                    onClick={() => setPhotoBox({ src: activeStep.photo, caption: tr(activeStep.title), credit: activeStep.grid ? `${activeStep.grid} · ${tr(activeStep.tag)}` : tr(activeStep.tag) })}
+                    aria-label={tr('放大查看图片')}
+                  >
+                    <img src={activeStep.photo} alt={tr(activeStep.title)} />
+                    <span className="key-pickup-zoom">{tr('点击放大')}</span>
+                  </button>
+                  <div className="key-pickup-body">
+                    <div className="key-pickup-head">
+                      <span className="key-related-tag">{tr(activeStep.tag)}</span>
+                      {activeStep.grid && <GridTag square={activeStep.grid} />}
+                      {((activeStep.keyId && activeStep.keyId !== key.id) || activeStep.markerId !== undefined) && (
+                        <button
+                          type="button"
+                          className="key-pickup-loc"
+                          onClick={() => {
+                            if (activeStep.keyId) locate({ key: activeStep.keyId });
+                            else if (activeStep.markerId !== undefined) locate({ marker: String(activeStep.markerId) });
+                          }}
+                        >
+                          {tr('打开此点')} ↗
+                        </button>
+                      )}
+                      <span className="key-step-nav">
+                        <button type="button" disabled={keyStep <= 0} onClick={() => focusKeyStep(keyStep - 1)}>‹</button>
+                        <button type="button" disabled={keyStep >= steps.length - 1} onClick={() => focusKeyStep(keyStep + 1)}>›</button>
+                      </span>
+                    </div>
+                    <strong>{tr(activeStep.title)}</strong>
+                    <p>{tr(activeStep.detail)}</p>
+                  </div>
+                </article>
+              </div>
+            ) : (
+              <>
+                <div className="key-modal-overview">
+                  <div className="key-modal-media">
+                    {key.media?.photo && (
+                      <button
+                        type="button"
+                        className="key-photo-btn"
+                        onClick={() => setPhotoBox({ src: key.media!.photo!, caption: tr(key.media!.caption ?? key.name), credit: tr('钥匙门实拍') })}
+                        aria-label={tr('放大查看图片')}
+                      >
+                        <img key={key.media.photo} className="key-inspector-image" src={key.media.photo} alt={tr(key.media.caption ?? '钥匙门实拍')} onError={event => { event.currentTarget.hidden = true; }} />
+                      </button>
+                    )}
+                    <div className="row">
+                      <Button asChild size="sm"><a href={biliDoor(key)} target="_blank" rel="noopener noreferrer">{biliLabel(key, tr)} ↗</a></Button>
+                      <Button asChild variant="ghost" size="sm"><a href={keyVideo(key)} target="_blank" rel="noopener noreferrer">{keyVideoLabel(key, tr)} ↗</a></Button>
+                      {(key.media?.guide || key.catalog) && <Button asChild variant="ghost" size="sm"><a href={key.media?.guide ?? key.catalog} target="_blank" rel="noopener noreferrer">{tr('攻略来源')} ↗</a></Button>}
+                    </div>
+                  </div>
+                  <div className="key-modal-meta">
+                    {status === 'have' && <p className="note">{tr('持有数量')} · {dmz.keyStock[key.id] ?? 1}
+                      {dmz.uses[key.id] !== undefined && <> · {tr('剩余次数')} {dmz.uses[key.id]}</>}</p>}
+                    {doors.length > 1 && <div className="row">{doors.map(d => (
+                      <Button key={d.pin} size="sm" variant={d === door ? 'default' : 'ghost'} aria-pressed={d === door} onClick={() => locate({ key:key.id, door:String(d.index) })}>
+                        {d.item.grid} · {d.index + 1}
+                      </Button>
+                    ))}</div>}
+                    <div className="dim"><strong>{tr(key.room)}</strong> · {tr(key.place)}</div>
+                    {key.obtain && <p className="note">{tr('获取：{text}', { text: tr(key.obtain) })}</p>}
+                    {key.contents && <p className="note">{tr('见过：{items}', { items: tr(key.contents) })}</p>}
+                    {key.note && <p className="note" style={{ color: 'var(--amber)' }}>{tr(key.note)}</p>}
+                    {steps.length > 0 && (
+                      <button type="button" className="key-chain-cta" onClick={() => setKeyTab('steps')}>
+                        <span>{tr('查看 {n} 步解谜实拍', { n: steps.length })}</span>
+                        <span>→</span>
+                      </button>
+                    )}
+                    {extraRelated.length > 0 && (
+                      <div className="key-rel-chips">
+                        {extraRelated.map((rel, idx) => {
+                          const relKey = rel.id ? KEYS.find(k => k.id === rel.id) : undefined;
+                          const relMarker = rel.markerId !== undefined ? markerById(rel.markerId) : undefined;
+                          const title = relKey ? tr(relKey.name) : relMarker ? t(relMarker.name) : tr(rel.title ?? '');
+                          const sq = relKey?.grid ?? (relMarker ? gridOf(relMarker.x, relMarker.y) : rel.grid);
+                          return (
+                            <button
+                              key={rel.id ?? rel.markerId ?? idx}
+                              type="button"
+                              className="key-rel-chip"
+                              title={tr(rel.note)}
+                              onClick={() => {
+                                if (relKey) locate({ key: relKey.id });
+                                else if (relMarker) locate({ marker: String(relMarker.id) });
+                              }}
+                            >
+                              <small>{tr(rel.tag)}</small>
+                              <span>{title}</span>
+                              {sq && <GridTag square={sq} />}
+                            </button>
+                          );
+                        })}
+                      </div>
+                    )}
+                  </div>
+                </div>
+                {(() => {
+                  const nearby = doorsOnMap.filter(d => d.key.id !== key.id && gridDistance(door,d) < .22);
+                  return nearby.length > 0 && <Disclosure title={<>{tr('附近钥匙门')} · {nearby.length}</>}>
+                    {nearby.map(d => <Button variant="ghost" size="sm" key={d.pin} onClick={() => locate({key:d.key.id,door:String(d.index)})}>{tr(d.item.room)} · {d.item.grid}</Button>)}
+                  </Disclosure>;
+                })()}
+                {selection.pin && fixRow(selection.pin, tr(key.name), dmz.fixes[door.pin] ? '' : door.approx ? '大致位置，请结合门口描述确认。' : '社区门位，楼层和门牌请对照攻略。')}
+              </>
+            )}
           </>
         );
       }
@@ -1478,17 +1716,24 @@ export default function MapPage() {
         </>
       );
     })();
+    const close = () => {
+      onClose();
+      if (params.size) setParams(activePlan ? { route: activePlan.id } : {}, { replace: true });
+    };
+    const wide = selection.kind === 'key';
     return (
-      <aside className="map-inspector" key={currentStop}>
-        {activePlan && currentStop >= 0 &&
-          <nav className="stop-nav" aria-label={tr(activePlan.label)}>
-            <Button variant="plain" disabled={!currentStop} onClick={()=>openStep(activePlanPoints[currentStop-1]!)}>‹ {tr('上一站')}</Button>
-            <b>{currentStop+1} / {activePlanPoints.length}</b>
-            <Button variant="plain" disabled={currentStop+1===activePlanPoints.length} onClick={()=>openStep(activePlanPoints[currentStop+1]!)}>{tr('下一站')} ›</Button>
-          </nav>}
-        <Button size="sm" className="icon map-inspector-close" onClick={() => { onClose(); if (params.size) setParams(activePlan ? { route: activePlan.id } : {}, { replace: true }); }} aria-label={tr('关闭')}>✕</Button>
-        {body}
-      </aside>
+      <div className="map-inspector-backdrop" onClick={close}>
+        <aside className={`map-inspector${wide ? ' wide' : ''}`} role="dialog" aria-modal="true" key={currentStop} onClick={e => e.stopPropagation()}>
+          {activePlan && currentStop >= 0 &&
+            <nav className="stop-nav" aria-label={tr(activePlan.label)}>
+              <Button variant="plain" disabled={!currentStop} onClick={()=>openStep(activePlanPoints[currentStop-1]!)}>‹ {tr('上一站')}</Button>
+              <b>{currentStop+1} / {activePlanPoints.length}</b>
+              <Button variant="plain" disabled={currentStop+1===activePlanPoints.length} onClick={()=>openStep(activePlanPoints[currentStop+1]!)}>{tr('下一站')} ›</Button>
+            </nav>}
+          <Button size="sm" className="icon map-inspector-close" onClick={close} aria-label={tr('关闭')}>✕</Button>
+          {body}
+        </aside>
+      </div>
     );
   }
 }

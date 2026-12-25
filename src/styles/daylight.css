@@ -22,13 +22,38 @@
   --amber: #f6c46a;
   color: var(--text-2);
 }
+
+/* Restore dark-ink tokens inside light-surface popups & floating map UI nested in dark .map-canvas */
+[data-theme="light"] .map-canvas :is(.leaflet-popup-content-wrapper, .leaflet-popup-tip, .leaflet-tooltip),
+[data-theme="light"] :is(.map-quick, .map-open, .map-inspector, .map-telemetry, .map-fixing, .map-warning, .map-stack, .map-chain-hud) {
+  --text: #14161b;
+  --text-2: #444a57;
+  --muted: #687082;
+  --signal: #d15310;
+  --accent: #bf480a;
+  --accent-hover: #a53c06;
+  --accent-ink: #ffffff;
+  --accent-soft: rgba(209, 83, 16, 0.1);
+  --accent-border: rgba(209, 83, 16, 0.32);
+  --amber: #9a5b04;
+  --red: #c12a2f;
+  --cyan: #0b6d7d;
+  --blue: #2557b3;
+  --green: #127345;
+  color: var(--text);
+}
+[data-theme="light"] .lightbox .image-frame > .btn {
+  background: rgba(20, 22, 27, 0.85);
+  border-color: rgba(255, 255, 255, 0.26);
+  color: #f4f5f7;
+}
 [data-theme="light"] .threat-2 { color: #5b6d10; }
 [data-theme="light"] .threat-4 { color: #a6460b; }
 [data-theme="light"] .area-banner .threat-2 { color: #d7e584; }
 [data-theme="light"] .area-banner .threat-4 { color: #ffac76; }
 
 /* Map floating controls */
-[data-theme="light"] :is(.map-quick, .map-open, .map-inspector, .map-telemetry, .map-fixing, .map-warning, .tp-dialog, .tp-modes, .tp-level button) {
+[data-theme="light"] :is(.map-quick, .map-open, .map-inspector, .map-telemetry, .map-fixing, .map-warning, .map-chain-hud, .tp-dialog, .tp-modes, .tp-level button) {
   background: var(--panel);
   border-color: var(--line-2);
   box-shadow: var(--shadow-md);

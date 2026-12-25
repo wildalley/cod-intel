@@ -28,6 +28,8 @@ npm run map:download -- --out ~/Pictures
 - **打印配方**用 `npm run recipes:sync` 合并 DMZ Map 基地与 X01 目录、补给箱指南、DMZTracker 场内材料表。保留配方编号和译名，材料缺失、配方消失或打印位置改变时需要复核。
 - **配装**用 `npm run builds:sync` 读取 CODMunity 的多人排名、公开使用率和每把武器的多人及 DMZ 配件与代码。手写特长组合和作战建议独立维护。
 - **撤离点**用 `npm run exfils:sync` 更新 DMZ Codex 的已收录落点与区域，保留已实测修正。距离旧点不足 75 像素的新点和新增模糊区域留待人工排重。旧点移动超过 80 像素时拒绝覆盖。
+- **河津钥匙核对与同步**：`npm run keys:sync` 对比 COD Central 线上地图接口与本地 `src/data/dmz/hajin-keys-update.json`，检查缺失钥匙、坐标漂移（>10px）与未映射项；加 `--write`（即 `npm run keys:sync:write`）可同步坐标、稀有度（`rarity`）与实测状态（`verified`）。`src/data/data.test.ts` 同时强制校验：5 座分行金库门齐全、每把钥匙都有非空获取来源、所有前置步骤/关联目标与实拍图文件均存在、且不同可见钥匙之间不允许复用同一张门位图。
+- **重型媒体托管（Cloudflare R2）**：`public/img/zombies/`、`public/img/official/` 与 `public/tiles/` 体积较大，已移出 Git 并通过 Cloudflare R2 托管（构建时配置 `VITE_MEDIA_BASE` 自动重写路径并裁剪 `dist/` 副本，同步上传使用 `npm run media:upload`）。钥匙门与解谜步骤实拍（`public/img/keys/`，约 3.5 MB）直接随仓库维护。
 - **网格**：官方地图攻略不画网格，`src/data/dmz/map.ts` 的 `GRID` 量自官方 Hajin 深度解析里的游戏内战术地图截图（MW4-DMZ-TOUR-OF-HAJIN-015：列标 C/D/E、行标 6/7 间距一致，同图 4 个官方标点定比例），格子 267.4px、10 列（A–J，J 列只有松岛最东的栈桥）× 9 行。官方“D7 = Imjin Farmland”示例、AllThingsHow 的 4 个钥匙门网格和 codcentral 的 5 座军官塔网格全部吻合（测试里有对照用例）。
 - **钥匙、Boss、任务**：`src/data/dmz/*.ts`，每条带 `confidence` 和 `sources`。
 - **保险箱、巡逻区域和推荐路线**：河津保险箱据 [DMZ Map 的实测记录](https://dmzmap.com/guides/safe-locations)做网格级标注，坦克标点是其标注区域的地名锚点，不代表刷新坐标。路线是建议顺序，不计算实际可通行路径；备选撤离点不代表当局开放。X01 保险箱保持来源图层与楼层；11 个钥匙房的门口图和视频来自 COD Central，按两层底图的墙线与通道对齐。深层金库不同楼层在俯视图上重叠，仍需核对房号。
@@ -55,3 +57,8 @@ npm run map:download -- --out ~/Pictures
 
 - 2026-12-18 对比动视 Hajin 接口，166 条记录的 ID、名称、类别和坐标全部吻合。俄罗斯边境区本批 7055–7082 共 28 个标记。访问 `/dmz/map?region=ru` 可聚焦并打开相关图层。
 - 车站储藏室的两种名称共用一个地图标记。老链接与本地校正仍按原 ID 读取。多门钥匙每个入口单独关联照片、路线和视频。实拍参考 [Steam 图文](https://steamcommunity.com/sharedfiles/filedetails/?id=3827253463)、[PortalSpin](https://portalspin.com/mw4-dmz/keys/)、[QM Games](https://quoramarketing.com/the-complete-citadel-guide-in-modern-warfare-4-dmz/) 与 COD Central。B 站合集来自 [DMZTracker 来源页](https://dmztracker.com/about/)，城塞章节来自 [TroubleChute](https://hub.tcno.co/videos/the-citadel-all-keys-puzzles-guide-mw4-dmz-guide/)。
+- 2026-12-25 河津地图与钥匙全量核对及交互升级：
+  - 网格与坐标修正：俄区北部 `Ugolny Mine` -> `D1`、`Police Station` -> `E1`；`The Chemist` 网格修正为 `I4`；`shopping-drc` 坐标对齐 `(2607, 2421)`，更新 `NuriGO Underground Mall` 中点与 4 栋建筑关联。
+  - 钥匙目录扩充至 67 把（补齐 5 座韩士银行分行、医院化学储物柜、江边公寓 A、卢塞拉酒店大堂、设计中心主管办公室与河津艺术中心），统一游戏内官方中文译名，补全稀有度/实测核实徽章，消除所有未知获取项。
+  - 接入 B 站 41 集分集直达（`BV1Etn46hEvE` `?p=1..41`）与网格总行双金库实拍截图（`BV1jixt6kEnX`），并新增 `scripts/sync-dmz-keys.mjs` 自动审计脚本。
+  - 交互与视觉升级：修复浅色模式下地图浮窗/灯箱对比度与中文输入法组合输入重复问题；移除地图设施数字聚合徽章（`data-stack`），河津与 X01 标点详情改为居中宽屏弹窗，支持「门位信息 / 解谜步骤」双标签、单步大图实拍及地图实时编号路线连线。

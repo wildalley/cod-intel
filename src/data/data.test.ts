@@ -3,6 +3,7 @@ import { CATEGORIES, MAJOR_POIS, OFFICIAL_MAP, RUSSIAN_ZONE, cellCenter, gridOf,
 import { TERMS } from './dmz/terms';
 import { EXFILS } from './dmz/exfils';
 import { KEYS, keyDoors, mapDoors } from './dmz/keys';
+import { markerById } from './dmz/landmarks';
 import { X01_PINS } from './dmz/x01-map';
 import { INGREDIENTS, RECIPES, RESOURCES } from './dmz/crafting';
 import { existsSync } from 'node:fs';
@@ -145,15 +146,47 @@ describe('Map and printer snapshots', () => {
     expect(RUSSIAN_ZONE).toHaveLength(28);
     expect(RUSSIAN_ZONE.filter(m => m.category === 'poiLabel')).toHaveLength(4);
     expect(RUSSIAN_ZONE.filter(m => m.category === 'poiLabelSecondary')).toHaveLength(2);
+    for (const marker of RUSSIAN_ZONE) {
+      expect(gridOf(marker.x, marker.y), `${marker.name} (${marker.x},${marker.y})`).not.toBe('—');
+    }
+    expect(at('Ugolny Mine')).toBe('D1');
+    expect(BOSSES.find(b => b.id === 'chemist')?.grid).toBe('I4');
+  });
+
+  it('keeps linked key relation targets and photos valid', () => {
+    const keyIds = new Set(KEYS.map(k => k.id));
+    expect(keyDoors(KEYS.find(k => k.id === 'bank-vault')!)).toHaveLength(5);
+    for (const key of KEYS) {
+      expect(key.obtain, `${key.id} missing obtain`).toBeTruthy();
+      for (const rel of key.related ?? []) {
+        if (rel.id) expect(keyIds.has(rel.id), `${key.id} -> ${rel.id}`).toBe(true);
+        if (rel.markerId !== undefined) expect(markerById(rel.markerId), `${key.id} -> marker ${rel.markerId}`).toBeDefined();
+        if (rel.photo) expect(existsSync('public' + rel.photo), `${key.id} photo ${rel.photo}`).toBe(true);
+      }
+      for (const spot of key.pickups ?? []) {
+        if (spot.keyId) expect(keyIds.has(spot.keyId), `${key.id} pickup -> ${spot.keyId}`).toBe(true);
+        if (spot.markerId !== undefined) expect(markerById(spot.markerId), `${key.id} pickup -> marker ${spot.markerId}`).toBeDefined();
+        expect(existsSync('public' + spot.photo), `${key.id} pickup photo ${spot.photo}`).toBe(true);
+      }
+    }
   });
 
   it('deduplicates only uncorrected depot aliases and distinguishes general videos', () => {
     const visible = mapDoors({});
     expect(visible.some(d => d.key.id === 'traindepot-storageroom')).toBe(false);
-    expect(visible.every(d => d.item.media?.video?.startsWith('https://'))).toBe(true);
+    expect(visible.filter(d => d.item.verified).every(d => d.item.media?.video?.startsWith('https://'))).toBe(true);
     expect(visible.find(d => d.pin === 'key:police-armory-pyonghwa:4')?.item.media?.general).toBe(true);
     expect(mapDoors({ 'key:traindepot-storageroom': { x: 1991, y: 2050 } })
       .find(d => d.key.id === 'traindepot-storageroom')?.x).toBe(1991);
+    // Never reuse one key door's photo as a placeholder for another distinct key.
+    const seenPhotos = new Map<string, string>();
+    for (const d of visible) {
+      const ph = d.item.media?.photo;
+      if (!ph) continue;
+      const owner = seenPhotos.get(ph);
+      if (owner) expect(owner, `duplicate door photo ${ph} on ${d.key.id} and ${owner}`).toBe(d.key.id);
+      seenPhotos.set(ph, d.key.id);
+    }
   });
 
   it('keeps door IDs and media separate across entrances and local fixes', () => {

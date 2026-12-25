@@ -1,63 +1,1358 @@
 [
-  {"id": "chemist-armory", "name": "The Chemist's Secure Armory", "codex": "https://dmzcodex.com/items/the-chemists-secure-armory/", "pins": [{"x": 2940, "y": 1838, "central": true}], "guide": "https://codcentral.net/blog/mw4-dmz-the-chemists-secure-armory-key/", "video": "https://codcentral.net/assets/blog/mw4-dmz-the-chemists-secure-armory-key/route.mp4?v=3f2ffa7dca", "cardGrid": "I4", "catalog": "https://dmzmap.com/keys/the-chemists-secure-armory", "photo": "/img/keys/chemist-armory.webp"},
-  {"id": "gun-store-locker", "name": "Gun Store Weapons Locker Key", "codex": "https://dmzcodex.com/items/gun-store-weapons-locker-key/", "pins": [{"x": 2902, "y": 2548, "central": true, "video": "https://codcentral.net/assets/blog/mw4-dmz-gun-store-weapons-locker-key/route.mp4?v=510e8e27b4", "photo": "/img/keys/gun-store-locker-0.webp", "caption": "松岛码头北侧枪店入口"}, {"x": 2027, "y": 1895, "central": true, "video": "https://codcentral.net/assets/blog/mw4-dmz-gun-store-weapons-locker-key/route-cheongun.mp4?v=d571935a08", "photo": "/img/keys/gun-store-locker-1.webp", "caption": "清云村西侧枪店入口"}], "catalog": "https://dmzmap.com/keys/gun-store-weapons-locker-key", "guide": "https://codcentral.net/blog/mw4-dmz-gun-store-weapons-locker-key/"},
-  {"id": "black-market-locker", "name": "Black Market Weapons Locker Key", "codex": "https://dmzcodex.com/items/black-market-weapons-locker-key/", "pins": [{"x": 1100, "y": 2782, "central": true, "video": "https://codcentral.net/assets/blog/mw4-dmz-blackmarket-weapons-locker-key/route.mp4?v=cb38324bb3", "photo": "/img/keys/black-market-locker.webp"}, {"x": 1462, "y": 1405, "central": true, "video": "https://codcentral.net/assets/blog/mw4-dmz-blackmarket-weapons-locker-key/route-hanrim.mp4?v=5b03d947a3", "photo": "/img/keys/black-market-locker-1.webp", "caption": "翰林村黑市入口"}], "guide": "https://codcentral.net/blog/mw4-dmz-blackmarket-weapons-locker-key/", "cardGrid": "C2", "catalog": "https://dmzmap.com/keys/black-market-weapons-locker-key"},
-  {"id": "iskra-control", "name": "Iskra’s Control Room", "codex": "https://dmzcodex.com/items/iskras-control-room/", "pins": [{"x": 2066, "y": 2603, "central": true}], "guide": "https://codcentral.net/blog/mw4-dmz-iskras-control-room-key/", "video": "https://codcentral.net/assets/blog/mw4-dmz-iskras-control-room-key/route.mp4?v=6ac294ec87", "cardGrid": "F7", "catalog": "https://dmzmap.com/keys/iskras-control-room", "photo": "/img/keys/iskra-control.webp"},
-  {"id": "netshin-it", "name": "Netshin IT Room", "codex": "https://dmzcodex.com/items/netshin-it-room/", "pins": [{"x": 2450, "y": 2500, "central": true}], "guide": "https://codcentral.net/blog/mw4-dmz-netshin-it-room-key/", "video": "https://codcentral.net/assets/blog/mw4-dmz-netshin-it-room-key/route.mp4?v=26ad1d9fab", "cardGrid": "G6", "catalog": "https://dmzmap.com/keys/netshin-it-room", "photo": "/img/keys/netshin-it.webp"},
-  {"id": "reactor-drc", "name": "Reactor DRC Locker", "codex": "https://dmzcodex.com/items/reactor-drc-locker/", "pins": [{"x": 2873, "y": 1860, "central": true}], "guide": "https://codcentral.net/blog/mw4-dmz-reactor-drc-locker-key/", "video": "https://codcentral.net/assets/blog/mw4-dmz-reactor-drc-locker-key/route.mp4?v=324123ec0f", "cardGrid": "H4", "catalog": "https://dmzmap.com/keys/reactor-drc-locker", "photo": "/img/keys/reactor-drc.webp"},
-  {"id": "counting-room", "name": "Counting Room Vault", "codex": "https://dmzcodex.com/items/counting-room-vault/", "pins": [{"x": 2234, "y": 1925, "central": true}], "guide": "https://codcentral.net/blog/mw4-dmz-counting-room-vault-key/", "video": "https://codcentral.net/assets/blog/mw4-dmz-counting-room-vault-key/route.mp4?v=268584028f", "cardGrid": "F4", "catalog": "https://dmzmap.com/keys/counting-room-vault", "photo": "/img/keys/counting-room.webp"},
-  {"id": "air-base-drc", "name": "Air Base DRC Weapons Locker", "codex": "https://dmzcodex.com/items/air-base-drc-weapons-locker/", "pins": [{"x": 1035, "y": 2433, "central": true}], "guide": "https://codcentral.net/blog/mw4-dmz-air-base-drc-weapons-locker-key/", "video": "https://codcentral.net/assets/blog/mw4-dmz-air-base-drc-weapons-locker-key/route.mp4?v=d94f144ff0", "cardGrid": "B6", "catalog": "https://dmzmap.com/keys/air-base-drc-weapons-locker", "photo": "/img/keys/air-base-drc.webp"},
-  {"id": "vault-armory", "name": "Vault Armory", "codex": "https://dmzcodex.com/items/vault-armory/", "pins": [{"x": 2177, "y": 1923, "central": true}], "guide": "https://codcentral.net/blog/mw4-dmz-vault-armory-key/", "video": "https://codcentral.net/assets/blog/mw4-dmz-vault-armory-key/route.mp4?v=fc7c953395", "cardGrid": "F4", "catalog": "https://dmzmap.com/keys/vault-armory", "photo": "/img/keys/vault-armory.webp"},
-  {"id": "citadel-south", "name": "The Citadel South Wing", "codex": "https://dmzcodex.com/items/the-citadel-south-wing/", "pins": [{"x": 1166, "y": 1717, "route": "从城塞南端进入南翼，钥匙开外门。牢房另有密码锁，先到下层找纸条。", "reference": "https://steamcommunity.com/sharedfiles/filedetails/?id=3827253463"}], "guide": "https://codcentral.net/blog/mw4-dmz-keys/#the-citadel-south-wing", "cardGrid": "B3", "catalog": "https://dmzmap.com/keys/the-citadel-south-wing", "video": "https://www.youtube.com/watch?v=TjnL5zK5mLQ&t=179s", "photo": "/img/keys/citadel-south-0.webp"},
-  {"id": "mill-foreman", "name": "Imjin Mill Foreman's Office", "codex": "https://dmzcodex.com/items/imjin-mill-foremans-office/", "pins": [{"x": 1694, "y": 2932, "central": true}], "guide": "https://codcentral.net/blog/mw4-dmz-imjin-mill-foremans-office-key/", "video": "https://codcentral.net/assets/blog/mw4-dmz-imjin-mill-foremans-office-key/route.mp4?v=0d940e18ab", "cardGrid": "D8", "catalog": "https://dmzmap.com/keys/imjin-mill-foremans-office", "photo": "/img/keys/mill-foreman.webp"},
-  {"id": "haksan-armory", "name": "Haksan School Armory", "codex": "https://dmzcodex.com/items/haksan-school-armory/", "pins": [{"x": 1206, "y": 2638, "central": true}], "guide": "https://codcentral.net/blog/mw4-dmz-haksan-school-armory-key/", "video": "https://codcentral.net/assets/blog/mw4-dmz-haksan-school-armory-key/route.mp4?v=03ad5abf4d", "cardGrid": "B7", "catalog": "https://dmzmap.com/keys/haksan-school-armory", "photo": "/img/keys/haksan-armory.webp"},
-  {"id": "bank-vault", "name": "Bank Branch Vault Access", "codex": "https://dmzcodex.com/items/bank-branch-vault-access/", "pins": [{"x": 2330, "y": 2898, "central": true, "video": "https://codcentral.net/assets/blog/mw4-dmz-bank-branch-vault-access-key/route.mp4?v=37f3d0e6e8", "photo": "/img/keys/bank-vault-0.webp", "caption": "狼队体育场分行金库内部"}, {"x": 2928, "y": 2600, "central": true, "approx": true, "video": "https://www.youtube.com/watch?v=PsXXQFDogkg", "route": "松岛分行，先给电箱装汽车电池，再在金库门刷卡。密码看本局大厅纸条。视频演示分行通用流程。", "general": true}, {"x": 2161, "y": 2030, "central": true, "video": "https://www.youtube.com/watch?v=PsXXQFDogkg", "route": "赌场南边主路，环岛东侧的清云分行。视频演示各分行通用的供电、刷卡与密码流程。", "general": true}], "guide": "https://codcentral.net/blog/mw4-dmz-bank-branch-vault-access-key/", "catalog": "https://dmzmap.com/keys/bank-branch-vault-access"},
-  {"id": "re-ed-annex", "name": "Re-Education Center Annex", "codex": "https://dmzcodex.com/items/re-education-center-annex/", "pins": [{"x": 1144, "y": 2706, "central": true}], "guide": "https://codcentral.net/blog/mw4-dmz-re-education-center-annex-key/", "video": "https://codcentral.net/assets/blog/mw4-dmz-re-education-center-annex-key/route.mp4?v=67a28d6865", "cardGrid": "B7", "catalog": "https://dmzmap.com/keys/re-education-center-annex", "photo": "/img/keys/re-ed-annex.webp"},
-  {"id": "traindepot-storageroom", "name": "Train Depot Storageroom", "codex": "https://dmzcodex.com/items/traindepot-storageroom/", "pins": [{"x": 1990, "y": 2054, "reference": "https://dmzmap.com/keys/rail-depot-storage", "route": "清云消防站旁的车站，下楼走到地下室尽头。绿色通风柜旁是带锁孔的绿门。两种英文名指向同一处。"}], "guide": "https://codcentral.net/blog/mw4-dmz-rail-depot-storage-key/", "photo": "/img/keys/rail-depot.webp", "video": "https://codcentral.net/assets/blog/mw4-dmz-rail-depot-storage-key/route.mp4?v=5d7da669db"},
-  {"id": "mirae-electrical", "name": "Mirae Electrical Room", "codex": "https://dmzcodex.com/items/mirae-electrical-room/", "pins": [{"x": 2237, "y": 2150, "central": true}], "guide": "https://codcentral.net/blog/mw4-dmz-mirae-electrical-room-key/", "video": "https://codcentral.net/assets/blog/mw4-dmz-mirae-electrical-room-key/route.mp4?v=890bfc5a44", "cardGrid": "F5", "catalog": "https://dmzmap.com/keys/mirae-electrical-room", "photo": "/img/keys/mirae-electrical.webp"},
-  {"id": "coin-mining-den", "name": "Coin Mining Den Key", "codex": "https://dmzcodex.com/items/coin-mining-center/", "pins": [{"x": 2505, "y": 2378, "central": true}], "guide": "https://codcentral.net/blog/mw4-dmz-coin-mining-den-key/", "video": "https://codcentral.net/assets/blog/mw4-dmz-coin-mining-den-key/route.mp4?v=d96556aa11", "cardGrid": "G6", "catalog": "https://dmzmap.com/keys/coin-mining-den", "photo": "/img/keys/coin-mining-den.webp"},
-  {"id": "supreme-leader-card", "name": "Supreme Leader Access Card", "codex": "https://dmzcodex.com/items/supreme-leader-access-card/", "pins": [{"x": 1034, "y": 2357, "central": true}], "guide": "https://codcentral.net/blog/mw4-dmz-supreme-leaders-bunker-access-card/", "video": "https://codcentral.net/assets/blog/mw4-dmz-supreme-leaders-bunker-access-card/route.mp4?v=802678e882", "cardGrid": "B6", "catalog": "https://dmzmap.com/keys/supreme-leader-access-card", "photo": "/img/keys/supreme-leader-card-0.webp"},
-  {"id": "roze-armory", "name": "Roze's High-Rise Armory", "codex": "https://dmzcodex.com/items/rozes-high-rise-armory/", "pins": [{"x": 2495, "y": 2513, "central": true}], "guide": "https://codcentral.net/blog/mw4-dmz-rozes-highrise-armory-key/", "video": "https://codcentral.net/assets/blog/mw4-dmz-rozes-highrise-armory-key/route.mp4?v=1449625c5e", "cardGrid": "G6", "catalog": "https://dmzmap.com/keys/rozes-highrise-armory", "photo": "/img/keys/roze-armory.webp"},
-  {"id": "doctor-office", "name": "The Doctor's Command Office", "codex": "https://dmzcodex.com/items/the-doctors-command-office/", "pins": [{"x": 2245, "y": 2215, "central": true}], "guide": "https://codcentral.net/blog/mw4-dmz-the-doctors-command-office-key/", "video": "https://codcentral.net/assets/blog/mw4-dmz-the-doctors-command-office-key/route.mp4?v=c0f6b9ce14", "cardGrid": "F5", "catalog": "https://dmzmap.com/keys/the-doctors-command-office", "photo": "/img/keys/doctor-office.webp"},
-  {"id": "shop-records", "name": "Shop Records Room", "codex": "https://dmzcodex.com/items/shop-records-room/", "pins": [{"x": 2274, "y": 2831, "central": true}], "guide": "https://codcentral.net/blog/mw4-dmz-shop-records-room-key/", "video": "https://codcentral.net/assets/blog/mw4-dmz-shop-records-room-key/route.mp4?v=9df5f39fe0", "cardGrid": "F7", "catalog": "https://dmzmap.com/keys/shop-records-room", "photo": "/img/keys/shop-records.webp"},
-  {"id": "police-depository", "name": "Police Weapon Depository", "codex": "https://dmzcodex.com/items/police-weapon-depository/", "pins": [{"x": 2437, "y": 2771, "central": true}], "guide": "https://codcentral.net/blog/mw4-dmz-police-weapon-depository-key/", "video": "https://codcentral.net/assets/blog/mw4-dmz-police-weapon-depository-key/route.mp4?v=55086d3369", "cardGrid": "G7", "catalog": "https://dmzmap.com/keys/police-weapon-depository", "photo": "/img/keys/police-depository.webp"},
-  {"id": "propaganda-store", "name": "Underground Propaganda Store Room", "codex": "https://dmzcodex.com/items/underground-propaganda-store-room/", "pins": [{"x": 1140, "y": 2681, "central": true}], "guide": "https://codcentral.net/blog/mw4-dmz-underground-propaganda-store-room-key/", "video": "https://codcentral.net/assets/blog/mw4-dmz-underground-propaganda-store-room-key/route.mp4?v=2e68fdaed6", "cardGrid": "B7", "catalog": "https://dmzmap.com/keys/underground-propaganda-store-room", "photo": "/img/keys/propaganda-store.webp"},
-  {"id": "executive-auction", "name": "Executive Arms Auction", "codex": "https://dmzcodex.com/items/executive-arms-auction/", "pins": [{"x": 2558, "y": 2492, "central": true}], "guide": "https://codcentral.net/blog/mw4-dmz-executive-arms-auction-key/", "video": "https://codcentral.net/assets/blog/mw4-dmz-executive-arms-auction-key/route.mp4?v=8d8c2cda35", "cardGrid": "G6", "catalog": "https://dmzmap.com/keys/executive-arms-auction", "photo": "/img/keys/executive-auction.webp"},
-  {"id": "reactor-control", "name": "Reactor 02 Control Room", "codex": "https://dmzcodex.com/items/reactor-02-control-room/", "pins": [{"x": 2865, "y": 1841, "central": true}], "guide": "https://codcentral.net/blog/mw4-dmz-reactor-02-control-room-key/", "video": "https://codcentral.net/assets/blog/mw4-dmz-reactor-02-control-room-key/route.mp4?v=26cc29c5d7", "cardGrid": "H4", "catalog": "https://dmzmap.com/keys/reactor-02-control-room", "photo": "/img/keys/reactor-control.webp"},
-  {"id": "construction-gas-electrical", "name": "Gas Station Electrical Room", "codex": "https://dmzcodex.com/items/gas-station-electrical-room/", "pins": [{"x": 2716, "y": 2714, "central": true}], "guide": "https://codcentral.net/blog/mw4-dmz-gas-station-electrical-room-key/", "video": "https://codcentral.net/assets/blog/mw4-dmz-gas-station-electrical-room-key/route.mp4?v=ba9f9c9ac7", "cardGrid": "H7", "catalog": "https://dmzmap.com/keys/gas-station-electrical-room", "photo": "/img/keys/construction-gas-electrical.webp"},
-  {"id": "shopping-drc", "name": "Shopping DRC Locker", "codex": "https://dmzcodex.com/items/shopping-drc-locker/", "pins": [{"x": 2663, "y": 2379, "approx": true, "reference": "https://dmzmap.com/keys/shopping-drc-locker", "route": "努里戈地下停车场深处。进入实验室后向左后方找第二个核心终端，白色柜子在侧室内。地表坐标有分歧。"}], "guide": "https://codcentral.net/blog/mw4-dmz-shopping-drc-locker-key/", "video": "https://codcentral.net/assets/blog/mw4-dmz-shopping-drc-locker-key/route.mp4?v=bfe59cda79", "cardGrid": "H6", "catalog": "https://dmzmap.com/keys/shopping-drc-locker", "photo": "/img/keys/shopping-drc.webp"},
-  {"id": "mechanic-shack", "name": "Mechanic's Shack", "codex": "https://dmzcodex.com/items/mechanics-shack/", "pins": [{"x": 2082, "y": 2112, "central": true}], "guide": "https://codcentral.net/blog/mw4-dmz-mechanics-shack-key/", "video": "https://codcentral.net/assets/blog/mw4-dmz-mechanics-shack-key/route.mp4?v=a0bcf88da0", "cardGrid": "F5", "catalog": "https://dmzmap.com/keys/mechanics-shack", "photo": "/img/keys/mechanic-shack.webp"},
-  {"id": "militia-depot", "name": "Militia Arms Depot", "codex": "https://dmzcodex.com/items/militia-arms-depot/", "pins": [{"x": 2560, "y": 2870, "central": true}], "guide": "https://codcentral.net/blog/mw4-dmz-militia-arms-depot-key/", "video": "https://www.youtube.com/watch?v=C4nD2Rj_4e8", "cardGrid": "G7", "catalog": "https://dmzmap.com/keys/militia-arms-depot", "photo": "/img/keys/militia-depot.webp"},
-  {"id": "lucera-703", "name": "Lucera Suite 703 Bedroom", "codex": "https://dmzcodex.com/items/lucera-suite-703-bedroom/", "pins": [{"x": 2601, "y": 2602, "central": true}], "guide": "https://codcentral.net/blog/mw4-dmz-lucera-suite-703-bedroom-key/", "video": "https://codcentral.net/assets/blog/mw4-dmz-lucera-suite-703-bedroom-key/route.mp4?v=9cb9bf9f8c", "cardGrid": "H7", "catalog": "https://dmzmap.com/keys/lucera-suite-703-bedroom", "photo": "/img/keys/lucera-703.webp"},
-  {"id": "jang-ui-power", "name": "Jang-ui's Converted Power Room", "codex": "https://dmzcodex.com/items/jang-uis-converted-power-room/", "pins": [{"x": 2669, "y": 2435, "central": true}], "guide": "https://codcentral.net/blog/mw4-dmz-jang-uis-converted-power-room-key/", "video": "https://codcentral.net/assets/blog/mw4-dmz-jang-uis-converted-power-room-key/route.mp4?v=5e2b127bec", "cardGrid": "H6", "catalog": "https://dmzmap.com/keys/jang-uis-converted-power-room", "photo": "/img/keys/jang-ui-power.webp"},
-  {"id": "weapons-mod-workshop", "name": "Weapons Mod Workshop", "codex": "https://dmzcodex.com/items/weapons-mod-workshop/", "pins": [{"x": 1003, "y": 2266, "central": true}], "guide": "https://codcentral.net/blog/mw4-dmz-weapons-mod-workshop-key/", "video": "https://codcentral.net/assets/blog/mw4-dmz-weapons-mod-workshop-key/route.mp4?v=d8322231b0", "cardGrid": "B5", "catalog": "https://dmzmap.com/keys/weapons-mod-workshop", "photo": "/img/keys/weapons-mod-workshop.webp"},
-  {"id": "hazard-storehouse", "name": "Hazard Storehouse", "codex": "https://dmzcodex.com/items/hazard-storehouse/", "pins": [{"x": 2940, "y": 2106, "central": true}], "guide": "https://codcentral.net/blog/mw4-dmz-hazard-storehouse-key/", "video": "https://codcentral.net/assets/blog/mw4-dmz-hazard-storehouse-key/route.mp4?v=3f32008721", "cardGrid": "I5", "catalog": "https://dmzmap.com/keys/hazard-storehouse", "photo": "/img/keys/hazard-storehouse.webp"},
-  {"id": "hanex-guard", "name": "Hanex Guard Station", "codex": "https://dmzcodex.com/items/hanex-guard-station/", "pins": [{"x": 2588, "y": 2527, "central": true}], "guide": "https://codcentral.net/blog/mw4-dmz-hanex-guard-station-key/", "video": "https://codcentral.net/assets/blog/mw4-dmz-hanex-guard-station-key/route.mp4?v=32d9b8ee7f", "cardGrid": "G6", "catalog": "https://dmzmap.com/keys/hanex-guard-station", "photo": "/img/keys/hanex-guard.webp"},
-  {"id": "old-barber", "name": "Old Barber Shop", "codex": "https://dmzcodex.com/items/old-barber-shop/", "pins": [{"x": 2916, "y": 2796, "central": true}], "guide": "https://codcentral.net/blog/mw4-dmz-old-barber-shop-key/", "video": "https://codcentral.net/assets/blog/mw4-dmz-old-barber-shop-key/route.mp4?v=7f386004f0", "cardGrid": "I7", "catalog": "https://dmzmap.com/keys/old-barber-shop", "photo": "/img/keys/old-barber.webp"},
-  {"id": "hoesik-supply", "name": "Hoesik Supply Room", "codex": "https://dmzcodex.com/items/hoesik-supply-room/", "pins": [{"x": 1713, "y": 3049, "central": true}], "guide": "https://codcentral.net/blog/mw4-dmz-hoesik-supply-room-key/", "video": "https://codcentral.net/assets/blog/mw4-dmz-hoesik-supply-room-key/route.mp4?v=c27089ba83", "cardGrid": "D8", "catalog": "https://dmzmap.com/keys/hoesik-supply-room", "photo": "/img/keys/hoesik-supply.webp"},
-  {"id": "prison-encampment", "name": "Prison Encampment Storage", "codex": "https://dmzcodex.com/items/prison-encampment-storage/", "pins": [{"x": 1381, "y": 1709, "central": true}], "guide": "https://codcentral.net/blog/mw4-dmz-prison-encampment-storage-key/", "video": "https://codcentral.net/assets/blog/mw4-dmz-prison-encampment-storage-key/route.mp4?v=a3f3800478", "cardGrid": "C3", "catalog": "https://dmzmap.com/keys/prison-encampment-storage", "photo": "/img/keys/prison-encampment.webp"},
-  {"id": "gangbyeon-b", "name": "Gangbyeon Apartment B", "codex": "https://dmzcodex.com/items/gangbyeon-apartment-b/", "pins": [{"x": 2554, "y": 2861, "central": true}], "guide": "https://codcentral.net/blog/mw4-dmz-gangbyeon-apartment-b-key/", "video": "https://codcentral.net/assets/blog/mw4-dmz-gangbyeon-apartment-b-key/route.mp4?v=62d7c912a9", "cardGrid": "G7", "catalog": "https://dmzmap.com/keys/gangbyeon-apartment-b", "photo": "/img/keys/gangbyeon-b.webp"},
-  {"id": "mill-explosives-lab", "name": "Mill Explosives Lab", "codex": "https://dmzcodex.com/items/mill-explosives-lab/", "pins": [{"x": 1682, "y": 2974, "central": true, "reference": "https://codcentral.net/blog/mw4-dmz-rice-mill-hidden-room/", "route": "碾米厂主楼顶层控制室外，沿走廊找浅灰色金属门。近期有无需钥匙即可进入的记录。", "caption": "实验室内部，视频继续通往隐藏房"}], "guide": "https://codcentral.net/blog/mw4-dmz-keys/#mill-explosives-lab", "cardGrid": "D8", "catalog": "https://dmzmap.com/keys/mill-explosives-lab", "photo": "/img/keys/mill-explosives-lab-0.webp", "video": "https://codcentral.net/assets/blog/mw4-dmz-rice-mill-hidden-room/route.mp4?v=9150046448"},
-  {"id": "air-base-card-multi", "name": "Air Base Access Card - Multi Use", "codex": "https://dmzcodex.com/items/air-base-access-card-multi-use/", "pins": [{"x": 1043, "y": 2330, "reference": "https://steamcommunity.com/sharedfiles/filedetails/?id=3827253463", "route": "第 2 行政综合楼内，找服务器机房的刷卡门。进门后在终端升级卡片，地堡军械库另有入口。"}], "catalog": "https://dmzmap.com/keys/air-base-access-card-multi-use", "cardGrid": "B5", "photo": "/img/keys/air-base-card-multi-0.webp", "video": "https://www.youtube.com/watch?v=-ABU7BAfHjE"},
-  {"id": "jin-tae-lounge", "name": "Jin-Tae’s Private Lounge", "codex": "https://dmzcodex.com/items/jin-taes-private-lounge/", "pins": [{"x": 2195, "y": 1910, "central": true}], "guide": "https://codcentral.net/blog/mw4-dmz-jin-taes-private-lounge-key/", "video": "https://codcentral.net/assets/blog/mw4-dmz-jin-taes-private-lounge-key/route.mp4?v=a79c924e83", "cardGrid": "F4", "catalog": "https://dmzmap.com/keys/jin-taes-private-lounge", "photo": "/img/keys/jin-tae-lounge.webp"},
-  {"id": "commandant-office", "name": "Commandant Office", "codex": "https://dmzcodex.com/items/commandant-office/", "pins": [{"x": 1060, "y": 2325, "central": true}], "guide": "https://codcentral.net/blog/mw4-dmz-commandant-office-key/", "video": "https://codcentral.net/assets/blog/mw4-dmz-commandant-office-key/route.mp4?v=f4987fc663", "cardGrid": "B5", "catalog": "https://dmzmap.com/keys/commandant-office", "photo": "/img/keys/commandant-office.webp"},
-  {"id": "the-citadel-main-control-room", "name": "The Citadel Main Control Room", "codex": "https://dmzcodex.com/items/the-citadel-main-control-room/", "pins": [{"x": 1205, "y": 1672, "approx": true, "caption": "东翼架子上的主控室钥匙", "reference": "https://portalspin.com/mw4-dmz/keys/citadel-main-control-room-key/", "route": "东翼取钥匙后返回城塞中央一层，沿 1 号翼走廊找写着 Officers Only 的锈棕色门。"}], "guide": "https://codcentral.net/blog/mw4-dmz-keys/#the-citadel-main-control-room", "cardGrid": "B3", "catalog": "https://dmzmap.com/keys/the-citadel-main-control-room", "photo": "/img/keys/the-citadel-main-control-room-0.webp", "video": "https://www.youtube.com/watch?v=TjnL5zK5mLQ&t=583s"},
-  {"id": "south-block-armory", "name": "South Block Armory", "codex": "https://dmzcodex.com/items/south-block-armory/", "pins": [{"x": 1192, "y": 1717, "approx": true, "caption": "主控室电脑旁的军械库钥匙", "reference": "https://portalspin.com/mw4-dmz/keys/south-block-armory-key/", "route": "南门以北，穿过标有 01 / Armory 的门和挂旗的办公室，铁栅后是蓝色钢门。"}], "guide": "https://codcentral.net/blog/mw4-dmz-keys/#south-block-armory", "cardGrid": "B3", "catalog": "https://dmzmap.com/keys/south-block-armory", "video": "https://www.youtube.com/watch?v=TjnL5zK5mLQ&t=626s", "photo": "/img/keys/south-block-armory-0.webp"},
-  {"id": "the-citadel-secondary-control-room", "name": "The Citadel Secondary Control Room", "codex": "https://dmzcodex.com/items/the-citadel-secondary-control-room/", "pins": [{"x": 1203, "y": 1674, "reference": "https://portalspin.com/mw4-dmz/keys/citadel-secondary-control-room-key/", "route": "城塞中央二层，比主控室高一层。经过大幅肖像和高架走廊，找深色钢门。"}], "guide": "https://codcentral.net/blog/mw4-dmz-keys/#the-citadel-secondary-control-room", "cardGrid": "B3", "catalog": "https://dmzmap.com/keys/the-citadel-secondary-control-room", "photo": "/img/keys/the-citadel-secondary-control-room-0.webp", "video": "https://www.youtube.com/watch?v=TjnL5zK5mLQ&t=305s"},
-  {"id": "utility-maintenance-storage", "name": "Utility Maintenance Storage", "codex": "https://dmzcodex.com/items/utility-maintenance-storage/", "pins": [{"x": 2840, "y": 1953, "central": true}], "guide": "https://codcentral.net/blog/mw4-dmz-utility-maintenance-storage-key/", "video": "https://codcentral.net/assets/blog/mw4-dmz-utility-maintenance-storage-key/route.mp4?v=50caca9f14", "cardGrid": "H4", "catalog": "https://dmzmap.com/keys/utility-maintenance-storage", "photo": "/img/keys/utility-maintenance-storage.webp"},
-  {"id": "hanwoori-records", "name": "Hanwoori Art Records Room", "codex": "https://dmzcodex.com/items/hanwoori-art-records-room/", "pins": [{"x": 2588, "y": 2685, "central": true}], "guide": "https://codcentral.net/blog/mw4-dmz-hanwoori-art-records-room-key/", "video": "https://codcentral.net/assets/blog/mw4-dmz-hanwoori-art-records-room-key/route.mp4?v=3a27c0ad77", "cardGrid": "G7", "catalog": "https://dmzmap.com/keys/hanwoori-art-records-room", "photo": "/img/keys/hanwoori-records.webp"},
-  {"id": "goranis-scout-overlook", "name": "Gorani’s Scout Overlook", "codex": "https://dmzcodex.com/items/goranis-scout-overlook/", "pins": [{"x": 1686, "y": 2941, "central": true}], "guide": "https://codcentral.net/blog/mw4-dmz-goranis-scout-overlook-key/", "video": "https://codcentral.net/assets/blog/mw4-dmz-goranis-scout-overlook-key/route.mp4?v=022e9f1d07", "cardGrid": "D8", "catalog": "https://dmzmap.com/keys/goranis-scout-overlook", "photo": "/img/keys/goranis-scout-overlook.webp"},
-  {"id": "haejeok-radio", "name": "Haejeok Radio Station", "codex": "https://dmzcodex.com/items/haejeok-radio-station/", "pins": [{"x": 1664, "y": 2543, "central": true}], "guide": "https://codcentral.net/blog/mw4-dmz-haejeok-radio-station-key/", "video": "https://codcentral.net/assets/blog/mw4-dmz-haejeok-radio-station-key/route.mp4?v=6db498d8ff", "cardGrid": "D6", "catalog": "https://dmzmap.com/keys/haejeok-radio-station", "photo": "/img/keys/haejeok-radio.webp"},
-  {"id": "kang-incinerator", "name": "Kang’s Arms Incinerator", "codex": "https://dmzcodex.com/items/kangs-arms-incinerator/", "pins": [{"x": 1192, "y": 1649, "central": true}], "guide": "https://codcentral.net/blog/mw4-dmz-kangs-arms-incinerator-key/", "video": "https://www.youtube.com/watch?v=TjnL5zK5mLQ&t=744s", "cardGrid": "B3", "catalog": "https://dmzmap.com/keys/kangs-arms-incinerator", "photo": "/img/keys/kang-incinerator.webp"},
-  {"id": "air-base-armory-card", "name": "Air Base Armory Card - Single Use", "codex": "https://dmzcodex.com/items/air-base-armory-card-single-use/", "pins": [{"x": 1035, "y": 2400, "central": true}], "guide": "https://codcentral.net/blog/mw4-dmz-air-base-armory-card/", "video": "https://codcentral.net/assets/blog/mw4-dmz-air-base-armory-card/route.mp4?v=861c473b81", "cardGrid": "B6", "catalog": "https://dmzmap.com/keys/airbase-armory-keycard", "alternateGrid": "B5", "photo": "/img/keys/air-base-armory-card.webp"},
-  {"id": "the-citadel-east-wing", "name": "The Citadel East Wing", "codex": "https://dmzcodex.com/items/the-citadel-east-wing/", "pins": [{"x": 1214, "y": 1663, "approx": true, "video": "https://www.youtube.com/watch?v=TjnL5zK5mLQ&t=420s", "reference": "https://codstats.net/dmz/key/the-citadel-east-wing", "route": "城塞中央向东，先到东翼储藏室。此处与尽头的办公室分开标注，钥匙能否通用尚未证实。"}, {"x": 1253, "y": 1657, "approx": true, "video": "https://www.youtube.com/watch?v=TjnL5zK5mLQ&t=566s", "reference": "https://quoramarketing.com/the-complete-citadel-guide-in-modern-warfare-4-dmz/", "route": "东翼一层走廊尽头的办公室。楼梯旁终端可放入 4 枚完整机器犬核心，入内找主控室钥匙。", "photo": "/img/keys/east-wing-terminal.webp", "caption": "东翼楼梯旁的机器犬核心终端"}]},
-  {"id": "hospital-chemical-lab-key", "name": "Hospital Chemical Lab Key", "codex": "https://dmzcodex.com/items/hospital-chemical-lab-key/", "pins": [{"x": 2253, "y": 2218, "central": true}], "guide": "https://codcentral.net/blog/mw4-dmz-hospital-chemical-lockers-key/", "video": "https://codcentral.net/assets/blog/mw4-dmz-hospital-chemical-lockers-key/route.mp4?v=e528ac4f6b", "cardGrid": "F5", "catalog": "https://dmzmap.com/keys/hospital-chemical-lab", "photo": "/img/keys/hospital-chemical-lab-key.webp"},
-  {"id": "field-depot", "name": "Field Depot", "codex": "https://dmzcodex.com/items/field-depot/", "pins": [{"x": 1110, "y": 2231, "central": true}], "guide": "https://codcentral.net/blog/mw4-dmz-field-depot-key/", "video": "https://codcentral.net/assets/blog/mw4-dmz-field-depot-key/route.mp4?v=ea0ff26ae7", "cardGrid": "B5", "catalog": "https://dmzmap.com/keys/field-depot-b5", "photo": "/img/keys/field-depot.webp"},
-  {"id": "netshin-security-office", "name": "Netshin Security Office", "codex": "https://dmzcodex.com/items/netshin-security-office/", "pins": [{"x": 2442, "y": 2477, "central": true}], "guide": "https://codcentral.net/blog/mw4-dmz-netshin-security-office-key/", "video": "https://codcentral.net/assets/blog/mw4-dmz-netshin-security-office-key/route.mp4?v=3c32a3b2ce", "cardGrid": "G6", "photo": "/img/keys/netshin-security-office.webp"},
-  {"id": "downtown-branch-lobby-main", "name": "Downtown Branch Lobby Main", "codex": "https://dmzcodex.com/items/downtown-branch-lobby-main/", "pins": [{"x": 2484, "y": 2427, "central": true}], "guide": "https://codcentral.net/blog/mw4-dmz-downtown-branch-lobby-main-key/", "video": "https://codcentral.net/assets/blog/mw4-dmz-downtown-branch-lobby-main-key/route.mp4?v=6881ac73c1", "cardGrid": "G6", "catalog": "https://dmzmap.com/keys/downtown-branch-lobby-main", "photo": "/img/keys/downtown-branch-lobby-main.webp"},
-  {"id": "fire-station-storage-key", "name": "Fire Station Storage Key", "codex": "https://dmzcodex.com/items/fire-station-storage-key/", "pins": [{"x": 2746, "y": 2437, "central": true, "video": "https://www.youtube.com/watch?v=r7et80qPnMs&t=297s", "photo": "/img/keys/fire-station-storage-key-0.webp", "reference": "https://portalspin.com/mw4-dmz/keys/fire-station-storage-key/", "route": "努里戈东消防站，上楼到红色储物柜旁的棕色门。"}, {"x": 1605, "y": 3094, "central": true, "approx": true, "video": "https://www.youtube.com/watch?v=SLj01XB4kV4", "route": "临津农场消防站二楼楼梯间旁的棕色木门。视频为同类消防站开门示范。", "general": true}, {"x": 2038, "y": 2037, "central": true, "video": "https://codcentral.net/assets/blog/mw4-dmz-fire-station-storage-key/route.mp4?v=0ed85d7b5d", "photo": "/img/keys/fire-station-storage-key-2.webp", "route": "清云村西侧主路消防站，上楼从简报室沿走廊找储藏室。"}], "guide": "https://codcentral.net/blog/mw4-dmz-fire-station-storage-key/"},
-  {"id": "rail-depot", "name": "Rail Depot Storage", "pins": [{"x": 1990, "y": 2054, "central": true, "reference": "https://dmzmap.com/keys/rail-depot-storage", "route": "清云消防站旁的车站，下楼走到地下室尽头。绿色通风柜旁是带锁孔的绿门。两种英文名指向同一处。"}], "guide": "https://codcentral.net/blog/mw4-dmz-rail-depot-storage-key/", "video": "https://codcentral.net/assets/blog/mw4-dmz-rail-depot-storage-key/route.mp4?v=5d7da669db", "cardGrid": "E5", "photo": "/img/keys/rail-depot.webp"},
-  {"id": "police-armory-pyonghwa", "name": "Police Station Armory (Pyeonghwa Village)", "pins": [{"x": 1414, "y": 2055, "central": true, "photo": "/img/keys/police-armory-pyonghwa-0.webp", "caption": "接待处后的钥匙拾取点", "route": "平和村小警局，沿楼梯下地下室，找铁栅旁的深绿色门。", "video": "https://www.youtube.com/watch?v=f95NvHCTGpA", "general": true}, {"x": 1639, "y": 1511, "central": true, "video": "https://codcentral.net/assets/blog/mw4-dmz-police-station-armory-key/route.mp4?v=b812edf311", "photo": "/img/keys/police-armory-pyonghwa.webp"}, {"x": 2084, "y": 1916, "central": true, "photo": "/img/keys/police-armory-pyonghwa-2.webp", "caption": "清云村军械库内部", "route": "清云村大警局，军械库内有长椅、蓝色护甲箱和带铁栏的牢房。", "video": "https://www.youtube.com/watch?v=f95NvHCTGpA", "general": true}, {"x": 2677, "y": 2322, "central": true, "video": "https://codcentral.net/assets/blog/mw4-dmz-police-station-armory-key/route-nurigo.mp4?v=ada73942e6", "photo": "/img/keys/police-armory-pyonghwa-3.webp", "route": "努里戈北侧大警局，找灰色军械库门。"}, {"x": 2444, "y": 2806, "central": true, "approx": true, "reference": "https://codcentral.net/blog/mw4-dmz-police-station-armory-key/", "route": "狼队体育场警局。卡面未列这处，能否通用待确认。北侧白色车库另需警用武器库钥匙。", "video": "https://www.youtube.com/watch?v=f95NvHCTGpA", "general": true}], "guide": "https://codcentral.net/blog/mw4-dmz-police-station-armory-key/", "cardGrid": "C5"},
-  {"id": "the-grid-side-access", "name": "The Grid Side Access", "pins": [{"x": 2584, "y": 2469, "central": true}], "guide": "https://codcentral.net/blog/mw4-dmz-the-grid-side-access-key/", "video": "https://codcentral.net/assets/blog/mw4-dmz-the-grid-side-access-key/route.mp4?v=4d412830ee", "cardGrid": "G6", "photo": "/img/keys/the-grid-side-access.webp"},
-  {"id": "rice-mill-bunker", "name": "Rice Mill Bunker", "pins": [{"x": 1684, "y": 2944, "approx": true, "reference": "https://dmztracker.com/keys/rice-mill-bunker/", "route": "从西南侧道路靠近筒仓，沿室外混凝土台阶上楼，穿过短廊找深绿圆把手门。进门后从右后方下楼。"}], "video": "https://www.youtube.com/watch?v=lPYtoAeDTwM"}
+  {
+    "id": "chemist-armory",
+    "name": "The Chemist's Secure Armory",
+    "codex": "https://dmzcodex.com/items/the-chemists-secure-armory/",
+    "pins": [
+      {
+        "x": 2940,
+        "y": 1838,
+        "central": true
+      }
+    ],
+    "guide": "https://codcentral.net/blog/mw4-dmz-the-chemists-secure-armory-key/",
+    "video": "https://codcentral.net/assets/blog/mw4-dmz-the-chemists-secure-armory-key/route.mp4?v=3f2ffa7dca",
+    "cardGrid": "I4",
+    "catalog": "https://dmzmap.com/keys/the-chemists-secure-armory",
+    "photo": "/img/keys/chemist-armory.webp",
+    "rarity": "Legendary",
+    "verified": true
+  },
+  {
+    "id": "gun-store-locker",
+    "name": "Gun Store Weapons Locker Key",
+    "codex": "https://dmzcodex.com/items/gun-store-weapons-locker-key/",
+    "pins": [
+      {
+        "x": 2902,
+        "y": 2548,
+        "central": true,
+        "video": "https://codcentral.net/assets/blog/mw4-dmz-gun-store-weapons-locker-key/route.mp4?v=510e8e27b4",
+        "photo": "/img/keys/gun-store-locker-0.webp",
+        "caption": "松岛码头北侧枪店入口"
+      },
+      {
+        "x": 2027,
+        "y": 1895,
+        "central": true,
+        "video": "https://codcentral.net/assets/blog/mw4-dmz-gun-store-weapons-locker-key/route-cheongun.mp4?v=d571935a08",
+        "photo": "/img/keys/gun-store-locker-1.webp",
+        "caption": "清云村西侧枪店入口"
+      }
+    ],
+    "catalog": "https://dmzmap.com/keys/gun-store-weapons-locker-key",
+    "guide": "https://codcentral.net/blog/mw4-dmz-gun-store-weapons-locker-key/",
+    "rarity": "Rare",
+    "verified": true
+  },
+  {
+    "id": "black-market-locker",
+    "name": "Black Market Weapons Locker Key",
+    "codex": "https://dmzcodex.com/items/black-market-weapons-locker-key/",
+    "pins": [
+      {
+        "x": 1100,
+        "y": 2782,
+        "central": true,
+        "video": "https://codcentral.net/assets/blog/mw4-dmz-blackmarket-weapons-locker-key/route.mp4?v=cb38324bb3",
+        "photo": "/img/keys/black-market-locker.webp"
+      },
+      {
+        "x": 1462,
+        "y": 1405,
+        "central": true,
+        "video": "https://codcentral.net/assets/blog/mw4-dmz-blackmarket-weapons-locker-key/route-hanrim.mp4?v=5b03d947a3",
+        "photo": "/img/keys/black-market-locker-1.webp",
+        "caption": "翰林村黑市入口"
+      }
+    ],
+    "guide": "https://codcentral.net/blog/mw4-dmz-blackmarket-weapons-locker-key/",
+    "cardGrid": "C2",
+    "catalog": "https://dmzmap.com/keys/black-market-weapons-locker-key",
+    "rarity": "Rare",
+    "verified": true
+  },
+  {
+    "id": "iskra-control",
+    "name": "Iskra’s Control Room",
+    "codex": "https://dmzcodex.com/items/iskras-control-room/",
+    "pins": [
+      {
+        "x": 2066,
+        "y": 2603,
+        "central": true
+      }
+    ],
+    "guide": "https://codcentral.net/blog/mw4-dmz-iskras-control-room-key/",
+    "video": "https://codcentral.net/assets/blog/mw4-dmz-iskras-control-room-key/route.mp4?v=6ac294ec87",
+    "cardGrid": "F7",
+    "catalog": "https://dmzmap.com/keys/iskras-control-room",
+    "photo": "/img/keys/iskra-control.webp",
+    "rarity": "Legendary",
+    "verified": true
+  },
+  {
+    "id": "netshin-it",
+    "name": "Netshin IT Room",
+    "codex": "https://dmzcodex.com/items/netshin-it-room/",
+    "pins": [
+      {
+        "x": 2450,
+        "y": 2500,
+        "central": true
+      }
+    ],
+    "guide": "https://codcentral.net/blog/mw4-dmz-netshin-it-room-key/",
+    "video": "https://codcentral.net/assets/blog/mw4-dmz-netshin-it-room-key/route.mp4?v=26ad1d9fab",
+    "cardGrid": "G6",
+    "catalog": "https://dmzmap.com/keys/netshin-it-room",
+    "photo": "/img/keys/netshin-it.webp",
+    "rarity": "Epic",
+    "verified": true
+  },
+  {
+    "id": "reactor-drc",
+    "name": "Reactor DRC Locker",
+    "codex": "https://dmzcodex.com/items/reactor-drc-locker/",
+    "pins": [
+      {
+        "x": 2873,
+        "y": 1860,
+        "central": true
+      }
+    ],
+    "guide": "https://codcentral.net/blog/mw4-dmz-reactor-drc-locker-key/",
+    "video": "https://codcentral.net/assets/blog/mw4-dmz-reactor-drc-locker-key/route.mp4?v=324123ec0f",
+    "cardGrid": "H4",
+    "catalog": "https://dmzmap.com/keys/reactor-drc-locker",
+    "photo": "/img/keys/reactor-drc.webp",
+    "rarity": "Ultra",
+    "verified": true
+  },
+  {
+    "id": "counting-room",
+    "name": "Counting Room Vault",
+    "codex": "https://dmzcodex.com/items/counting-room-vault/",
+    "pins": [
+      {
+        "x": 2234,
+        "y": 1925,
+        "central": true
+      }
+    ],
+    "guide": "https://codcentral.net/blog/mw4-dmz-counting-room-vault-key/",
+    "video": "https://codcentral.net/assets/blog/mw4-dmz-counting-room-vault-key/route.mp4?v=268584028f",
+    "cardGrid": "F4",
+    "catalog": "https://dmzmap.com/keys/counting-room-vault",
+    "photo": "/img/keys/counting-room.webp",
+    "rarity": "Epic",
+    "verified": true
+  },
+  {
+    "id": "air-base-drc",
+    "name": "Air Base DRC Weapons Locker",
+    "codex": "https://dmzcodex.com/items/air-base-drc-weapons-locker/",
+    "pins": [
+      {
+        "x": 1035,
+        "y": 2433,
+        "central": true
+      }
+    ],
+    "guide": "https://codcentral.net/blog/mw4-dmz-air-base-drc-weapons-locker-key/",
+    "video": "https://codcentral.net/assets/blog/mw4-dmz-air-base-drc-weapons-locker-key/route.mp4?v=d94f144ff0",
+    "cardGrid": "B6",
+    "catalog": "https://dmzmap.com/keys/air-base-drc-weapons-locker",
+    "photo": "/img/keys/air-base-drc.webp",
+    "rarity": "Ultra",
+    "verified": true
+  },
+  {
+    "id": "vault-armory",
+    "name": "Vault Armory",
+    "codex": "https://dmzcodex.com/items/vault-armory/",
+    "pins": [
+      {
+        "x": 2177,
+        "y": 1923,
+        "central": true
+      }
+    ],
+    "guide": "https://codcentral.net/blog/mw4-dmz-vault-armory-key/",
+    "video": "https://codcentral.net/assets/blog/mw4-dmz-vault-armory-key/route.mp4?v=fc7c953395",
+    "cardGrid": "F4",
+    "catalog": "https://dmzmap.com/keys/vault-armory",
+    "photo": "/img/keys/vault-armory.webp",
+    "rarity": "Epic",
+    "verified": true
+  },
+  {
+    "id": "citadel-south",
+    "name": "The Citadel South Wing",
+    "codex": "https://dmzcodex.com/items/the-citadel-south-wing/",
+    "pins": [
+      {
+        "x": 1166,
+        "y": 1717,
+        "route": "从城塞南端进入南翼，钥匙开外门。牢房另有密码锁，先到下层找纸条。",
+        "reference": "https://steamcommunity.com/sharedfiles/filedetails/?id=3827253463"
+      }
+    ],
+    "guide": "https://codcentral.net/blog/mw4-dmz-keys/#the-citadel-south-wing",
+    "cardGrid": "B3",
+    "catalog": "https://dmzmap.com/keys/the-citadel-south-wing",
+    "video": "https://www.youtube.com/watch?v=TjnL5zK5mLQ&t=179s",
+    "photo": "/img/keys/citadel-south-0.webp",
+    "rarity": "Uncommon"
+  },
+  {
+    "id": "mill-foreman",
+    "name": "Imjin Mill Foreman's Office",
+    "codex": "https://dmzcodex.com/items/imjin-mill-foremans-office/",
+    "pins": [
+      {
+        "x": 1694,
+        "y": 2932,
+        "central": true
+      }
+    ],
+    "guide": "https://codcentral.net/blog/mw4-dmz-imjin-mill-foremans-office-key/",
+    "video": "https://codcentral.net/assets/blog/mw4-dmz-imjin-mill-foremans-office-key/route.mp4?v=0d940e18ab",
+    "cardGrid": "D8",
+    "catalog": "https://dmzmap.com/keys/imjin-mill-foremans-office",
+    "photo": "/img/keys/mill-foreman.webp",
+    "rarity": "Rare",
+    "verified": true
+  },
+  {
+    "id": "haksan-armory",
+    "name": "Haksan School Armory",
+    "codex": "https://dmzcodex.com/items/haksan-school-armory/",
+    "pins": [
+      {
+        "x": 1206,
+        "y": 2638,
+        "central": true
+      }
+    ],
+    "guide": "https://codcentral.net/blog/mw4-dmz-haksan-school-armory-key/",
+    "video": "https://codcentral.net/assets/blog/mw4-dmz-haksan-school-armory-key/route.mp4?v=03ad5abf4d",
+    "cardGrid": "B7",
+    "catalog": "https://dmzmap.com/keys/haksan-school-armory",
+    "photo": "/img/keys/haksan-armory.webp",
+    "rarity": "Rare",
+    "verified": true
+  },
+  {
+    "id": "bank-vault",
+    "name": "Bank Branch Vault Access",
+    "codex": "https://dmzcodex.com/items/bank-branch-vault-access/",
+    "pins": [
+      {
+        "x": 2330,
+        "y": 2898,
+        "central": true,
+        "video": "https://codcentral.net/assets/blog/mw4-dmz-bank-branch-vault-access-key/route.mp4?v=37f3d0e6e8",
+        "photo": "/img/keys/bank-vault-0.webp",
+        "caption": "狼队体育场分行金库内部"
+      },
+      {
+        "x": 2928,
+        "y": 2600,
+        "central": true,
+        "video": "https://www.youtube.com/watch?v=PsXXQFDogkg",
+        "route": "松岛分行，先给电箱装汽车电池，再在金库门刷卡。密码看本局大厅纸条。视频演示分行通用流程。",
+        "general": true
+      },
+      {
+        "x": 2161,
+        "y": 2030,
+        "central": true,
+        "video": "https://www.youtube.com/watch?v=PsXXQFDogkg",
+        "route": "赌场南边主路，环岛东侧的清云分行。视频演示各分行通用的供电、刷卡与密码流程。",
+        "general": true
+      },
+      {
+        "x": 2484,
+        "y": 2427,
+        "central": true,
+        "photo": "/img/keys/pickups/bank-card-downtown.webp",
+        "caption": "网格区北侧市中心分行二楼门禁卡位置",
+        "route": "网格区北缘（努里戈西区对面）市中心分行，地下车库楼梯旁电箱装汽车电池，二楼办公桌可拾取分行门禁卡。",
+        "video": "https://codcentral.net/assets/blog/mw4-dmz-downtown-branch-lobby-main-key/route.mp4?v=6881ac73c1",
+        "general": true
+      },
+      {
+        "x": 2485,
+        "y": 2705,
+        "central": true,
+        "route": "狼队体育场北侧（网格区南缘、加油站旁）韩士银行分行。前台后方通道内墙上是电箱，右侧安保门刷门禁卡。",
+        "video": "https://www.youtube.com/watch?v=PsXXQFDogkg",
+        "general": true
+      }
+    ],
+    "guide": "https://codcentral.net/blog/mw4-dmz-bank-branch-vault-access-key/",
+    "catalog": "https://dmzmap.com/keys/bank-branch-vault-access",
+    "rarity": "Rare",
+    "verified": true
+  },
+  {
+    "id": "re-ed-annex",
+    "name": "Re-Education Center Annex",
+    "codex": "https://dmzcodex.com/items/re-education-center-annex/",
+    "pins": [
+      {
+        "x": 1144,
+        "y": 2706,
+        "central": true
+      }
+    ],
+    "guide": "https://codcentral.net/blog/mw4-dmz-re-education-center-annex-key/",
+    "video": "https://codcentral.net/assets/blog/mw4-dmz-re-education-center-annex-key/route.mp4?v=67a28d6865",
+    "cardGrid": "B7",
+    "catalog": "https://dmzmap.com/keys/re-education-center-annex",
+    "photo": "/img/keys/re-ed-annex.webp",
+    "rarity": "Epic",
+    "verified": true
+  },
+  {
+    "id": "traindepot-storageroom",
+    "name": "Train Depot Storageroom",
+    "codex": "https://dmzcodex.com/items/traindepot-storageroom/",
+    "pins": [
+      {
+        "x": 1990,
+        "y": 2054,
+        "reference": "https://dmzmap.com/keys/rail-depot-storage",
+        "route": "清云消防站旁的车站，下楼走到地下室尽头。绿色通风柜旁是带锁孔的绿门。两种英文名指向同一处。"
+      }
+    ],
+    "guide": "https://codcentral.net/blog/mw4-dmz-rail-depot-storage-key/",
+    "photo": "/img/keys/rail-depot.webp",
+    "video": "https://codcentral.net/assets/blog/mw4-dmz-rail-depot-storage-key/route.mp4?v=5d7da669db"
+  },
+  {
+    "id": "mirae-electrical",
+    "name": "Mirae Electrical Room",
+    "codex": "https://dmzcodex.com/items/mirae-electrical-room/",
+    "pins": [
+      {
+        "x": 2237,
+        "y": 2150,
+        "central": true
+      }
+    ],
+    "guide": "https://codcentral.net/blog/mw4-dmz-mirae-electrical-room-key/",
+    "video": "https://codcentral.net/assets/blog/mw4-dmz-mirae-electrical-room-key/route.mp4?v=890bfc5a44",
+    "cardGrid": "F5",
+    "catalog": "https://dmzmap.com/keys/mirae-electrical-room",
+    "photo": "/img/keys/mirae-electrical.webp",
+    "rarity": "Rare",
+    "verified": true
+  },
+  {
+    "id": "coin-mining-den",
+    "name": "Coin Mining Den Key",
+    "codex": "https://dmzcodex.com/items/coin-mining-center/",
+    "pins": [
+      {
+        "x": 2505,
+        "y": 2378,
+        "central": true
+      }
+    ],
+    "guide": "https://codcentral.net/blog/mw4-dmz-coin-mining-den-key/",
+    "video": "https://codcentral.net/assets/blog/mw4-dmz-coin-mining-den-key/route.mp4?v=d96556aa11",
+    "cardGrid": "G6",
+    "catalog": "https://dmzmap.com/keys/coin-mining-den",
+    "photo": "/img/keys/coin-mining-den.webp",
+    "rarity": "Rare",
+    "verified": true
+  },
+  {
+    "id": "supreme-leader-card",
+    "name": "Supreme Leader Access Card",
+    "codex": "https://dmzcodex.com/items/supreme-leader-access-card/",
+    "pins": [
+      {
+        "x": 1034,
+        "y": 2357,
+        "central": true
+      }
+    ],
+    "guide": "https://codcentral.net/blog/mw4-dmz-supreme-leaders-bunker-access-card/",
+    "video": "https://codcentral.net/assets/blog/mw4-dmz-supreme-leaders-bunker-access-card/route.mp4?v=802678e882",
+    "cardGrid": "B6",
+    "catalog": "https://dmzmap.com/keys/supreme-leader-access-card",
+    "photo": "/img/keys/supreme-leader-card-0.webp",
+    "rarity": "Legendary",
+    "verified": true
+  },
+  {
+    "id": "roze-armory",
+    "name": "Roze's High-Rise Armory",
+    "codex": "https://dmzcodex.com/items/rozes-high-rise-armory/",
+    "pins": [
+      {
+        "x": 2495,
+        "y": 2513,
+        "central": true
+      }
+    ],
+    "guide": "https://codcentral.net/blog/mw4-dmz-rozes-highrise-armory-key/",
+    "video": "https://codcentral.net/assets/blog/mw4-dmz-rozes-highrise-armory-key/route.mp4?v=1449625c5e",
+    "cardGrid": "G6",
+    "catalog": "https://dmzmap.com/keys/rozes-highrise-armory",
+    "photo": "/img/keys/roze-armory.webp",
+    "rarity": "Legendary",
+    "verified": true
+  },
+  {
+    "id": "doctor-office",
+    "name": "The Doctor's Command Office",
+    "codex": "https://dmzcodex.com/items/the-doctors-command-office/",
+    "pins": [
+      {
+        "x": 2245,
+        "y": 2215,
+        "central": true
+      }
+    ],
+    "guide": "https://codcentral.net/blog/mw4-dmz-the-doctors-command-office-key/",
+    "video": "https://codcentral.net/assets/blog/mw4-dmz-the-doctors-command-office-key/route.mp4?v=c0f6b9ce14",
+    "cardGrid": "F5",
+    "catalog": "https://dmzmap.com/keys/the-doctors-command-office",
+    "photo": "/img/keys/doctor-office.webp",
+    "rarity": "Legendary",
+    "verified": true
+  },
+  {
+    "id": "shop-records",
+    "name": "Shop Records Room",
+    "codex": "https://dmzcodex.com/items/shop-records-room/",
+    "pins": [
+      {
+        "x": 2274,
+        "y": 2831,
+        "central": true
+      }
+    ],
+    "guide": "https://codcentral.net/blog/mw4-dmz-shop-records-room-key/",
+    "video": "https://codcentral.net/assets/blog/mw4-dmz-shop-records-room-key/route.mp4?v=9df5f39fe0",
+    "cardGrid": "F7",
+    "catalog": "https://dmzmap.com/keys/shop-records-room",
+    "photo": "/img/keys/shop-records.webp",
+    "rarity": "Rare",
+    "verified": true
+  },
+  {
+    "id": "police-depository",
+    "name": "Police Weapon Depository",
+    "codex": "https://dmzcodex.com/items/police-weapon-depository/",
+    "pins": [
+      {
+        "x": 2437,
+        "y": 2771,
+        "central": true
+      }
+    ],
+    "guide": "https://codcentral.net/blog/mw4-dmz-police-weapon-depository-key/",
+    "video": "https://codcentral.net/assets/blog/mw4-dmz-police-weapon-depository-key/route.mp4?v=55086d3369",
+    "cardGrid": "G7",
+    "catalog": "https://dmzmap.com/keys/police-weapon-depository",
+    "photo": "/img/keys/police-depository.webp",
+    "rarity": "Epic",
+    "verified": true
+  },
+  {
+    "id": "propaganda-store",
+    "name": "Underground Propaganda Store Room",
+    "codex": "https://dmzcodex.com/items/underground-propaganda-store-room/",
+    "pins": [
+      {
+        "x": 1140,
+        "y": 2681,
+        "central": true
+      }
+    ],
+    "guide": "https://codcentral.net/blog/mw4-dmz-underground-propaganda-store-room-key/",
+    "video": "https://codcentral.net/assets/blog/mw4-dmz-underground-propaganda-store-room-key/route.mp4?v=2e68fdaed6",
+    "cardGrid": "B7",
+    "catalog": "https://dmzmap.com/keys/underground-propaganda-store-room",
+    "photo": "/img/keys/propaganda-store.webp",
+    "rarity": "Rare",
+    "verified": true
+  },
+  {
+    "id": "executive-auction",
+    "name": "Executive Arms Auction",
+    "codex": "https://dmzcodex.com/items/executive-arms-auction/",
+    "pins": [
+      {
+        "x": 2558,
+        "y": 2492,
+        "central": true
+      }
+    ],
+    "guide": "https://codcentral.net/blog/mw4-dmz-executive-arms-auction-key/",
+    "video": "https://codcentral.net/assets/blog/mw4-dmz-executive-arms-auction-key/route.mp4?v=8d8c2cda35",
+    "cardGrid": "G6",
+    "catalog": "https://dmzmap.com/keys/executive-arms-auction",
+    "photo": "/img/keys/executive-auction.webp",
+    "rarity": "Epic",
+    "verified": true
+  },
+  {
+    "id": "reactor-control",
+    "name": "Reactor 02 Control Room",
+    "codex": "https://dmzcodex.com/items/reactor-02-control-room/",
+    "pins": [
+      {
+        "x": 2865,
+        "y": 1841,
+        "central": true
+      }
+    ],
+    "guide": "https://codcentral.net/blog/mw4-dmz-reactor-02-control-room-key/",
+    "video": "https://codcentral.net/assets/blog/mw4-dmz-reactor-02-control-room-key/route.mp4?v=26cc29c5d7",
+    "cardGrid": "H4",
+    "catalog": "https://dmzmap.com/keys/reactor-02-control-room",
+    "photo": "/img/keys/reactor-control.webp",
+    "rarity": "Rare",
+    "verified": true
+  },
+  {
+    "id": "construction-gas-electrical",
+    "name": "Gas Station Electrical Room",
+    "codex": "https://dmzcodex.com/items/gas-station-electrical-room/",
+    "pins": [
+      {
+        "x": 2716,
+        "y": 2714,
+        "central": true
+      }
+    ],
+    "guide": "https://codcentral.net/blog/mw4-dmz-gas-station-electrical-room-key/",
+    "video": "https://codcentral.net/assets/blog/mw4-dmz-gas-station-electrical-room-key/route.mp4?v=ba9f9c9ac7",
+    "cardGrid": "H7",
+    "catalog": "https://dmzmap.com/keys/gas-station-electrical-room",
+    "photo": "/img/keys/construction-gas-electrical.webp",
+    "rarity": "Rare",
+    "verified": true
+  },
+  {
+    "id": "shopping-drc",
+    "name": "Shopping DRC Locker",
+    "codex": "https://dmzcodex.com/items/shopping-drc-locker/",
+    "pins": [
+      {
+        "x": 2607,
+        "y": 2421,
+        "approx": true,
+        "reference": "https://dmzmap.com/keys/shopping-drc-locker",
+        "route": "努里戈地下停车场深处。进入实验室后向左后方找第二个核心终端，白色柜子在侧室内。地表坐标有分歧。",
+        "central": true
+      }
+    ],
+    "guide": "https://codcentral.net/blog/mw4-dmz-shopping-drc-locker-key/",
+    "video": "https://codcentral.net/assets/blog/mw4-dmz-shopping-drc-locker-key/route.mp4?v=bfe59cda79",
+    "cardGrid": "H6",
+    "catalog": "https://dmzmap.com/keys/shopping-drc-locker",
+    "photo": "/img/keys/shopping-drc.webp",
+    "rarity": "Ultra"
+  },
+  {
+    "id": "mechanic-shack",
+    "name": "Mechanic's Shack",
+    "codex": "https://dmzcodex.com/items/mechanics-shack/",
+    "pins": [
+      {
+        "x": 2082,
+        "y": 2112,
+        "central": true
+      }
+    ],
+    "guide": "https://codcentral.net/blog/mw4-dmz-mechanics-shack-key/",
+    "video": "https://codcentral.net/assets/blog/mw4-dmz-mechanics-shack-key/route.mp4?v=a0bcf88da0",
+    "cardGrid": "F5",
+    "catalog": "https://dmzmap.com/keys/mechanics-shack",
+    "photo": "/img/keys/mechanic-shack.webp",
+    "rarity": "Rare",
+    "verified": true
+  },
+  {
+    "id": "militia-depot",
+    "name": "Militia Arms Depot",
+    "codex": "https://dmzcodex.com/items/militia-arms-depot/",
+    "pins": [
+      {
+        "x": 2560,
+        "y": 2870,
+        "central": true
+      }
+    ],
+    "guide": "https://codcentral.net/blog/mw4-dmz-militia-arms-depot-key/",
+    "video": "https://www.youtube.com/watch?v=C4nD2Rj_4e8",
+    "cardGrid": "G7",
+    "catalog": "https://dmzmap.com/keys/militia-arms-depot",
+    "photo": "/img/keys/militia-depot.webp",
+    "rarity": "Rare",
+    "verified": true
+  },
+  {
+    "id": "lucera-703",
+    "name": "Lucera Suite 703 Bedroom",
+    "codex": "https://dmzcodex.com/items/lucera-suite-703-bedroom/",
+    "pins": [
+      {
+        "x": 2601,
+        "y": 2602,
+        "central": true
+      }
+    ],
+    "guide": "https://codcentral.net/blog/mw4-dmz-lucera-suite-703-bedroom-key/",
+    "video": "https://codcentral.net/assets/blog/mw4-dmz-lucera-suite-703-bedroom-key/route.mp4?v=9cb9bf9f8c",
+    "cardGrid": "H7",
+    "catalog": "https://dmzmap.com/keys/lucera-suite-703-bedroom",
+    "photo": "/img/keys/lucera-703.webp",
+    "rarity": "Epic",
+    "verified": true
+  },
+  {
+    "id": "jang-ui-power",
+    "name": "Jang-ui's Converted Power Room",
+    "codex": "https://dmzcodex.com/items/jang-uis-converted-power-room/",
+    "pins": [
+      {
+        "x": 2669,
+        "y": 2435,
+        "central": true
+      }
+    ],
+    "guide": "https://codcentral.net/blog/mw4-dmz-jang-uis-converted-power-room-key/",
+    "video": "https://codcentral.net/assets/blog/mw4-dmz-jang-uis-converted-power-room-key/route.mp4?v=5e2b127bec",
+    "cardGrid": "H6",
+    "catalog": "https://dmzmap.com/keys/jang-uis-converted-power-room",
+    "photo": "/img/keys/jang-ui-power.webp",
+    "rarity": "Legendary",
+    "verified": true
+  },
+  {
+    "id": "weapons-mod-workshop",
+    "name": "Weapons Mod Workshop",
+    "codex": "https://dmzcodex.com/items/weapons-mod-workshop/",
+    "pins": [
+      {
+        "x": 1003,
+        "y": 2266,
+        "central": true
+      }
+    ],
+    "guide": "https://codcentral.net/blog/mw4-dmz-weapons-mod-workshop-key/",
+    "video": "https://codcentral.net/assets/blog/mw4-dmz-weapons-mod-workshop-key/route.mp4?v=d8322231b0",
+    "cardGrid": "B5",
+    "catalog": "https://dmzmap.com/keys/weapons-mod-workshop",
+    "photo": "/img/keys/weapons-mod-workshop.webp",
+    "rarity": "Rare",
+    "verified": true
+  },
+  {
+    "id": "hazard-storehouse",
+    "name": "Hazard Storehouse",
+    "codex": "https://dmzcodex.com/items/hazard-storehouse/",
+    "pins": [
+      {
+        "x": 2940,
+        "y": 2106,
+        "central": true
+      }
+    ],
+    "guide": "https://codcentral.net/blog/mw4-dmz-hazard-storehouse-key/",
+    "video": "https://codcentral.net/assets/blog/mw4-dmz-hazard-storehouse-key/route.mp4?v=3f32008721",
+    "cardGrid": "I5",
+    "catalog": "https://dmzmap.com/keys/hazard-storehouse",
+    "photo": "/img/keys/hazard-storehouse.webp",
+    "rarity": "Rare",
+    "verified": true
+  },
+  {
+    "id": "hanex-guard",
+    "name": "Hanex Guard Station",
+    "codex": "https://dmzcodex.com/items/hanex-guard-station/",
+    "pins": [
+      {
+        "x": 2588,
+        "y": 2527,
+        "central": true
+      }
+    ],
+    "guide": "https://codcentral.net/blog/mw4-dmz-hanex-guard-station-key/",
+    "video": "https://codcentral.net/assets/blog/mw4-dmz-hanex-guard-station-key/route.mp4?v=32d9b8ee7f",
+    "cardGrid": "G6",
+    "catalog": "https://dmzmap.com/keys/hanex-guard-station",
+    "photo": "/img/keys/hanex-guard.webp",
+    "rarity": "Epic",
+    "verified": true
+  },
+  {
+    "id": "old-barber",
+    "name": "Old Barber Shop",
+    "codex": "https://dmzcodex.com/items/old-barber-shop/",
+    "pins": [
+      {
+        "x": 2916,
+        "y": 2796,
+        "central": true
+      }
+    ],
+    "guide": "https://codcentral.net/blog/mw4-dmz-old-barber-shop-key/",
+    "video": "https://codcentral.net/assets/blog/mw4-dmz-old-barber-shop-key/route.mp4?v=7f386004f0",
+    "cardGrid": "I7",
+    "catalog": "https://dmzmap.com/keys/old-barber-shop",
+    "photo": "/img/keys/old-barber.webp",
+    "rarity": "Rare",
+    "verified": true
+  },
+  {
+    "id": "hoesik-supply",
+    "name": "Hoesik Supply Room",
+    "codex": "https://dmzcodex.com/items/hoesik-supply-room/",
+    "pins": [
+      {
+        "x": 1713,
+        "y": 3049,
+        "central": true
+      }
+    ],
+    "guide": "https://codcentral.net/blog/mw4-dmz-hoesik-supply-room-key/",
+    "video": "https://codcentral.net/assets/blog/mw4-dmz-hoesik-supply-room-key/route.mp4?v=c27089ba83",
+    "cardGrid": "D8",
+    "catalog": "https://dmzmap.com/keys/hoesik-supply-room",
+    "photo": "/img/keys/hoesik-supply.webp",
+    "rarity": "Epic",
+    "verified": true
+  },
+  {
+    "id": "prison-encampment",
+    "name": "Prison Encampment Storage",
+    "codex": "https://dmzcodex.com/items/prison-encampment-storage/",
+    "pins": [
+      {
+        "x": 1381,
+        "y": 1709,
+        "central": true
+      }
+    ],
+    "guide": "https://codcentral.net/blog/mw4-dmz-prison-encampment-storage-key/",
+    "video": "https://codcentral.net/assets/blog/mw4-dmz-prison-encampment-storage-key/route.mp4?v=a3f3800478",
+    "cardGrid": "C3",
+    "catalog": "https://dmzmap.com/keys/prison-encampment-storage",
+    "photo": "/img/keys/prison-encampment.webp",
+    "rarity": "Rare",
+    "verified": true
+  },
+  {
+    "id": "gangbyeon-b",
+    "name": "Gangbyeon Apartment B",
+    "codex": "https://dmzcodex.com/items/gangbyeon-apartment-b/",
+    "pins": [
+      {
+        "x": 2554,
+        "y": 2861,
+        "central": true
+      }
+    ],
+    "guide": "https://codcentral.net/blog/mw4-dmz-gangbyeon-apartment-b-key/",
+    "video": "https://codcentral.net/assets/blog/mw4-dmz-gangbyeon-apartment-b-key/route.mp4?v=62d7c912a9",
+    "cardGrid": "G7",
+    "catalog": "https://dmzmap.com/keys/gangbyeon-apartment-b",
+    "photo": "/img/keys/gangbyeon-b.webp",
+    "rarity": "Uncommon",
+    "verified": true
+  },
+  {
+    "id": "mill-explosives-lab",
+    "name": "Mill Explosives Lab",
+    "codex": "https://dmzcodex.com/items/mill-explosives-lab/",
+    "pins": [
+      {
+        "x": 1682,
+        "y": 2974,
+        "central": true,
+        "reference": "https://codcentral.net/blog/mw4-dmz-rice-mill-hidden-room/",
+        "route": "碾米厂主楼顶层控制室外，沿走廊找浅灰色金属门。近期有无需钥匙即可进入的记录。",
+        "caption": "实验室内部，视频继续通往隐藏房"
+      }
+    ],
+    "guide": "https://codcentral.net/blog/mw4-dmz-keys/#mill-explosives-lab",
+    "cardGrid": "D8",
+    "catalog": "https://dmzmap.com/keys/mill-explosives-lab",
+    "photo": "/img/keys/mill-explosives-lab-0.webp",
+    "video": "https://codcentral.net/assets/blog/mw4-dmz-rice-mill-hidden-room/route.mp4?v=9150046448",
+    "rarity": "Uncommon",
+    "verified": true
+  },
+  {
+    "id": "air-base-card-multi",
+    "name": "Air Base Access Card - Multi Use",
+    "codex": "https://dmzcodex.com/items/air-base-access-card-multi-use/",
+    "pins": [
+      {
+        "x": 1043,
+        "y": 2330,
+        "reference": "https://steamcommunity.com/sharedfiles/filedetails/?id=3827253463",
+        "route": "第 2 行政综合楼内，找服务器机房的刷卡门。进门后在终端升级卡片，地堡军械库另有入口。"
+      }
+    ],
+    "catalog": "https://dmzmap.com/keys/air-base-access-card-multi-use",
+    "cardGrid": "B5",
+    "photo": "/img/keys/air-base-card-multi-0.webp",
+    "video": "https://www.youtube.com/watch?v=-ABU7BAfHjE"
+  },
+  {
+    "id": "jin-tae-lounge",
+    "name": "Jin-Tae’s Private Lounge",
+    "codex": "https://dmzcodex.com/items/jin-taes-private-lounge/",
+    "pins": [
+      {
+        "x": 2195,
+        "y": 1910,
+        "central": true
+      }
+    ],
+    "guide": "https://codcentral.net/blog/mw4-dmz-jin-taes-private-lounge-key/",
+    "video": "https://codcentral.net/assets/blog/mw4-dmz-jin-taes-private-lounge-key/route.mp4?v=a79c924e83",
+    "cardGrid": "F4",
+    "catalog": "https://dmzmap.com/keys/jin-taes-private-lounge",
+    "photo": "/img/keys/jin-tae-lounge.webp",
+    "rarity": "Legendary",
+    "verified": true
+  },
+  {
+    "id": "commandant-office",
+    "name": "Commandant Office",
+    "codex": "https://dmzcodex.com/items/commandant-office/",
+    "pins": [
+      {
+        "x": 1060,
+        "y": 2325,
+        "central": true
+      }
+    ],
+    "guide": "https://codcentral.net/blog/mw4-dmz-commandant-office-key/",
+    "video": "https://codcentral.net/assets/blog/mw4-dmz-commandant-office-key/route.mp4?v=f4987fc663",
+    "cardGrid": "B5",
+    "catalog": "https://dmzmap.com/keys/commandant-office",
+    "photo": "/img/keys/commandant-office.webp",
+    "rarity": "Epic",
+    "verified": true
+  },
+  {
+    "id": "the-citadel-main-control-room",
+    "name": "The Citadel Main Control Room",
+    "codex": "https://dmzcodex.com/items/the-citadel-main-control-room/",
+    "pins": [
+      {
+        "x": 1205,
+        "y": 1672,
+        "approx": true,
+        "caption": "东翼架子上的主控室钥匙",
+        "reference": "https://portalspin.com/mw4-dmz/keys/citadel-main-control-room-key/",
+        "route": "东翼取钥匙后返回城塞中央一层，沿 1 号翼走廊找写着 Officers Only 的锈棕色门。"
+      }
+    ],
+    "guide": "https://codcentral.net/blog/mw4-dmz-keys/#the-citadel-main-control-room",
+    "cardGrid": "B3",
+    "catalog": "https://dmzmap.com/keys/the-citadel-main-control-room",
+    "photo": "/img/keys/the-citadel-main-control-room-0.webp",
+    "video": "https://www.youtube.com/watch?v=TjnL5zK5mLQ&t=583s"
+  },
+  {
+    "id": "south-block-armory",
+    "name": "South Block Armory",
+    "codex": "https://dmzcodex.com/items/south-block-armory/",
+    "pins": [
+      {
+        "x": 1192,
+        "y": 1717,
+        "approx": true,
+        "caption": "主控室电脑旁的军械库钥匙",
+        "reference": "https://portalspin.com/mw4-dmz/keys/south-block-armory-key/",
+        "route": "南门以北，穿过标有 01 / Armory 的门和挂旗的办公室，铁栅后是蓝色钢门。"
+      }
+    ],
+    "guide": "https://codcentral.net/blog/mw4-dmz-keys/#south-block-armory",
+    "cardGrid": "B3",
+    "catalog": "https://dmzmap.com/keys/south-block-armory",
+    "video": "https://www.youtube.com/watch?v=TjnL5zK5mLQ&t=626s",
+    "photo": "/img/keys/south-block-armory-0.webp"
+  },
+  {
+    "id": "the-citadel-secondary-control-room",
+    "name": "The Citadel Secondary Control Room",
+    "codex": "https://dmzcodex.com/items/the-citadel-secondary-control-room/",
+    "pins": [
+      {
+        "x": 1203,
+        "y": 1674,
+        "reference": "https://portalspin.com/mw4-dmz/keys/citadel-secondary-control-room-key/",
+        "route": "城塞中央二层，比主控室高一层。经过大幅肖像和高架走廊，找深色钢门。"
+      }
+    ],
+    "guide": "https://codcentral.net/blog/mw4-dmz-keys/#the-citadel-secondary-control-room",
+    "cardGrid": "B3",
+    "catalog": "https://dmzmap.com/keys/the-citadel-secondary-control-room",
+    "photo": "/img/keys/the-citadel-secondary-control-room-0.webp",
+    "video": "https://www.youtube.com/watch?v=TjnL5zK5mLQ&t=305s"
+  },
+  {
+    "id": "utility-maintenance-storage",
+    "name": "Utility Maintenance Storage",
+    "codex": "https://dmzcodex.com/items/utility-maintenance-storage/",
+    "pins": [
+      {
+        "x": 2840,
+        "y": 1953,
+        "central": true
+      }
+    ],
+    "guide": "https://codcentral.net/blog/mw4-dmz-utility-maintenance-storage-key/",
+    "video": "https://codcentral.net/assets/blog/mw4-dmz-utility-maintenance-storage-key/route.mp4?v=50caca9f14",
+    "cardGrid": "H4",
+    "catalog": "https://dmzmap.com/keys/utility-maintenance-storage",
+    "photo": "/img/keys/utility-maintenance-storage.webp",
+    "rarity": "Rare",
+    "verified": true
+  },
+  {
+    "id": "hanwoori-records",
+    "name": "Hanwoori Art Records Room",
+    "codex": "https://dmzcodex.com/items/hanwoori-art-records-room/",
+    "pins": [
+      {
+        "x": 2588,
+        "y": 2685,
+        "central": true
+      }
+    ],
+    "guide": "https://codcentral.net/blog/mw4-dmz-hanwoori-art-records-room-key/",
+    "video": "https://codcentral.net/assets/blog/mw4-dmz-hanwoori-art-records-room-key/route.mp4?v=3a27c0ad77",
+    "cardGrid": "G7",
+    "catalog": "https://dmzmap.com/keys/hanwoori-art-records-room",
+    "photo": "/img/keys/hanwoori-records.webp",
+    "rarity": "Rare",
+    "verified": true
+  },
+  {
+    "id": "goranis-scout-overlook",
+    "name": "Gorani’s Scout Overlook",
+    "codex": "https://dmzcodex.com/items/goranis-scout-overlook/",
+    "pins": [
+      {
+        "x": 1686,
+        "y": 2941,
+        "central": true
+      }
+    ],
+    "guide": "https://codcentral.net/blog/mw4-dmz-goranis-scout-overlook-key/",
+    "video": "https://codcentral.net/assets/blog/mw4-dmz-goranis-scout-overlook-key/route.mp4?v=022e9f1d07",
+    "cardGrid": "D8",
+    "catalog": "https://dmzmap.com/keys/goranis-scout-overlook",
+    "photo": "/img/keys/goranis-scout-overlook.webp",
+    "rarity": "Legendary",
+    "verified": true
+  },
+  {
+    "id": "haejeok-radio",
+    "name": "Haejeok Radio Station",
+    "codex": "https://dmzcodex.com/items/haejeok-radio-station/",
+    "pins": [
+      {
+        "x": 1664,
+        "y": 2543,
+        "central": true
+      }
+    ],
+    "guide": "https://codcentral.net/blog/mw4-dmz-haejeok-radio-station-key/",
+    "video": "https://codcentral.net/assets/blog/mw4-dmz-haejeok-radio-station-key/route.mp4?v=6db498d8ff",
+    "cardGrid": "D6",
+    "catalog": "https://dmzmap.com/keys/haejeok-radio-station",
+    "photo": "/img/keys/haejeok-radio.webp",
+    "rarity": "Rare",
+    "verified": true
+  },
+  {
+    "id": "kang-incinerator",
+    "name": "Kang’s Arms Incinerator",
+    "codex": "https://dmzcodex.com/items/kangs-arms-incinerator/",
+    "pins": [
+      {
+        "x": 1192,
+        "y": 1649,
+        "central": true
+      }
+    ],
+    "guide": "https://codcentral.net/blog/mw4-dmz-kangs-arms-incinerator-key/",
+    "video": "https://www.youtube.com/watch?v=TjnL5zK5mLQ&t=744s",
+    "cardGrid": "B3",
+    "catalog": "https://dmzmap.com/keys/kangs-arms-incinerator",
+    "photo": "/img/keys/kang-incinerator.webp",
+    "rarity": "Legendary",
+    "verified": true
+  },
+  {
+    "id": "air-base-armory-card",
+    "name": "Air Base Armory Card - Single Use",
+    "codex": "https://dmzcodex.com/items/air-base-armory-card-single-use/",
+    "pins": [
+      {
+        "x": 1035,
+        "y": 2400,
+        "central": true
+      }
+    ],
+    "guide": "https://codcentral.net/blog/mw4-dmz-air-base-armory-card/",
+    "video": "https://codcentral.net/assets/blog/mw4-dmz-air-base-armory-card/route.mp4?v=861c473b81",
+    "cardGrid": "B6",
+    "catalog": "https://dmzmap.com/keys/airbase-armory-keycard",
+    "alternateGrid": "B5",
+    "photo": "/img/keys/air-base-armory-card.webp",
+    "rarity": "Legendary",
+    "verified": true
+  },
+  {
+    "id": "the-citadel-east-wing",
+    "name": "The Citadel East Wing",
+    "codex": "https://dmzcodex.com/items/the-citadel-east-wing/",
+    "pins": [
+      {
+        "x": 1214,
+        "y": 1663,
+        "approx": true,
+        "video": "https://www.youtube.com/watch?v=TjnL5zK5mLQ&t=420s",
+        "reference": "https://codstats.net/dmz/key/the-citadel-east-wing",
+        "route": "城塞中央向东，先到东翼储藏室。此处与尽头的办公室分开标注，钥匙能否通用尚未证实。"
+      },
+      {
+        "x": 1253,
+        "y": 1657,
+        "approx": true,
+        "video": "https://www.youtube.com/watch?v=TjnL5zK5mLQ&t=566s",
+        "reference": "https://quoramarketing.com/the-complete-citadel-guide-in-modern-warfare-4-dmz/",
+        "route": "东翼一层走廊尽头的办公室。楼梯旁终端可放入 4 枚完整机器犬核心，入内找主控室钥匙。",
+        "photo": "/img/keys/east-wing-terminal.webp",
+        "caption": "东翼楼梯旁的机器犬核心终端"
+      }
+    ]
+  },
+  {
+    "id": "hospital-chemical-lab-key",
+    "name": "Hospital Chemical Lab Key",
+    "codex": "https://dmzcodex.com/items/hospital-chemical-lab-key/",
+    "pins": [
+      {
+        "x": 2253,
+        "y": 2218,
+        "central": true
+      }
+    ],
+    "guide": "https://codcentral.net/blog/mw4-dmz-hospital-chemical-lockers-key/",
+    "video": "https://codcentral.net/assets/blog/mw4-dmz-hospital-chemical-lockers-key/route.mp4?v=e528ac4f6b",
+    "cardGrid": "F5",
+    "catalog": "https://dmzmap.com/keys/hospital-chemical-lab",
+    "photo": "/img/keys/hospital-chemical-lab-key.webp",
+    "rarity": "Rare",
+    "verified": true
+  },
+  {
+    "id": "field-depot",
+    "name": "Field Depot",
+    "codex": "https://dmzcodex.com/items/field-depot/",
+    "pins": [
+      {
+        "x": 1110,
+        "y": 2231,
+        "central": true
+      }
+    ],
+    "guide": "https://codcentral.net/blog/mw4-dmz-field-depot-key/",
+    "video": "https://codcentral.net/assets/blog/mw4-dmz-field-depot-key/route.mp4?v=ea0ff26ae7",
+    "cardGrid": "B5",
+    "catalog": "https://dmzmap.com/keys/field-depot-b5",
+    "photo": "/img/keys/field-depot.webp",
+    "rarity": "Rare",
+    "verified": true
+  },
+  {
+    "id": "netshin-security-office",
+    "name": "Netshin Security Office",
+    "codex": "https://dmzcodex.com/items/netshin-security-office/",
+    "pins": [
+      {
+        "x": 2442,
+        "y": 2477,
+        "central": true
+      }
+    ],
+    "guide": "https://codcentral.net/blog/mw4-dmz-netshin-security-office-key/",
+    "video": "https://codcentral.net/assets/blog/mw4-dmz-netshin-security-office-key/route.mp4?v=3c32a3b2ce",
+    "cardGrid": "G6",
+    "photo": "/img/keys/netshin-security-office.webp",
+    "rarity": "Rare",
+    "verified": true
+  },
+  {
+    "id": "downtown-branch-lobby-main",
+    "name": "Downtown Branch Lobby Main",
+    "codex": "https://dmzcodex.com/items/downtown-branch-lobby-main/",
+    "pins": [
+      {
+        "x": 2484,
+        "y": 2427,
+        "central": true
+      }
+    ],
+    "guide": "https://codcentral.net/blog/mw4-dmz-downtown-branch-lobby-main-key/",
+    "video": "https://codcentral.net/assets/blog/mw4-dmz-downtown-branch-lobby-main-key/route.mp4?v=6881ac73c1",
+    "cardGrid": "G6",
+    "catalog": "https://dmzmap.com/keys/downtown-branch-lobby-main",
+    "photo": "/img/keys/downtown-branch-lobby-main.webp",
+    "rarity": "Uncommon",
+    "verified": true
+  },
+  {
+    "id": "fire-station-storage-key",
+    "name": "Fire Station Storage Key",
+    "codex": "https://dmzcodex.com/items/fire-station-storage-key/",
+    "pins": [
+      {
+        "x": 2746,
+        "y": 2437,
+        "central": true,
+        "video": "https://www.youtube.com/watch?v=r7et80qPnMs&t=297s",
+        "photo": "/img/keys/fire-station-storage-key-0.webp",
+        "reference": "https://portalspin.com/mw4-dmz/keys/fire-station-storage-key/",
+        "route": "努里戈东消防站，上楼到红色储物柜旁的棕色门。"
+      },
+      {
+        "x": 1605,
+        "y": 3094,
+        "central": true,
+        "approx": true,
+        "video": "https://www.youtube.com/watch?v=SLj01XB4kV4",
+        "route": "临津农场消防站二楼楼梯间旁的棕色木门。视频为同类消防站开门示范。",
+        "general": true
+      },
+      {
+        "x": 2038,
+        "y": 2037,
+        "central": true,
+        "video": "https://codcentral.net/assets/blog/mw4-dmz-fire-station-storage-key/route.mp4?v=0ed85d7b5d",
+        "photo": "/img/keys/fire-station-storage-key-2.webp",
+        "route": "清云村西侧主路消防站，上楼从简报室沿走廊找储藏室。"
+      }
+    ],
+    "guide": "https://codcentral.net/blog/mw4-dmz-fire-station-storage-key/",
+    "rarity": "Uncommon"
+  },
+  {
+    "id": "rail-depot",
+    "name": "Rail Depot Storage",
+    "pins": [
+      {
+        "x": 1990,
+        "y": 2054,
+        "central": true,
+        "reference": "https://dmzmap.com/keys/rail-depot-storage",
+        "route": "清云消防站旁的车站，下楼走到地下室尽头。绿色通风柜旁是带锁孔的绿门。两种英文名指向同一处。"
+      }
+    ],
+    "guide": "https://codcentral.net/blog/mw4-dmz-rail-depot-storage-key/",
+    "video": "https://codcentral.net/assets/blog/mw4-dmz-rail-depot-storage-key/route.mp4?v=5d7da669db",
+    "cardGrid": "E5",
+    "photo": "/img/keys/rail-depot.webp",
+    "rarity": "Rare",
+    "verified": true
+  },
+  {
+    "id": "police-armory-pyonghwa",
+    "name": "Police Station Armory (Pyeonghwa Village)",
+    "pins": [
+      {
+        "x": 1414,
+        "y": 2055,
+        "central": true,
+        "photo": "/img/keys/police-armory-pyonghwa-0.webp",
+        "caption": "接待处后的钥匙拾取点",
+        "route": "平和村小警局，沿楼梯下地下室，找铁栅旁的深绿色门。",
+        "video": "https://www.youtube.com/watch?v=f95NvHCTGpA",
+        "general": true
+      },
+      {
+        "x": 1639,
+        "y": 1511,
+        "central": true,
+        "video": "https://codcentral.net/assets/blog/mw4-dmz-police-station-armory-key/route.mp4?v=b812edf311",
+        "photo": "/img/keys/police-armory-pyonghwa.webp"
+      },
+      {
+        "x": 2084,
+        "y": 1916,
+        "central": true,
+        "photo": "/img/keys/police-armory-pyonghwa-2.webp",
+        "caption": "清云村军械库内部",
+        "route": "清云村大警局，军械库内有长椅、蓝色护甲箱和带铁栏的牢房。",
+        "video": "https://www.youtube.com/watch?v=f95NvHCTGpA",
+        "general": true
+      },
+      {
+        "x": 2677,
+        "y": 2322,
+        "central": true,
+        "video": "https://codcentral.net/assets/blog/mw4-dmz-police-station-armory-key/route-nurigo.mp4?v=ada73942e6",
+        "photo": "/img/keys/police-armory-pyonghwa-3.webp",
+        "route": "努里戈北侧大警局，找灰色军械库门。"
+      },
+      {
+        "x": 2444,
+        "y": 2806,
+        "central": true,
+        "approx": true,
+        "reference": "https://codcentral.net/blog/mw4-dmz-police-station-armory-key/",
+        "route": "狼队体育场警局。卡面未列这处，能否通用待确认。北侧白色车库另需警用武器库钥匙。",
+        "video": "https://www.youtube.com/watch?v=f95NvHCTGpA",
+        "general": true
+      }
+    ],
+    "guide": "https://codcentral.net/blog/mw4-dmz-police-station-armory-key/",
+    "cardGrid": "C5",
+    "rarity": "Uncommon",
+    "verified": true
+  },
+  {
+    "id": "the-grid-side-access",
+    "name": "The Grid Side Access",
+    "pins": [
+      {
+        "x": 2584,
+        "y": 2469,
+        "central": true
+      }
+    ],
+    "guide": "https://codcentral.net/blog/mw4-dmz-the-grid-side-access-key/",
+    "video": "https://codcentral.net/assets/blog/mw4-dmz-the-grid-side-access-key/route.mp4?v=4d412830ee",
+    "cardGrid": "G6",
+    "photo": "/img/keys/the-grid-side-access.webp",
+    "rarity": "Uncommon",
+    "verified": true
+  },
+  {
+    "id": "rice-mill-bunker",
+    "name": "Rice Mill Bunker",
+    "pins": [
+      {
+        "x": 1683,
+        "y": 2946,
+        "reference": "https://dmztracker.com/keys/rice-mill-bunker/",
+        "route": "从西南侧道路靠近筒仓，沿室外混凝土台阶上楼，穿过短廊找深绿圆把手门。进门后从右后方下楼。",
+        "central": true,
+        "caption": "临津农场碾米厂谷仓底层绿色地堡门"
+      }
+    ],
+    "video": "https://codcentral.net/assets/blog/mw4-dmz-mill-bunker-key/route.mp4?v=02d6acd460",
+    "rarity": "Rare",
+    "verified": true,
+    "guide": "https://codcentral.net/blog/mw4-dmz-mill-bunker-key/",
+    "photo": "/img/keys/rice-mill-bunker.webp"
+  },
+  {
+    "id": "hospital-chemical-lockers",
+    "name": "Hospital Chemical Lockers",
+    "rarity": "Rare",
+    "verified": true,
+    "codex": "https://dmzcodex.com/items/hospital-chemical-lockers/",
+    "guide": "https://codcentral.net/blog/mw4-dmz-hospital-chemical-lockers-key/",
+    "video": "https://codcentral.net/assets/blog/mw4-dmz-hospital-chemical-lockers-key/route.mp4?v=e528ac4f6b",
+    "photo": "/img/keys/hospital-chemical-lockers.webp",
+    "cardGrid": "F5",
+    "pins": [
+      {
+        "x": 2256,
+        "y": 2213,
+        "central": true,
+        "caption": "未来综合医院化学实验室内的 3 个黄色化学锁柜",
+        "route": "位于未来综合医院地下停尸间化学实验室内，需先用「医院化学实验室钥匙」开门进入，再用本钥匙开黄色锁柜。"
+      }
+    ]
+  },
+  {
+    "id": "gangbyeon-a",
+    "name": "Gangbyeon Apartment A",
+    "verified": false,
+    "catalog": "https://dmzmap.com/keys/gangbyeon-apartment-a",
+    "guide": "https://codcentral.net/blog/mw4-dmz-keys/",
+    "cardGrid": "G7",
+    "pins": [
+      {
+        "x": 2536,
+        "y": 2872,
+        "central": true,
+        "route": "河津河高地江边公寓 A 栋（E 据点 B 栋西侧紧邻楼栋），门牌与开锁提示已在社区视频中确认。"
+      }
+    ]
+  },
+  {
+    "id": "hotel-lucera-lobby",
+    "name": "Hotel Lucera Lobby",
+    "verified": false,
+    "catalog": "https://dmzmap.com/keys/hotel-lucera-lobby",
+    "guide": "https://codcentral.net/blog/mw4-dmz-keys/",
+    "photo": "/img/keys/pickups/lucera-entrance.webp",
+    "cardGrid": "H7",
+    "pins": [
+      {
+        "x": 2634,
+        "y": 2619,
+        "central": true,
+        "caption": "卢塞拉酒店临街大厅玻璃门入口",
+        "route": "网格区东南侧卢塞拉酒店临街大厅玻璃门入口。"
+      }
+    ]
+  },
+  {
+    "id": "design-center-director",
+    "name": "Design Center Director's Office",
+    "verified": true,
+    "codex": "https://dmzcodex.com/guides/dmz-hanex-bank-vault-puzzle-guide/",
+    "guide": "https://dmzmap.com/guides/grid-vaults",
+    "cardGrid": "G7",
+    "pins": [
+      {
+        "x": 2555,
+        "y": 2671,
+        "route": "网格区韩宇里设计园乘电梯直达顶层的主任办公室，室内纸条写有韩士银行 17 层左侧 6 位金库密码（与一楼艺术档案室为两把不同钥匙）。",
+        "caption": "韩宇利设计中心顶层 · 设计中心主管办公室门实拍"
+      }
+    ],
+    "rarity": "Rare",
+    "photo": "/img/keys/design-center-director.webp",
+    "video": "https://www.bilibili.com/video/BV1jixt6kEnX/?t=486"
+  },
+  {
+    "id": "hajin-art-center",
+    "name": "Hajin Art Center",
+    "verified": true,
+    "guide": "https://www.bilibili.com/video/BV1Etn46hEvE/?p=34",
+    "video": "https://www.bilibili.com/video/BV1Etn46hEvE/?p=34",
+    "photo": "/img/keys/hajin-art-center.webp",
+    "cardGrid": "G7",
+    "pins": [
+      {
+        "x": 2564,
+        "y": 2680,
+        "caption": "韩宇利设计中心内庭楼梯旁 · 河津艺术中心双开玻璃门实拍",
+        "route": "网格区韩宇利设计中心一楼内庭楼梯旁的双开玻璃门（B 站 P34 实测门位，提示「河津艺术中心 · 未解锁」）。"
+      }
+    ]
+  }
 ]

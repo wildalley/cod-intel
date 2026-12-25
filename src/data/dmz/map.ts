@@ -50,7 +50,9 @@ export const GRID_LETTERS = 'ABCDEFGHIJ';
 
 export function gridOf(x: number, y: number): string {
   const col = Math.floor((x - GRID.originX) / GRID.cell);
-  const row = Math.floor((y - GRID.originY) / GRID.cell) + 1;
+  // Northern Season 1 Russian Border Zone markers (e.g. Ugolny Mine y=950, Police Station y=991)
+  // sit slightly north of the calibrated row-1 top edge; map them into row 1 instead of '—'.
+  const row = y >= GRID.originY - 60 && y < GRID.originY ? 1 : Math.floor((y - GRID.originY) / GRID.cell) + 1;
   if (col < 0 || col >= GRID.cols || row < 1 || row > GRID.rows) return '—';
   return `${GRID_LETTERS[col]}${row}`;
 }

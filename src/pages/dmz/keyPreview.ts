@@ -52,6 +52,23 @@ export function bindKeyPreview(marker: L.Marker, map: L.Map, key: Preview, tr: T
           card.append(caption);
         }
       }
+      if (key.obtain) {
+        const obtain = document.createElement('div');
+        obtain.className = 'key-preview-obtain';
+        obtain.textContent = tr('获取：{text}', { text: tr(key.obtain) });
+        card.append(obtain);
+      }
+      if (key.pickups?.length) {
+        const chain = document.createElement('div');
+        chain.className = 'key-preview-chain';
+        chain.textContent = tr('含 {n} 张钥匙拾取 / 解锁步骤实拍，点击标点查看', { n: key.pickups.length });
+        card.append(chain);
+      } else if (key.related?.length) {
+        const chain = document.createElement('div');
+        chain.className = 'key-preview-chain';
+        chain.textContent = tr('含 {n} 处关联钥匙 / 密码位置，点击标点查看', { n: key.related.length });
+        card.append(chain);
+      }
       const video = document.createElement('a');
       video.href = keyVideo(key);
       video.target = '_blank';

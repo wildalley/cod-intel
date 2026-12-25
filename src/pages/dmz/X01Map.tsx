@@ -232,37 +232,41 @@ export default function X01Map() {
         {failed && <p className="map-warning" role="status">{tr('X01 底图加载失败，仍可查看参考点位。')}</p>}
         <div ref={mapHost} className="map-canvas" aria-label={tr(FLOOR_LABELS[floor])} />
         {target && (
-          <aside className="map-inspector" aria-label={nameFor(lang, target.zh, target.name)}>
-            <Button size="sm" className="icon map-inspector-close" onClick={() => setParams({ floor: String(floor) }, { replace: true })} aria-label={tr('关闭')}>✕</Button>
-            <div className="note">{tr(target.kind === 'commander' ? '指挥官 ·' : '军官 ·')} X01</div>
-            <h2>{nameFor(lang, target.zh, target.name)}</h2>
-            <p>{tr(target.place)}</p>
-            <p className="dim">{tr(target.desc)}</p>
-            <p className="note">{tr('刷新与巡逻点不保证，请以本局为准。')}</p>
-            <div className="row"><Button asChild size="sm"><Link to={'/dmz/bosses?target='+target.id}>{tr('击杀记录')}</Link></Button>
-              <SourceLinks ids={target.sources} /></div>
-          </aside>
+          <div className="map-inspector-backdrop" onClick={() => setParams({ floor: String(floor) }, { replace: true })}>
+            <aside className="map-inspector" role="dialog" aria-modal="true" aria-label={nameFor(lang, target.zh, target.name)} onClick={e => e.stopPropagation()}>
+              <Button size="sm" className="icon map-inspector-close" onClick={() => setParams({ floor: String(floor) }, { replace: true })} aria-label={tr('关闭')}>✕</Button>
+              <div className="note">{tr(target.kind === 'commander' ? '指挥官 ·' : '军官 ·')} X01</div>
+              <h2>{nameFor(lang, target.zh, target.name)}</h2>
+              <p>{tr(target.place)}</p>
+              <p className="dim">{tr(target.desc)}</p>
+              <p className="note">{tr('刷新与巡逻点不保证，请以本局为准。')}</p>
+              <div className="row"><Button asChild size="sm"><Link to={'/dmz/bosses?target='+target.id}>{tr('击杀记录')}</Link></Button>
+                <SourceLinks ids={target.sources} /></div>
+            </aside>
+          </div>
         )}
         {active && (
-          <aside className="map-inspector" aria-label={nameOf(active)}>
-            <Button size="sm" className="icon map-inspector-close" onClick={() => setParams({ floor: String(floor) }, { replace: true })} aria-label={tr('关闭')}>✕</Button>
-            <p className="note mono">{tr(FLOOR_LABELS[active.floor])} {active.grid && `· ${active.grid}`}</p>
-            <h2>{nameOf(active)}</h2>
-            {active.media && <img className="key-inspector-image" src={active.media.photo} alt={tr('钥匙门实拍')} />}
-            <p className="dim">{X01_PIN_HINTS[active.name] ? tr(X01_PIN_HINTS[active.name]!) : tr(X01_LAYERS[active.layer].label)}</p>
-            {active.id === 'x01-2-audit-room' && <p className="note">{tr('实测攻略显示门后储藏区有保险箱；图标标的是门，不是箱子。')}</p>}
-            {active.kind === 'safes' && <p className="note">{tr('社区快照，房内数量可能随补丁调整。')}</p>}
-            {active.kind === 'x01-wheelson' && <p className="note">{tr('刷新与巡逻点不保证，请以本局为准。')}</p>}
-            <div className="row">
-              {active.media && <>
-                <Button asChild size="sm"><a href={active.media.video} rel="noopener noreferrer" target="_blank">{tr('查看开门路线视频')} ↗</a></Button>
-                <Button asChild variant="ghost" size="sm"><a href={active.media.guide} rel="noopener noreferrer" target="_blank">{tr('钥匙攻略来源')} ↗</a></Button>
-              </>}
-              {active.kind === 'x01-printers' && <Button asChild size="sm"><Link to="/dmz/crafting?station=x01">{tr('查看 X01 配方')}</Link></Button>}
-              <Button asChild size="sm"><Link to="/dmz/missions#x01-orders">{tr('X01 指令')}</Link></Button>
-            </div>
-            <SourceLinks ids={active.media ? ['codcentralMap'] : ['codexX01Map']} />
-          </aside>
+          <div className="map-inspector-backdrop" onClick={() => setParams({ floor: String(floor) }, { replace: true })}>
+            <aside className="map-inspector" role="dialog" aria-modal="true" aria-label={nameOf(active)} onClick={e => e.stopPropagation()}>
+              <Button size="sm" className="icon map-inspector-close" onClick={() => setParams({ floor: String(floor) }, { replace: true })} aria-label={tr('关闭')}>✕</Button>
+              <p className="note mono">{tr(FLOOR_LABELS[active.floor])} {active.grid && `· ${active.grid}`}</p>
+              <h2>{nameOf(active)}</h2>
+              {active.media && <img className="key-inspector-image" src={active.media.photo} alt={tr('钥匙门实拍')} />}
+              <p className="dim">{X01_PIN_HINTS[active.name] ? tr(X01_PIN_HINTS[active.name]!) : tr(X01_LAYERS[active.layer].label)}</p>
+              {active.id === 'x01-2-audit-room' && <p className="note">{tr('实测攻略显示门后储藏区有保险箱；图标标的是门，不是箱子。')}</p>}
+              {active.kind === 'safes' && <p className="note">{tr('社区快照，房内数量可能随补丁调整。')}</p>}
+              {active.kind === 'x01-wheelson' && <p className="note">{tr('刷新与巡逻点不保证，请以本局为准。')}</p>}
+              <div className="row">
+                {active.media && <>
+                  <Button asChild size="sm"><a href={active.media.video} rel="noopener noreferrer" target="_blank">{tr('查看开门路线视频')} ↗</a></Button>
+                  <Button asChild variant="ghost" size="sm"><a href={active.media.guide} rel="noopener noreferrer" target="_blank">{tr('钥匙攻略来源')} ↗</a></Button>
+                </>}
+                {active.kind === 'x01-printers' && <Button asChild size="sm"><Link to="/dmz/crafting?station=x01">{tr('查看 X01 配方')}</Link></Button>}
+                <Button asChild size="sm"><Link to="/dmz/missions#x01-orders">{tr('X01 指令')}</Link></Button>
+              </div>
+              <SourceLinks ids={active.media ? ['codcentralMap'] : ['codexX01Map']} />
+            </aside>
+          </div>
         )}
       </div>
     </div>

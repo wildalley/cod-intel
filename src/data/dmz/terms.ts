@@ -73,7 +73,7 @@ export const TERMS: Record<string, Term> = {
   'City Hall': { hans:'市政厅', hant:'市政廳', aliases:['河津市政厅'] },
   'Bubun Yard': { hans:'布本堆场', hant:'布本堆場', own:true },
   'La Grande Vie': { hans:'大生活酒店', hant:'大生活飯店', aliases:['豪华公寓','大生活公寓'] },
-  'Hanwoori Design Complex': { hans:'韩宇里设计园', hant:'韓宇里設計園', own:true, aliases:['韩屋里','艺术档案室'] },
+  'Hanwoori Design Complex': { hans:'韩宇利设计中心', hant:'韓宇利設計中心', own:false, aliases:['韩宇里设计园','韩屋里','艺术档案室','河津艺术中心'] },
   'Eun Pond': { hans:'恩池', hant:'恩池', own:true },
   'Tank Depot': { hans:'坦克车库', hant:'戰車車庫', own:true, aliases:['坦克库','坦克仓库'] },
   'Haksan School': { hans:'鹤山学校', hant:'鶴山學校', own:true },

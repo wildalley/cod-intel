@@ -24,22 +24,22 @@ function building(id:number, name:string, x:number, y:number, doors:string[], of
 // Building estimates are based on permanent door positions, never private corrections.
 const additions: Landmark[] = [
   building(-1,'Netshin Tech Complex',2455,2490,['netshin-it','netshin-security-office','roze-armory'],'jang-ui'),
-  community(-2,'Hotel Lucera',69.965,69.000,['lucera-703']),
+  community(-2,'Hotel Lucera',69.965,69.000,['lucera-703','hotel-lucera-lobby']),
   building(-3,'Air Base Bunker',1035,2416,['air-base-drc','air-base-armory-card']),
   community(-4,'City Hall',70.764,64.259),
   community(-5,'Bubun Yard',8.611,45.519),
   community(-6,'La Grande Vie',80.486,71.074),
   community(-7,'Jinseo Park Towers',71.806,82.481),
   community(-8,'Minsok Art School',63.785,68.333),
-  community(-9,'Hanwoori Design Complex',67.882,71.519,['hanwoori-records']),
+  community(-9,'Hanwoori Design Complex',67.882,71.519,['hanwoori-records','design-center-director','hajin-art-center']),
   community(-10,'Eun Pond',10.521,51.296),
   community(-11,'Tank Depot',13.264,62.407),
   building(-12,'Haksan School',1206,2638,['haksan-armory']),
   building(-13,'Haejeok Radio Station',1664,2543,['haejeok-radio']),
   building(-14,'Cheongun Rail Depot',1990,2054,['rail-depot']),
-  building(-15,'Gangbyeon Apartments',2554,2861,['gangbyeon-b']),
+  building(-15,'Gangbyeon Apartments',2554,2861,['gangbyeon-b','gangbyeon-a']),
   building(-16,'Prison Encampment',1381,1709,['prison-encampment']),
-  building(-17,'NuriGO Underground Mall',2669,2401,['jang-ui-power','shopping-drc']),
+  building(-17,'NuriGO Underground Mall',2638,2428,['jang-ui-power','shopping-drc']),
   // The open-air fan-shaped pavilion on tile 4/9/10, north of Wolves Stadium.
   { id:-18, name:'Theatre', x:2325, y:2616, category:'poiLabelSecondary', basis:'terrain', doors:[] },
   // Inside the perimeter wall south of the Y-shaped Citadel, tile 4/4/6.
