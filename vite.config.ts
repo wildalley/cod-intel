@@ -1,5 +1,6 @@
-import { copyFileSync, mkdirSync, readFileSync } from 'node:fs';
+import { copyFileSync, mkdirSync, readFileSync, rmSync } from 'node:fs';
 import { join } from 'node:path';
+import { loadEnv } from 'vite';
 import { defineConfig, type Plugin } from 'vitest/config';
 import react from '@vitejs/plugin-react';
 import phrases from 'opencc-js/dict/STPhrases';
@@ -51,9 +52,50 @@ function routePages(): Plugin {
   };
 }
 
-export default defineConfig({
-  resolve: { alias: [{ find: /^leaflet$/, replacement: 'leaflet/dist/leaflet-src.esm.js' }] },
-  plugins: [react(), compactOpenCC(), routePages(), {
+// Rewrite heavy static media paths (/img/zombies/, /img/official/, /tiles/) to
+// Cloudflare R2 when VITE_MEDIA_BASE is configured (e.g. https://pub-xxx.r2.dev).
+// When unset (local dev), everything resolves from local public/ unchanged.
+const MEDIA_PREFIX_RE = /(["'`(\s,])\/(img\/(?:zombies|official)|tiles)\//g;
+
+function mediaCdn(mediaBase: string): Plugin {
+  const rewrite = (text: string) =>
+    /\/(img\/(?:zombies|official)|tiles)\//.test(text)
+      ? text.replace(MEDIA_PREFIX_RE, `$1${mediaBase}/$2/`)
+      : text;
+
+  return {
+    name: 'media-cdn',
+    enforce: 'pre',
+    transform(code, id) {
+      if (!mediaBase || id.includes('node_modules')) return null;
+      const rewritten = rewrite(code);
+      return rewritten === code ? null : { code: rewritten, map: null };
+    },
+    generateBundle(_, bundle) {
+      if (!mediaBase) return;
+      for (const item of Object.values(bundle)) {
+        if (item.type === 'asset' && typeof item.source === 'string' && item.fileName.endsWith('.css')) {
+          item.source = rewrite(item.source);
+        }
+      }
+    },
+    closeBundle() {
+      if (!mediaBase) return;
+      const dist = join(__dirname, 'dist');
+      for (const rel of ['img/zombies', 'img/official', 'tiles']) {
+        rmSync(join(dist, rel), { recursive: true, force: true });
+      }
+      console.log(`media-cdn: routed heavy media to ${mediaBase} and pruned dist copies`);
+    },
+  };
+}
+
+export default defineConfig(({ mode }) => {
+  const env = loadEnv(mode, __dirname, 'VITE_');
+  const mediaBase = (process.env.VITE_MEDIA_BASE ?? env.VITE_MEDIA_BASE ?? '').replace(/\/+$/, '');
+  return {
+    resolve: { alias: [{ find: /^leaflet$/, replacement: 'leaflet/dist/leaflet-src.esm.js' }] },
+    plugins: [mediaCdn(mediaBase), react(), compactOpenCC(), routePages(), {
     name: 'compact-site-data',
     apply: 'build',
     load(id) {
@@ -96,4 +138,5 @@ export default defineConfig({
     environment: 'node',
     include: ['src/**/*.test.ts'],
   },
+  };
 });

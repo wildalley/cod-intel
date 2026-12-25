@@ -6,3 +6,8 @@ maps/
 
 *.tsbuildinfo
 __pycache__/
+
+# Heavy static media hosted on Cloudflare R2 (sync via `npm run media:upload`)
+/public/img/zombies/
+/public/img/official/
+/public/tiles/

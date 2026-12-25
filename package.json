@@ -13,6 +13,7 @@
     "map:sync": "python3 -B scripts/sync/run.py --only map",
     "arsenal:sync": "python3 -B scripts/sync/run.py --only arsenal",
     "images:sync": "node scripts/localize-images.mjs && node scripts/preview-images.mjs",
+    "media:upload": "node scripts/r2-upload.mjs",
     "data:sync": "python3 -B scripts/sync/run.py",
     "exfils:sync": "python3 -B scripts/sync/run.py --only exfils",
     "events:sync": "python3 -B scripts/sync/run.py --only events",
