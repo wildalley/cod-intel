@@ -11,6 +11,10 @@ import { BOSSES } from './dmz/bosses';
 import { STORY_MISSIONS } from './dmz/missions';
 import { blankDmz, normalizeDmz } from './dmz/state';
 
+const hasLocalOfficialMedia = existsSync('public/img/official');
+const hasLocalPhoto = (photo: string) =>
+  photo.startsWith('/img/official/') ? (!hasLocalOfficialMedia || existsSync('public' + photo)) : existsSync('public' + photo);
+
 const at = (name: string) => {
   const marker = officialMarker(name);
   if (!marker) throw new Error(`no official marker ${name}`);
@@ -161,12 +165,12 @@ describe('Map and printer snapshots', () => {
       for (const rel of key.related ?? []) {
         if (rel.id) expect(keyIds.has(rel.id), `${key.id} -> ${rel.id}`).toBe(true);
         if (rel.markerId !== undefined) expect(markerById(rel.markerId), `${key.id} -> marker ${rel.markerId}`).toBeDefined();
-        if (rel.photo) expect(existsSync('public' + rel.photo), `${key.id} photo ${rel.photo}`).toBe(true);
+        if (rel.photo) expect(hasLocalPhoto(rel.photo), `${key.id} photo ${rel.photo}`).toBe(true);
       }
       for (const spot of key.pickups ?? []) {
         if (spot.keyId) expect(keyIds.has(spot.keyId), `${key.id} pickup -> ${spot.keyId}`).toBe(true);
         if (spot.markerId !== undefined) expect(markerById(spot.markerId), `${key.id} pickup -> marker ${spot.markerId}`).toBeDefined();
-        expect(existsSync('public' + spot.photo), `${key.id} pickup photo ${spot.photo}`).toBe(true);
+        expect(hasLocalPhoto(spot.photo), `${key.id} pickup photo ${spot.photo}`).toBe(true);
       }
     }
   });

@@ -92,6 +92,7 @@ def install(before, updates):
     # Same-directory renames keep Vite and other readers away from partial JSON.
     for rel,raw in updates.items():
         dest = ROOT/rel
+        dest.parent.mkdir(parents=True, exist_ok=True)
         with tempfile.NamedTemporaryFile(dir=dest.parent,delete=False) as tmp:
             tmp.write(raw)
         os.chmod(tmp.name,0o644)

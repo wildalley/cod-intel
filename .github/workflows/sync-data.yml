@@ -62,7 +62,7 @@ jobs:
       - name: Verify changed files
         id: snapshot
         run: |
-          git add -A src/data public/img/official public/img/arsenal
+          git add -A src/data public/img/arsenal
           python3 scripts/sync/check-changes.py
           if ! git diff --cached --quiet; then
             git diff --cached --stat
